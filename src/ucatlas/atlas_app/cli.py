@@ -166,10 +166,20 @@ def main(argv: list[str] | None = None) -> int:
     p_fval = fac_sub.add_parser("validate-config", help="Validate an Atlas Factory config.yaml and human approval gate")
     p_fval.add_argument("config_path", type=Path)
     p_fval.add_argument("--json", action="store_true", dest="as_json")
-    p_fbld = fac_sub.add_parser("build", help="Deterministically build kg.sqlite, modular report.html, and package from an approved config.yaml")
+    p_fbld = fac_sub.add_parser("build", help="Deterministically build kg.sqlite, unified offline report.html, and package from config.yaml")
     p_fbld.add_argument("config_path", type=Path)
     p_fbld.add_argument("--output-dir", type=Path, default=None)
     p_fbld.add_argument("--install", action="store_true", help="Install the validated package into ATLAS_HOME after building")
+    p_fbld.add_argument(
+        "--draft-preview",
+        action="store_true",
+        help="Allow building an explicitly watermarked technical draft preview when human approval is pending (never bypasses production approval)",
+    )
+    p_fbld.add_argument(
+        "--split-site",
+        action="store_true",
+        help="Also emit an optimized static site/ directory with local JS/data assets alongside single-file report.html",
+    )
     p_fbld.add_argument("--json", action="store_true", dest="as_json")
 
     args = ap.parse_args(argv)
@@ -372,8 +382,10 @@ def main(argv: list[str] | None = None) -> int:
                     args.config_path,
                     output_dir=args.output_dir,
                     install_home=args.home if args.install else None,
+                    allow_draft_preview=args.draft_preview,
+                    emit_split_site=args.split_site,
                 )
-                print(json.dumps(res, indent=2) if args.as_json else f"Built {res['atlas_id']}@{res['version']} -> report={res['report_html']} package={res['package_dir']}")
+                print(json.dumps(res, indent=2) if args.as_json else f"Built {res['atlas_id']}@{res['version']} ({res['build_mode']}) -> report={res['report_html']} package={res['package_dir']}")
                 return 0
     except (PackageError, ValueError, PermissionError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

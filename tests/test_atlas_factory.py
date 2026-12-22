@@ -235,7 +235,7 @@ def test_custom_weights_total_abstention_and_adaptive_layers_offline(tmp_path: P
     assert 'id="navmenu"' in html_text
     assert 'id="evModalBackdrop"' in html_text
     assert 'id="evlist"' in html_text
-    assert "Calibrated abstention (0/4 filled)" in html_text
+    assert "Explicit abstention (0/4 filled)" in html_text
     assert "insufficient_evidence" in html_text
     # Inactive layers MUST NOT produce empty clinical/proteins tabs
     assert 'id="tab-clinical"' not in html_text
