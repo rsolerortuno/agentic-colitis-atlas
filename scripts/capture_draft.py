@@ -42,6 +42,43 @@ def capture(run, task, stage, attempt, model, prompt, evidence, raw, error=None)
     return target
 
 
+def require_capture(run, stage):
+    """In evaluation mode, fail closed before verification or coverage reads a draft."""
+    import os
+    import base64
+
+    tasks = os.environ.get("ATLAS_EVAL_TASKS", "").strip()
+    if not tasks:
+        return
+    names = {name.strip() for name in tasks.split(",")}
+    if not all(re.fullmatch(r"[a-z0-9_]+", name) for name in names):
+        raise ValueError("invalid ATLAS_EVAL_TASKS")
+    if stage == "specialist":
+        actual = {f.stem[6:] for f in run.glob("agent_*.json") if not f.name.endswith(".verified.json")}
+        if names != actual:
+            raise ValueError("specialist set differs from planned tasks; record missing outputs")
+    else:
+        names = {"summary"}
+    for task in names:
+        source = run / (f"agent_{task}.json" if stage == "specialist" else "narrative.json")
+        records = run / ".drafts" / stage / task
+        paths = sorted(records.glob("*.json"), key=lambda p: int(p.stem))
+        if not paths:
+            raise ValueError(f"{task}: missing first-pass capture")
+        previous = None
+        for n, path in enumerate(paths, 1):
+            raw = path.read_bytes()
+            row = json.loads(raw)
+            output = base64.b64decode(row["raw_base64"], validate=True)
+            if (path.stem != str(n) or row["attempt"] != n or row["task"] != task
+                    or row["run"] != run.name or row["stage"] != stage
+                    or row["previous_record_sha256"] != previous or digest(output) != row["sha256"]):
+                raise ValueError(f"{task}: invalid capture chain")
+            previous = digest(raw)
+        if output != source.read_bytes() or row["status"] != "recorded":
+            raise ValueError(f"{task}: latest output missing or changed")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)

@@ -1,6 +1,13 @@
 # First-pass evaluation protocol
 
-Use a fresh run ID. Capture at the producer boundary, before any command that reads, edits or verifies the output. Save the actual task instructions, versioned agent definition and the exact evidence shown, including tool responses, under the ignored .drafts directory. A list of IDs alone cannot substitute for the evidence. Keep these records private.
+Use a fresh run ID. Before starting, set ATLAS_EVAL_TASKS to the planned comma-separated
+specialist IDs (the parts between agent_ and .json, or single for the single-agent run).
+In evaluation mode scripts/verify.py agents and scripts/coverage.py require matching captures
+and check their chain before continuing. Use task summary for the narrative. After a repair,
+archive the next numbered attempt before rerunning a check. Stop on missing tasks and record
+failures. Never disable the guard to recover an evaluation run. It is off for historical replay.
+Direct library calls bypass the command guards and cannot establish first-pass provenance.
+ Capture at the producer boundary, before any command that reads, edits or verifies the output. Save the actual task instructions, versioned agent definition and the exact evidence shown, including tool responses, under the ignored .drafts directory. A list of IDs alone cannot substitute for the evidence. Keep these records private.
 
 ```bash
 python scripts/capture_draft.py runs/EXAMPLE expression --stage specialist --model MODEL_VERSION --prompt runs/EXAMPLE/.drafts/task.txt --prompt .claude/agents/agente-expresion.md --evidence runs/EXAMPLE/.drafts/evidence.json --file runs/EXAMPLE/agent_expression.json

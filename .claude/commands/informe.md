@@ -13,6 +13,8 @@ first?" (the fifth list, in clinical validation, is reference, not part of the d
 
 Follow these steps exactly. All numbers come from tools and scripts; you never compute or invent values.
 
+For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/first-pass.md).
+
 1. Run `uv run python scripts/integrate.py`. It prints the run directory path (`runs/<date>/convergence.json`).
    Call that directory RUN below. It also records RUN in `runs/.current`. Never run this script again in the same
    analysis: it deletes the agent files. Then run `uv run python -m ucatlas.decision <RUN date>`: it writes

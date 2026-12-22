@@ -16,6 +16,9 @@ def toy(tmp_path, monkeypatch):
     # no HGNC file in a unit test: genes resolve to themselves
     monkeypatch.setattr(verify, "resolve_gene", lambda g: g)
     st = GraphStore(tmp_path / "kg.sqlite")
+    # Lazy vocabulary lookup must use this fixture, not create data/graph/kg.sqlite.
+    monkeypatch.setattr("ucatlas.graph.GraphStore", lambda: st)
+    monkeypatch.setattr("ucatlas.semantic._DRUGS", None)
     with st.batch():
         st.add_node("gene:LCN2", "Gene", "LCN2")
         st.add_node("gene:AQP8", "Gene", "AQP8")
