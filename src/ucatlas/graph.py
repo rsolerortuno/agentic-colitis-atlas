@@ -16,11 +16,25 @@ import networkx as nx
 
 from .paths import GRAPH_DB
 
+SCHEMA_VERSION = 2
+
+SOURCE_DATE_KINDS = (
+    "publication_year",
+    "geo_submission",
+    "geo_last_update",
+    "gwas_year",
+    "release_version",
+    "trial_start",
+    "trial_first_posted",
+    "unknown",
+)
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS nodes (
     id TEXT PRIMARY KEY, type TEXT NOT NULL, name TEXT NOT NULL, props TEXT NOT NULL DEFAULT '{}');
 CREATE TABLE IF NOT EXISTS evidence (
-    id TEXT PRIMARY KEY, type TEXT NOT NULL, source TEXT NOT NULL, date TEXT,
+    id TEXT PRIMARY KEY, type TEXT NOT NULL, source TEXT NOT NULL,
+    date TEXT, built_at TEXT, source_date TEXT, source_date_kind TEXT,
     props TEXT NOT NULL DEFAULT '{}');
 CREATE TABLE IF NOT EXISTS claims (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -34,6 +48,11 @@ CREATE INDEX IF NOT EXISTS ix_claims_object ON claims(object);
 CREATE INDEX IF NOT EXISTS ix_claims_evidence ON claims(evidence_id);
 CREATE INDEX IF NOT EXISTS ix_nodes_name ON nodes(name);
 CREATE INDEX IF NOT EXISTS ix_nodes_type ON nodes(type);
+CREATE INDEX IF NOT EXISTS ix_evidence_source_date ON evidence(source_date);
+CREATE VIEW IF NOT EXISTS evidence_dated AS
+    SELECT id, type, source, COALESCE(built_at, date) AS built_at,
+           COALESCE(built_at, date) AS date, source_date, source_date_kind, props
+    FROM evidence;
 """
 
 NODE_TYPES = {"Gene", "Protein", "Pathway", "Drug", "Disease", "Dataset", "Publication", "Chunk", "Concept",
@@ -51,7 +70,44 @@ class GraphStore:
         self.conn = sqlite3.connect(self.path)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
-        self.conn.executescript(SCHEMA)
+        has_ev = self.conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='evidence'"
+        ).fetchone()
+        if not has_ev:
+            self.conn.executescript(SCHEMA)
+            self.conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+            self.conn.commit()
+        self._ev_cols = self._evidence_columns()
+
+    def _evidence_columns(self) -> set[str]:
+        return {r["name"] for r in self.conn.execute("PRAGMA table_info(evidence)")}
+
+    def schema_version(self) -> int:
+        uv = int(self.conn.execute("PRAGMA user_version").fetchone()[0])
+        if uv >= 2 or {"built_at", "source_date", "source_date_kind"} <= self._ev_cols:
+            return max(uv, 2)
+        return 1
+
+    def migrate(self) -> int:
+        """Upgrade a v1 graph database to schema v2 via ALTER TABLE without losing any evidence or claims."""
+        cols = self._evidence_columns()
+        if "built_at" not in cols:
+            self.conn.execute("ALTER TABLE evidence ADD COLUMN built_at TEXT")
+            self.conn.execute("UPDATE evidence SET built_at = date WHERE built_at IS NULL")
+        if "source_date" not in cols:
+            self.conn.execute("ALTER TABLE evidence ADD COLUMN source_date TEXT")
+        if "source_date_kind" not in cols:
+            self.conn.execute("ALTER TABLE evidence ADD COLUMN source_date_kind TEXT")
+        self.conn.execute("CREATE INDEX IF NOT EXISTS ix_evidence_source_date ON evidence(source_date)")
+        self.conn.execute(
+            "CREATE VIEW IF NOT EXISTS evidence_dated AS "
+            "SELECT id, type, source, COALESCE(built_at, date) AS built_at, "
+            "COALESCE(built_at, date) AS date, source_date, source_date_kind, props FROM evidence"
+        )
+        self.conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+        self.conn.commit()
+        self._ev_cols = self._evidence_columns()
+        return self.schema_version()
 
     # ------------------------------------------------------------ writing
     @contextmanager
@@ -64,9 +120,14 @@ class GraphStore:
             raise
 
     def reset(self) -> None:
-        self.conn.executescript("DROP TABLE IF EXISTS claims; DROP TABLE IF EXISTS evidence; DROP TABLE IF EXISTS nodes;")
+        self.conn.executescript(
+            "DROP VIEW IF EXISTS evidence_dated; DROP TABLE IF EXISTS claims; "
+            "DROP TABLE IF EXISTS evidence; DROP TABLE IF EXISTS nodes;"
+        )
         self.conn.executescript(SCHEMA)
+        self.conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         self.conn.commit()
+        self._ev_cols = self._evidence_columns()
 
     def add_node(self, node_id: str, node_type: str, name: str, **props) -> str:
         if node_type not in NODE_TYPES:
@@ -77,12 +138,40 @@ class GraphStore:
             (node_id, node_type, name, json.dumps(props, default=str)))
         return node_id
 
-    def add_evidence(self, ev_id: str, ev_type: str, source: str, date: str | None = None, **props) -> str:
+    def add_evidence(
+        self,
+        ev_id: str,
+        ev_type: str,
+        source: str,
+        date: str | None = None,
+        *,
+        built_at: str | None = None,
+        source_date: str | None = None,
+        source_date_kind: str | None = None,
+        **props,
+    ) -> str:
         # Ids hash (type, key parts), not values: a reloaded layer must replace the old values, not keep them silently.
-        self.conn.execute("INSERT INTO evidence(id, type, source, date, props) VALUES (?,?,?,?,?) "
-                          "ON CONFLICT(id) DO UPDATE SET type = excluded.type, source = excluded.source, "
-                          "date = excluded.date, props = excluded.props",
-                          (ev_id, ev_type, source, date, json.dumps(props, default=str)))
+        if source_date_kind is not None and source_date_kind not in SOURCE_DATE_KINDS:
+            raise ValueError(f"unknown source_date_kind {source_date_kind!r}; expected one of {SOURCE_DATE_KINDS}")
+        b_at = built_at if built_at is not None else date
+        if {"built_at", "source_date", "source_date_kind"} <= self._ev_cols:
+            self.conn.execute(
+                "INSERT INTO evidence(id, type, source, date, built_at, source_date, source_date_kind, props) "
+                "VALUES (?,?,?,?,?,?,?,?) "
+                "ON CONFLICT(id) DO UPDATE SET type = excluded.type, source = excluded.source, "
+                "date = excluded.date, built_at = excluded.built_at, "
+                "source_date = COALESCE(excluded.source_date, evidence.source_date), "
+                "source_date_kind = COALESCE(excluded.source_date_kind, evidence.source_date_kind), "
+                "props = excluded.props",
+                (ev_id, ev_type, source, b_at, b_at, source_date, source_date_kind, json.dumps(props, default=str)),
+            )
+        else:
+            self.conn.execute(
+                "INSERT INTO evidence(id, type, source, date, props) VALUES (?,?,?,?,?) "
+                "ON CONFLICT(id) DO UPDATE SET type = excluded.type, source = excluded.source, "
+                "date = excluded.date, props = excluded.props",
+                (ev_id, ev_type, source, b_at, json.dumps(props, default=str)),
+            )
         return ev_id
 
     def add_claim(self, subject: str, predicate: str, obj: str, ev_id: str) -> None:
@@ -96,8 +185,15 @@ class GraphStore:
 
     @staticmethod
     def _evidence(row) -> dict:
-        return {"evidence_id": row["id"], "type": row["type"], "source": row["source"], "date": row["date"],
-                **json.loads(row["props"])}
+        keys = row.keys()
+        built = row["built_at"] if ("built_at" in keys and row["built_at"] is not None) else row["date"]
+        out = {"evidence_id": row["id"], "type": row["type"], "source": row["source"], "date": built,
+               **json.loads(row["props"])}
+        if "built_at" in keys:
+            out["built_at"] = built
+            out["source_date"] = row["source_date"]
+            out["source_date_kind"] = row["source_date_kind"]
+        return out
 
     def get_node(self, node_id: str) -> dict | None:
         r = self.conn.execute("SELECT * FROM nodes WHERE id = ?", (node_id,)).fetchone()

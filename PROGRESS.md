@@ -101,3 +101,11 @@ tables), documentation. Next: new agent run, clean rebuild, then the final one-a
 
 Final benchmark done (evals/results.md (q)): the team matches the single agent on quality and is about 36 % cheaper and
 2.5 times faster. The project is closed.
+
+## Block 9 · Methodological evaluation & pre-registration (`M19`–`M24`)
+
+Base branch: `feat/unified-atlas-template` (`a0e0f1d`, last pushed branch prior to Block 9; `feat/universal-atlas-core` remains an unmerged feature branch). Published `runs/`, `reports/uc_report.html`, `data/graph/kg.sqlite`, and `main` (`af36c9c`) remain untouched.
+
+| Milestone | Branch | Status | Evidence |
+|---|---|---|---|
+| M19 Source dates (`source_date`) | `eval/source-dates` | ✅ passed | Rules fixed first in `docs/source-dates.md` (`8f6388d`). Schema v2 (`built_at`, `source_date`, `source_date_kind`, view `evidence_dated`) in `graph.py` + `provenance.py::IGNORED` updated. `uv run python -m ucatlas.source_dates --audit --write-doc` on migrated copy `kg_dated.sqlite` (`kg.sqlite` byte-identical SHA-256 `CA780631...`): `384,137/384,503` dated (`99.90%`), `100.00%` across all 7 ranking layers (gate `>= 95%`), exact count parity (`39,696` nodes / `384,503` evidence / `592,211` claims), `runs/2026-11-28` verifies `140` statements, `0` unsupported, `0` stale on both `kg.sqlite` and `kg_dated.sqlite`. |

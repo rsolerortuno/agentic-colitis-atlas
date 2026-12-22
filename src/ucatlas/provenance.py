@@ -20,7 +20,7 @@ from pathlib import Path
 
 from .paths import CONFIG
 
-IGNORED = {"evidence_id", "date"}
+IGNORED = {"evidence_id", "date", "built_at", "source_date", "source_date_kind"}
 
 
 def _normal(x):

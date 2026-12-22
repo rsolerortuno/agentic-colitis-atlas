@@ -60,6 +60,74 @@ The published `data/graph/kg.sqlite` is never modified in place by default. `pyt
 
 ---
 
-## 4. Audit Results (Populated After Execution)
+## 4. Audit Results (Executed)
 
-_Pending execution of `uv run python -m ucatlas.source_dates --audit --write-doc`._
+- **Schema version:** `v2` (`PRAGMA user_version = 2`)
+- **Total nodes / evidence / claims:** `39,696` / `384,503` / `592,211` (`claims_without_resolvable_evidence = 0`)
+- **Overall dated coverage:** `384,137 / 384,503` (`99.90%`)
+- **Minimum coverage across ranking layers:** `100.00%` (M19 gate `>= 95%`: **PASS**)
+- **Exact count parity vs untouched `data/graph/kg.sqlite`:** `nodes=39,696`, `evidence=384,503`, `claims=592,211` (**MATCH**)
+- **`Verifier` check on `runs/2026-11-28/findings.json` against migrated v2 DB:** `140` statements checked, `0` unsupported, `0` stale.
+
+| Evidence `type` | Ranking layer | Total | Dated | Coverage | Date range (`source_date`) | `source_date_kind` |
+|---|---|---:|---:|---:|---|---|
+| `omics_de` | yes | 195,856 | 195,856 | 100.00% | `2009-06-29 .. 2022-06-16` | `geo_submission` |
+| `disease_activity` | no | 38,971 | 38,971 | 100.00% | `2015-10-01 .. 2022-01-13` | `geo_submission` |
+| `expression_meta` | yes | 22,927 | 22,927 | 100.00% | `2015-10-01 .. 2022-06-16` | `geo_submission` |
+| `sc_lineage_gse282122` | no | 21,197 | 21,197 | 100.00% | `2024-11-17 .. 2024-11-17` | `geo_submission` |
+| `sc_summary` | yes | 17,328 | 17,328 | 100.00% | `2019-07-25 .. 2026-01-01` | `publication_year` |
+| `mendelian_randomization_gut` | yes | 12,426 | 12,426 | 100.00% | `2024-01-01 .. 2024-01-01` | `gwas_year` |
+| `treatment_response` | no | 11,259 | 11,259 | 100.00% | `2009-06-29 .. 2022-06-16` | `geo_submission` |
+| `expression_adjusted` | no | 10,183 | 10,183 | 100.00% | `2022-01-13 .. 2022-01-13` | `geo_submission` |
+| `composition_effect` | no | 10,039 | 10,039 | 100.00% | `2026-01-01 .. 2026-01-01` | `publication_year` |
+| `provenance` | no | 6,534 | 6,534 | 100.00% | `2008-01-01 .. 2026-01-01` | `publication_year` |
+| `proteomics_de` | no | 6,112 | 6,112 | 100.00% | `2019-01-01 .. 2019-01-01` | `publication_year` |
+| `antitnf_singlecell` | no | 5,893 | 5,893 | 100.00% | `2024-11-17 .. 2024-11-17` | `geo_submission` |
+| `cell_communication` | no | 3,529 | 3,529 | 100.00% | `2026-01-01 .. 2026-01-01` | `publication_year` |
+| `rank_context` | no | 2,655 | 2,655 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `string_interaction` | no | 2,169 | 2,169 | 100.00% | `2023-07-26 .. 2023-07-26` | `release_version` |
+| `open_targets_association` | yes | 1,991 | 1,991 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `pathway_membership` | no | 1,733 | 1,733 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `pubtator_annotation` | no | 1,700 | 1,700 | 100.00% | `2008-01-01 .. 2026-01-01` | `publication_year` |
+| `mendelian_randomization` | yes | 1,684 | 1,684 | 100.00% | `2023-01-01 .. 2024-01-01` | `gwas_year` |
+| `clinical_indications` | yes | 1,511 | 1,511 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `discovery_profile` | no | 1,127 | 1,127 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `sc_replication_4atlas` | no | 1,029 | 1,029 | 100.00% | `2026-01-01 .. 2026-01-01` | `publication_year` |
+| `open_targets_drug` | no | 916 | 916 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `response_pathway` | no | 781 | 781 | 100.00% | `2015-09-09 .. 2022-06-16` | `geo_submission` |
+| `tf_activity` | no | 767 | 767 | 100.00% | `2015-10-01 .. 2022-06-16` | `geo_submission` |
+| `pubtator_relations` | no | 650 | 393 | 60.46% | `2011-01-01 .. 2026-01-01` | `publication_year, unknown` |
+| `target_safety` | no | 555 | 555 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `open_targets_tractability` | no | 394 | 394 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `mr_sensitivity` | no | 354 | 354 | 100.00% | `2024-01-01 .. 2024-01-01` | `gwas_year` |
+| `uniprot_entry` | no | 349 | 349 | 100.00% | `2026-11-01 .. 2026-11-01` | `release_version` |
+| `analysis_ranking` | no | 300 | 300 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `mouse_colitis` | no | 234 | 234 | 100.00% | `2026-11-01 .. 2026-11-01` | `release_version` |
+| `spatial_visium_cell` | no | 207 | 207 | 100.00% | `2026-01-01 .. 2026-01-01` | `publication_year` |
+| `literature_relation` | no | 203 | 203 | 100.00% | `2021-01-01 .. 2026-01-01` | `publication_year` |
+| `spatial_visium` | no | 189 | 189 | 100.00% | `2022-01-01 .. 2022-01-01` | `publication_year` |
+| `mendelian_disease` | no | 149 | 149 | 100.00% | `2026-09-01 .. 2026-09-01` | `release_version` |
+| `spatial_cosmx` | no | 112 | 112 | 100.00% | `2026-01-01 .. 2026-01-01` | `publication_year` |
+| `protein_structure` | no | 87 | 87 | 100.00% | `2026-11-01 .. 2026-11-01` | `release_version` |
+| `spatial_summary` | no | 82 | 82 | 100.00% | `2025-12-03 .. 2025-12-03` | `geo_submission` |
+| `mouse_colitis_literature` | no | 82 | 9 | 10.98% | `2022-01-01 .. 2026-01-01` | `publication_year, unknown` |
+| `drug_literature` | no | 59 | 59 | 100.00% | `2002-01-01 .. 2026-11-01` | `publication_year, release_version` |
+| `shortlist_literature` | no | 49 | 22 | 44.90% | `2005-01-01 .. 2026-01-01` | `publication_year, unknown` |
+| `repurposing_literature` | no | 41 | 37 | 90.24% | `1999-01-01 .. 2026-01-01` | `publication_year, unknown` |
+| `known_literature` | no | 38 | 33 | 86.84% | `1998-01-01 .. 2026-01-01` | `publication_year, unknown` |
+| `genetic_target` | no | 29 | 29 | 100.00% | `2026-01-01 .. 2026-01-01` | `release_version` |
+| `pathway_activity` | no | 14 | 14 | 100.00% | `2022-06-16 .. 2022-06-16` | `geo_submission` |
+| `pubmed_quote` | no | 8 | 8 | 100.00% | `2001-01-01 .. 2026-01-01` | `publication_year` |
+| `sc_atlas` | no | 1 | 1 | 100.00% | `2019-07-25 .. 2019-07-25` | `publication_year` |
+
+### Missing `source_date` in Ranking Layers (Gene-by-Gene Listing)
+
+- **0 records missing `source_date`** across all ranking evidence types (`omics_de`, `expression_meta`, `open_targets_association`, `clinical_indications`, `mendelian_randomization`, `mendelian_randomization_gut`, `sc_summary`).
+
+### Missing `source_date` in Non-Ranking Layers (`unknown`)
+
+- `pubtator_relations`: `257` records with `source_date = NULL` (`kind = unknown`) — examples: EV:pubtator_relations:34a28befc91d (ABCB6), EV:pubtator_relations:07a2d445793c (ABCB9), EV:pubtator_relations:024e7c33130c (ACER1), EV:pubtator_relations:92b8bb959c6a (ADAMTS4), EV:pubtator_relations:0a5fa79db12a (ADGRE2)
+- `mouse_colitis_literature`: `73` records with `source_date = NULL` (`kind = unknown`) — examples: EV:mouse_colitis_literature:1fce9fb2531f (CXCR2), EV:mouse_colitis_literature:9dfc6633064a (IL12B), EV:mouse_colitis_literature:c36b80d82ff8 (JAK2), EV:mouse_colitis_literature:221893f3b477 (MMP1), EV:mouse_colitis_literature:69eb34ed119c (DUOX2)
+- `shortlist_literature`: `27` records with `source_date = NULL` (`kind = unknown`) — examples: EV:shortlist_literature:1975b12b0285 (AGPAT4), EV:shortlist_literature:97766558e2ca (ARFGAP3), EV:shortlist_literature:99e7bce64bb6 (C19orf38), EV:shortlist_literature:828b3c277e38 (CEACAM4), EV:shortlist_literature:c77baf64a62b (CHRDL2)
+- `known_literature`: `5` records with `source_date = NULL` (`kind = unknown`) — examples: EV:known_literature:e47ac58985af (REG1A), EV:known_literature:07e18ced1125 (SERPINA3), EV:known_literature:4fb13b0eaf6a (TCN1), EV:known_literature:380e43c4769b (VSIG1), EV:known_literature:02496df2b616 (KLK10)
+- `repurposing_literature`: `4` records with `source_date = NULL` (`kind = unknown`) — examples: EV:repurposing_literature:86f956d6899d (ADA), EV:repurposing_literature:0371438f82b0 (C3), EV:repurposing_literature:01af86629647 (LOXL2), EV:repurposing_literature:264137beb16a (SELL)
