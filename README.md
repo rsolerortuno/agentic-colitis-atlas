@@ -2,7 +2,7 @@
 
 **A reproducible, evidence-based screen for drug targets and biomarkers in ulcerative colitis (UC), ending in which new targets, not yet treated by any drug in UC, to test first.**
 
-[Publication audit](docs/phase-1.md) · [Publication status](docs/publication-status.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [First-pass protocol](docs/first-pass.md) · [Objective guide](docs/OBJECTIVE.md)
+[Publication audit](docs/phase-1.md) · [Ranking audit (AP)](docs/ranking-audit.md) · [Publication status](docs/publication-status.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [First-pass protocol](docs/first-pass.md) · [Objective guide](docs/OBJECTIVE.md)
 
 The archived November 28 report is newer than the November 11 input manifest. Full reproduction of
 that later snapshot remains unconfirmed. The review labels and excerpts in the current HTML are editorial changes.
@@ -300,22 +300,25 @@ differ by week-4 remission, again mostly severity; faecal calprotectin follows t
 ## 6. How the results were checked
 
 <!-- benchmark:start -->
-Retrospective recovery of clinical references. The 59 labels are distinct from the 16 decision cards. Convergence v1 reuses literature and drug history. The target profile excludes direct clinical history but predicted tractability can include ligand history. Earlier trials were excluded from the temporal comparisons, but inputs were not frozen at the cutoffs. The 2018 set is small and the 2016 expansion was exploratory. Tied scores can make single-run top-100 counts unstable.
+Retrospective recovery of clinical references (tie-aware step-function Average Precision [AP] as primary metric; midrank AUROC and tie-aware Recall@100 as secondary). Genes without a UC clinical label are unlabeled (untested), not confirmed negatives. Prevalence (n/universe) is the random-ranking AP baseline. Step-function AP groups tied scores by threshold and differs from trapezoidal PR-AUC. The 59 clinical references are distinct from the 16 decision cards (each reference = 1.69 pp of Recall@100). Convergence v1 reuses literature and drug history; the target profile excludes direct UC clinical drug history, while predicted tractability retains ligand history (tested separately without ligand history). Temporal comparisons are retrospective (inputs not frozen at the cutoffs): ≥ 2018 (n = 4) is descriptive and ≥ 2016 (n = 20) is exploratory retrospective. Intervals use a stratified paired bootstrap (2,000 replicates, seed 42).
 
-| Reference | Score | Universe | AUROC (95% CI) | Recall@100 | Median rank |
-| --- | --- | --- | --- | --- | --- |
-| UC clinical targets | convergence v1 (incl. literature + drugs) | 26,551 | 0.874 (0.836–0.916) | 10/59 (16.9%) | 1,108 |
-| UC clinical targets | expression alone | 26,551 | 0.778 (0.721–0.839) | 3/59 (5.1%) | 3,454 |
-| UC clinical targets | target profile (M14) | 26,551 | 0.845 (0.803–0.883) | 7/59 (11.9%) | 2,756 |
-| UC clinical targets | predicted tractability alone | 26,551 | 0.819 (0.761–0.868) | 0/59 (0.0%) | 3,619 |
-| First UC trial ≥ 2018 | convergence v1 (incl. literature + drugs) | 26,496 | 0.770 (0.591–0.933) | 0/4 (0.0%) | 5,766 |
-| First UC trial ≥ 2018 | expression alone | 26,496 | 0.665 (0.450–0.823) | 0/4 (0.0%) | 7,020 |
-| First UC trial ≥ 2018 | target profile (M14) | 26,496 | 0.755 (0.716–0.797) | 0/4 (0.0%) | 5,953 |
-| First UC trial ≥ 2018 | predicted tractability alone | 26,496 | 0.937 (0.929–0.944) | 0/4 (0.0%) | 1,626 |
-| First UC trial ≥ 2016 | convergence v1 (incl. literature + drugs) | 26,460 | 0.806 (0.717–0.894) | 3/20 (15.0%) | 2,550 |
-| First UC trial ≥ 2016 | expression alone | 26,460 | 0.703 (0.583–0.822) | 1/20 (5.0%) | 5,530 |
-| First UC trial ≥ 2016 | target profile (M14) | 26,460 | 0.798 (0.718–0.872) | 3/20 (15.0%) | 5,437 |
-| First UC trial ≥ 2016 | predicted tractability alone | 26,460 | 0.775 (0.645–0.880) | 1/20 (5.0%) | 4,024 |
+| Reference | Score | Universe (prevalence) | AP (95% CI) | AUROC (95% CI) | Recall@100 | Median rank |
+| --- | --- | --- | --- | --- | --- | --- |
+| UC clinical targets | convergence v1 (incl. literature + drugs) | 26,551 (0.22%) | 0.0614 (0.0259–0.1279) | 0.874 (0.832–0.914) | 10/59 (16.9%) | 1,108 |
+| UC clinical targets | expression alone | 26,551 (0.22%) | 0.0108 (0.0065–0.0206) | 0.763 (0.698–0.825) | 3/59 (5.1%) | 3,454 |
+| UC clinical targets | target profile (M14) | 26,551 (0.22%) | 0.0618 (0.0176–0.1348) | 0.845 (0.800–0.886) | 7/59 (11.9%) | 2,915 |
+| UC clinical targets | predicted tractability alone | 26,551 (0.22%) | 0.0081 (0.0064–0.0096) | 0.816 (0.764–0.860) | 0–49/59 (exp 0.9, 1.6%) | 2,648.5 |
+| UC clinical targets | target profile, tractability without ligand history | 26,551 (0.22%) | 0.0654 (0.0158–0.1377) | 0.826 (0.776–0.869) | 7/59 (11.9%) | 3,646 |
+| First UC trial ≥ 2018 (descriptive, n=4) | convergence v1 (incl. literature + drugs) | 26,496 (0.02%) | 0.0006 (0.0003–0.0026) | 0.770 (0.603–0.934) | 0/4 (0.0%) | 5,766 |
+| First UC trial ≥ 2018 (descriptive, n=4) | expression alone | 26,496 (0.02%) | 0.0003 (0.0002–0.0007) | 0.647 (0.419–0.823) | 0/4 (0.0%) | 7,020.5 |
+| First UC trial ≥ 2018 (descriptive, n=4) | target profile (M14) | 26,496 (0.02%) | 0.0004 (0.0004–0.0006) | 0.755 (0.715–0.795) | 0/4 (0.0%) | 6,563 |
+| First UC trial ≥ 2018 (descriptive, n=4) | predicted tractability alone | 26,496 (0.02%) | 0.0008 (0.0007–0.0008) | 0.901 (0.899–0.903) | 0–4/4 (exp 0.1, 1.9%) | 2,626 |
+| First UC trial ≥ 2018 (descriptive, n=4) | target profile, tractability without ligand history | 26,496 (0.02%) | 0.0004 (0.0004–0.0006) | 0.772 (0.738–0.805) | 0/4 (0.0%) | 6,126.5 |
+| First UC trial ≥ 2016 (exploratory, n=20) | convergence v1 (incl. literature + drugs) | 26,460 (0.08%) | 0.0117 (0.0031–0.0522) | 0.806 (0.705–0.891) | 3/20 (15.0%) | 2,550 |
+| First UC trial ≥ 2016 (exploratory, n=20) | expression alone | 26,460 (0.08%) | 0.0029 (0.0012–0.0106) | 0.686 (0.565–0.803) | 1/20 (5.0%) | 5,530.5 |
+| First UC trial ≥ 2016 (exploratory, n=20) | target profile (M14) | 26,460 (0.08%) | 0.0120 (0.0025–0.0529) | 0.798 (0.716–0.871) | 3/20 (15.0%) | 5,437 |
+| First UC trial ≥ 2016 (exploratory, n=20) | predicted tractability alone | 26,460 (0.08%) | 0.0023 (0.0015–0.0034) | 0.777 (0.677–0.875) | 0–15/20 (exp 0.3, 1.4%) | 2,609 |
+| First UC trial ≥ 2016 (exploratory, n=20) | target profile, tractability without ligand history | 26,460 (0.08%) | 0.0088 (0.0025–0.0360) | 0.811 (0.732–0.880) | 3/20 (15.0%) | 5,170.5 |
 <!-- benchmark:end -->
 
 The automatic checks cover evidence links, numeric bindings, precision and limited direction rules. Sonnet reviewed an earlier draft. Codex reviewed the corrected text. Neither is a human review. The 12 seeded cases tested Sonnet only. In the archived run of 28 November, a model reader flagged 6 of 677 atomic claims across 140 statements as absent from the cited evidence. The historical audit below retains the original wording.
