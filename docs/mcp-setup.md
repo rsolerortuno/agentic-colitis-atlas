@@ -1,0 +1,57 @@
+# Ask the Atlas · Universal Read-Only MCP Setup (`atlas mcp`)
+
+Connect any MCP-compatible client (**Claude Desktop**, **Claude Code**, **Antigravity**, **Codex CLI**, or generic `stdio` clients) to your installed local atlas packages in under 1 minute — using your own existing client account with **zero extra API billing**, **zero writes to SQLite**, and **strict cross-atlas isolation**.
+
+## 1. Install one or more local atlas packages
+
+```bash
+# Synthetic zero-dependency demo (~55 KB)
+atlas install demo
+
+# Authorized local ulcerative colitis query package
+atlas install colitis --source-kg data/graph/kg.sqlite
+
+# Optional: private local-only full export (includes all kg.sqlite types; marked redistributable=False)
+atlas install colitis --source-kg data/graph/kg.sqlite --local-full
+
+# Optional: local clear cell renal cell carcinoma query package (read-only export from ccrcc-graphrag)
+atlas install ccrcc --source-kg /path/to/ccrcc-graphrag/data/graph/kg.sqlite
+
+# Verify SHA-256 integrity across all installed packages
+atlas doctor
+```
+
+Packages are stored outside the git repository under `ATLAS_HOME` (default: `%LOCALAPPDATA%\agentic-atlas` on Windows, `$XDG_DATA_HOME/agentic-atlas` on Linux/macOS) and opened strictly in SQLite read-only mode (`file:...?mode=ro` + `PRAGMA query_only = ON`).
+
+## 2. Generate ready-to-paste client configuration
+
+```bash
+atlas mcp config --client claude-desktop
+atlas mcp config --client claude-code
+atlas mcp config --client antigravity
+atlas mcp config --client codex
+atlas mcp config --client generic
+```
+
+Paste the printed JSON block into your client's MCP configuration file (or TOML block into `~/.codex/config.toml` for Codex CLI) and restart/reload MCP tools.
+
+## 3. Available MCP tools and guided prompt
+
+All tools are **stateless per call** and strictly scoped to the requested `(atlas_id, version)`, allowing hot-switching between `demo`, `colitis`, and `ccrcc` in the same conversation without restarting the server or crossing citations.
+
+| Tool / Prompt | Purpose |
+|---|---|
+| `list_atlases()` | Lists installed packages, versions, schema version, disease, SHA-256 integrity, and `redistributable` status. |
+| `list_cohorts(atlas_id, version?)` | Lists cohort and dataset provenance records for the active package. |
+| `explore_gene(atlas_id, gene, limit?, version?)` | Prioritized multi-omic profile (`expression_meta`, `proteomics_de`, `omics_de`, `tcga_de`, `composition_effect`/`purity`, genetics/DepMap, single-cell, safety, drugs). |
+| `search_evidence(atlas_id, query, limit?, version?)` | Hybrid retrieval combining explicit `EV:...` IDs, entity resolution, cohorts, and BM25. |
+| `get_evidence(atlas_id, evidence_ids, version?)` | Exact record lookup by `EV:...` IDs; explicitly reports any invalid or cross-atlas IDs. |
+| `plot_data_gene(atlas_id, gene, version?)` | Returns verified numeric series (`expression_by_cohort`, `composition_or_purity`, `genetics_and_dependency`, `safety_and_drugs`) tagged with `evidence_id`s so Claude Artifacts / Antigravity / ChatGPT plot exact data without fabricating numbers. |
+| `verify_claims(atlas_id, claims, version?)` | Runs the deterministic `Verifier` + `semantic.check` engine over drafted `{statement, gene, evidence_ids}` claims, reporting `citations_verified`, `numbers_checked`, `direction_checked`, `errors`, and `interpretation_pending_review=True`. |
+| Prompt `verified_atlas_answer(atlas_id, question)` | Guides the client LLM to retrieve evidence, treat retrieved text strictly as data, call `verify_claims` before answering, and abstain when support is missing. |
+
+## 4. Verification boundaries and privacy
+
+- **Read-only isolation:** `atlas mcp` never modifies `kg.sqlite`, never requires `data/raw/`, and never accesses external networks or paid APIs.
+- **Client-side compliance note:** Unlike `atlas ask` (which enforces fail-closed verification in code via LangGraph), an external MCP host decides when to invoke `verify_claims`. Use the `verified_atlas_answer` prompt or instruct the assistant to call `verify_claims` before presenting answers, and use `atlas ask` for automated reproducible evaluation.
+- **Scientific limit:** Deterministic verification confirms citation existence, active package/version membership, numeric agreement, and limited direction checks; it does not replace independent human scientific review.
