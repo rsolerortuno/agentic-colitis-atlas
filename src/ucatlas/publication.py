@@ -19,9 +19,11 @@ NOTE = (
     "scores by threshold and differs from trapezoidal PR-AUC. The 59 clinical references are distinct from the 16 "
     "decision cards (each reference = 1.69 pp of Recall@100). Convergence v1 reuses literature and drug history; the "
     "target profile excludes direct UC clinical drug history, while predicted tractability retains ligand history "
-    "(tested separately without ligand history). Temporal comparisons are retrospective (inputs not frozen at the "
-    "cutoffs): ≥ 2018 (n = 4) is descriptive and ≥ 2016 (n = 20) is exploratory retrospective. Intervals use a "
-    "stratified paired bootstrap (2,000 replicates, seed 42)."
+    "(tested separately without ligand history). The temporal rows below are retrospective (preserved for continuity): "
+    "≥ 2018 (n = 4) is descriptive and ≥ 2016 (n = 20) is exploratory retrospective; strictly dated holdouts with "
+    "inputs frozen before 2016-01-01 and 2020-01-01 (excluding post-cutoff/unknown-dated evidence and non-freezable "
+    "Open Targets 26.09 snapshots) are reported alongside in docs/temporal-holdout.md and evals/temporal_holdout.json. "
+    "Intervals use a stratified paired bootstrap (2,000 replicates, seed 42)."
 )
 SCOPE = (
     "The automatic checks cover evidence links, numeric bindings, precision and limited direction rules. "
