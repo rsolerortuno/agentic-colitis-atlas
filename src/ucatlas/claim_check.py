@@ -24,7 +24,7 @@ a gene the statement cites nothing about). This module adds a reading check:
 The reader is a language model, so its verdicts are measured (the sabotage copies) and shown as a review aid next to the
 deterministic checks; it does not remove evidence or fail the run.
 
-Revision loop (2026-11-23, steps 3b and 4c of .claude/commands/informe.md): the same reader runs on the specialists'
+Revision loop (2026-11-23, steps 3b and 4c of .claude/commands/report.md): the same reader runs on the specialists'
 verified findings (prepare_agents -> data/claim_check/<run>/agents/) and on the narrative before assembly
 (prepare_narrative -> .../narrative/); revisions() and revisions_narrative() write RUN/revisions_*.json with the claims
 to fix, which go back to the specialist or the orchestrator once, before verification and the final check above.
@@ -117,7 +117,7 @@ def _write_batches(groups: list[list[dict]], base: Path) -> int:
     return n
 
 
-# ------------------------------------------------------------------ revision loop inside /informe (2026-11-23)
+# ------------------------------------------------------------------ revision loop inside /report (2026-11-23)
 def _rows_for(statements: list[tuple[str, dict]], store) -> list[dict]:
     out = []
     for loc, s in statements:

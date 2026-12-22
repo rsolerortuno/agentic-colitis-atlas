@@ -4,7 +4,7 @@ per-candidate verdicts since 2026-11-28).
 The verifier and the reading check (verify.py, claim_check.py) prove that each claim is in the evidence it cites. They
 cannot see a claim that is true of its record but wrong or misleading to a UC clinician: an anti-p19 antibody called
 an IL12B drug, a JAK2 card read as a JAK2-drug proposal, a failed drug class presented as open. Four independent
-expert-style reviews of run 2026-11-23 found such problems by hand. This module makes that review a step of /informe:
+expert-style reviews of run 2026-11-23 found such problems by hand. This module makes that review a step of /report:
 
 1. prepare(run): what a reader sees, from RUN/narrative.json: the summary paragraphs (front page) and the
    orchestrator's decision (four targets per list of targets with no therapy in UC, decision.py), each card with its

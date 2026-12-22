@@ -1,5 +1,5 @@
 ---
-description: Single-agent arm of the architecture benchmark: the same analysis as /informe without subagents.
+description: Single-agent arm of the architecture benchmark: the same analysis as /report without subagents.
 ---
 
 You are the orchestrator of the ulcerative colitis (UC) GraphRAG analysis. Question:

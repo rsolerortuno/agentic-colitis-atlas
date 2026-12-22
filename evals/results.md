@@ -554,7 +554,7 @@ followed: (1) citable records for what was missing: `rank_context` (2,655 record
 for comparisons across genes), UniProt function and location and Reactome pathway names inside their records, and
 the sentence text inside each abstract-sentence record; (2) a deterministic rule: a drug named in a statement must
 appear in a cited record (it flagged 15 statements of run 2026-11-14); (3) the specialists' and the orchestrator's
-instructions ask for a record per claim, and /informe runs the reader on the specialists' verified findings and on
+instructions ask for a record per claim, and /report runs the reader on the specialists' verified findings and on
 the narrative, sending what it flags back once before verification.
 
 Run 2026-11-23 (all six specialists and the narrative redone): the first verification dropped 30 of 80 findings
@@ -647,7 +647,7 @@ Four changes, so that the review done by hand in (g4) and (g5) is part of every 
   PubMed for a fact no record holds and cite it only after registering a sentence: the paper must be a peer-reviewed
   journal article (not a preprint, comment, letter, editorial or erratum), not retracted, and the sentence verbatim in
   its abstract. Registered sentences are stored in `data/pubmed_quotes.json` and become pubmed_quote evidence.
-- Expert review (`expert_review.py`, `.claude/agents/expert-reviewer.md`, step 4c of /informe). A reviewer prompted
+- Expert review (`expert_review.py`, `.claude/agents/expert-reviewer.md`, step 4c of /report). A reviewer prompted
   as an IBD gastroenterologist and translational scientist reads the front page (summary and cards, as rendered) and
   writes objections: factual ones must give a PMID and a verbatim abstract sentence of a peer-reviewed paper, checked
   as above, and are discarded otherwise; framing ones may only reword, reorder or remove. The orchestrator applies
@@ -662,7 +662,7 @@ each reviewer saw a card either altered or unaltered, never both. The reviewers 
 errors with a PubMed citation that passed the check and 2 as contradictions of the card's own text, and raised no
 objection on the 28 unaltered items. The errors were written by the author of the reviewer's instructions, so this
 measures the kinds of error already known, not unknown ones.
-Run 2026-11-27, the whole /informe redone with these rules: the six specialists' first drafts lost 24 of 66
+Run 2026-11-27, the whole /report redone with these rules: the six specialists' first drafts lost 24 of 66
 findings at verification, mostly to the drug rule (names cited only to Open Targets) and to pathway names put in the
 gene field; after one revision round with the reading check's list, and a second for bare digits, all 67 findings
 pass. Front page: the same 14 genes, each meeting the rule. The expert reviewer read the 18 front-page items and raised

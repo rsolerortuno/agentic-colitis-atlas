@@ -365,7 +365,7 @@ Designs fixed before running. Nothing below changes the convergence score or the
   be fixed, and then to do everything and rerun the agents. Added citable ranks (rank_context.py, run-all step),
   UniProt function and Reactome pathway names and abstract sentence text inside their records, a drug-name rule in the
   verifier (a named drug must be in a cited record), per-claim citation rules for the six specialists and the
-  orchestrator, and the reading check as a revision loop in /informe (specialists' verified findings and the
+  orchestrator, and the reading check as a revision loop in /report (specialists' verified findings and the
   narrative, once each, before verification; prepare-agents, revisions, prepare-narrative, revisions-narrative). The
   narrative's own citations enter the run's evidence basis when it is first read. Run 2026-11-23: 124 statements, no
   failures detected by the automatic checks; 473 claims read, 0 contradicted, 27 not in the cited evidence (21 % in

@@ -382,7 +382,7 @@ single-cell datasets that need a portal login, is in [docs/reproduction.md](docs
 To regenerate the agent findings and the summary (about ten minutes, uses a Claude subscription):
 
 ```bash
-./scripts/run_informe.sh        # Windows: powershell -File scripts/run_informe.ps1
+./scripts/run_report.sh        # Windows: powershell -File scripts/run_report.ps1
 ```
 
 The online report is published automatically from `reports/uc_report.html` by

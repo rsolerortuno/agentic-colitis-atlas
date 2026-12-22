@@ -1,7 +1,7 @@
 """M17: one agent vs the team on the full pipeline (same question, data, tools, verifier and narrative rules).
 
-Team (/informe): Opus orchestrator + six Sonnet specialists in parallel; three runs (main + two repeats).
-One agent (/informe_single): one Opus agent doing the six specialists' work itself; one run.
+Team (/report): Opus orchestrator + six Sonnet specialists in parallel; three runs (main + two repeats).
+One agent (/report_single): one Opus agent doing the six specialists' work itself; one run.
 Measures: verification (statements, unsupported, stale), coverage of the agents' evidence in the narrative, a
 checklist of 12 facts the data establish (fixed before reading the single-agent report; regexes on the narrative),
 overlap of the target lists, cost, wall time and turns from Claude Code's JSON result.

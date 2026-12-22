@@ -61,7 +61,7 @@ manifests record what was used.
 ## 3. A new agent run
 
 ```bash
-./scripts/run_informe.sh        # Windows: powershell -File scripts/run_informe.ps1
+./scripts/run_report.sh        # Windows: powershell -File scripts/run_report.ps1
 ```
 
 The orchestrator (Claude Opus) writes `runs/<date>/convergence.json`, launches six Sonnet specialists in parallel,

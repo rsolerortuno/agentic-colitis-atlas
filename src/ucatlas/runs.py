@@ -11,7 +11,7 @@ CURRENT = RUNS / ".current"
 
 
 def run_dir(day: str | None = None) -> Path:
-    """runs/<date>/ by default; ATLAS_RUN_DIR (relative to runs/ or absolute) redirects a whole /informe run."""
+    """runs/<date>/ by default; ATLAS_RUN_DIR (relative to runs/ or absolute) redirects a whole /report run."""
     override = os.environ.get("ATLAS_RUN_DIR")
     if override and not day:
         d = Path(override) if Path(override).is_absolute() else RUNS / override
