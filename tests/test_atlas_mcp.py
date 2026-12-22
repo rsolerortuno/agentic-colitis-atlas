@@ -158,7 +158,22 @@ def test_mcp_server_registration_and_client_configs(tmp_path: Path, capsys):
         "validate_atlas_config",
     }.issubset(tool_names)
     prompt_names = set(server._prompt_manager._prompts.keys())
-    assert {"verified_atlas_answer", "design_new_atlas"}.issubset(prompt_names)
+    assert {"verified_atlas_answer", "atlas_with_literature", "design_new_atlas"}.issubset(prompt_names)
+
+    # Verify two-block separation between frozen atlas evidence and external live literature
+    p_verified = server._prompt_manager._prompts["verified_atlas_answer"].fn(
+        atlas_id="demo", question="What does DEMO_LCN2 show?"
+    )
+    assert "## 1. Verified Atlas Evidence" in p_verified
+    assert "## 2. External Literature & Web Context (Outside Frozen Atlas)" in p_verified
+    assert "NEVER mix external papers" in p_verified
+
+    p_hybrid = server._prompt_manager._prompts["atlas_with_literature"].fn(
+        atlas_id="demo", question="What does DEMO_LCN2 show?"
+    )
+    assert "Stage 1" in p_hybrid and "Stage 2" in p_hybrid
+    assert "not deterministically verified" in p_hybrid
+    assert "PubMed" in p_hybrid and "bioRxiv" in p_hybrid
 
     for client in ("claude-desktop", "claude-code", "antigravity", "generic"):
         cfg = render_mcp_config(client=client, home=tmp_path)

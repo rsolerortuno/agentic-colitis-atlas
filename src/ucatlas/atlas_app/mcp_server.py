@@ -189,6 +189,9 @@ class AtlasMCPService:
         template_type: str = "inflammatory",
         contrast_label: str = "in disease vs control",
         version: str = "0.1.0",
+        layers: dict[str, Any] | None = None,
+        ranking: dict[str, Any] | None = None,
+        selection: dict[str, Any] | None = None,
         license_str: str = "CC BY 4.0 (original structured outputs; third-party datasets retain provider terms)",
         approved: bool = False,
         approved_by: str | None = None,
@@ -206,6 +209,9 @@ class AtlasMCPService:
                 template_type=template_type,  # type: ignore[arg-type]
                 contrast_label=contrast_label,
                 version=version,
+                layers=layers,
+                ranking=ranking,
+                selection=selection,
                 license_str=license_str,
                 approved=approved,
                 approved_by=approved_by,
@@ -323,9 +329,9 @@ def build_mcp_server(home: Path | None = None) -> FastMCP:
 
     @server.prompt()
     def verified_atlas_answer(atlas_id: str, question: str) -> str:
-        """Guided workflow instructing an MCP client to ground, verify, and cite atlas answers cleanly."""
+        """Guided workflow instructing an MCP client to ground, verify, and strictly separate frozen atlas facts from external literature."""
         return (
-            f"You are answering a biomedical question strictly from installed atlas '{atlas_id}'.\n"
+            f"You are answering a biomedical question grounded in installed atlas '{atlas_id}'.\n"
             f"Question: {question}\n\n"
             "Required steps:\n"
             "1. Call `explore_gene`, `search_evidence`, or `list_cohorts` on the requested `atlas_id`.\n"
@@ -335,12 +341,38 @@ def build_mcp_server(home: Path | None = None) -> FastMCP:
             "`retained_fraction`, `dominant_lineage_share`, `odds_ratio_per_sd`, `spearman_rho`, or nested `arms`), "
             "call `numeric_annotation(atlas_id, evidence_id, field, display, unit)` first, paste the returned `annotation` "
             "verbatim into your claim statement, and include the returned `numeric_claim` inside `claims[*].numeric_claims`.\n"
-            "5. Before presenting your final answer, call `verify_claims(atlas_id, claims)` with every drafted statement, "
-            "optional gene symbol, exact `EV:...` evidence_ids, and any `numeric_claims`.\n"
-            "6. If any claim fails verification, revise at most once and re-run `verify_claims`. "
-            "If evidence is missing or verification still fails, abstain explicitly and state what evidence is absent.\n"
-            "7. Always report the active `atlas_id@version`, exact `EV:...` citations, and note that deterministic checks "
-            "do not replace independent human scientific review."
+            "5. Before presenting your final answer, call `verify_claims(atlas_id, claims)` ONLY on statements derived from "
+            "the frozen atlas package, passing optional gene symbol, exact `EV:...` evidence_ids, and any `numeric_claims`. "
+            "NEVER mix external papers, web search results, or general prior knowledge into `verify_claims`.\n"
+            "6. If any atlas claim fails verification, revise at most once and re-run `verify_claims`. "
+            "If atlas evidence is missing or verification still fails, abstain explicitly for the atlas section and state what evidence is absent.\n"
+            "7. Format your final response in TWO explicitly separated sections:\n"
+            "   - `## 1. Verified Atlas Evidence` — cite the active `atlas_id@version`, exact `EV:...` IDs, and deterministic check status "
+            "(noting that deterministic checks do not replace independent human scientific review).\n"
+            "   - `## 2. External Literature & Web Context (Outside Frozen Atlas)` — OPTIONAL complementary live search using PubMed, "
+            "bioRxiv, ClinicalTrials, or web search to add recent publications, biological mechanisms, or clinical trial updates. "
+            "Label this block explicitly as *outside the frozen atlas; not deterministically verified* and cite external PMIDs, DOIs, or URLs "
+            "separately from `EV:...` IDs (omit or state 'Not requested' if only frozen-atlas facts are needed)."
+        )
+
+    @server.prompt()
+    def atlas_with_literature(atlas_id: str, question: str) -> str:
+        """Hybrid research workflow combining deterministically verified atlas records with live external PubMed/bioRxiv/web context in strictly separated blocks."""
+        return (
+            f"Run a two-stage hybrid analysis for '{question}' combining frozen atlas '{atlas_id}' with live external literature.\n\n"
+            "Stage 1 — Frozen Atlas (Deterministically Verified):\n"
+            f"1. Query `explore_gene`, `search_evidence`, `plot_data_gene`, or `list_cohorts` on `atlas_id='{atlas_id}'`.\n"
+            "2. Use `numeric_annotation` for every non-`log2FC`/`padj` metric and verify every atlas statement via `verify_claims`.\n"
+            "3. Never fabricate `EV:...` IDs and never submit external literature statements to `verify_claims`.\n"
+            "4. Report all verified findings under `## 1. Verified Atlas Evidence` with `atlas_id@version`, exact `EV:...` IDs, "
+            "and abstentions for any aspect absent from the package.\n\n"
+            "Stage 2 — External Literature & Web Context (Live, Outside Frozen Atlas):\n"
+            "5. Using available live connectors (PubMed, bioRxiv, ClinicalTrials, ChEMBL, or web search), look up recent peer-reviewed "
+            "papers, preprints, and active clinical trials relevant to the question.\n"
+            "6. Present those findings under `## 2. External Literature & Web Context (Outside Frozen Atlas)` with an explicit banner: "
+            "'External literature retrieved outside the frozen atlas; not deterministically verified by agentic-atlas.'\n"
+            "7. Cite PMIDs, DOIs, NCT numbers, or URLs separately from `EV:...` IDs, clearly highlighting any agreement, novelty, "
+            "or contradiction relative to Stage 1."
         )
 
     @server.tool()
@@ -362,11 +394,14 @@ def build_mcp_server(home: Path | None = None) -> FastMCP:
         template_type: str = "inflammatory",
         contrast_label: str = "in disease vs control",
         version: str = "0.1.0",
+        layers: dict[str, Any] | None = None,
+        ranking: dict[str, Any] | None = None,
+        selection: dict[str, Any] | None = None,
         license_str: str = "CC BY 4.0 (original structured outputs; third-party datasets retain provider terms)",
         approved: bool = False,
         approved_by: str | None = None,
     ) -> dict[str, Any]:
-        """Create or iteratively update an Atlas Factory config.yaml from conversational choices; requires explicit human approval (`approved=True`, `approved_by`) before building."""
+        """Create or iteratively update an Atlas Factory config.yaml (cohorts, active omics layers, ranking weights, and 0..max_per_list abstention policy); requires explicit human approval (`approved=True`, `approved_by`) before building."""
         return svc.draft_atlas_config(
             dest_dir=dest_dir,
             atlas_id=atlas_id,
@@ -376,6 +411,9 @@ def build_mcp_server(home: Path | None = None) -> FastMCP:
             template_type=template_type,
             contrast_label=contrast_label,
             version=version,
+            layers=layers,
+            ranking=ranking,
+            selection=selection,
             license_str=license_str,
             approved=approved,
             approved_by=approved_by,
@@ -383,25 +421,28 @@ def build_mcp_server(home: Path | None = None) -> FastMCP:
 
     @server.tool()
     def validate_atlas_config(config_path: str) -> dict[str, Any]:
-        """Validate an Atlas Factory config.yaml and report whether cohorts, licence, and human approval gate pass."""
+        """Validate an Atlas Factory config.yaml and report whether cohorts, layers, ranking weights, licence, and human approval gate pass."""
         return svc.validate_atlas_config(config_path=config_path)
 
     @server.prompt()
     def design_new_atlas(disease_name: str) -> str:
-        """Conversational human-in-the-loop workflow to discover cohorts, negotiate contrasts/licence, and draft config.yaml."""
+        """Conversational human-in-the-loop workflow to discover cohorts, negotiate layers, ranking weights, 0..4 abstention thresholds, and draft config.yaml."""
         return (
             f"You are helping the user design a new reproducible multi-omics atlas for '{disease_name}' using Atlas Factory.\n\n"
             "Required conversational steps:\n"
             f"1. Call `discover_disease_datasets(disease_name='{disease_name}')` to resolve the MONDO/EFO ID in Open Targets "
             "and list candidate human GEO expression cohorts (`GSE...`).\n"
-            "2. Present a concise comparison table of candidate cohorts (GSE ID, sample count, platform, title) and ask the user "
-            "which cohorts to keep, add, or exclude, what biological contrast (`case_pattern` vs `control_pattern`) to use, "
-            "and which licence/redistribution flag applies.\n"
+            "2. Present a concise comparison table of candidate cohorts (GSE ID, sample count, platform, title) and negotiate with the user:\n"
+            "   - Which cohorts to keep, add, or exclude and the biological contrast (`case_pattern` vs `control_pattern`).\n"
+            "   - Which omics layers (`layers`: `bulk_expression`, `proteomics`, `single_cell`, `spatial`, `genetics_mr`, `open_targets`, `uniprot`, `safety`, `literature`) are available vs inactive.\n"
+            "   - How to weight and organize the ranking profiles (`ranking.profiles`: e.g. `target`, `novel`, `repurposing`, `biomarker`).\n"
+            "   - Selection & calibrated abstention bounds (`selection`: `min_per_list: 0`, `max_per_list: 4`, allowing 0 nominations with structured `insufficient_evidence` abstentions when thresholds are not met).\n"
+            "   - Licence and redistribution flag.\n"
             "3. Call `draft_atlas_config(...)` with `approved=False` to save and validate the draft `config.yaml`, then show "
-            "the summary to the user for explicit review.\n"
-            "4. ONLY after the user explicitly confirms the cohorts, contrasts, and licence, update `config.yaml` with "
+            "the full summary to the user for explicit review.\n"
+            "4. ONLY after the user explicitly confirms the cohorts, layers, weights, selection policy, and licence, update `config.yaml` with "
             "`approved=True` and `approved_by='<user name>'`, confirm `validate_atlas_config` returns `ready_to_build=True`, "
-            "and provide the exact CLI command `atlas factory build <config.yaml> --install` to build the graph, HTML report, "
+            "and provide the exact CLI command `atlas factory build <config.yaml> --install` to build the graph, unified HTML report, "
             "and local package."
         )
 

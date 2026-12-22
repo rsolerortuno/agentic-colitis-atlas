@@ -49,9 +49,27 @@ All tools are **stateless per call** and strictly scoped to the requested `(atla
 | `plot_data_gene(atlas_id, gene, version?)` | Returns verified numeric series (`expression_by_cohort`, `composition_or_purity`, `genetics_and_dependency`, `safety_and_drugs`, `spatial`, `single_cell`, optional lightweight `optional_assets`) tagged with `evidence_id`s so Claude Artifacts / Antigravity / ChatGPT plot exact data without fabricating numbers. |
 | `numeric_annotation(atlas_id, evidence_id, field, display, unit?, version?)` | Builds a canonical `[context; field=value]` annotation and `numeric_claim` object for any metric outside free-prose `log2FC`/`padj`/`pvalue`/`log HR` (`log2_ratio`, `i2`, `retained_fraction`, `dominant_lineage_share`, `spearman_rho`, `odds_ratio_per_sd`, nested `arms`). |
 | `verify_claims(atlas_id, claims, version?)` | Runs the deterministic `Verifier` + `semantic.check` engine over drafted `{statement, gene, evidence_ids, numeric_claims?}` claims, reporting `citations_verified`, `numbers_checked`, `direction_checked`, `errors`, and `interpretation_pending_review=True`. |
-| Prompt `verified_atlas_answer(atlas_id, question)` | Guides the client LLM to retrieve evidence, treat retrieved text strictly as data, call `verify_claims` before answering, and abstain when support is missing. |
+| Prompt `verified_atlas_answer(atlas_id, question)` | Guides the client LLM to retrieve evidence, verify atlas claims via `numeric_annotation` + `verify_claims`, abstain when support is missing, and keep any optional external literature strictly separated from verified atlas blocks. |
+| Prompt `atlas_with_literature(atlas_id, question)` | Two-stage hybrid workflow: Stage 1 produces deterministically verified frozen-atlas evidence (`EV:...`), and Stage 2 adds live external context from PubMed, bioRxiv, ClinicalTrials, or web search labeled explicitly as outside the frozen atlas. |
+| `discover_disease_datasets`, `draft_atlas_config`, `validate_atlas_config` + Prompt `design_new_atlas` | Conversational Atlas Factory tools to discover public GEO/Open Targets cohorts and draft/validate human-approved `config.yaml` files (including `layers`, `ranking` weights, and `0..4` calibrated selection rules). |
 
-## 4. Verification boundaries and privacy
+## 4. Hybrid mode: Frozen Atlas + Live External Literature (PubMed / bioRxiv / Web)
+
+When using **Claude Desktop**, **ChatGPT**, or **Antigravity** alongside live literature connectors (such as the official **PubMed**, **bioRxiv**, **ChEMBL**, or **ClinicalTrials** connectors and web search), use the `atlas_with_literature` prompt (or follow the two-block layout in `verified_atlas_answer`):
+
+1. **`## 1. Verified Atlas Evidence`** — strictly grounded in the frozen installed package (`atlas_id@version`), with every metric checked via `numeric_annotation` + `verify_claims` and citing `EV:...` IDs only.
+2. **`## 2. External Literature & Web Context (Outside Frozen Atlas)`** — complementary live search for recent mechanisms, new 2025–2026 papers, or ongoing clinical trials, explicitly marked *not deterministically verified against the frozen atlas* and citing PMIDs, DOIs, NCT IDs, or URLs separately from `EV:...`.
+
+Example Claude Desktop prompt:
+
+```text
+Using agentic-atlas (`atlas_with_literature`) on colitis together with PubMed and bioRxiv,
+summarize what the frozen colitis atlas shows for SERPINB5 (verifying every figure with
+numeric_annotation + verify_claims), and then add a separate External Literature section
+summarizing recent papers and clinical context outside the frozen atlas.
+```
+
+## 5. Verification boundaries and privacy
 
 - **Read-only isolation:** `atlas mcp` never modifies `kg.sqlite`, never requires `data/raw/`, and never accesses external networks or paid APIs.
 - **Client-side compliance note:** Unlike `atlas ask` (which enforces fail-closed verification in code via LangGraph), an external MCP host decides when to invoke `verify_claims`. Use the `verified_atlas_answer` prompt or instruct the assistant to call `verify_claims` before presenting answers, and use `atlas ask` for automated reproducible evaluation.

@@ -295,6 +295,100 @@ def view(findings: dict, verdicts: dict | None = None) -> dict:
             "pool": sum(len(v) for v in P.values())}
 
 
+def check_generic_selection(
+    findings: dict,
+    *,
+    allowed_pools: dict[str, set[str]],
+    max_per_list: int = PER_LIST,
+    min_per_list: int = 0,
+    deduplicate: bool = True,
+    min_reason_len: int = MIN_ABSTENTION_REASON_LEN,
+) -> dict:
+    """Disease-agnostic calibrated selection checker (supports 0..max_per_list nominations with structured abstentions)."""
+    targets = findings.get("targets", [])
+    abstentions = findings.get("abstentions", [])
+    problems: list[str] = []
+    seen: set[str] = set()
+    per: dict[str, int] = {k: 0 for k in allowed_pools}
+    abstained_per: dict[str, int] = {k: 0 for k in allowed_pools}
+    valid_targets = 0
+
+    for t in targets:
+        g, k = t.get("gene"), t.get("list")
+        if k not in allowed_pools:
+            problems.append(f"{g}: list {k!r} is not one of {sorted(allowed_pools)}")
+            continue
+        per[k] += 1
+        item_ok = True
+        if g not in allowed_pools[k]:
+            problems.append(f"{g}: not in eligible pool of {k}")
+            item_ok = False
+        if deduplicate and g in seen:
+            problems.append(f"{g}: chosen twice across lists")
+            item_ok = False
+        seen.add(str(g))
+        if not t.get("evidence_ids"):
+            problems.append(f"{g}: cites no evidence")
+            item_ok = False
+        if item_ok:
+            valid_targets += 1
+
+    if not isinstance(abstentions, list):
+        problems.append("abstentions must be a list")
+        abstentions = []
+    for i, ab in enumerate(abstentions):
+        if not isinstance(ab, dict):
+            problems.append(f"abstentions[{i}]: must be an object")
+            continue
+        k = ab.get("list")
+        if k not in allowed_pools:
+            problems.append(f"abstentions[{i}]: list {k!r} is not one of {sorted(allowed_pools)}")
+            continue
+        status = ab.get("status")
+        if status != ABSTENTION_STATUS:
+            problems.append(f"abstentions[{i}] ({k}): status must be {ABSTENTION_STATUS!r}, got {status!r}")
+            continue
+        reason = ab.get("reason")
+        if not isinstance(reason, str) or len(reason.strip()) < min_reason_len:
+            problems.append(f"abstentions[{i}] ({k}): reason is missing or too short (min {min_reason_len} chars)")
+            continue
+        slots = ab.get("slots", 1)
+        if not isinstance(slots, int) or isinstance(slots, bool) or slots < 1:
+            problems.append(f"abstentions[{i}] ({k}): slots must be a positive integer, got {slots!r}")
+            continue
+        abstained_per[k] += slots
+
+    slots_total = 0
+    for k in allowed_pools:
+        n = per[k]
+        ab_k = abstained_per[k]
+        slots_total += max_per_list
+        if n > max_per_list:
+            problems.append(f"{k}: {n} genes chosen, maximum {max_per_list} allowed")
+        if n < min_per_list:
+            problems.append(f"{k}: {n} genes chosen, minimum {min_per_list} required")
+        if n + ab_k != max_per_list:
+            problems.append(f"{k}: {n} chosen + {ab_k} abstained = {n + ab_k}, {max_per_list} total slots expected")
+
+    abstained_slots = sum(abstained_per.values())
+    non_abstained = max(slots_total - abstained_slots, 0)
+    abstention_rate = round(abstained_slots / slots_total, 4) if slots_total else 0.0
+    conditional_coverage = round(valid_targets / non_abstained, 4) if non_abstained > 0 else None
+    return {
+        "chosen": len(targets),
+        "valid_targets": valid_targets,
+        "per_list": per,
+        "abstained_slots": abstained_slots,
+        "abstained_per_list": abstained_per,
+        "slots_total": slots_total,
+        "min_per_list": min_per_list,
+        "max_per_list": max_per_list,
+        "abstention_rate": abstention_rate,
+        "conditional_coverage": conditional_coverage,
+        "problems": problems,
+    }
+
+
 if __name__ == "__main__":
     import sys
     from .runs import current_run, run_dir

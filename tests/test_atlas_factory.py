@@ -122,3 +122,127 @@ def test_conversational_config_drafting_approval_gate_and_end_to_end_offline_bui
     assert "IL6" in (ans.answer or "")
     assert "RA synovium" in (ans.answer or "")
     assert ans.citations
+
+
+def test_custom_weights_total_abstention_and_adaptive_layers_offline(tmp_path: Path):
+    """Verify configurable layers, custom weights, 0/4 total abstention, and unified colitis-style HTML."""
+    proj = tmp_path / "strict_factory"
+    home = tmp_path / "atlas_home"
+    svc = AtlasMCPService(home=home)
+
+    # 1. Invalid weights & bounds rejected cleanly by schema
+    bad = svc.draft_atlas_config(
+        dest_dir=str(proj),
+        atlas_id="bad_cfg",
+        disease="sample disease",
+        mondo_id="MONDO:0001234",
+        cohorts=[{"gse_id": "GSE90001", "case_pattern": "RA", "control_pattern": "healthy"}],
+        ranking={
+            "default_profile": "target",
+            "profiles": [{"key": "target", "title": "Bad", "weights": {"unknown_stream": 1.0}}],
+        },
+        approved=True,
+        approved_by="Tester",
+    )
+    assert bad["ready_to_build"] is False and "error" in bad
+
+    bad_sel = svc.draft_atlas_config(
+        dest_dir=str(proj),
+        atlas_id="bad_sel",
+        disease="sample disease",
+        mondo_id="MONDO:0001234",
+        cohorts=[{"gse_id": "GSE90001", "case_pattern": "RA", "control_pattern": "healthy"}],
+        selection={"min_per_list": 5, "max_per_list": 4},
+        approved=True,
+        approved_by="Tester",
+    )
+    assert bad_sel["ready_to_build"] is False and "error" in bad_sel
+
+    # 2. Valid config: disable open_targets & uniprot; add a strict profile that MUST abstain 0/4
+    draft = svc.draft_atlas_config(
+        dest_dir=str(proj),
+        atlas_id="strict_demo",
+        disease="sample inflammatory arthritis",
+        mondo_id="EFO:0000685",
+        contrast_label="in inflamed synovium vs healthy",
+        cohorts=[
+            {"gse_id": "GSE90001", "title": "Cohort 1", "case_pattern": "RA", "control_pattern": "healthy"},
+            {"gse_id": "GSE90002", "title": "Cohort 2", "case_pattern": "RA", "control_pattern": "healthy"},
+        ],
+        layers={
+            "bulk_expression": {"enabled": True, "notes": "2 synthetic cohorts"},
+            "open_targets": {"enabled": False, "notes": "Disabled for minimal-layer test"},
+            "uniprot": {"enabled": False, "notes": "Disabled for minimal-layer test"},
+            "spatial": {"enabled": False, "notes": "No spatial dataset available"},
+        },
+        ranking={
+            "default_profile": "expr_focus",
+            "profiles": [
+                {
+                    "key": "expr_focus",
+                    "title": "Expression-weighted list",
+                    "description": "Prioritizes strong replicated RNA changes.",
+                    "weights": {"expression": 0.7, "replication": 0.3},
+                    "min_score": 0.50,
+                    "min_abs_log2fc": 1.0,
+                    "min_cohorts_sig": 2,
+                },
+                {
+                    "key": "ultra_strict",
+                    "title": "Ultra-strict genetics list (expected 0/4)",
+                    "description": "Requires genetic support when Open Targets is disabled.",
+                    "weights": {"genetics": 0.6, "expression": 0.4},
+                    "require_genetic_support": True,
+                    "min_score": 0.90,
+                    "min_abs_log2fc": 0.5,
+                    "min_cohorts_sig": 2,
+                },
+            ],
+        },
+        selection={
+            "min_per_list": 0,
+            "max_per_list": 4,
+            "allow_abstention": True,
+            "deduplicate_across_lists": True,
+        },
+        approved=True,
+        approved_by="Rafael Soler",
+    )
+    assert draft["ready_to_build"] is True
+    assert draft["validation"]["active_layers"] == ["bulk_expression"]
+    assert "spatial" in draft["validation"]["inactive_layers"]
+
+    built = build_atlas_from_config(
+        draft["config_path"],
+        install_home=home,
+        offline_inputs=_make_offline_inputs(),
+    )
+    dec_sum = built["decision_summary"]
+    assert dec_sum["problems"] == []
+    assert dec_sum["per_list"]["expr_focus"] == 4
+    assert dec_sum["per_list"]["ultra_strict"] == 0
+    assert dec_sum["abstained_per_list"]["ultra_strict"] == 4
+    assert dec_sum["abstention_rate"] == 0.5
+    assert dec_sum["conditional_coverage"] == 1.0
+
+    # Verify decisions.json was written cleanly
+    dec_json = json.loads(Path(built["decisions_json"]).read_text(encoding="utf-8"))
+    assert dec_json["summary"]["per_list"]["ultra_strict"] == 0
+
+    # Verify unified colitis-style HTML structure, EV modal, abstention card, and zero broken inactive tabs
+    html_text = Path(built["report_html"]).read_text(encoding="utf-8")
+    assert "--bg:#fbfbfa" in html_text
+    assert 'id="navmenu"' in html_text
+    assert 'id="evModalBackdrop"' in html_text
+    assert 'id="evlist"' in html_text
+    assert "Calibrated abstention (0/4 filled)" in html_text
+    assert "insufficient_evidence" in html_text
+    # Inactive layers MUST NOT produce empty clinical/proteins tabs
+    assert 'id="tab-clinical"' not in html_text
+    assert 'id="tab-proteins"' not in html_text
+    # Active layers ARE rendered
+    assert 'id="tab-overview"' in html_text
+    assert 'id="tab-decision"' in html_text
+    assert 'id="tab-candidates"' in html_text
+    assert 'id="tab-expression"' in html_text
+    assert 'id="tab-provenance"' in html_text
