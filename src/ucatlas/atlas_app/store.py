@@ -1,4 +1,4 @@
-"""Read-only SQLite atlas store and offline BM25 explorer (zero writes, zero network calls)."""
+"""Read-only SQLite atlas store, multi-omic prioritized retrieval, and plot-data extraction (zero writes, zero network)."""
 from __future__ import annotations
 
 import hashlib
@@ -20,6 +20,86 @@ _STOPWORDS = {
     "atlas", "report", "gene", "genes", "evidence",
 }
 
+# Lower value = higher multi-omic priority. Unknown types from future atlases get neutral priority 50.
+EVIDENCE_TYPE_PRIORITY: dict[str, int] = {
+    "expression_meta": 0,
+    "proteomics_de": 1,
+    "omics_de": 2,
+    "tcga_de": 3,
+    "confirmatory_replication": 4,
+    "composition_effect": 5,
+    "purity": 5,
+    "mendelian_randomization_gut": 6,
+    "mendelian_randomization": 7,
+    "depmap_dependency": 6,
+    "somatic_recurrence": 7,
+    "tcga_survival": 8,
+    "sc_summary": 9,
+    "sc_tumor_vs_pt": 9,
+    "sc_replication": 10,
+    "sc_replication_4atlas": 10,
+    "antitnf_singlecell": 11,
+    "treatment_response": 12,
+    "prism_response": 12,
+    "adc_profile": 12,
+    "immune_profile": 13,
+    "open_targets_drug": 14,
+    "target_safety": 15,
+    "normal_proteome": 15,
+    "open_targets_tractability": 16,
+    "protein_structure": 17,
+    "alphafold_model": 17,
+    "structural_context": 18,
+    "ligand_site_validation": 18,
+    "open_targets_association": 19,
+    "discovery_profile": 20,
+    "analysis_ranking": 21,
+    "subtype_profile": 22,
+    "kinase_activity": 22,
+    "spatial_summary": 25,
+    "spatial_visium": 26,
+    "spatial_visium_cell": 26,
+    "spatial_cosmx": 26,
+    "spatial_expresser": 26,
+    "spatial_neighborhood": 27,
+    "sc_lineage_gse282122": 28,
+    "sc_celltype_expression": 28,
+    "expression_adjusted": 30,
+    "disease_activity": 31,
+    "omics_cnv": 32,
+    "cis_dosage": 32,
+    "omics_rna_protein_correlation": 33,
+    "phosphosite_de": 34,
+    "mouse_colitis": 35,
+    "mendelian_disease": 36,
+    "clinical_indications": 37,
+    "mr_sensitivity": 38,
+    "pathway_activity": 39,
+    "tf_activity": 39,
+    "response_pathway": 40,
+    "cohort_metadata": 45,
+    "uniprot_entry": 75,
+    "known_literature": 78,
+    "mouse_colitis_literature": 79,
+    "shortlist_literature": 80,
+    "repurposing_literature": 80,
+    "pubtator_relations": 81,
+    "cell_communication": 82,
+    "rank_context": 83,
+    "literature_relation": 84,
+    "literature_review": 84,
+    "drug_literature": 85,
+    "pubmed_quote": 85,
+    "pathway_membership": 90,
+    "string_interaction": 91,
+    "pubtator_annotation": 93,
+    "provenance": 95,
+}
+
+
+def evidence_priority(ev_type: str) -> int:
+    return EVIDENCE_TYPE_PRIORITY.get(ev_type, 50)
+
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
@@ -40,10 +120,14 @@ def _format_excerpt(ev: dict[str, Any]) -> str:
     parts = [f"[{et}] {src}"]
     if gene:
         parts.append(f"gene={gene}")
-    for key in ("cohort", "contrast", "layer", "name", "drug", "max_clinical_stage", "status"):
+    for key in ("cohort", "contrast", "layer", "name", "drug", "max_clinical_stage", "status", "suitability", "dominant_lineage"):
         if ev.get(key) not in (None, ""):
             parts.append(f"{key}={ev[key]}")
-    for key in ("log2fc", "meta_log2fc", "padj", "odds_ratio_per_sd", "beta", "cohorts_up", "cohorts_down", "rank", "score"):
+    for key in (
+        "log2fc", "meta_log2fc", "log2_ratio", "protein_conf_log2fc", "adjusted_log2fc", "retained_fraction",
+        "padj", "odds_ratio_per_sd", "beta", "hr_per_sd", "selectivity", "mean_effect_ccrcc",
+        "cohorts_up", "cohorts_down", "cohorts_significant_up", "cohorts_significant_down", "rank", "score",
+    ):
         val = ev.get(key)
         if isinstance(val, (int, float)) and not isinstance(val, bool):
             parts.append(f"{key}={val:.4g}" if isinstance(val, float) else f"{key}={val}")
@@ -95,7 +179,10 @@ class ReadOnlyAtlasStore:
             atlas_id=self.manifest.atlas_id,
             version=self.manifest.version,
             schema_version=self.manifest.schema_version,
+            disease=self.manifest.disease,
+            contrast_label=self.manifest.contrast_label,
             is_synthetic=self.manifest.is_synthetic,
+            redistributable=self.manifest.redistributable,
             manifest_sha256=self.manifest_sha256,
         )
 
@@ -145,7 +232,44 @@ class ReadOnlyAtlasStore:
         }
         return [rows[i] for i in ids if i in rows]
 
-    def evidence_for(self, node_id: str, limit: int = 50) -> list[dict[str, Any]]:
+    @staticmethod
+    def _rank_evidence_diverse(evs: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
+        """Sort evidence by multi-omic priority and round-robin across types so key layers appear first."""
+        def _inner_key(ev: dict[str, Any]) -> tuple:
+            layer_rank = {"rna": 0, "protein": 1, "phospho": 2}.get(str(ev.get("layer") or "").lower(), 3)
+            sig_rank = 0 if ev.get("significant") else 1
+            return (evidence_priority(ev["type"]), ev["type"], layer_rank, sig_rank, ev["evidence_id"])
+
+        sorted_evs = sorted(evs, key=_inner_key)
+        buckets: dict[str, list[dict[str, Any]]] = {}
+        for ev in sorted_evs:
+            buckets.setdefault(ev["type"], []).append(ev)
+
+        ordered_types = sorted(buckets.keys(), key=lambda t: (evidence_priority(t), t))
+        out: list[dict[str, Any]] = []
+        idx = 0
+        while len(out) < limit:
+            added = False
+            for et in ordered_types:
+                bucket = buckets[et]
+                if idx < len(bucket):
+                    out.append(bucket[idx])
+                    added = True
+                    if len(out) >= limit:
+                        break
+            if not added:
+                break
+            idx += 1
+        return out
+
+    def evidence_for(self, node_id: str, limit: int = 50, *, raw: bool = False) -> list[dict[str, Any]]:
+        """Fetch evidence records linked to node_id.
+
+        When raw=False (default), prioritizes high-signal multi-omic summary layers using
+        priority-ordered round-robin so top results span expression, proteomics, genetics/dependency,
+        single-cell, safety, and drug records instead of returning arbitrary SQLite row order.
+        """
+        fetch_cap = limit if raw else max(limit * 10, 500)
         rows = self.conn.execute(
             """
             SELECT DISTINCT e.*
@@ -154,9 +278,12 @@ class ReadOnlyAtlasStore:
             WHERE c.subject = ? OR c.object = ?
             LIMIT ?
             """,
-            (node_id, node_id, limit),
+            (node_id, node_id, fetch_cap),
         ).fetchall()
-        return [self._evidence(r) for r in rows]
+        evs = [self._evidence(r) for r in rows]
+        if raw or len(evs) <= 1:
+            return evs[:limit]
+        return self._rank_evidence_diverse(evs, limit=limit)
 
     def stats(self) -> dict[str, Any]:
         nodes = self.conn.execute("SELECT COUNT(*) FROM nodes").fetchone()[0]
@@ -192,20 +319,142 @@ class ReadOnlyAtlasStore:
         return [self.to_retrieved(e) for e in evs]
 
     def list_cohorts(self) -> list[RetrievedEvidence]:
-        rows = self.conn.execute(
-            "SELECT * FROM evidence WHERE type IN ('cohort_metadata', 'provenance', 'omics_de') ORDER BY id"
+        """List distinct cohort/dataset provenance records across synthetic, UC, ccRCC, and custom atlases."""
+        # 1. Explicit cohort_metadata records (demo & builder packages)
+        meta_rows = self.conn.execute(
+            "SELECT * FROM evidence WHERE type = 'cohort_metadata' ORDER BY id"
         ).fetchall()
-        seen_sources: set[str] = set()
+        if meta_rows:
+            return [self.to_retrieved(self._evidence(r)) for r in meta_rows]
+
+        # 2. Representative records per cohort/dataset source across primary DE & multi-omic tables
+        rows = self.conn.execute(
+            """
+            SELECT * FROM evidence
+            WHERE type IN ('omics_de', 'tcga_de', 'proteomics_de', 'confirmatory_replication', 'depmap_dependency')
+            GROUP BY type, source, json_extract(props, '$.cohort')
+            ORDER BY type, source, id
+            """
+        ).fetchall()
+        seen_keys: set[str] = set()
         out: list[RetrievedEvidence] = []
         for r in rows:
             ev = self._evidence(r)
             cohort_key = str(ev.get("cohort") or ev.get("source") or ev["evidence_id"])
-            if ev["type"] == "cohort_metadata" or (
-                ev["type"] == "omics_de" and cohort_key not in seen_sources
-            ):
-                seen_sources.add(cohort_key)
+            if cohort_key not in seen_keys:
+                seen_keys.add(cohort_key)
                 out.append(self.to_retrieved(ev))
         return out
+
+    def plot_data_for_gene(self, symbol: str) -> dict[str, Any]:
+        """Return structured, evidence-backed series for plotting a gene without fabricating numbers."""
+        node = self.resolve(symbol)
+        if not node:
+            return {
+                "found": False,
+                "atlas_id": self.manifest.atlas_id,
+                "atlas_version": self.manifest.version,
+                "disease": self.manifest.disease,
+                "gene": symbol,
+                "error": f"Entity '{symbol}' not found in {self.manifest.atlas_id}@{self.manifest.version}",
+            }
+
+        evs = self.evidence_for(node["id"], limit=500, raw=True)
+        expression_series: list[dict[str, Any]] = []
+        composition_or_purity: list[dict[str, Any]] = []
+        genetics_and_dependency: list[dict[str, Any]] = []
+        safety_and_drugs: list[dict[str, Any]] = []
+
+        for ev in evs:
+            et = ev["type"]
+            if et in ("expression_meta", "omics_de", "tcga_de", "sc_tumor_vs_pt"):
+                lfc = ev.get("log2fc")
+                if isinstance(lfc, (int, float)) and not isinstance(lfc, bool):
+                    expression_series.append({
+                        "evidence_id": ev["evidence_id"],
+                        "type": et,
+                        "source": ev["source"],
+                        "cohort": ev.get("cohort") or ev["source"],
+                        "layer": ev.get("layer") or ("single_cell" if et == "sc_tumor_vs_pt" else "rna"),
+                        "contrast": ev.get("contrast") or ev.get("comparison") or self.manifest.contrast_label,
+                        "log2fc": lfc,
+                        "padj": ev.get("padj"),
+                        "significant": ev.get("significant"),
+                    })
+            elif et == "proteomics_de":
+                lfc = ev.get("log2fc") if isinstance(ev.get("log2fc"), (int, float)) else ev.get("log2_ratio")
+                if isinstance(lfc, (int, float)) and not isinstance(lfc, bool):
+                    expression_series.append({
+                        "evidence_id": ev["evidence_id"],
+                        "type": et,
+                        "source": ev["source"],
+                        "cohort": ev.get("study") or ev["source"],
+                        "layer": "protein",
+                        "contrast": ev.get("contrast") or self.manifest.contrast_label,
+                        "log2fc": lfc,
+                        "padj": ev.get("padj"),
+                        "metric_field": "log2fc" if "log2fc" in ev else "log2_ratio",
+                    })
+            elif et == "confirmatory_replication":
+                if isinstance(ev.get("protein_conf_log2fc"), (int, float)):
+                    expression_series.append({
+                        "evidence_id": ev["evidence_id"],
+                        "type": et,
+                        "source": ev["source"],
+                        "cohort": "CPTAC-confirmatory",
+                        "layer": "protein",
+                        "contrast": self.manifest.contrast_label,
+                        "log2fc": ev["protein_conf_log2fc"],
+                        "padj": ev.get("protein_conf_padj"),
+                        "metric_field": "protein_conf_log2fc",
+                    })
+            elif et in ("composition_effect", "purity"):
+                composition_or_purity.append({
+                    "evidence_id": ev["evidence_id"],
+                    "type": et,
+                    "source": ev["source"],
+                    "data": {k: ev[k] for k in (
+                        "verdict", "unadjusted_log2fc", "adjusted_log2fc", "retained_fraction",
+                        "rna_lfc_at_purity1", "protein_lfc_at_purity1", "rna_purity_rho", "protein_purity_rho",
+                    ) if k in ev},
+                })
+            elif et in ("mendelian_randomization_gut", "mendelian_randomization", "depmap_dependency", "somatic_recurrence", "tcga_survival"):
+                genetics_and_dependency.append({
+                    "evidence_id": ev["evidence_id"],
+                    "type": et,
+                    "source": ev["source"],
+                    "data": {k: ev[k] for k in (
+                        "layer", "exposure", "beta", "odds_ratio_per_sd", "combined_odds_ratio_per_sd",
+                        "combined_q", "direction", "significant", "mean_effect_ccrcc", "selectivity",
+                        "frac_ccrcc_dependent", "freq", "mutated_patients", "hr_per_sd", "log_hr_per_sd", "padj",
+                    ) if k in ev},
+                })
+            elif et in ("target_safety", "normal_proteome", "open_targets_drug", "adc_profile"):
+                safety_and_drugs.append({
+                    "evidence_id": ev["evidence_id"],
+                    "type": et,
+                    "source": ev["source"],
+                    "data": {k: ev[k] for k in (
+                        "drug", "max_clinical_stage", "loeuf", "strongly_constrained",
+                        "vital_protein_enriched", "vital_protein_max_tissue", "suitability", "surface_call",
+                    ) if k in ev},
+                })
+
+        expression_series.sort(key=lambda r: (evidence_priority(r["type"]), str(r["layer"]), str(r["cohort"]), r["evidence_id"]))
+        return {
+            "found": True,
+            "atlas_id": self.manifest.atlas_id,
+            "atlas_version": self.manifest.version,
+            "disease": self.manifest.disease,
+            "contrast_label": self.manifest.contrast_label,
+            "gene": node["name"],
+            "node_id": node["id"],
+            "expression_by_cohort": expression_series,
+            "composition_or_purity": composition_or_purity,
+            "genetics_and_dependency": genetics_and_dependency,
+            "safety_and_drugs": safety_and_drugs,
+            "total_evidence_records": len(evs),
+        }
 
     def _load_bm25(self) -> tuple[list[dict[str, Any]], BM25Okapi | None]:
         if self._chunks is None:
@@ -221,7 +470,7 @@ class ReadOnlyAtlasStore:
         return self._chunks, self._bm25
 
     def retrieve(self, query: str, limit: int = 12) -> list[RetrievedEvidence]:
-        """Deterministic offline retrieval combining explicit EV IDs, entity resolution, cohorts, and BM25."""
+        """Deterministic offline retrieval combining explicit EV IDs, prioritized entity lookup, cohorts, and BM25."""
         found: dict[str, RetrievedEvidence] = {}
 
         # 1. Explicit evidence IDs mentioned in the question
@@ -229,23 +478,21 @@ class ReadOnlyAtlasStore:
         if explicit_ids:
             for ev in self.get_evidence(explicit_ids):
                 found[ev["evidence_id"]] = self.to_retrieved(ev)
-            # If the user asked specifically about an explicit nonexistent EV ID, do not fill with unrelated records
             if not found:
                 return []
 
-        # 2. Direct entity/gene/pathway/drug resolution from tokens (prioritize explicit entities over generic cohort metadata)
+        # 2. Direct entity/gene/pathway/drug/protein/pocket resolution from tokens (prioritized multi-omic order)
         raw_tokens = re.findall(r"[A-Za-z][A-Za-z0-9_-]{1,20}", query)
         candidates = []
         for tok in raw_tokens:
             low = tok.lower()
             if low in _STOPWORDS:
                 continue
-            # Prefer uppercase gene-like tokens or exact node matches
             if tok.isupper() or "_" in tok or any(ch.isdigit() for ch in tok) or len(tok) >= 4:
                 candidates.append(tok)
         for tok in dict.fromkeys(candidates):
             node = self.resolve(tok)
-            if node and node["type"] in ("Gene", "Drug", "Pathway", "Protein"):
+            if node and node["type"] in ("Gene", "Drug", "Pathway", "Protein", "Pocket"):
                 for ev in self.evidence_for(node["id"], limit=limit):
                     found.setdefault(ev["evidence_id"], self.to_retrieved(ev))
                     if len(found) >= limit:

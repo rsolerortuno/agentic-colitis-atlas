@@ -26,9 +26,13 @@ class AtlasManifest(BaseModel):
     schema_version: str = SUPPORTED_SCHEMA_VERSION
     title: str
     disease: str
+    contrast_label: str = "in disease vs control"
     provenance: str
     license: str
+    redistributable: bool = True
     exclusions: list[str] = Field(default_factory=list)
+    maintainers: list[str] = Field(default_factory=list)
+    language: str = "en"
     report_url: str | None = None
     created_utc: str
     is_synthetic: bool = False
@@ -41,7 +45,10 @@ class AtlasRef(BaseModel):
     atlas_id: str
     version: str
     schema_version: str
+    disease: str = ""
+    contrast_label: str = "in disease vs control"
     is_synthetic: bool = False
+    redistributable: bool = True
     manifest_sha256: str | None = None
 
 

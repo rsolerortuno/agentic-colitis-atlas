@@ -11,6 +11,7 @@ from langgraph.graph import END, START, StateGraph
 
 from .. import semantic, verify as uc_verify
 from .adapters import (
+    DraftClaim,
     DraftOutput,
     MalformedModelOutputError,
     MockLLMClient,
@@ -63,37 +64,43 @@ class AtlasGraphState(TypedDict, total=False):
     response: AnswerResponse
 
 
-def _verify_draft_against_store(
-    draft: DraftOutput,
+def verify_claims_against_store(
+    claims: list[DraftClaim],
     store: ReadOnlyAtlasStore,
-    retrieved: list[RetrievedEvidence],
+    retrieved: list[RetrievedEvidence] | None = None,
 ) -> tuple[list[ClaimVerification], list[CitationRef], list[str]]:
-    """Verify every claim in the draft against the active read-only package using ucatlas.verify + semantic."""
-    retrieved_map = {e.evidence_id: e for e in retrieved}
+    """Verify claims deterministically against the active read-only package (shared by LangGraph & MCP)."""
+    retrieved_map = {e.evidence_id: e for e in retrieved} if retrieved is not None else None
     verifier = uc_verify.Verifier(store=store, semantic_check=True)  # type: ignore[arg-type]
-    # Keep gene lookup strictly inside the active package when HGNC isn't needed for synthetic/demo genes
     orig_resolve = uc_verify.resolve_gene
 
     claims_out: list[ClaimVerification] = []
     citations_map: dict[str, CitationRef] = {}
     errors_all: list[str] = []
 
-    for idx, claim in enumerate(draft.claims):
+    for idx, claim in enumerate(claims):
         c_errors: list[str] = []
-        # 1. Active package & version citation check
-        missing_in_pkg = [eid for eid in claim.evidence_ids if eid not in retrieved_map]
-        if missing_in_pkg:
-            # Check if it exists in store at all, still reject unretrieved fabricated/cross-version citations
-            chk = store.check_evidence_ids(missing_in_pkg)
-            if chk["invalid"]:
-                c_errors.append(f"claim[{idx}]: nonexistent evidence_ids in {store.manifest.atlas_id}@{store.manifest.version}: {chk['invalid']}")
-            else:
-                c_errors.append(f"claim[{idx}]: evidence_ids not in retrieved context: {missing_in_pkg}")
+        if retrieved_map is not None:
+            missing_in_pkg = [eid for eid in claim.evidence_ids if eid not in retrieved_map]
+            if missing_in_pkg:
+                chk = store.check_evidence_ids(missing_in_pkg)
+                if chk["invalid"]:
+                    c_errors.append(
+                        f"claim[{idx}]: nonexistent evidence_ids in {store.manifest.atlas_id}@{store.manifest.version}: {chk['invalid']}"
+                    )
+                else:
+                    c_errors.append(f"claim[{idx}]: evidence_ids not in retrieved context: {missing_in_pkg}")
+            valid_ids = [eid for eid in claim.evidence_ids if eid in retrieved_map]
+        else:
+            chk = store.check_evidence_ids(claim.evidence_ids)
+            missing_in_pkg = chk["invalid"]
+            if missing_in_pkg:
+                c_errors.append(
+                    f"claim[{idx}]: nonexistent evidence_ids in {store.manifest.atlas_id}@{store.manifest.version}: {missing_in_pkg}"
+                )
+            valid_ids = chk["valid"]
 
-        # 2. Run ucatlas.verify.Verifier (existence + gene link + semantic number/direction/drug check)
-        valid_ids = [eid for eid in claim.evidence_ids if eid in retrieved_map]
         stmt_dict = {"gene": claim.gene, "statement": claim.statement, "evidence_ids": valid_ids}
-        # Avoid HGNC lookup failure for synthetic gene names like DEMO_LCN2
         if claim.gene and store.resolve(claim.gene):
             uc_verify.resolve_gene = lambda g: g  # type: ignore[assignment]
         try:
@@ -134,8 +141,11 @@ def _verify_draft_against_store(
         )
         errors_all.extend(c_errors)
         if citations_ok and not c_errors:
+            ev_lookup = retrieved_map if retrieved_map is not None else {
+                r["evidence_id"]: store.to_retrieved(r) for r in store.get_evidence(valid_ids)
+            }
             for eid in valid_ids:
-                ev = retrieved_map[eid]
+                ev = ev_lookup[eid]
                 citations_map.setdefault(
                     eid,
                     CitationRef(
@@ -148,11 +158,19 @@ def _verify_draft_against_store(
                         excerpt=ev.excerpt,
                     ),
                 )
+    return claims_out, list(citations_map.values()), errors_all
 
+
+def _verify_draft_against_store(
+    draft: DraftOutput,
+    store: ReadOnlyAtlasStore,
+    retrieved: list[RetrievedEvidence],
+) -> tuple[list[ClaimVerification], list[CitationRef], list[str]]:
+    """Verify every claim in the draft against the active read-only package using ucatlas.verify + semantic."""
+    claims_out, citations_out, errors_all = verify_claims_against_store(draft.claims, store, retrieved=retrieved)
     if not claims_out and not draft.abstain:
         errors_all.append("Draft contained zero claims without explicit abstention")
-
-    return claims_out, list(citations_map.values()), errors_all
+    return claims_out, citations_out, errors_all
 
 
 def _build_adapter(req: QuestionRequest) -> ModelAdapter:
@@ -273,7 +291,12 @@ def ask_atlas(
             t0 = time.perf_counter()
             stages = list(state.get("stages", []))
             try:
-                out = llm.generate(state["request"].question, state["retrieved"], revision_feedback=None)
+                out = llm.generate(
+                    state["request"].question,
+                    state["retrieved"],
+                    revision_feedback=None,
+                    atlas_ref=store.ref,
+                )
                 stages.append(StageTiming(stage="generate", duration_ms=round((time.perf_counter() - t0) * 1000.0, 3), status="ok"))
                 return {
                     "draft": out,
@@ -354,6 +377,7 @@ def ask_atlas(
                     state["request"].question,
                     state["retrieved"],
                     revision_feedback=state.get("verification_errors", []),
+                    atlas_ref=store.ref,
                 )
                 stages.append(StageTiming(stage="revise", duration_ms=round((time.perf_counter() - t0) * 1000.0, 3), status="retried"))
                 return {

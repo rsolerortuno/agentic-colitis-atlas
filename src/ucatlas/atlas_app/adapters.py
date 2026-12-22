@@ -13,7 +13,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .contracts import RetrievedEvidence
+from .contracts import AtlasRef, RetrievedEvidence
 
 
 class ProviderUnavailableError(RuntimeError):
@@ -71,6 +71,7 @@ class ModelAdapter(ABC):
         question: str,
         evidence: list[RetrievedEvidence],
         revision_feedback: list[str] | None = None,
+        atlas_ref: AtlasRef | None = None,
     ) -> DraftOutput:
         """Generate structured grounded claims strictly from retrieved evidence records."""
 
@@ -90,6 +91,7 @@ class MockLLMClient(ModelAdapter):
         question: str,
         evidence: list[RetrievedEvidence],
         revision_feedback: list[str] | None = None,
+        atlas_ref: AtlasRef | None = None,
     ) -> DraftOutput:
         if self.mode == "provider_down":
             raise ProviderUnavailableError("Simulated provider outage (503 service unavailable)")
@@ -102,13 +104,16 @@ class MockLLMClient(ModelAdapter):
                 missing_evidence=["No matching entity, cohort, or evidence ID in this atlas version."],
             )
 
+        contrast = atlas_ref.contrast_label if atlas_ref and atlas_ref.contrast_label else "in disease vs control"
+        disease_label = atlas_ref.disease if atlas_ref and atlas_ref.disease else evidence[0].atlas_id
+
         # Simulated verification-failure modes to test bounded retry (max 1) and fail-closed abstention
         if self.mode == "always_bad" or (self.mode == "fix_on_retry" and revision_feedback is None):
             first = evidence[0]
             return DraftOutput(
                 claims=[
                     DraftClaim(
-                        statement=f"{first.gene or 'Target'} is downregulated in inflamed mucosa (log2FC -99.9).",
+                        statement=f"{first.gene or 'Target'} is downregulated {contrast} (log2FC -99.9).",
                         gene=first.gene,
                         evidence_ids=["EV:fabricated:000000000000"],
                     )
@@ -117,8 +122,8 @@ class MockLLMClient(ModelAdapter):
                 tokens_out=32,
             )
 
-        # Guard against questions asking for missing layers (e.g., clinical efficacy or absent proteomics)
-        if re.search(r"\b(clinical efficacy|human trial efficacy|cures?\s+uc)\b", question, re.I):
+        # Guard against questions asking for missing layers (e.g., clinical efficacy or patient cure)
+        if re.search(r"\b(clinical efficacy|human trial efficacy|cures?\s+(?:uc|ccrcc|cancer|colitis|patients?))\b", question, re.I):
             return DraftOutput(
                 abstain=True,
                 abstention_reason="The atlas does not contain clinical efficacy or patient cure evidence.",
@@ -135,8 +140,10 @@ class MockLLMClient(ModelAdapter):
 
         # Cohort / provenance queries (only when no specific gene in evidence is explicitly asked about)
         cohort_evs = [e for e in evidence if e.type == "cohort_metadata"]
+        if not cohort_evs and not mentioned_genes and re.search(r"\b(cohorts?|datasets?|provenance|version)\b", question, re.I):
+            cohort_evs = [e for e in evidence if e.type in ("omics_de", "tcga_de", "proteomics_de", "confirmatory_replication")]
         if cohort_evs and not mentioned_genes and re.search(r"\b(cohorts?|datasets?|provenance|version)\b", question, re.I):
-            names = [str(e.props.get("cohort") or e.source) for e in cohort_evs]
+            names = list(dict.fromkeys(str(e.props.get("cohort") or e.source) for e in cohort_evs))
             stmt = f"Atlas {cohort_evs[0].atlas_id} version {cohort_evs[0].atlas_version} includes cohorts: {', '.join(names)}."
             return DraftOutput(
                 claims=[DraftClaim(statement=stmt, gene=None, evidence_ids=[e.evidence_id for e in cohort_evs])],
@@ -144,20 +151,23 @@ class MockLLMClient(ModelAdapter):
                 tokens_out=45,
             )
 
-        # Gene-level claims with explicit contradiction detection
+        # Gene-level claims with explicit contradiction detection (disease-agnostic across UC, ccRCC, demo, custom)
         claims: list[DraftClaim] = []
         if by_gene:
             target_genes = mentioned_genes or [next(iter(by_gene))]
 
             for g in target_genes[:3]:
                 evs = by_gene[g]
-                de_evs = [e for e in evs if e.type in ("omics_de", "expression_meta", "proteomics_de")
-                          and isinstance(e.props.get("log2fc"), (int, float))]
+                de_evs = [
+                    e for e in evs
+                    if e.type in ("omics_de", "expression_meta", "proteomics_de", "tcga_de", "sc_tumor_vs_pt")
+                    and isinstance(e.props.get("log2fc"), (int, float))
+                    and not isinstance(e.props.get("log2fc"), bool)
+                ]
                 pos_de = [e for e in de_evs if e.props["log2fc"] > 0]
                 neg_de = [e for e in de_evs if e.props["log2fc"] < 0]
 
                 if pos_de and neg_de:
-                    # Explicit contradictory evidence handling (one claim per side so deterministic direction check verifies each!)
                     p_ev = pos_de[0]
                     n_ev = neg_de[0]
                     p_lfc = f"{p_ev.props['log2fc']:.2f}"
@@ -165,38 +175,54 @@ class MockLLMClient(ModelAdapter):
                     p_src = p_ev.props.get("cohort") or p_ev.source
                     n_src = n_ev.props.get("cohort") or n_ev.source
                     claims.append(DraftClaim(
-                        statement=f"Contradictory evidence for {g}: in {p_src} it is higher in inflamed mucosa (log2FC {p_lfc}).",
+                        statement=f"Contradictory evidence for {g}: in {p_src} it is higher {contrast} (log2FC {p_lfc}).",
                         gene=g, evidence_ids=[p_ev.evidence_id],
                     ))
                     claims.append(DraftClaim(
-                        statement=f"By contrast, in {n_src} {g} is lower in inflamed mucosa (log2FC {n_lfc}).",
+                        statement=f"By contrast, in {n_src} {g} is lower {contrast} (log2FC {n_lfc}).",
                         gene=g, evidence_ids=[n_ev.evidence_id],
                     ))
                 elif de_evs:
-                    # Prefer expression_meta if present, else first DE record
                     meta = [e for e in de_evs if e.type == "expression_meta"]
                     chosen = meta[0] if meta else de_evs[0]
                     lfc = chosen.props["log2fc"]
                     direction_en = "higher" if lfc > 0 else "lower"
                     layer = str(chosen.props.get("layer") or "rna").upper()
-                    stmt = f"{g} ({layer}) is {direction_en} in inflamed UC mucosa (log2FC {lfc:.2f}, source {chosen.source})."
+                    stmt = f"{g} ({layer}) is {direction_en} {contrast} (log2FC {lfc:.2f}, source {chosen.source})."
                     claims.append(DraftClaim(statement=stmt, gene=g, evidence_ids=[chosen.evidence_id]))
-                    prot = [e for e in de_evs if e.type == "proteomics_de" and e.evidence_id != chosen.evidence_id]
+                    prot = [
+                        e for e in de_evs
+                        if (e.type == "proteomics_de" or str(e.props.get("layer") or "").lower() == "protein")
+                        and e.evidence_id != chosen.evidence_id
+                    ]
                     if prot:
                         pe = prot[0]
                         plfc = pe.props["log2fc"]
                         pdir = "higher" if plfc > 0 else "lower"
                         pstmt = f"{g} protein is also {pdir} (log2FC {plfc:.2f}, source {pe.source})."
                         claims.append(DraftClaim(statement=pstmt, gene=g, evidence_ids=[pe.evidence_id]))
+                    else:
+                        prot_ratio = [
+                            e for e in evs
+                            if e.type == "proteomics_de"
+                            and isinstance(e.props.get("log2_ratio"), (int, float))
+                            and e.evidence_id != chosen.evidence_id
+                        ]
+                        if prot_ratio:
+                            pe = prot_ratio[0]
+                            pdir = "higher" if pe.props["log2_ratio"] > 0 else "lower"
+                            claims.append(DraftClaim(
+                                statement=f"{g} protein is recorded as {pdir} in {pe.source}.",
+                                gene=g, evidence_ids=[pe.evidence_id],
+                            ))
                 else:
-                    # Structured non-DE records (Open Targets drugs, UniProt, associations, MR)
                     e0 = evs[0]
                     if e0.type == "uniprot_entry" and e0.props.get("accession"):
                         stmt = f"{g} UniProt accession is {e0.props['accession']} (source {e0.source})."
                     elif e0.type == "open_targets_drug" and e0.props.get("drug"):
                         stmt = f"{g} has Open Targets clinical drug record {e0.props['drug']} (source {e0.source})."
                     elif e0.type == "open_targets_association" and e0.props.get("rank") is not None:
-                        stmt = f"{g} is recorded in Open Targets for UC (source {e0.source})."
+                        stmt = f"{g} is recorded in Open Targets for {disease_label} (source {e0.source})."
                     else:
                         stmt = f"{g} has a stored {e0.type} record from {e0.source}."
                     claims.append(DraftClaim(statement=stmt, gene=g, evidence_ids=[e0.evidence_id]))
@@ -241,6 +267,7 @@ class RemoteAPIAdapter(ModelAdapter):
         question: str,
         evidence: list[RetrievedEvidence],
         revision_feedback: list[str] | None = None,
+        atlas_ref: AtlasRef | None = None,
     ) -> DraftOutput:
         import requests
 

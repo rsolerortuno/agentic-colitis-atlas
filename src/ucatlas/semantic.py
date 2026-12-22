@@ -260,6 +260,10 @@ def _de_signs(evidence: list[dict]) -> dict[str, dict[str, set[int]]]:
                 and contrast in (None, "inflamed_vs_control", "uc_vs_control")
             ):
                 _add(signs, gene, str(e.get("layer") or "rna").lower(), _sign(e.get("log2fc")))
+        elif ((t and t.endswith("_de") and t != "proteomics_de") or t == "sc_tumor_vs_pt") and gene:
+            p = e.get("padj")
+            if e.get("significant") or (isinstance(p, (int, float)) and p < SIG):
+                _add(signs, gene, str(e.get("layer") or "rna").lower(), _sign(e.get("log2fc")))
         elif t in ("expression_adjusted", "composition_effect") and gene:
             for pre in ("adjusted", "unadjusted"):
                 p = e.get(f"{pre}_padj")
