@@ -1,0 +1,3178 @@
+{
+  "generated_utc": "2026-12-22T23:07:24.798996+00:00",
+  "study": {
+    "accession": "GSE347797",
+    "companion_xenium": "GSE347958 (58.8 GB; documented, not downloaded)",
+    "pmid": "42964403",
+    "doi": "10.3389/fimmu.2026.1883263",
+    "journal": "Frontiers in Immunology (October 2026, peer-reviewed)",
+    "donor_overlap_note": "Shares FFPE tissue blocks (CT_502, CT_504, CT_510, CT_511, CT_513, CT_514, CT_19060, CT_21045, CT_23031) with PXD062696 spatial proteomics."
+  },
+  "permutation_config": {
+    "seed": 42,
+    "n_perm_per_section": 200,
+    "k_neighbors": 6
+  },
+  "sections": [
+    {
+      "section_id": "GSM10060707",
+      "condition": "Healthy",
+      "donor_block": "CT_504",
+      "n_spots_qc": 471,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.7971,
+        "myeloid": 0.121,
+        "T_NK": 0.0057,
+        "B_cell": 0.0026,
+        "plasma": 0.0029,
+        "endothelial_mural": 0.0707
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 428,
+        "myeloid": 22,
+        "T_NK": 0,
+        "B_cell": 0,
+        "plasma": 1,
+        "endothelial_mural": 20
+      },
+      "neighborhood": {
+        "n_spots": 471,
+        "n_neighbor_edges": 1832,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 1601,
+            "exp_edges": 1513.82,
+            "zscore": 4.206,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 56,
+            "exp_edges": 76.97,
+            "zscore": -2.909,
+            "perm_p": 0.0149
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 4,
+            "exp_edges": 3.6,
+            "zscore": 0.226,
+            "perm_p": 1.0
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 46,
+            "exp_edges": 70.86,
+            "zscore": -3.261,
+            "perm_p": 0.005
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 56,
+            "exp_edges": 77.38,
+            "zscore": -3.193,
+            "perm_p": 0.0149
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 10,
+            "exp_edges": 4.08,
+            "zscore": 2.308,
+            "perm_p": 0.0647
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.17,
+            "zscore": -0.424,
+            "perm_p": 1.0
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 2,
+            "exp_edges": 3.42,
+            "zscore": -0.764,
+            "perm_p": 0.6716
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 4,
+            "exp_edges": 3.62,
+            "zscore": 0.225,
+            "perm_p": 1.0
+          },
+          "plasma__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.17,
+            "zscore": -0.445,
+            "perm_p": 1.0
+          },
+          "plasma__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.18,
+            "zscore": -0.44,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 47,
+            "exp_edges": 70.92,
+            "zscore": -3.378,
+            "perm_p": 0.005
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 2,
+            "exp_edges": 3.42,
+            "zscore": -0.762,
+            "perm_p": 0.6617
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.17,
+            "zscore": -0.415,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 4,
+            "exp_edges": 3.24,
+            "zscore": 0.306,
+            "perm_p": 0.9005
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060710",
+      "condition": "Healthy",
+      "donor_block": "CT_502",
+      "n_spots_qc": 233,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.6605,
+        "myeloid": 0.1678,
+        "T_NK": 0.0059,
+        "B_cell": 0.0039,
+        "plasma": 0.0066,
+        "endothelial_mural": 0.1554
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 181,
+        "myeloid": 27,
+        "T_NK": 0,
+        "B_cell": 0,
+        "plasma": 0,
+        "endothelial_mural": 25
+      },
+      "neighborhood": {
+        "n_spots": 233,
+        "n_neighbor_edges": 1055,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 693,
+            "exp_edges": 636.87,
+            "zscore": 2.745,
+            "perm_p": 0.0149
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 103,
+            "exp_edges": 94.72,
+            "zscore": 1.142,
+            "perm_p": 0.2736
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 59,
+            "exp_edges": 89.04,
+            "zscore": -3.492,
+            "perm_p": 0.005
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 104,
+            "exp_edges": 94.83,
+            "zscore": 1.389,
+            "perm_p": 0.204
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 10,
+            "exp_edges": 13.07,
+            "zscore": -0.596,
+            "perm_p": 0.7114
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 10,
+            "exp_edges": 13.05,
+            "zscore": -0.889,
+            "perm_p": 0.4627
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 60,
+            "exp_edges": 88.87,
+            "zscore": -3.714,
+            "perm_p": 0.005
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 10,
+            "exp_edges": 13.1,
+            "zscore": -0.925,
+            "perm_p": 0.4428
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 6,
+            "exp_edges": 11.45,
+            "zscore": -1.294,
+            "perm_p": 0.2338
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060713",
+      "condition": "Healthy",
+      "donor_block": "CT_19060_NH",
+      "n_spots_qc": 1219,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.5988,
+        "myeloid": 0.2725,
+        "T_NK": 0.0033,
+        "B_cell": 0.0043,
+        "plasma": 0.003,
+        "endothelial_mural": 0.118
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 919,
+        "myeloid": 206,
+        "T_NK": 0,
+        "B_cell": 2,
+        "plasma": 4,
+        "endothelial_mural": 88
+      },
+      "neighborhood": {
+        "n_spots": 1219,
+        "n_neighbor_edges": 7107,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 4357,
+            "exp_edges": 4038.05,
+            "zscore": 11.024,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 716,
+            "exp_edges": 907.38,
+            "zscore": -9.286,
+            "perm_p": 0.005
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 8,
+            "exp_edges": 8.95,
+            "zscore": -0.547,
+            "perm_p": 0.7811
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 10,
+            "exp_edges": 17.77,
+            "zscore": -3.014,
+            "perm_p": 0.005
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 272,
+            "exp_edges": 387.2,
+            "zscore": -9.292,
+            "perm_p": 0.005
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 714,
+            "exp_edges": 907.68,
+            "zscore": -10.385,
+            "perm_p": 0.005
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 376,
+            "exp_edges": 199.72,
+            "zscore": 10.873,
+            "perm_p": 0.005
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 1.93,
+            "zscore": -1.578,
+            "perm_p": 0.2239
+          },
+          "myeloid__plasma": {
+            "obs_edges": 1,
+            "exp_edges": 3.77,
+            "zscore": -1.489,
+            "perm_p": 0.204
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 101,
+            "exp_edges": 86.68,
+            "zscore": 1.714,
+            "perm_p": 0.1144
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 8,
+            "exp_edges": 8.93,
+            "zscore": -0.583,
+            "perm_p": 0.7811
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 1.92,
+            "zscore": -1.525,
+            "perm_p": 0.2338
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.04,
+            "zscore": -0.19,
+            "perm_p": 1.0
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 2,
+            "exp_edges": 0.74,
+            "zscore": 1.651,
+            "perm_p": 0.3532
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 11,
+            "exp_edges": 17.8,
+            "zscore": -3.13,
+            "perm_p": 0.0149
+          },
+          "plasma__myeloid": {
+            "obs_edges": 1,
+            "exp_edges": 3.79,
+            "zscore": -1.526,
+            "perm_p": 0.2139
+          },
+          "plasma__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.04,
+            "zscore": -0.19,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 2,
+            "exp_edges": 0.07,
+            "zscore": 5.568,
+            "perm_p": 0.0647
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 10,
+            "exp_edges": 1.71,
+            "zscore": 6.646,
+            "perm_p": 0.005
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 271,
+            "exp_edges": 386.65,
+            "zscore": -10.484,
+            "perm_p": 0.005
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 100,
+            "exp_edges": 86.88,
+            "zscore": 1.626,
+            "perm_p": 0.1343
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 2,
+            "exp_edges": 0.78,
+            "zscore": 1.526,
+            "perm_p": 0.3731
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 10,
+            "exp_edges": 1.72,
+            "zscore": 6.502,
+            "perm_p": 0.005
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 135,
+            "exp_edges": 36.81,
+            "zscore": 12.664,
+            "perm_p": 0.005
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060708",
+      "condition": "OA",
+      "donor_block": "CT_23031_1",
+      "n_spots_qc": 1753,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.6438,
+        "myeloid": 0.1073,
+        "T_NK": 0.0214,
+        "B_cell": 0.0138,
+        "plasma": 0.1769,
+        "endothelial_mural": 0.0366
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 1614,
+        "myeloid": 3,
+        "T_NK": 0,
+        "B_cell": 0,
+        "plasma": 131,
+        "endothelial_mural": 5
+      },
+      "neighborhood": {
+        "n_spots": 1753,
+        "n_neighbor_edges": 9588,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 8384,
+            "exp_edges": 8128.43,
+            "zscore": 9.079,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 9,
+            "exp_edges": 14.99,
+            "zscore": -2.178,
+            "perm_p": 0.0945
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 459,
+            "exp_edges": 659.7,
+            "zscore": -11.646,
+            "perm_p": 0.005
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 15,
+            "exp_edges": 24.93,
+            "zscore": -3.062,
+            "perm_p": 0.005
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 10,
+            "exp_edges": 14.96,
+            "zscore": -2.096,
+            "perm_p": 0.1343
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.05,
+            "zscore": -0.169,
+            "perm_p": 1.0
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__plasma": {
+            "obs_edges": 2,
+            "exp_edges": 1.27,
+            "zscore": 0.703,
+            "perm_p": 0.801
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.06,
+            "zscore": -0.241,
+            "perm_p": 1.0
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 459,
+            "exp_edges": 659.74,
+            "zscore": -13.511,
+            "perm_p": 0.005
+          },
+          "plasma__myeloid": {
+            "obs_edges": 3,
+            "exp_edges": 1.25,
+            "zscore": 1.671,
+            "perm_p": 0.2537
+          },
+          "plasma__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 227,
+            "exp_edges": 53.32,
+            "zscore": 18.893,
+            "perm_p": 0.005
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 2,
+            "exp_edges": 2.02,
+            "zscore": -0.01,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 14,
+            "exp_edges": 25.12,
+            "zscore": -3.996,
+            "perm_p": 0.005
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.05,
+            "zscore": -0.229,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 2,
+            "exp_edges": 2.06,
+            "zscore": -0.042,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 2,
+            "exp_edges": 0.05,
+            "zscore": 6.592,
+            "perm_p": 0.0448
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060711",
+      "condition": "OA",
+      "donor_block": "CT_23031_2",
+      "n_spots_qc": 1812,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.2227,
+        "myeloid": 0.0768,
+        "T_NK": 0.0267,
+        "B_cell": 0.0096,
+        "plasma": 0.6259,
+        "endothelial_mural": 0.0383
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 168,
+        "myeloid": 16,
+        "T_NK": 1,
+        "B_cell": 0,
+        "plasma": 1626,
+        "endothelial_mural": 1
+      },
+      "neighborhood": {
+        "n_spots": 1812,
+        "n_neighbor_edges": 10348,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 431,
+            "exp_edges": 87.94,
+            "zscore": 28.57,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 21,
+            "exp_edges": 8.61,
+            "zscore": 3.972,
+            "perm_p": 0.005
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.56,
+            "zscore": -0.802,
+            "perm_p": 1.0
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 379,
+            "exp_edges": 861.98,
+            "zscore": -33.707,
+            "perm_p": 0.005
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.54,
+            "zscore": -0.743,
+            "perm_p": 1.0
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 20,
+            "exp_edges": 8.59,
+            "zscore": 3.731,
+            "perm_p": 0.005
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 33,
+            "exp_edges": 0.71,
+            "zscore": 28.494,
+            "perm_p": 0.005
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 1,
+            "exp_edges": 0.04,
+            "zscore": 4.364,
+            "perm_p": 0.0746
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__plasma": {
+            "obs_edges": 25,
+            "exp_edges": 82.36,
+            "zscore": -14.103,
+            "perm_p": 0.005
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.07,
+            "zscore": -0.285,
+            "perm_p": 1.0
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.55,
+            "zscore": -0.797,
+            "perm_p": 1.0
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 1,
+            "exp_edges": 0.04,
+            "zscore": 4.612,
+            "perm_p": 0.0647
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 5,
+            "exp_edges": 5.09,
+            "zscore": -0.082,
+            "perm_p": 1.0
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.01,
+            "zscore": -0.071,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 352,
+            "exp_edges": 861.78,
+            "zscore": -28.006,
+            "perm_p": 0.005
+          },
+          "plasma__myeloid": {
+            "obs_edges": 21,
+            "exp_edges": 82.62,
+            "zscore": -12.223,
+            "perm_p": 0.005
+          },
+          "plasma__T_NK": {
+            "obs_edges": 4,
+            "exp_edges": 5.19,
+            "zscore": -0.862,
+            "perm_p": 0.5025
+          },
+          "plasma__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 9045,
+            "exp_edges": 8330.59,
+            "zscore": 27.516,
+            "perm_p": 0.005
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 5,
+            "exp_edges": 5.04,
+            "zscore": -0.026,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.54,
+            "zscore": -0.716,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.06,
+            "zscore": -0.253,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.01,
+            "zscore": -0.071,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 5,
+            "exp_edges": 5.08,
+            "zscore": -0.078,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060714",
+      "condition": "OA",
+      "donor_block": "CT_23031_3",
+      "n_spots_qc": 1422,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.6011,
+        "myeloid": 0.2215,
+        "T_NK": 0.0206,
+        "B_cell": 0.0013,
+        "plasma": 0.0268,
+        "endothelial_mural": 0.1286
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 1370,
+        "myeloid": 16,
+        "T_NK": 1,
+        "B_cell": 0,
+        "plasma": 12,
+        "endothelial_mural": 23
+      },
+      "neighborhood": {
+        "n_spots": 1422,
+        "n_neighbor_edges": 8368,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 7796,
+            "exp_edges": 7768.39,
+            "zscore": 2.982,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 78,
+            "exp_edges": 90.21,
+            "zscore": -2.773,
+            "perm_p": 0.0149
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 6,
+            "exp_edges": 5.79,
+            "zscore": 0.182,
+            "perm_p": 1.0
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 61,
+            "exp_edges": 67.78,
+            "zscore": -1.903,
+            "perm_p": 0.0945
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 123,
+            "exp_edges": 130.12,
+            "zscore": -1.436,
+            "perm_p": 0.204
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 73,
+            "exp_edges": 90.77,
+            "zscore": -6.672,
+            "perm_p": 0.005
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 18,
+            "exp_edges": 1.08,
+            "zscore": 11.197,
+            "perm_p": 0.005
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.09,
+            "zscore": -0.305,
+            "perm_p": 1.0
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.86,
+            "zscore": -0.906,
+            "perm_p": 0.8806
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 1.39,
+            "zscore": -1.193,
+            "perm_p": 0.4925
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 6,
+            "exp_edges": 5.67,
+            "zscore": 0.549,
+            "perm_p": 1.0
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.09,
+            "zscore": -0.305,
+            "perm_p": 1.0
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.05,
+            "zscore": -0.229,
+            "perm_p": 1.0
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.09,
+            "zscore": -0.314,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 65,
+            "exp_edges": 67.79,
+            "zscore": -1.175,
+            "perm_p": 0.3731
+          },
+          "plasma__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.87,
+            "zscore": -0.959,
+            "perm_p": 0.8209
+          },
+          "plasma__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.06,
+            "zscore": -0.241,
+            "perm_p": 1.0
+          },
+          "plasma__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 3,
+            "exp_edges": 0.55,
+            "zscore": 2.429,
+            "perm_p": 0.0846
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 1,
+            "exp_edges": 1.21,
+            "zscore": -0.182,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 128,
+            "exp_edges": 130.26,
+            "zscore": -0.691,
+            "perm_p": 0.5721
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 1.46,
+            "zscore": -1.205,
+            "perm_p": 0.4527
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.1,
+            "zscore": -0.326,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 1,
+            "exp_edges": 1.15,
+            "zscore": -0.135,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 9,
+            "exp_edges": 2.19,
+            "zscore": 3.11,
+            "perm_p": 0.0249
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060709",
+      "condition": "RA",
+      "donor_block": "CT_510",
+      "n_spots_qc": 162,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.2133,
+        "myeloid": 0.0514,
+        "T_NK": 0.0192,
+        "B_cell": 0.0362,
+        "plasma": 0.6605,
+        "endothelial_mural": 0.0194
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 22,
+        "myeloid": 1,
+        "T_NK": 0,
+        "B_cell": 0,
+        "plasma": 139,
+        "endothelial_mural": 0
+      },
+      "neighborhood": {
+        "n_spots": 162,
+        "n_neighbor_edges": 755,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 30,
+            "exp_edges": 13.15,
+            "zscore": 3.843,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 1,
+            "exp_edges": 0.61,
+            "zscore": 0.482,
+            "perm_p": 0.8706
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 38,
+            "exp_edges": 88.49,
+            "zscore": -7.363,
+            "perm_p": 0.005
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 1,
+            "exp_edges": 0.57,
+            "zscore": 0.542,
+            "perm_p": 0.8209
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 4.13,
+            "zscore": -2.782,
+            "perm_p": 0.0448
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 37,
+            "exp_edges": 88.32,
+            "zscore": -6.957,
+            "perm_p": 0.005
+          },
+          "plasma__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 4.08,
+            "zscore": -2.459,
+            "perm_p": 0.0448
+          },
+          "plasma__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 648,
+            "exp_edges": 555.64,
+            "zscore": 6.727,
+            "perm_p": 0.005
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060712",
+      "condition": "RA",
+      "donor_block": "CT_511",
+      "n_spots_qc": 442,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.4833,
+        "myeloid": 0.2151,
+        "T_NK": 0.053,
+        "B_cell": 0.0478,
+        "plasma": 0.1485,
+        "endothelial_mural": 0.0523
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 265,
+        "myeloid": 66,
+        "T_NK": 10,
+        "B_cell": 4,
+        "plasma": 92,
+        "endothelial_mural": 5
+      },
+      "neighborhood": {
+        "n_spots": 442,
+        "n_neighbor_edges": 1893,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 805,
+            "exp_edges": 679.9,
+            "zscore": 4.265,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 154,
+            "exp_edges": 170.44,
+            "zscore": -1.503,
+            "perm_p": 0.1244
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 24,
+            "exp_edges": 25.27,
+            "zscore": -0.263,
+            "perm_p": 0.8607
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 11,
+            "exp_edges": 10.54,
+            "zscore": 0.145,
+            "perm_p": 1.0
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 156,
+            "exp_edges": 234.37,
+            "zscore": -5.884,
+            "perm_p": 0.005
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 10,
+            "exp_edges": 12.97,
+            "zscore": -0.89,
+            "perm_p": 0.5025
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 152,
+            "exp_edges": 170.83,
+            "zscore": -1.812,
+            "perm_p": 0.0547
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 64,
+            "exp_edges": 41.66,
+            "zscore": 2.644,
+            "perm_p": 0.0249
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 4,
+            "exp_edges": 6.51,
+            "zscore": -1.082,
+            "perm_p": 0.4129
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 1,
+            "exp_edges": 2.51,
+            "zscore": -0.994,
+            "perm_p": 0.5821
+          },
+          "myeloid__plasma": {
+            "obs_edges": 40,
+            "exp_edges": 59.44,
+            "zscore": -2.733,
+            "perm_p": 0.005
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 3.31,
+            "zscore": -1.732,
+            "perm_p": 0.0846
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 22,
+            "exp_edges": 25.18,
+            "zscore": -0.703,
+            "perm_p": 0.5622
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 4,
+            "exp_edges": 6.54,
+            "zscore": -1.073,
+            "perm_p": 0.4129
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 4,
+            "exp_edges": 0.9,
+            "zscore": 2.299,
+            "perm_p": 0.1542
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.41,
+            "zscore": -0.68,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 14,
+            "exp_edges": 8.97,
+            "zscore": 1.757,
+            "perm_p": 0.1343
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 2,
+            "exp_edges": 0.57,
+            "zscore": 1.968,
+            "perm_p": 0.204
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 11,
+            "exp_edges": 10.55,
+            "zscore": 0.149,
+            "perm_p": 1.0
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 1,
+            "exp_edges": 2.5,
+            "zscore": -1.017,
+            "perm_p": 0.5423
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.41,
+            "zscore": -0.672,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 2,
+            "exp_edges": 0.09,
+            "zscore": 4.607,
+            "perm_p": 0.0945
+          },
+          "B_cell__plasma": {
+            "obs_edges": 3,
+            "exp_edges": 3.73,
+            "zscore": -0.41,
+            "perm_p": 0.9303
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.2,
+            "zscore": -0.464,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 156,
+            "exp_edges": 234.63,
+            "zscore": -6.147,
+            "perm_p": 0.005
+          },
+          "plasma__myeloid": {
+            "obs_edges": 39,
+            "exp_edges": 59.6,
+            "zscore": -2.765,
+            "perm_p": 0.005
+          },
+          "plasma__T_NK": {
+            "obs_edges": 14,
+            "exp_edges": 8.94,
+            "zscore": 1.703,
+            "perm_p": 0.1642
+          },
+          "plasma__B_cell": {
+            "obs_edges": 4,
+            "exp_edges": 3.71,
+            "zscore": 0.168,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 162,
+            "exp_edges": 81.78,
+            "zscore": 6.014,
+            "perm_p": 0.005
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 10,
+            "exp_edges": 4.71,
+            "zscore": 2.625,
+            "perm_p": 0.0249
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 11,
+            "exp_edges": 12.86,
+            "zscore": -0.597,
+            "perm_p": 0.7214
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 3.29,
+            "zscore": -1.78,
+            "perm_p": 0.0746
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 2,
+            "exp_edges": 0.59,
+            "zscore": 1.99,
+            "perm_p": 0.2239
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.21,
+            "zscore": -0.474,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 11,
+            "exp_edges": 4.71,
+            "zscore": 3.061,
+            "perm_p": 0.0249
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.18,
+            "zscore": -0.293,
+            "perm_p": 1.0
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060715",
+      "condition": "RA",
+      "donor_block": "CT_21045",
+      "n_spots_qc": 2441,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.4675,
+        "myeloid": 0.1787,
+        "T_NK": 0.0458,
+        "B_cell": 0.0149,
+        "plasma": 0.2464,
+        "endothelial_mural": 0.0466
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 1560,
+        "myeloid": 46,
+        "T_NK": 6,
+        "B_cell": 1,
+        "plasma": 820,
+        "endothelial_mural": 8
+      },
+      "neighborhood": {
+        "n_spots": 2441,
+        "n_neighbor_edges": 13954,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 7964,
+            "exp_edges": 5695.37,
+            "zscore": 45.971,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 186,
+            "exp_edges": 169.33,
+            "zscore": 1.833,
+            "perm_p": 0.0746
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 16,
+            "exp_edges": 22.14,
+            "zscore": -1.722,
+            "perm_p": 0.0846
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 3.62,
+            "zscore": -2.792,
+            "perm_p": 0.0149
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 697,
+            "exp_edges": 2997.18,
+            "zscore": -57.131,
+            "perm_p": 0.005
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 32,
+            "exp_edges": 28.89,
+            "zscore": 0.745,
+            "perm_p": 0.4826
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 190,
+            "exp_edges": 168.82,
+            "zscore": 2.717,
+            "perm_p": 0.005
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 12,
+            "exp_edges": 5.03,
+            "zscore": 2.447,
+            "perm_p": 0.0348
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 1,
+            "exp_edges": 0.57,
+            "zscore": 0.572,
+            "perm_p": 0.8706
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.1,
+            "zscore": -0.326,
+            "perm_p": 1.0
+          },
+          "myeloid__plasma": {
+            "obs_edges": 46,
+            "exp_edges": 87.54,
+            "zscore": -5.649,
+            "perm_p": 0.005
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 1,
+            "exp_edges": 1.06,
+            "zscore": -0.067,
+            "perm_p": 1.0
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 16,
+            "exp_edges": 22.0,
+            "zscore": -1.939,
+            "perm_p": 0.0746
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 2,
+            "exp_edges": 0.58,
+            "zscore": 1.886,
+            "perm_p": 0.2438
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 2,
+            "exp_edges": 0.09,
+            "zscore": 4.821,
+            "perm_p": 0.0846
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.01,
+            "zscore": -0.123,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 15,
+            "exp_edges": 11.6,
+            "zscore": 1.146,
+            "perm_p": 0.3632
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.09,
+            "zscore": -0.305,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 3.77,
+            "zscore": -3.409,
+            "perm_p": 0.005
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.1,
+            "zscore": -0.316,
+            "perm_p": 1.0
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.02,
+            "zscore": -0.143,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 6,
+            "exp_edges": 1.93,
+            "zscore": 3.677,
+            "perm_p": 0.005
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.01,
+            "zscore": -0.123,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 672,
+            "exp_edges": 2999.95,
+            "zscore": -61.885,
+            "perm_p": 0.005
+          },
+          "plasma__myeloid": {
+            "obs_edges": 43,
+            "exp_edges": 87.46,
+            "zscore": -5.74,
+            "perm_p": 0.005
+          },
+          "plasma__T_NK": {
+            "obs_edges": 16,
+            "exp_edges": 11.61,
+            "zscore": 1.386,
+            "perm_p": 0.2139
+          },
+          "plasma__B_cell": {
+            "obs_edges": 4,
+            "exp_edges": 1.96,
+            "zscore": 1.727,
+            "perm_p": 0.2139
+          },
+          "plasma__plasma": {
+            "obs_edges": 3989,
+            "exp_edges": 1571.76,
+            "zscore": 60.161,
+            "perm_p": 0.005
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 5,
+            "exp_edges": 15.62,
+            "zscore": -3.158,
+            "perm_p": 0.005
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 33,
+            "exp_edges": 28.91,
+            "zscore": 1.156,
+            "perm_p": 0.3532
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 1,
+            "exp_edges": 1.05,
+            "zscore": -0.052,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.09,
+            "zscore": -0.297,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.03,
+            "zscore": -0.16,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 5,
+            "exp_edges": 15.57,
+            "zscore": -3.175,
+            "perm_p": 0.005
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.14,
+            "zscore": -0.266,
+            "perm_p": 1.0
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060716",
+      "condition": "RA",
+      "donor_block": "CT_513",
+      "n_spots_qc": 1948,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.2097,
+        "myeloid": 0.187,
+        "T_NK": 0.033,
+        "B_cell": 0.0251,
+        "plasma": 0.5303,
+        "endothelial_mural": 0.015
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 142,
+        "myeloid": 175,
+        "T_NK": 2,
+        "B_cell": 6,
+        "plasma": 1622,
+        "endothelial_mural": 1
+      },
+      "neighborhood": {
+        "n_spots": 1948,
+        "n_neighbor_edges": 10998,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 161,
+            "exp_edges": 57.2,
+            "zscore": 11.281,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 206,
+            "exp_edges": 71.72,
+            "zscore": 16.396,
+            "perm_p": 0.005
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.73,
+            "zscore": -0.894,
+            "perm_p": 0.9701
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 2.35,
+            "zscore": -1.436,
+            "perm_p": 0.2338
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 406,
+            "exp_edges": 669.86,
+            "zscore": -20.22,
+            "perm_p": 0.005
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.37,
+            "zscore": -0.606,
+            "perm_p": 1.0
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 204,
+            "exp_edges": 72.19,
+            "zscore": 15.566,
+            "perm_p": 0.005
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 293,
+            "exp_edges": 87.44,
+            "zscore": 16.955,
+            "perm_p": 0.005
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 1.03,
+            "zscore": -1.063,
+            "perm_p": 0.6617
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 3.1,
+            "zscore": -1.783,
+            "perm_p": 0.0846
+          },
+          "myeloid__plasma": {
+            "obs_edges": 418,
+            "exp_edges": 822.87,
+            "zscore": -25.306,
+            "perm_p": 0.005
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.51,
+            "zscore": -0.779,
+            "perm_p": 1.0
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.77,
+            "zscore": -0.914,
+            "perm_p": 0.9104
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 1.07,
+            "zscore": -1.089,
+            "perm_p": 0.6318
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.01,
+            "zscore": -0.071,
+            "perm_p": 1.0
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.01,
+            "zscore": -0.123,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 12,
+            "exp_edges": 9.46,
+            "zscore": 1.668,
+            "perm_p": 0.1045
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 2.38,
+            "zscore": -1.567,
+            "perm_p": 0.2139
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 3.12,
+            "zscore": -1.818,
+            "perm_p": 0.0647
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.02,
+            "zscore": -0.143,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.05,
+            "zscore": -0.16,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 36,
+            "exp_edges": 28.29,
+            "zscore": 2.648,
+            "perm_p": 0.005
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.01,
+            "zscore": -0.071,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 398,
+            "exp_edges": 671.23,
+            "zscore": -16.335,
+            "perm_p": 0.005
+          },
+          "plasma__myeloid": {
+            "obs_edges": 401,
+            "exp_edges": 822.05,
+            "zscore": -21.217,
+            "perm_p": 0.005
+          },
+          "plasma__T_NK": {
+            "obs_edges": 14,
+            "exp_edges": 9.62,
+            "zscore": 2.064,
+            "perm_p": 0.0547
+          },
+          "plasma__B_cell": {
+            "obs_edges": 39,
+            "exp_edges": 28.39,
+            "zscore": 2.798,
+            "perm_p": 0.0249
+          },
+          "plasma__plasma": {
+            "obs_edges": 8396,
+            "exp_edges": 7621.59,
+            "zscore": 21.886,
+            "perm_p": 0.005
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 8,
+            "exp_edges": 4.91,
+            "zscore": 2.143,
+            "perm_p": 0.0647
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.4,
+            "zscore": -0.658,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.48,
+            "zscore": -0.732,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.01,
+            "zscore": -0.071,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 6,
+            "exp_edges": 4.78,
+            "zscore": 1.112,
+            "perm_p": 0.5522
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060717",
+      "condition": "RA",
+      "donor_block": "CT_514",
+      "n_spots_qc": 483,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.4508,
+        "myeloid": 0.2265,
+        "T_NK": 0.0171,
+        "B_cell": 0.0043,
+        "plasma": 0.244,
+        "endothelial_mural": 0.0573
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 317,
+        "myeloid": 9,
+        "T_NK": 0,
+        "B_cell": 0,
+        "plasma": 157,
+        "endothelial_mural": 0
+      },
+      "neighborhood": {
+        "n_spots": 483,
+        "n_neighbor_edges": 2528,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 1237,
+            "exp_edges": 1086.65,
+            "zscore": 6.365,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 9,
+            "exp_edges": 31.05,
+            "zscore": -5.434,
+            "perm_p": 0.005
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 321,
+            "exp_edges": 540.39,
+            "zscore": -12.653,
+            "perm_p": 0.005
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 11,
+            "exp_edges": 31.06,
+            "zscore": -5.535,
+            "perm_p": 0.005
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 24,
+            "exp_edges": 0.76,
+            "zscore": 20.271,
+            "perm_p": 0.005
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__plasma": {
+            "obs_edges": 3,
+            "exp_edges": 15.15,
+            "zscore": -3.756,
+            "perm_p": 0.0149
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 299,
+            "exp_edges": 540.23,
+            "zscore": -15.307,
+            "perm_p": 0.005
+          },
+          "plasma__myeloid": {
+            "obs_edges": 2,
+            "exp_edges": 15.24,
+            "zscore": -3.917,
+            "perm_p": 0.005
+          },
+          "plasma__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 622,
+            "exp_edges": 267.47,
+            "zscore": 20.704,
+            "perm_p": 0.005
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          }
+        }
+      }
+    },
+    {
+      "section_id": "GSM10060718",
+      "condition": "RA",
+      "donor_block": "CT_19060_RA",
+      "n_spots_qc": 1100,
+      "mean_lineage_proportions": {
+        "fibroblast": 0.2676,
+        "myeloid": 0.2424,
+        "T_NK": 0.0598,
+        "B_cell": 0.0031,
+        "plasma": 0.4115,
+        "endothelial_mural": 0.0156
+      },
+      "dominant_spot_counts": {
+        "fibroblast": 133,
+        "myeloid": 170,
+        "T_NK": 12,
+        "B_cell": 0,
+        "plasma": 785,
+        "endothelial_mural": 0
+      },
+      "neighborhood": {
+        "n_spots": 1100,
+        "n_neighbor_edges": 6062,
+        "pairs": {
+          "fibroblast__fibroblast": {
+            "obs_edges": 239,
+            "exp_edges": 86.81,
+            "zscore": 13.869,
+            "perm_p": 0.005
+          },
+          "fibroblast__myeloid": {
+            "obs_edges": 158,
+            "exp_edges": 112.78,
+            "zscore": 5.186,
+            "perm_p": 0.005
+          },
+          "fibroblast__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 8.08,
+            "zscore": -3.142,
+            "perm_p": 0.005
+          },
+          "fibroblast__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "fibroblast__plasma": {
+            "obs_edges": 313,
+            "exp_edges": 524.42,
+            "zscore": -15.864,
+            "perm_p": 0.005
+          },
+          "fibroblast__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__fibroblast": {
+            "obs_edges": 161,
+            "exp_edges": 113.06,
+            "zscore": 5.245,
+            "perm_p": 0.005
+          },
+          "myeloid__myeloid": {
+            "obs_edges": 285,
+            "exp_edges": 145.47,
+            "zscore": 9.534,
+            "perm_p": 0.005
+          },
+          "myeloid__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 9.82,
+            "zscore": -3.572,
+            "perm_p": 0.005
+          },
+          "myeloid__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "myeloid__plasma": {
+            "obs_edges": 358,
+            "exp_edges": 670.0,
+            "zscore": -18.11,
+            "perm_p": 0.005
+          },
+          "myeloid__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 8.14,
+            "zscore": -3.156,
+            "perm_p": 0.005
+          },
+          "T_NK__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 9.87,
+            "zscore": -3.346,
+            "perm_p": 0.005
+          },
+          "T_NK__T_NK": {
+            "obs_edges": 20,
+            "exp_edges": 0.55,
+            "zscore": 19.877,
+            "perm_p": 0.005
+          },
+          "T_NK__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "T_NK__plasma": {
+            "obs_edges": 43,
+            "exp_edges": 47.26,
+            "zscore": -0.946,
+            "perm_p": 0.4627
+          },
+          "T_NK__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "B_cell__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__fibroblast": {
+            "obs_edges": 288,
+            "exp_edges": 524.95,
+            "zscore": -15.87,
+            "perm_p": 0.005
+          },
+          "plasma__myeloid": {
+            "obs_edges": 330,
+            "exp_edges": 670.78,
+            "zscore": -17.541,
+            "perm_p": 0.005
+          },
+          "plasma__T_NK": {
+            "obs_edges": 48,
+            "exp_edges": 47.59,
+            "zscore": 0.081,
+            "perm_p": 1.0
+          },
+          "plasma__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "plasma__plasma": {
+            "obs_edges": 3819,
+            "exp_edges": 3082.43,
+            "zscore": 23.495,
+            "perm_p": 0.005
+          },
+          "plasma__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__fibroblast": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__myeloid": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__T_NK": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__B_cell": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__plasma": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          },
+          "endothelial_mural__endothelial_mural": {
+            "obs_edges": 0,
+            "exp_edges": 0.0,
+            "zscore": 0.0,
+            "perm_p": 1.0
+          }
+        }
+      }
+    }
+  ],
+  "ra_aggregated_neighborhood": {
+    "fibroblast__fibroblast": {
+      "mean_z_ra": 14.266,
+      "median_z_ra": 8.823,
+      "n_sections_z_gt_2": 6,
+      "min_perm_p": 0.005
+    },
+    "fibroblast__myeloid": {
+      "mean_z_ra": 2.827,
+      "median_z_ra": 1.157,
+      "n_sections_z_gt_2": 2,
+      "min_perm_p": 0.005
+    },
+    "fibroblast__T_NK": {
+      "mean_z_ra": -1.004,
+      "median_z_ra": -0.579,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.005
+    },
+    "fibroblast__B_cell": {
+      "mean_z_ra": -0.68,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.0149
+    },
+    "fibroblast__plasma": {
+      "mean_z_ra": -19.853,
+      "median_z_ra": -14.259,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.005
+    },
+    "fibroblast__endothelial_mural": {
+      "mean_z_ra": -0.125,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.4826
+    },
+    "myeloid__fibroblast": {
+      "mean_z_ra": 2.787,
+      "median_z_ra": 1.63,
+      "n_sections_z_gt_2": 3,
+      "min_perm_p": 0.005
+    },
+    "myeloid__myeloid": {
+      "mean_z_ra": 8.642,
+      "median_z_ra": 6.089,
+      "n_sections_z_gt_2": 5,
+      "min_perm_p": 0.005
+    },
+    "myeloid__T_NK": {
+      "mean_z_ra": -0.857,
+      "median_z_ra": -0.531,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.005
+    },
+    "myeloid__B_cell": {
+      "mean_z_ra": -0.517,
+      "median_z_ra": -0.163,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.0846
+    },
+    "myeloid__plasma": {
+      "mean_z_ra": -9.723,
+      "median_z_ra": -4.702,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.005
+    },
+    "myeloid__endothelial_mural": {
+      "mean_z_ra": -0.43,
+      "median_z_ra": -0.034,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.0846
+    },
+    "T_NK__fibroblast": {
+      "mean_z_ra": -1.119,
+      "median_z_ra": -0.808,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.005
+    },
+    "T_NK__myeloid": {
+      "mean_z_ra": -0.604,
+      "median_z_ra": -0.536,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.005
+    },
+    "T_NK__T_NK": {
+      "mean_z_ra": 4.488,
+      "median_z_ra": 1.149,
+      "n_sections_z_gt_2": 3,
+      "min_perm_p": 0.005
+    },
+    "T_NK__B_cell": {
+      "mean_z_ra": -0.154,
+      "median_z_ra": -0.061,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 1.0
+    },
+    "T_NK__plasma": {
+      "mean_z_ra": 0.604,
+      "median_z_ra": 0.573,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.1045
+    },
+    "T_NK__endothelial_mural": {
+      "mean_z_ra": 0.277,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.204
+    },
+    "B_cell__fibroblast": {
+      "mean_z_ra": -0.804,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.005
+    },
+    "B_cell__myeloid": {
+      "mean_z_ra": -0.525,
+      "median_z_ra": -0.158,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.0647
+    },
+    "B_cell__T_NK": {
+      "mean_z_ra": -0.16,
+      "median_z_ra": -0.071,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 1.0
+    },
+    "B_cell__B_cell": {
+      "mean_z_ra": 0.741,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 1,
+      "min_perm_p": 0.0945
+    },
+    "B_cell__plasma": {
+      "mean_z_ra": 0.986,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 2,
+      "min_perm_p": 0.005
+    },
+    "B_cell__endothelial_mural": {
+      "mean_z_ra": -0.11,
+      "median_z_ra": -0.035,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 1.0
+    },
+    "plasma__fibroblast": {
+      "mean_z_ra": -20.417,
+      "median_z_ra": -15.588,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.005
+    },
+    "plasma__myeloid": {
+      "mean_z_ra": -8.94,
+      "median_z_ra": -4.829,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.005
+    },
+    "plasma__T_NK": {
+      "mean_z_ra": 0.872,
+      "median_z_ra": 0.733,
+      "n_sections_z_gt_2": 1,
+      "min_perm_p": 0.0547
+    },
+    "plasma__B_cell": {
+      "mean_z_ra": 0.782,
+      "median_z_ra": 0.084,
+      "n_sections_z_gt_2": 1,
+      "min_perm_p": 0.0249
+    },
+    "plasma__plasma": {
+      "mean_z_ra": 23.165,
+      "median_z_ra": 21.295,
+      "n_sections_z_gt_2": 6,
+      "min_perm_p": 0.005
+    },
+    "plasma__endothelial_mural": {
+      "mean_z_ra": 0.268,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 2,
+      "min_perm_p": 0.005
+    },
+    "endothelial_mural__fibroblast": {
+      "mean_z_ra": -0.017,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.3532
+    },
+    "endothelial_mural__myeloid": {
+      "mean_z_ra": -0.427,
+      "median_z_ra": -0.026,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.0746
+    },
+    "endothelial_mural__T_NK": {
+      "mean_z_ra": 0.282,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 0.2239
+    },
+    "endothelial_mural__B_cell": {
+      "mean_z_ra": -0.117,
+      "median_z_ra": -0.035,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 1.0
+    },
+    "endothelial_mural__plasma": {
+      "mean_z_ra": 0.166,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 1,
+      "min_perm_p": 0.005
+    },
+    "endothelial_mural__endothelial_mural": {
+      "mean_z_ra": -0.093,
+      "median_z_ra": 0.0,
+      "n_sections_z_gt_2": 0,
+      "min_perm_p": 1.0
+    }
+  },
+  "spatial_summary_parquet": {
+    "path": "data/spatial_summary.parquet",
+    "rows": 16461,
+    "sha256": "15e18b4106139625939c2b8a5b2511fbc2c16f8b09a6dff8125b0fa1267de9e6"
+  },
+  "input_checksums": [
+    {
+      "name": "GSE347797_RAW.tar",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE347nnn/GSE347797/suppl/GSE347797_RAW.tar",
+      "fetch_mode": "cache",
+      "bytes": 147599360,
+      "sha256": "6855339a169f7a051c5d834f51b9f4f5ab07acf8e02cddb977a3d35a773dadff"
+    }
+  ]
+}

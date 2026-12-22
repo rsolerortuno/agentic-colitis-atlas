@@ -116,11 +116,11 @@ layers:
     redistributable: true
     notes: "Two independent open peer-reviewed whole-synovium scRNA-seq atlases (GSE243917: 31,547 cells, 12 donors [11 RA + 1 OA], PMIDs 38036783/38594305; GSE200815+GSE246416: 88,399 QC cells, 9 donors [4 RA + 5 Healthy], PMIDs 35701153/39321281) with 2-of-2 cross-atlas lineage replication and leave-one-out OLS bulk composition adjustment on GSE89408 (152 RA vs 28 Normal). AMP-RA Phase 2 (syn52297840) remains blocked_permissions pending Synapse DUA."
   spatial:
-    enabled: false
+    enabled: true
     required: false
     reviewed: false
-    redistributable: false
-    notes: No open pre-summarized synovial spatial parquet configured yet.
+    redistributable: true
+    notes: "Peer-reviewed 10x Visium FFPE synovium cohort GSE347797 (Frontiers in Immunology Oct 2026, PMID 42964403, doi:10.3389/fimmu.2026.1883263; 12 sections: 6 RA, 3 Healthy, 3 OA). NNLS 6-lineage spot deconvolution in log1p(CP10K) space using GSE243917 signatures plus seeded spatial neighborhood permutation testing (seed=42, n_perm=200 per section, 6 nearest hex neighbors). Shares donor FFPE blocks with PXD062696 proteomics; no H&E images redistributed."
   proteomics:
     enabled: true
     required: false
@@ -202,6 +202,20 @@ optional_parquets:
     redistributable: true
     reviewed: false
     notes: "4,382 unique synovial proteins (6,204 rows): PXD062696 RA vs Normal Healthy (6 vs 3 donors; rho=0.526 all / 0.600 RNA-sig, 77.2% replication vs 4-cohort RNA meta) and PXD027703 TMT RA vs OA (3 vs 3 pools; rho=0.421 all / 0.595 RNA-sig, 81.6% vs GSE89408 RA-vs-OA). Every PXD027703 record embeds the OA disease-control caveat and is capped at amber in lights.py."
+  spatial_summary:
+    path: data/spatial_summary.parquet
+    enabled: true
+    required: false
+    adapter_version: '1.0'
+    expected_sha256: 15e18b4106139625939c2b8a5b2511fbc2c16f8b09a6dff8125b0fa1267de9e6
+    source: GSE347797 (Frontiers in Immunology Oct 2026, PMID 42964403, doi:10.3389/fimmu.2026.1883263; companion Xenium GSE347958 documented)
+    species: Homo sapiens
+    disease: rheumatoid arthritis
+    organ: synovium
+    license: Public GEO derived spot-level numeric summaries under provider terms (no H&E histology images redistributed)
+    redistributable: true
+    reviewed: false
+    notes: "16,461 genes mapped across 6 RA (plus 3 Healthy, 3 OA) Visium FFPE sections via log1p(CP10K) NNLS deconvolution (GSE243917 reference) and seeded neighborhood permutation tests (seed=42, n_perm=200). Positive controls: MMP1/MMP3/FAP/COL1A1 fibroblast, IGHG1/MZB1 plasma, CXCL13 B-cell niche, CD163/SPP1/CD68 myeloid; fibroblast-myeloid interface z=+2.83 (min_p=0.005). Shares donor blocks with PXD062696."
 ranking:
   default_profile: target
   profiles:
