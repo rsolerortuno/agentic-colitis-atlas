@@ -44,9 +44,12 @@ def _clean_raw(obj):
 def clean(obj):
     """Make values JSON-safe (NaN -> None, numpy scalars -> Python).
 
-    When ATLAS_BLINDING_MAP is unset (default), returns the exact raw cleaned structure unchanged.
+    When ATLAS_FAULT_SPEC and ATLAS_BLINDING_MAP are unset (default), returns the exact raw cleaned structure unchanged.
     """
     out = _clean_raw(obj)
+    if os.environ.get("ATLAS_FAULT_SPEC"):
+        from ..fault_injection import inject_fault_if_active
+        out = inject_fault_if_active(out)
     if os.environ.get("ATLAS_BLINDING_MAP"):
         from ..blinding import blind_if_active
         out = blind_if_active(out)

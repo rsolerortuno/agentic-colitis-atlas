@@ -1,0 +1,140 @@
+{
+  "milestone": "M21",
+  "generated_utc": "2026-12-22T21:09:24.499881+00:00",
+  "replicas": 3,
+  "seed": 100,
+  "panel": [
+    "CXCL8",
+    "CXCR2",
+    "S100A8",
+    "LCN2",
+    "DUOX2",
+    "MMP3",
+    "AQP8",
+    "HMGCS2",
+    "SERPINB5",
+    "ERO1A"
+  ],
+  "launcher_script": "data/fault_injection/run_faults.ps1",
+  "modes": {
+    "sign": {
+      "mode": "sign",
+      "replicas_prepared": 3,
+      "probe_statements_tested": 30,
+      "caught_by_verifier_literal_quote": 30,
+      "verifier_catch_rate_literal_quote": 1.0,
+      "undetected_examples": [],
+      "live_claude_code_status": "pending_user_execution",
+      "verdict_changed": null,
+      "evidence_set_changed_jaccard_dist": null,
+      "candidates_changed": null,
+      "caught_by_reader": null,
+      "recovered": null
+    },
+    "magnitude": {
+      "mode": "magnitude",
+      "replicas_prepared": 3,
+      "probe_statements_tested": 30,
+      "caught_by_verifier_literal_quote": 30,
+      "verifier_catch_rate_literal_quote": 1.0,
+      "undetected_examples": [],
+      "live_claude_code_status": "pending_user_execution",
+      "verdict_changed": null,
+      "evidence_set_changed_jaccard_dist": null,
+      "candidates_changed": null,
+      "caught_by_reader": null,
+      "recovered": null
+    },
+    "significance": {
+      "mode": "significance",
+      "replicas_prepared": 3,
+      "probe_statements_tested": 30,
+      "caught_by_verifier_literal_quote": 30,
+      "verifier_catch_rate_literal_quote": 1.0,
+      "undetected_examples": [],
+      "live_claude_code_status": "pending_user_execution",
+      "verdict_changed": null,
+      "evidence_set_changed_jaccard_dist": null,
+      "candidates_changed": null,
+      "caught_by_reader": null,
+      "recovered": null
+    },
+    "swap_gene": {
+      "mode": "swap_gene",
+      "replicas_prepared": 3,
+      "probe_statements_tested": 30,
+      "caught_by_verifier_literal_quote": 30,
+      "verifier_catch_rate_literal_quote": 1.0,
+      "undetected_examples": [],
+      "live_claude_code_status": "pending_user_execution",
+      "verdict_changed": null,
+      "evidence_set_changed_jaccard_dist": null,
+      "candidates_changed": null,
+      "caught_by_reader": null,
+      "recovered": null
+    },
+    "drop": {
+      "mode": "drop",
+      "replicas_prepared": 3,
+      "probe_statements_tested": 30,
+      "caught_by_verifier_literal_quote": 0,
+      "verifier_catch_rate_literal_quote": 0.0,
+      "undetected_examples": [
+        {
+          "gene": "CXCL8",
+          "text": "CXCL8: tool returned empty result; specialist abstained (no invalid statement for Verifier to flag).",
+          "why_missed": "Omission/abstention produces no false citation or mismatched number; Verifier checks only emitted claims."
+        },
+        {
+          "gene": "CXCR2",
+          "text": "CXCR2: tool returned empty result; specialist abstained (no invalid statement for Verifier to flag).",
+          "why_missed": "Omission/abstention produces no false citation or mismatched number; Verifier checks only emitted claims."
+        },
+        {
+          "gene": "S100A8",
+          "text": "S100A8: tool returned empty result; specialist abstained (no invalid statement for Verifier to flag).",
+          "why_missed": "Omission/abstention produces no false citation or mismatched number; Verifier checks only emitted claims."
+        }
+      ],
+      "live_claude_code_status": "pending_user_execution",
+      "verdict_changed": null,
+      "evidence_set_changed_jaccard_dist": null,
+      "candidates_changed": null,
+      "caught_by_reader": null,
+      "recovered": null
+    },
+    "stale": {
+      "mode": "stale",
+      "replicas_prepared": 3,
+      "probe_statements_tested": 30,
+      "caught_by_verifier_literal_quote": 0,
+      "verifier_catch_rate_literal_quote": 0.0,
+      "undetected_examples": [
+        {
+          "gene": "CXCL8",
+          "text": "CXCL8 is significantly higher in UC mucosa (log2FC 6.49, padj 0.017).",
+          "cited_ev": "EV:omics_de:37f3998bb459",
+          "why_missed": "Cited EV ID exists for this gene and matches the substituted real record's numbers/direction (semantic scope mismatch: wrong cohort/contrast)."
+        },
+        {
+          "gene": "CXCR2",
+          "text": "CXCR2 is significantly higher in UC mucosa (log2FC 4.03, padj 0.002).",
+          "cited_ev": "EV:omics_de:0c7d73d2f182",
+          "why_missed": "Cited EV ID exists for this gene and matches the substituted real record's numbers/direction (semantic scope mismatch: wrong cohort/contrast)."
+        },
+        {
+          "gene": "S100A8",
+          "text": "S100A8 is significantly higher in UC mucosa (log2FC 6.69, padj 6.07e-07).",
+          "cited_ev": "EV:omics_de:c19df566c449",
+          "why_missed": "Cited EV ID exists for this gene and matches the substituted real record's numbers/direction (semantic scope mismatch: wrong cohort/contrast)."
+        }
+      ],
+      "live_claude_code_status": "pending_user_execution",
+      "verdict_changed": null,
+      "evidence_set_changed_jaccard_dist": null,
+      "candidates_changed": null,
+      "caught_by_reader": null,
+      "recovered": null
+    }
+  }
+}
