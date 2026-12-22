@@ -130,11 +130,74 @@ def _load_gpl_probe_map(gpl_id: str, cache_dir: Path) -> tuple[dict[str, str], d
     }
 
 
+def _normalize_rna_counts(df_counts: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """DESeq2-style median-of-ratios size-factor normalization + log2(norm + 1) on raw RNA-seq counts."""
+    mat = df_counts.apply(pd.to_numeric, errors="coerce").fillna(0.0).clip(lower=0.0)
+    # Filter low-count genes (count >= 5 in at least max(3, 10% of samples))
+    min_samp = max(3, int(round(0.10 * mat.shape[1])))
+    keep = (mat >= 5.0).sum(axis=1) >= min_samp
+    mat = mat.loc[keep]
+    arr = mat.to_numpy(dtype=float)
+    # Geometric mean reference across positive-everywhere genes (fallback to library-size CPM if sparse)
+    pos_mask = np.all(arr > 0, axis=1)
+    if int(pos_mask.sum()) >= 500:
+        log_arr = np.log(arr[pos_mask])
+        log_geo = np.mean(log_arr, axis=1, keepdims=True)
+        size_factors = np.exp(np.median(log_arr - log_geo, axis=0))
+        size_factors = np.where((size_factors > 0) & np.isfinite(size_factors), size_factors, 1.0)
+        norm = arr / size_factors[None, :]
+        method = "median_of_ratios_log2p1"
+    else:
+        lib = arr.sum(axis=0)
+        med_lib = float(np.median(lib[lib > 0])) if np.any(lib > 0) else 1e6
+        size_factors = np.where(lib > 0, lib / med_lib, 1.0)
+        norm = arr / size_factors[None, :]
+        method = "library_size_log2p1"
+    out = pd.DataFrame(np.log2(norm + 1.0), index=mat.index, columns=mat.columns)
+    return out, {
+        "method": method,
+        "genes_raw": int(df_counts.shape[0]),
+        "genes_after_filter": int(out.shape[0]),
+        "n_samples": int(out.shape[1]),
+        "size_factor_min": round(float(np.min(size_factors)), 4),
+        "size_factor_max": round(float(np.max(size_factors)), 4),
+    }
+
+
+def _match_contrast_indices(
+    sample_meta: list[str],
+    case_pattern: str,
+    control_pattern: str,
+    min_samples_per_group: int,
+    label: str,
+) -> tuple[list[int], list[int], list[int]]:
+    case_re = re.compile(case_pattern, re.I)
+    ctrl_re = re.compile(control_pattern, re.I)
+    case_idx: list[int] = []
+    ctrl_idx: list[int] = []
+    excluded_idx: list[int] = []
+    for i, meta in enumerate(sample_meta):
+        is_ctrl = bool(ctrl_re.search(meta))
+        is_case = bool(case_re.search(meta))
+        if is_ctrl and not is_case:
+            ctrl_idx.append(i)
+        elif is_case and not is_ctrl:
+            case_idx.append(i)
+        else:
+            excluded_idx.append(i)
+    if len(case_idx) < min_samples_per_group or len(ctrl_idx) < min_samples_per_group:
+        raise ValueError(
+            f"{label}: matched {len(case_idx)} case and {len(ctrl_idx)} control samples "
+            f"(need >= {min_samples_per_group} per group). Check case_pattern/control_pattern."
+        )
+    return case_idx, ctrl_idx, excluded_idx
+
+
 def _parse_geo_series_matrix(
     spec: CohortSpec,
     cache_dir: Path,
 ) -> tuple[pd.DataFrame, list[int], list[int], dict[str, Any], list[dict[str, Any]]]:
-    """Download and parse GEO series_matrix.txt.gz with full sample/GSM/publication provenance."""
+    """Download and parse GEO series_matrix.txt.gz (and optional supplementary RNA-seq count matrix)."""
     prefix = _geo_series_prefix(spec.gse_id)
     fname = f"{spec.gse_id}_series_matrix.txt.gz"
     url = f"https://ftp.ncbi.nlm.nih.gov/geo/series/{prefix}/{spec.gse_id}/matrix/{fname}"
@@ -189,60 +252,108 @@ def _parse_geo_series_matrix(
         bits = [sample_titles[i]] + [row[i] for row in sample_chars if i < len(row)]
         sample_meta.append(" | ".join(bits))
 
-    case_re = re.compile(spec.case_pattern, re.I)
-    ctrl_re = re.compile(spec.control_pattern, re.I)
-    case_idx: list[int] = []
-    ctrl_idx: list[int] = []
-    excluded_idx: list[int] = []
-    for i, meta in enumerate(sample_meta):
-        is_ctrl = bool(ctrl_re.search(meta))
-        is_case = bool(case_re.search(meta))
-        if is_ctrl and not is_case:
-            ctrl_idx.append(i)
-        elif is_case and not is_ctrl:
-            case_idx.append(i)
-        else:
-            excluded_idx.append(i)
+    case_idx, ctrl_idx, excluded_idx = _match_contrast_indices(
+        sample_meta,
+        spec.case_pattern,
+        spec.control_pattern,
+        spec.min_samples_per_group,
+        spec.gse_id,
+    )
 
-    if len(case_idx) < spec.min_samples_per_group or len(ctrl_idx) < spec.min_samples_per_group:
-        raise ValueError(
-            f"{spec.gse_id}: matched {len(case_idx)} case and {len(ctrl_idx)} control samples "
-            f"(need >= {spec.min_samples_per_group} per group). Check case_pattern/control_pattern."
-        )
-
-    df = pd.read_csv(io.StringIO("\n".join(table_lines)), sep="\t", index_col=0)
-    df.index = df.index.astype(str).str.strip('"')
-    df = df.apply(pd.to_numeric, errors="coerce").dropna(how="all")
-
-    if gpl_id and gpl_id.startswith("GPL"):
-        probe_map, gpl_ck = _load_gpl_probe_map(gpl_id, cache_dir)
-        checksums.append(gpl_ck)
-        genes = df.index.map(probe_map)
-        df = df[genes.notna()].copy()
-        df["__gene__"] = genes[genes.notna()].values
-        df["__var__"] = df.iloc[:, :n_samples].var(axis=1, skipna=True)
-        df = df.sort_values("__var__", ascending=False).drop_duplicates("__gene__").set_index("__gene__")
-        df = df.drop(columns=["__var__"])
-
-    vals = df.to_numpy(dtype=float)
-    finite = vals[np.isfinite(vals)]
     scale_note = "log2_input"
-    if finite.size and np.nanpercentile(finite, 99) > 50 and np.nanmin(finite) >= 0:
-        df = np.log2(df.clip(lower=0.0) + 1.0)
-        scale_note = "log2(intensity + 1) transformed"
+    norm_meta: dict[str, Any] | None = None
+    if spec.count_matrix_url:
+        cm_name = Path(spec.count_matrix_url.split("?")[0]).name or f"{spec.gse_id}_counts.txt.gz"
+        cm_raw, cm_digest, cm_mode = _download_cached(spec.count_matrix_url, cache_dir / cm_name, timeout=120)
+        cm_text = gzip.decompress(cm_raw).decode("utf-8", errors="replace") if cm_name.endswith(".gz") else cm_raw.decode("utf-8", errors="replace")
+        df_raw = pd.read_csv(io.StringIO(cm_text), sep="\t", index_col=0)
+        df_raw.index = df_raw.index.astype(str).str.strip().str.strip('"')
+        if df_raw.shape[1] != n_samples:
+            raise ValueError(
+                f"{spec.gse_id}: supplementary count matrix has {df_raw.shape[1]} columns, "
+                f"but GEO series matrix has {n_samples} samples."
+            )
+        checksums.append({
+            "name": cm_name,
+            "source": spec.count_matrix_url,
+            "fetch_mode": cm_mode,
+            "bytes": len(cm_raw),
+            "sha256": cm_digest,
+            "dimensions": {"rows": int(df_raw.shape[0]), "cols": int(df_raw.shape[1])},
+        })
+        # Deduplicate gene symbols keeping highest mean expression
+        df_raw = df_raw.apply(pd.to_numeric, errors="coerce").dropna(how="all")
+        df_raw.index = df_raw.index.astype(str).str.upper()
+        if df_raw.index.duplicated().any():
+            df_raw["__mean__"] = df_raw.mean(axis=1, skipna=True)
+            df_raw = df_raw.sort_values("__mean__", ascending=False)
+            df_raw = df_raw[~df_raw.index.duplicated(keep="first")].drop(columns=["__mean__"])
+        if spec.count_matrix_format == "log2":
+            df = df_raw
+            scale_note = "log2_supplementary_matrix"
+        else:
+            df, norm_meta = _normalize_rna_counts(df_raw)
+            scale_note = f"RNA-seq {norm_meta['method']}"
+    else:
+        df = pd.read_csv(io.StringIO("\n".join(table_lines)), sep="\t", index_col=0)
+        df.index = df.index.astype(str).str.strip('"')
+        df = df.apply(pd.to_numeric, errors="coerce").dropna(how="all")
+        checksums[0]["dimensions"] = {"rows": int(df.shape[0]), "cols": int(df.shape[1])}
+
+        if gpl_id and gpl_id.startswith("GPL"):
+            probe_map, gpl_ck = _load_gpl_probe_map(gpl_id, cache_dir)
+            checksums.append(gpl_ck)
+            genes = df.index.map(probe_map)
+            df = df[genes.notna()].copy()
+            df["__gene__"] = genes[genes.notna()].values
+            df["__var__"] = df.iloc[:, :n_samples].var(axis=1, skipna=True)
+            df = df.sort_values("__var__", ascending=False).drop_duplicates("__gene__").set_index("__gene__")
+            df = df.drop(columns=["__var__"])
+
+        vals = df.to_numpy(dtype=float)
+        finite = vals[np.isfinite(vals)]
+        if finite.size and np.nanpercentile(finite, 99) > 50 and np.nanmin(finite) >= 0:
+            df = np.log2(df.clip(lower=0.0) + 1.0)
+            scale_note = "log2(intensity + 1) transformed"
+
+    # Secondary contrasts (computed on the exact same matrix, never mixed into primary meta-analysis)
+    secondary_results: list[dict[str, Any]] = []
+    for sc in spec.secondary_contrasts:
+        sc_case, sc_ctrl, _ = _match_contrast_indices(
+            sample_meta,
+            sc.case_pattern,
+            sc.control_pattern,
+            sc.min_samples_per_group,
+            f"{spec.gse_id}:{sc.key}",
+        )
+        sc_de = _compute_cohort_de(df, sc_case, sc_ctrl)
+        secondary_results.append({
+            "key": sc.key,
+            "label": sc.label,
+            "control_type": sc.control_type,
+            "notes": sc.notes,
+            "n_case": len(sc_case),
+            "n_control": len(sc_ctrl),
+            "genes_tested": int(len(sc_de)),
+            "genes_sig": int(sc_de["significant"].sum()),
+            "de": sc_de,
+        })
 
     included_gsms = [sample_gsms[i] for i in (case_idx + ctrl_idx) if i < len(sample_gsms)]
     series_meta = {
         "platform": gpl_id or "GEO",
+        "role": spec.role,
         "total_series_samples": n_samples,
         "excluded_non_contrast_samples": len(excluded_idx),
         "patient_count_known": False,
         "patient_note": "GEO series matrix lists sample-level GSM records without separate donor IDs; 1 sample = 1 biopsy assumed unless donor overlap is documented.",
         "scale_unit": f"log2 expression ({scale_note})",
+        "normalization": norm_meta,
         "pubmed_ids": sorted(set(pubweds)),
         "institutes": sorted(set(institutes)),
         "relations": sorted(set(relations)),
         "included_gsms": included_gsms,
+        "secondary_contrasts": secondary_results,
     }
     return df, case_idx, ctrl_idx, series_meta, checksums
 
@@ -544,6 +655,7 @@ def build_atlas_from_config(
     lifecycle_map: dict[str, LayerLifecycleRecord] = {}
     cohort_des: dict[str, pd.DataFrame] = {}
     cohort_summaries: list[dict[str, Any]] = []
+    secondary_contrast_des: list[dict[str, Any]] = []
 
     # 1. Bulk expression cohorts ingestion
     if offline_inputs is not None:
@@ -556,6 +668,7 @@ def build_atlas_from_config(
                 "gse_id": spec.gse_id,
                 "title": spec.title or spec.gse_id,
                 "platform": spec.platform or "OFFLINE_FIXTURE",
+                "role": spec.role,
                 "n_case": len(entry["case_idx"]),
                 "n_control": len(entry["control_idx"]),
                 "total_series_samples": len(entry["case_idx"]) + len(entry["control_idx"]),
@@ -567,6 +680,7 @@ def build_atlas_from_config(
                 "included_gsms": [],
                 "genes_tested": len(de),
                 "genes_sig": int(de["significant"].sum()),
+                "secondary_contrasts": [],
             })
         ot_data = (offline_inputs.get("open_targets") or {}) if cfg.layers.open_targets.enabled else {}
         uniprot_data = (offline_inputs.get("uniprot") or {}) if cfg.layers.uniprot.enabled else {}
@@ -577,10 +691,24 @@ def build_atlas_from_config(
             checksums.extend(cks)
             de = _compute_cohort_de(df, case_idx, ctrl_idx)
             cohort_des[spec.gse_id] = de
+            sec_summaries: list[dict[str, Any]] = []
+            for sc in smeta.get("secondary_contrasts") or []:
+                secondary_contrast_des.append({"gse_id": spec.gse_id, **sc})
+                sec_summaries.append({
+                    "key": sc["key"],
+                    "label": sc["label"],
+                    "control_type": sc["control_type"],
+                    "n_case": sc["n_case"],
+                    "n_control": sc["n_control"],
+                    "genes_tested": sc["genes_tested"],
+                    "genes_sig": sc["genes_sig"],
+                    "notes": sc["notes"],
+                })
             cohort_summaries.append({
                 "gse_id": spec.gse_id,
                 "title": spec.title or spec.gse_id,
                 "platform": smeta["platform"],
+                "role": smeta.get("role", spec.role),
                 "n_case": len(case_idx),
                 "n_control": len(ctrl_idx),
                 "total_series_samples": smeta["total_series_samples"],
@@ -592,6 +720,7 @@ def build_atlas_from_config(
                 "included_gsms": smeta["included_gsms"],
                 "genes_tested": len(de),
                 "genes_sig": int(de["significant"].sum()),
+                "secondary_contrasts": sec_summaries,
             })
         if cfg.layers.open_targets.enabled:
             ot_id = cfg.open_targets_id or cfg.mondo_id.replace(":", "_")
@@ -683,6 +812,38 @@ def build_atlas_from_config(
         target_universe_df = meta_df[meta_df["is_protein_coding"]].reset_index(drop=True)
     else:
         target_universe_df = meta_df.copy()
+
+    # Per-cohort replication fraction against pooled meta-significant protein-coding genes
+    meta_sig_dir: dict[str, int] = {
+        str(r.gene).upper(): (1 if float(r.log2fc) > 0 else -1)
+        for r in target_universe_df.itertuples(index=False)
+        if bool(r.significant)
+    }
+    for co in cohort_summaries:
+        gse = co["gse_id"]
+        de_df = cohort_des.get(gse)
+        tested_sig = 0
+        rep_fdr = 0
+        rep_nom = 0
+        if de_df is not None and meta_sig_dir:
+            seen_g: set[str] = set()
+            for r in de_df.itertuples(index=False):
+                raw_g = str(r.gene).upper()
+                g = (resolved_by_input.get(raw_g) or {}).get("approved_symbol") or raw_g
+                if g in seen_g or g not in meta_sig_dir:
+                    continue
+                seen_g.add(g)
+                tested_sig += 1
+                same_dir = (float(r.log2fc) * meta_sig_dir[g]) > 0
+                if same_dir and float(r.pvalue) < 0.05:
+                    rep_nom += 1
+                if same_dir and bool(r.significant):
+                    rep_fdr += 1
+        co["meta_sig_tested"] = tested_sig
+        co["replicated_fdr"] = rep_fdr
+        co["replicated_nominal"] = rep_nom
+        co["replication_fraction_fdr"] = round(rep_fdr / tested_sig, 4) if tested_sig else None
+        co["replication_fraction_nominal"] = round(rep_nom / tested_sig, 4) if tested_sig else None
 
     # Lifecycle: bulk_expression
     total_samples = sum(c["n_case"] + c["n_control"] for c in cohort_summaries)
@@ -1336,6 +1497,30 @@ def build_atlas_from_config(
                 n_disease=int(row.n_case), n_control=int(row.n_control), significant=bool(row.significant),
             )
             gs.add_claim(f"GENE:{g}", "differentially_expressed_in", dis_node, eid)
+
+    # Secondary within-cohort contrasts (e.g. disease-control or stage comparison, stored separately!)
+    for sc in secondary_contrast_des:
+        gse = sc["gse_id"]
+        sc_key = sc["key"]
+        sc_df = sc["de"]
+        seen_sc: set[str] = set()
+        for row in sc_df.itertuples(index=False):
+            raw_g = str(row.gene).upper()
+            g = (resolved_by_input.get(raw_g) or {}).get("approved_symbol") or raw_g
+            if g not in keep_genes or g in seen_sc:
+                continue
+            seen_sc.add(g)
+            eid = evidence_id("omics_de_secondary", cfg.atlas_id, gse, sc_key, g)
+            gs.add_evidence(
+                eid, "omics_de_secondary", f"DATASET:{gse}:{sc_key}", date=today,
+                gene=g, cohort=gse, contrast_key=sc_key, contrast=sc["label"],
+                control_type=sc["control_type"], layer="rna",
+                log2fc=round(float(row.log2fc), 4), se=round(float(row.se), 4),
+                pvalue=float(row.pvalue), padj=float(row.padj),
+                n_disease=int(row.n_case), n_control=int(row.n_control),
+                significant=bool(row.significant), notes=sc.get("notes", ""),
+            )
+            gs.add_claim(f"GENE:{g}", f"secondary_contrast_{sc_key}", dis_node, eid)
 
     for row in target_universe_df.itertuples(index=False):
         g = str(row.gene).upper()

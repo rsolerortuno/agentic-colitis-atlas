@@ -43,15 +43,31 @@ OPTIONAL_CONNECTOR_KEYS = (
 )
 
 
+class SecondaryContrastSpec(BaseModel):
+    """Additional within-cohort contrast kept strictly separate from the primary meta-analysis."""
+    model_config = ConfigDict(extra="forbid")
+    key: str = Field(pattern=r"^[a-z0-9][a-z0-9_-]{0,47}$")
+    label: str = Field(min_length=3)
+    case_pattern: str = Field(min_length=1)
+    control_pattern: str = Field(min_length=1)
+    control_type: Literal["healthy", "disease_control", "stage_comparison", "other"] = "other"
+    min_samples_per_group: int = Field(default=3, ge=2)
+    notes: str = ""
+
+
 class CohortSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
     gse_id: str = Field(pattern=r"^GSE\d+$")
     title: str = ""
     platform: str = ""
+    role: Literal["discovery", "replication", "cohort"] = "cohort"
     contrast: str = "disease_vs_control"
     case_pattern: str = Field(min_length=1)
     control_pattern: str = Field(min_length=1)
     min_samples_per_group: int = Field(default=3, ge=2)
+    count_matrix_url: str | None = None
+    count_matrix_format: Literal["auto", "counts", "log2"] = "auto"
+    secondary_contrasts: list[SecondaryContrastSpec] = Field(default_factory=list)
     notes: str = ""
 
 

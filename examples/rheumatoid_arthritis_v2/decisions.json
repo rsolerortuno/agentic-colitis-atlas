@@ -12,28 +12,28 @@
     "decision_lists": null
   },
   "summary": {
-    "chosen": 12,
-    "valid_targets": 12,
+    "chosen": 16,
+    "valid_targets": 16,
     "per_list": {
       "target": 4,
       "novel": 4,
-      "repurposing": 3,
-      "biomarker": 1
+      "repurposing": 4,
+      "biomarker": 4
     },
-    "abstained_slots": 4,
+    "abstained_slots": 0,
     "abstained_per_list": {
       "target": 0,
       "novel": 0,
-      "repurposing": 1,
-      "biomarker": 3
+      "repurposing": 0,
+      "biomarker": 0
     },
     "slots_total": 16,
     "min_per_list": 0,
     "max_per_list": 4,
-    "abstention_rate": 0.25,
+    "abstention_rate": 0.0,
     "conditional_coverage": 1.0,
     "problems": [],
-    "unique_genes_chosen": 12
+    "unique_genes_chosen": 16
   },
   "blocks": [
     {
@@ -52,7 +52,7 @@
         "max_padj": 0.05,
         "min_cohorts_sig": 2
       },
-      "eligible_count": 42,
+      "eligible_count": 74,
       "cards": [
         {
           "gene": "CXCL13",
@@ -66,8 +66,8 @@
             "reference_score": 0.84021,
             "rank_median": 1.0,
             "rank_p05": 1.0,
-            "rank_p95": 1.0,
-            "rank_span_90": 0.0,
+            "rank_p95": 2.0,
+            "rank_span_90": 1.0,
             "freq_top10": 1.0,
             "freq_top25": 1.0,
             "tie_group_size_at_ref": 1,
@@ -75,11 +75,11 @@
             "missing_streams": [],
             "effective_weight_sum": 1.0
           },
-          "meta_log2fc": 5.64,
-          "meta_padj": 5.657238160697447e-41,
+          "meta_log2fc": 5.46,
+          "meta_padj": 1.7268705473082774e-74,
           "i2": 0.0,
-          "n_cohorts_sig": 3,
-          "cohorts": 3,
+          "n_cohorts_sig": 4,
+          "cohorts": 4,
           "has_contradiction": false,
           "ot_score": 0.4186,
           "ot_genetic": 0.6371,
@@ -108,8 +108,8 @@
             {
               "criterion": "Replication",
               "state": "green",
-              "label": "3/3 cohorts",
-              "explanation": "Significant same-direction shift in 3 of 3 cohorts (meta padj 5.66e-41).",
+              "label": "4/4 cohorts",
+              "explanation": "Significant same-direction shift in 4 of 4 cohorts (meta padj 1.73e-74).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:8303951f0bed"
@@ -118,8 +118,8 @@
             {
               "criterion": "Effect size",
               "state": "green",
-              "label": "+5.64 log2FC",
-              "explanation": "Large pooled transcriptional change (+5.64 log2FC, padj 5.66e-41).",
+              "label": "+5.46 log2FC",
+              "explanation": "Large pooled transcriptional change (+5.46 log2FC, padj 1.73e-74).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:8303951f0bed"
@@ -174,7 +174,7 @@
               "evidence_ids": []
             }
           ],
-          "statement": "CXCL13 (RNA) is higher in RA synovium vs healthy control (log2FC 5.64, padj 5.66e-41).",
+          "statement": "CXCL13 (RNA) is higher in RA synovium vs healthy control (log2FC 5.46, padj 1.73e-74).",
           "evidence_ids": [
             "EV:expression_meta:8303951f0bed",
             "EV:open_targets_association:8303951f0bed",
@@ -187,27 +187,27 @@
           "hgnc_id": "HGNC:9878",
           "list": "target",
           "profile_title": "Convergence target ranking",
-          "score": 0.723165,
+          "score": 0.77755,
           "sensitivity": {
             "gene": "RASGRP1",
             "reference_rank": 2.0,
-            "reference_score": 0.723165,
+            "reference_score": 0.77755,
             "rank_median": 2.0,
-            "rank_p05": 2.0,
-            "rank_p95": 8.0,
-            "rank_span_90": 6.0,
-            "freq_top10": 0.955,
-            "freq_top25": 0.981,
+            "rank_p05": 1.0,
+            "rank_p95": 3.0,
+            "rank_span_90": 2.0,
+            "freq_top10": 0.987,
+            "freq_top25": 0.999,
             "tie_group_size_at_ref": 1,
             "incomplete_coverage": false,
             "missing_streams": [],
             "effective_weight_sum": 1.0
           },
-          "meta_log2fc": 2.211,
-          "meta_padj": 0.0015921905075607483,
-          "i2": 0.6628,
-          "n_cohorts_sig": 2,
-          "cohorts": 3,
+          "meta_log2fc": 2.463,
+          "meta_padj": 2.17634416913866e-07,
+          "i2": 0.649,
+          "n_cohorts_sig": 3,
+          "cohorts": 4,
           "has_contradiction": false,
           "ot_score": 0.5634,
           "ot_genetic": 0.8857,
@@ -216,8 +216,8 @@
           "uniprot_accession": "O95267",
           "direction": "inhibit (higher in RA synovium vs healthy control)",
           "components": {
-            "expression": 0.7371,
-            "replication": 0.6667,
+            "expression": 0.821,
+            "replication": 0.75,
             "genetics": 0.8857,
             "open_targets": 0.5634,
             "clinical_precedence": 0.0,
@@ -225,8 +225,8 @@
             "novelty": 1.0
           },
           "weighted_components": {
-            "expression": 0.29484,
-            "replication": 0.166675,
+            "expression": 0.3284,
+            "replication": 0.1875,
             "genetics": 0.17714,
             "open_targets": 0.08451
           },
@@ -236,8 +236,8 @@
             {
               "criterion": "Replication",
               "state": "green",
-              "label": "2/3 cohorts",
-              "explanation": "Significant same-direction shift in 2 of 3 cohorts (meta padj 1.59e-03).",
+              "label": "3/4 cohorts",
+              "explanation": "Significant same-direction shift in 3 of 4 cohorts (meta padj 2.18e-07).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:03dc12834ac0"
@@ -246,8 +246,8 @@
             {
               "criterion": "Effect size",
               "state": "green",
-              "label": "+2.21 log2FC",
-              "explanation": "Large pooled transcriptional change (+2.21 log2FC, padj 1.59e-03).",
+              "label": "+2.46 log2FC",
+              "explanation": "Large pooled transcriptional change (+2.46 log2FC, padj 2.18e-07).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:03dc12834ac0"
@@ -302,7 +302,7 @@
               "evidence_ids": []
             }
           ],
-          "statement": "RASGRP1 (RNA) is higher in RA synovium vs healthy control (log2FC 2.21, padj 1.59e-03).",
+          "statement": "RASGRP1 (RNA) is higher in RA synovium vs healthy control (log2FC 2.46, padj 2.18e-07).",
           "evidence_ids": [
             "EV:expression_meta:03dc12834ac0",
             "EV:open_targets_association:03dc12834ac0"
@@ -313,27 +313,27 @@
           "hgnc_id": "HGNC:1639",
           "list": "target",
           "profile_title": "Convergence target ranking",
-          "score": 0.658395,
+          "score": 0.7043,
           "sensitivity": {
             "gene": "CD2",
             "reference_rank": 3.0,
-            "reference_score": 0.658395,
-            "rank_median": 4.0,
+            "reference_score": 0.7043,
+            "rank_median": 3.0,
             "rank_p05": 3.0,
-            "rank_p95": 29.0,
-            "rank_span_90": 26.0,
-            "freq_top10": 0.867,
-            "freq_top25": 0.923,
+            "rank_p95": 10.0,
+            "rank_span_90": 7.0,
+            "freq_top10": 0.952,
+            "freq_top25": 0.979,
             "tie_group_size_at_ref": 1,
             "incomplete_coverage": false,
             "missing_streams": [],
             "effective_weight_sum": 1.0
           },
-          "meta_log2fc": 2.166,
-          "meta_padj": 5.123780062258942e-06,
-          "i2": 0.5807,
-          "n_cohorts_sig": 2,
-          "cohorts": 3,
+          "meta_log2fc": 2.354,
+          "meta_padj": 2.787255838239445e-16,
+          "i2": 0.4418,
+          "n_cohorts_sig": 3,
+          "cohorts": 4,
           "has_contradiction": false,
           "ot_score": 0.442,
           "ot_genetic": 0.6831,
@@ -342,8 +342,8 @@
           "uniprot_accession": "P06729",
           "direction": "inhibit (higher in RA synovium vs healthy control)",
           "components": {
-            "expression": 0.722,
-            "replication": 0.6667,
+            "expression": 0.7847,
+            "replication": 0.75,
             "genetics": 0.6831,
             "open_targets": 0.442,
             "clinical_precedence": 0.0,
@@ -351,8 +351,8 @@
             "novelty": 1.0
           },
           "weighted_components": {
-            "expression": 0.2888,
-            "replication": 0.166675,
+            "expression": 0.31388,
+            "replication": 0.1875,
             "genetics": 0.13662,
             "open_targets": 0.0663
           },
@@ -362,8 +362,8 @@
             {
               "criterion": "Replication",
               "state": "green",
-              "label": "2/3 cohorts",
-              "explanation": "Significant same-direction shift in 2 of 3 cohorts (meta padj 5.12e-06).",
+              "label": "3/4 cohorts",
+              "explanation": "Significant same-direction shift in 3 of 4 cohorts (meta padj 2.79e-16).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:db589354e76d"
@@ -372,8 +372,8 @@
             {
               "criterion": "Effect size",
               "state": "green",
-              "label": "+2.17 log2FC",
-              "explanation": "Large pooled transcriptional change (+2.17 log2FC, padj 5.12e-06).",
+              "label": "+2.35 log2FC",
+              "explanation": "Large pooled transcriptional change (+2.35 log2FC, padj 2.79e-16).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:db589354e76d"
@@ -428,56 +428,60 @@
               "evidence_ids": []
             }
           ],
-          "statement": "CD2 (RNA) is higher in RA synovium vs healthy control (log2FC 2.17, padj 5.12e-06).",
+          "statement": "CD2 (RNA) is higher in RA synovium vs healthy control (log2FC 2.35, padj 2.79e-16).",
           "evidence_ids": [
             "EV:expression_meta:db589354e76d",
             "EV:open_targets_association:db589354e76d"
           ]
         },
         {
-          "gene": "JCHAIN",
-          "hgnc_id": "HGNC:5713",
+          "gene": "CXCL10",
+          "hgnc_id": "HGNC:10637",
           "list": "target",
           "profile_title": "Convergence target ranking",
-          "score": 0.65,
+          "score": 0.64972,
           "sensitivity": {
-            "gene": "JCHAIN",
+            "gene": "CXCL10",
             "reference_rank": 4.0,
-            "reference_score": 0.65,
-            "rank_median": 4.0,
+            "reference_score": 0.64972,
+            "rank_median": 5.0,
             "rank_p05": 2.0,
-            "rank_p95": 27.0,
-            "rank_span_90": 25.0,
-            "freq_top10": 0.86,
-            "freq_top25": 0.944,
+            "rank_p95": 42.05,
+            "rank_span_90": 40.05,
+            "freq_top10": 0.754,
+            "freq_top25": 0.905,
             "tie_group_size_at_ref": 1,
             "incomplete_coverage": false,
             "missing_streams": [],
             "effective_weight_sum": 1.0
           },
-          "meta_log2fc": 5.426,
-          "meta_padj": 0.000830503274367268,
-          "i2": 0.8553,
-          "n_cohorts_sig": 3,
-          "cohorts": 3,
+          "meta_log2fc": 2.998,
+          "meta_padj": 6.208975229292339e-09,
+          "i2": 0.7643,
+          "n_cohorts_sig": 4,
+          "cohorts": 4,
           "has_contradiction": false,
           "ot_score": 0.0,
           "ot_genetic": 0.0,
-          "drugs": [],
-          "other_drugs": [],
-          "uniprot_accession": "P01591",
+          "drugs": [
+            "ELDELUMAB (PHASE_2)"
+          ],
+          "other_drugs": [
+            "NI-0801 (PHASE_2)"
+          ],
+          "uniprot_accession": "P02778",
           "direction": "inhibit (higher in RA synovium vs healthy control)",
           "components": {
-            "expression": 1.0,
+            "expression": 0.9993,
             "replication": 1.0,
             "genetics": 0.0,
             "open_targets": 0.0,
-            "clinical_precedence": 0.0,
-            "tractability": 0.5,
-            "novelty": 1.0
+            "clinical_precedence": 1.0,
+            "tractability": 1.0,
+            "novelty": 0.0
           },
           "weighted_components": {
-            "expression": 0.4,
+            "expression": 0.39972,
             "replication": 0.25,
             "genetics": 0.0,
             "open_targets": 0.0
@@ -488,21 +492,21 @@
             {
               "criterion": "Replication",
               "state": "green",
-              "label": "3/3 cohorts",
-              "explanation": "Significant same-direction shift in 3 of 3 cohorts (meta padj 8.31e-04).",
+              "label": "4/4 cohorts",
+              "explanation": "Significant same-direction shift in 4 of 4 cohorts (meta padj 6.21e-09).",
               "source": "expression_meta",
               "evidence_ids": [
-                "EV:expression_meta:adbf9513940d"
+                "EV:expression_meta:d256095548ab"
               ]
             },
             {
               "criterion": "Effect size",
               "state": "green",
-              "label": "+5.43 log2FC",
-              "explanation": "Large pooled transcriptional change (+5.43 log2FC, padj 8.31e-04).",
+              "label": "+3.00 log2FC",
+              "explanation": "Large pooled transcriptional change (+3.00 log2FC, padj 6.21e-09).",
               "source": "expression_meta",
               "evidence_ids": [
-                "EV:expression_meta:adbf9513940d"
+                "EV:expression_meta:d256095548ab"
               ]
             },
             {
@@ -516,16 +520,16 @@
             {
               "criterion": "Tractability",
               "state": "green",
-              "label": "Predicted SM/AB",
-              "explanation": "Structural/localization tractability predicted (SM=not_reported, AB=predicted, PROTAC=predicted).",
+              "label": "Clinical precedent",
+              "explanation": "Clinical precedence recorded in Open Targets (SM=predicted_with_ligand, AB=clinical, PROTAC=not_reported).",
               "source": "open_targets_tract",
               "evidence_ids": []
             },
             {
               "criterion": "Safety",
-              "state": "green",
-              "label": "LOEUF 0.9506, 0 events",
-              "explanation": "gnomAD LOEUF=0.9506, Open Targets safety events=0. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
+              "state": "amber",
+              "label": "1 safety event(s)",
+              "explanation": "gnomAD LOEUF=1.0935, Open Targets safety events=1. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
               "source": "target_safety",
               "evidence_ids": []
             },
@@ -554,24 +558,24 @@
               "evidence_ids": []
             }
           ],
-          "statement": "JCHAIN (RNA) is higher in RA synovium vs healthy control (log2FC 5.43, padj 8.31e-04).",
+          "statement": "CXCL10 (RNA) is higher in RA synovium vs healthy control (log2FC 3.00, padj 6.21e-09).",
           "evidence_ids": [
-            "EV:expression_meta:adbf9513940d",
-            "EV:open_targets_tract:adbf9513940d",
-            "EV:target_safety:adbf9513940d"
+            "EV:expression_meta:d256095548ab",
+            "EV:open_targets_tract:d256095548ab",
+            "EV:target_safety:d256095548ab"
           ]
         }
       ],
       "abstentions": [],
       "not_chosen": [
-        "LRRC15",
-        "TNFSF11",
         "IL21R",
-        "SLAMF8",
-        "CXCL10",
-        "TPD52",
         "IRF4",
-        "ADAMDEC1"
+        "MS4A1",
+        "TNFSF11",
+        "TPD52",
+        "AIM2",
+        "ITGA4",
+        "LRRC15"
       ]
     },
     {
@@ -590,413 +594,34 @@
         "max_padj": 0.05,
         "min_cohorts_sig": 3
       },
-      "eligible_count": 10,
+      "eligible_count": 89,
       "cards": [
-        {
-          "gene": "LRRC15",
-          "hgnc_id": "HGNC:20818",
-          "list": "novel",
-          "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
-          "score": 0.84379,
-          "sensitivity": {
-            "gene": "LRRC15",
-            "reference_rank": 3.0,
-            "reference_score": 0.84379,
-            "rank_median": 3.0,
-            "rank_p05": 3.0,
-            "rank_p95": 6.0,
-            "rank_span_90": 3.0,
-            "freq_top10": 0.994,
-            "freq_top25": 1.0,
-            "tie_group_size_at_ref": 1,
-            "incomplete_coverage": false,
-            "missing_streams": [],
-            "effective_weight_sum": 1.0
-          },
-          "meta_log2fc": 2.959,
-          "meta_padj": 4.7448161239284416e-23,
-          "i2": 0.0,
-          "n_cohorts_sig": 3,
-          "cohorts": 3,
-          "has_contradiction": false,
-          "ot_score": 0.0,
-          "ot_genetic": 0.0,
-          "drugs": [],
-          "other_drugs": [],
-          "uniprot_accession": "Q8TF66",
-          "direction": "inhibit (higher in RA synovium vs healthy control)",
-          "components": {
-            "expression": 0.9862,
-            "replication": 1.0,
-            "genetics": 0.0,
-            "open_targets": 0.0,
-            "clinical_precedence": 0.0,
-            "tractability": 0.5,
-            "novelty": 1.0
-          },
-          "weighted_components": {
-            "expression": 0.44379,
-            "replication": 0.3,
-            "genetics": 0.0,
-            "novelty": 0.1
-          },
-          "missing_streams": [],
-          "incomplete_coverage": false,
-          "lights": [
-            {
-              "criterion": "Replication",
-              "state": "green",
-              "label": "3/3 cohorts",
-              "explanation": "Significant same-direction shift in 3 of 3 cohorts (meta padj 4.74e-23).",
-              "source": "expression_meta",
-              "evidence_ids": [
-                "EV:expression_meta:0a31f1d9b583"
-              ]
-            },
-            {
-              "criterion": "Effect size",
-              "state": "green",
-              "label": "+2.96 log2FC",
-              "explanation": "Large pooled transcriptional change (+2.96 log2FC, padj 4.74e-23).",
-              "source": "expression_meta",
-              "evidence_ids": [
-                "EV:expression_meta:0a31f1d9b583"
-              ]
-            },
-            {
-              "criterion": "Genetics / MR",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Tractability",
-              "state": "green",
-              "label": "Predicted SM/AB",
-              "explanation": "Structural/localization tractability predicted (SM=not_reported, AB=predicted, PROTAC=not_reported).",
-              "source": "open_targets_tract",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Safety",
-              "state": "green",
-              "label": "LOEUF 2.442, 0 events",
-              "explanation": "gnomAD LOEUF=2.442, Open Targets safety events=0. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
-              "source": "target_safety",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Proteomics",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Human review",
-              "state": "blue",
-              "label": "Pending review",
-              "explanation": "Automated synthesis; independent specialist review is pending.",
-              "source": "Editorial status",
-              "evidence_ids": []
-            }
-          ],
-          "statement": "LRRC15 (RNA) is higher in RA synovium vs healthy control (log2FC 2.96, padj 4.74e-23).",
-          "evidence_ids": [
-            "EV:expression_meta:0a31f1d9b583",
-            "EV:open_targets_tract:0a31f1d9b583",
-            "EV:target_safety:0a31f1d9b583"
-          ]
-        },
-        {
-          "gene": "SLAMF8",
-          "hgnc_id": "HGNC:21391",
-          "list": "novel",
-          "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
-          "score": 0.81301,
-          "sensitivity": {
-            "gene": "SLAMF8",
-            "reference_rank": 4.0,
-            "reference_score": 0.81301,
-            "rank_median": 4.0,
-            "rank_p05": 4.0,
-            "rank_p95": 10.0,
-            "rank_span_90": 6.0,
-            "freq_top10": 0.951,
-            "freq_top25": 0.998,
-            "tie_group_size_at_ref": 1,
-            "incomplete_coverage": false,
-            "missing_streams": [],
-            "effective_weight_sum": 1.0
-          },
-          "meta_log2fc": 2.753,
-          "meta_padj": 8.080115104159975e-18,
-          "i2": 0.0,
-          "n_cohorts_sig": 3,
-          "cohorts": 3,
-          "has_contradiction": false,
-          "ot_score": 0.0,
-          "ot_genetic": 0.0,
-          "drugs": [],
-          "other_drugs": [],
-          "uniprot_accession": "Q9P0V8",
-          "direction": "inhibit (higher in RA synovium vs healthy control)",
-          "components": {
-            "expression": 0.9178,
-            "replication": 1.0,
-            "genetics": 0.0,
-            "open_targets": 0.0,
-            "clinical_precedence": 0.0,
-            "tractability": 0.5,
-            "novelty": 1.0
-          },
-          "weighted_components": {
-            "expression": 0.41301,
-            "replication": 0.3,
-            "genetics": 0.0,
-            "novelty": 0.1
-          },
-          "missing_streams": [],
-          "incomplete_coverage": false,
-          "lights": [
-            {
-              "criterion": "Replication",
-              "state": "green",
-              "label": "3/3 cohorts",
-              "explanation": "Significant same-direction shift in 3 of 3 cohorts (meta padj 8.08e-18).",
-              "source": "expression_meta",
-              "evidence_ids": [
-                "EV:expression_meta:5a9907fdab08"
-              ]
-            },
-            {
-              "criterion": "Effect size",
-              "state": "green",
-              "label": "+2.75 log2FC",
-              "explanation": "Large pooled transcriptional change (+2.75 log2FC, padj 8.08e-18).",
-              "source": "expression_meta",
-              "evidence_ids": [
-                "EV:expression_meta:5a9907fdab08"
-              ]
-            },
-            {
-              "criterion": "Genetics / MR",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Tractability",
-              "state": "green",
-              "label": "Predicted SM/AB",
-              "explanation": "Structural/localization tractability predicted (SM=not_reported, AB=predicted, PROTAC=not_reported).",
-              "source": "open_targets_tract",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Safety",
-              "state": "green",
-              "label": "LOEUF 1.1255, 0 events",
-              "explanation": "gnomAD LOEUF=1.1255, Open Targets safety events=0. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
-              "source": "target_safety",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Proteomics",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Human review",
-              "state": "blue",
-              "label": "Pending review",
-              "explanation": "Automated synthesis; independent specialist review is pending.",
-              "source": "Editorial status",
-              "evidence_ids": []
-            }
-          ],
-          "statement": "SLAMF8 (RNA) is higher in RA synovium vs healthy control (log2FC 2.75, padj 8.08e-18).",
-          "evidence_ids": [
-            "EV:expression_meta:5a9907fdab08",
-            "EV:open_targets_tract:5a9907fdab08",
-            "EV:target_safety:5a9907fdab08"
-          ]
-        },
-        {
-          "gene": "SDC1",
-          "hgnc_id": "HGNC:10658",
-          "list": "novel",
-          "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
-          "score": 0.75388,
-          "sensitivity": {
-            "gene": "SDC1",
-            "reference_rank": 6.0,
-            "reference_score": 0.75388,
-            "rank_median": 12.0,
-            "rank_p05": 5.0,
-            "rank_p95": 38.0,
-            "rank_span_90": 33.0,
-            "freq_top10": 0.489,
-            "freq_top25": 0.84,
-            "tie_group_size_at_ref": 1,
-            "incomplete_coverage": false,
-            "missing_streams": [],
-            "effective_weight_sum": 1.0
-          },
-          "meta_log2fc": 2.359,
-          "meta_padj": 2.6816845579128485e-27,
-          "i2": 0.0,
-          "n_cohorts_sig": 3,
-          "cohorts": 3,
-          "has_contradiction": false,
-          "ot_score": 0.0,
-          "ot_genetic": 0.0,
-          "drugs": [],
-          "other_drugs": [],
-          "uniprot_accession": "P18827",
-          "direction": "inhibit (higher in RA synovium vs healthy control)",
-          "components": {
-            "expression": 0.7864,
-            "replication": 1.0,
-            "genetics": 0.0,
-            "open_targets": 0.0,
-            "clinical_precedence": 0.0,
-            "tractability": null,
-            "novelty": 1.0
-          },
-          "weighted_components": {
-            "expression": 0.35388,
-            "replication": 0.3,
-            "genetics": 0.0,
-            "novelty": 0.1
-          },
-          "missing_streams": [],
-          "incomplete_coverage": false,
-          "lights": [
-            {
-              "criterion": "Replication",
-              "state": "green",
-              "label": "3/3 cohorts",
-              "explanation": "Significant same-direction shift in 3 of 3 cohorts (meta padj 2.68e-27).",
-              "source": "expression_meta",
-              "evidence_ids": [
-                "EV:expression_meta:b3ab837bd076"
-              ]
-            },
-            {
-              "criterion": "Effect size",
-              "state": "green",
-              "label": "+2.36 log2FC",
-              "explanation": "Large pooled transcriptional change (+2.36 log2FC, padj 2.68e-27).",
-              "source": "expression_meta",
-              "evidence_ids": [
-                "EV:expression_meta:b3ab837bd076"
-              ]
-            },
-            {
-              "criterion": "Genetics / MR",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Tractability",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "Target-level Open Targets tractability was not fetched for this gene.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Safety",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "Public safety annotations not queried for this gene.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Proteomics",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Human review",
-              "state": "blue",
-              "label": "Pending review",
-              "explanation": "Automated synthesis; independent specialist review is pending.",
-              "source": "Editorial status",
-              "evidence_ids": []
-            }
-          ],
-          "statement": "SDC1 (RNA) is higher in RA synovium vs healthy control (log2FC 2.36, padj 2.68e-27).",
-          "evidence_ids": [
-            "EV:expression_meta:b3ab837bd076"
-          ]
-        },
         {
           "gene": "AIM2",
           "hgnc_id": "HGNC:357",
           "list": "novel",
           "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
-          "score": 0.740785,
+          "score": 0.802795,
           "sensitivity": {
             "gene": "AIM2",
-            "reference_rank": 20.0,
-            "reference_score": 0.740785,
-            "rank_median": 20.0,
-            "rank_p05": 6.0,
-            "rank_p95": 46.0,
-            "rank_span_90": 40.0,
-            "freq_top10": 0.38,
-            "freq_top25": 0.687,
+            "reference_rank": 3.0,
+            "reference_score": 0.802795,
+            "rank_median": 3.0,
+            "rank_p05": 2.0,
+            "rank_p95": 17.0,
+            "rank_span_90": 15.0,
+            "freq_top10": 0.797,
+            "freq_top25": 0.983,
             "tie_group_size_at_ref": 1,
             "incomplete_coverage": false,
             "missing_streams": [],
             "effective_weight_sum": 1.0
           },
-          "meta_log2fc": 2.272,
-          "meta_padj": 1.4332469706509643e-14,
-          "i2": 0.2249,
-          "n_cohorts_sig": 3,
-          "cohorts": 3,
+          "meta_log2fc": 2.685,
+          "meta_padj": 1.7445155448271937e-07,
+          "i2": 0.8015,
+          "n_cohorts_sig": 4,
+          "cohorts": 4,
           "has_contradiction": false,
           "ot_score": 0.0,
           "ot_genetic": 0.0,
@@ -1005,7 +630,7 @@
           "uniprot_accession": "O14862",
           "direction": "inhibit (higher in RA synovium vs healthy control)",
           "components": {
-            "expression": 0.7573,
+            "expression": 0.8951,
             "replication": 1.0,
             "genetics": 0.0,
             "open_targets": 0.0,
@@ -1014,7 +639,7 @@
             "novelty": 1.0
           },
           "weighted_components": {
-            "expression": 0.340785,
+            "expression": 0.402795,
             "replication": 0.3,
             "genetics": 0.0,
             "novelty": 0.1
@@ -1025,8 +650,8 @@
             {
               "criterion": "Replication",
               "state": "green",
-              "label": "3/3 cohorts",
-              "explanation": "Significant same-direction shift in 3 of 3 cohorts (meta padj 1.43e-14).",
+              "label": "4/4 cohorts",
+              "explanation": "Significant same-direction shift in 4 of 4 cohorts (meta padj 1.74e-07).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:fe1261b50e6f"
@@ -1035,8 +660,8 @@
             {
               "criterion": "Effect size",
               "state": "green",
-              "label": "+2.27 log2FC",
-              "explanation": "Large pooled transcriptional change (+2.27 log2FC, padj 1.43e-14).",
+              "label": "+2.69 log2FC",
+              "explanation": "Large pooled transcriptional change (+2.69 log2FC, padj 1.74e-07).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:fe1261b50e6f"
@@ -1091,20 +716,397 @@
               "evidence_ids": []
             }
           ],
-          "statement": "AIM2 (RNA) is higher in RA synovium vs healthy control (log2FC 2.27, padj 1.43e-14).",
+          "statement": "AIM2 (RNA) is higher in RA synovium vs healthy control (log2FC 2.69, padj 1.74e-07).",
           "evidence_ids": [
             "EV:expression_meta:fe1261b50e6f"
+          ]
+        },
+        {
+          "gene": "LRRC15",
+          "hgnc_id": "HGNC:20818",
+          "list": "novel",
+          "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
+          "score": 0.79024,
+          "sensitivity": {
+            "gene": "LRRC15",
+            "reference_rank": 4.0,
+            "reference_score": 0.79024,
+            "rank_median": 5.0,
+            "rank_p05": 3.0,
+            "rank_p95": 28.0,
+            "rank_span_90": 25.0,
+            "freq_top10": 0.645,
+            "freq_top25": 0.936,
+            "tie_group_size_at_ref": 1,
+            "incomplete_coverage": false,
+            "missing_streams": [],
+            "effective_weight_sum": 1.0
+          },
+          "meta_log2fc": 2.602,
+          "meta_padj": 2.28130002442048e-09,
+          "i2": 0.6634,
+          "n_cohorts_sig": 4,
+          "cohorts": 4,
+          "has_contradiction": false,
+          "ot_score": 0.0,
+          "ot_genetic": 0.0,
+          "drugs": [],
+          "other_drugs": [],
+          "uniprot_accession": "Q8TF66",
+          "direction": "inhibit (higher in RA synovium vs healthy control)",
+          "components": {
+            "expression": 0.8672,
+            "replication": 1.0,
+            "genetics": 0.0,
+            "open_targets": 0.0,
+            "clinical_precedence": 0.0,
+            "tractability": null,
+            "novelty": 1.0
+          },
+          "weighted_components": {
+            "expression": 0.39024,
+            "replication": 0.3,
+            "genetics": 0.0,
+            "novelty": 0.1
+          },
+          "missing_streams": [],
+          "incomplete_coverage": false,
+          "lights": [
+            {
+              "criterion": "Replication",
+              "state": "green",
+              "label": "4/4 cohorts",
+              "explanation": "Significant same-direction shift in 4 of 4 cohorts (meta padj 2.28e-09).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:0a31f1d9b583"
+              ]
+            },
+            {
+              "criterion": "Effect size",
+              "state": "green",
+              "label": "+2.60 log2FC",
+              "explanation": "Large pooled transcriptional change (+2.60 log2FC, padj 2.28e-09).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:0a31f1d9b583"
+              ]
+            },
+            {
+              "criterion": "Genetics / MR",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Tractability",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "Target-level Open Targets tractability was not fetched for this gene.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Safety",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "Public safety annotations not queried for this gene.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Single-cell",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Proteomics",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Human review",
+              "state": "blue",
+              "label": "Pending review",
+              "explanation": "Automated synthesis; independent specialist review is pending.",
+              "source": "Editorial status",
+              "evidence_ids": []
+            }
+          ],
+          "statement": "LRRC15 (RNA) is higher in RA synovium vs healthy control (log2FC 2.60, padj 2.28e-09).",
+          "evidence_ids": [
+            "EV:expression_meta:0a31f1d9b583"
+          ]
+        },
+        {
+          "gene": "SLAMF8",
+          "hgnc_id": "HGNC:21391",
+          "list": "novel",
+          "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
+          "score": 0.784615,
+          "sensitivity": {
+            "gene": "SLAMF8",
+            "reference_rank": 5.0,
+            "reference_score": 0.784615,
+            "rank_median": 7.0,
+            "rank_p05": 4.0,
+            "rank_p95": 31.0,
+            "rank_span_90": 27.0,
+            "freq_top10": 0.577,
+            "freq_top25": 0.913,
+            "tie_group_size_at_ref": 1,
+            "incomplete_coverage": false,
+            "missing_streams": [],
+            "effective_weight_sum": 1.0
+          },
+          "meta_log2fc": 2.564,
+          "meta_padj": 4.647830963532981e-34,
+          "i2": 0.0,
+          "n_cohorts_sig": 4,
+          "cohorts": 4,
+          "has_contradiction": false,
+          "ot_score": 0.0,
+          "ot_genetic": 0.0,
+          "drugs": [],
+          "other_drugs": [],
+          "uniprot_accession": "Q9P0V8",
+          "direction": "inhibit (higher in RA synovium vs healthy control)",
+          "components": {
+            "expression": 0.8547,
+            "replication": 1.0,
+            "genetics": 0.0,
+            "open_targets": 0.0,
+            "clinical_precedence": 0.0,
+            "tractability": null,
+            "novelty": 1.0
+          },
+          "weighted_components": {
+            "expression": 0.384615,
+            "replication": 0.3,
+            "genetics": 0.0,
+            "novelty": 0.1
+          },
+          "missing_streams": [],
+          "incomplete_coverage": false,
+          "lights": [
+            {
+              "criterion": "Replication",
+              "state": "green",
+              "label": "4/4 cohorts",
+              "explanation": "Significant same-direction shift in 4 of 4 cohorts (meta padj 4.65e-34).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:5a9907fdab08"
+              ]
+            },
+            {
+              "criterion": "Effect size",
+              "state": "green",
+              "label": "+2.56 log2FC",
+              "explanation": "Large pooled transcriptional change (+2.56 log2FC, padj 4.65e-34).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:5a9907fdab08"
+              ]
+            },
+            {
+              "criterion": "Genetics / MR",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Tractability",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "Target-level Open Targets tractability was not fetched for this gene.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Safety",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "Public safety annotations not queried for this gene.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Single-cell",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Proteomics",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Human review",
+              "state": "blue",
+              "label": "Pending review",
+              "explanation": "Automated synthesis; independent specialist review is pending.",
+              "source": "Editorial status",
+              "evidence_ids": []
+            }
+          ],
+          "statement": "SLAMF8 (RNA) is higher in RA synovium vs healthy control (log2FC 2.56, padj 4.65e-34).",
+          "evidence_ids": [
+            "EV:expression_meta:5a9907fdab08"
+          ]
+        },
+        {
+          "gene": "SDC1",
+          "hgnc_id": "HGNC:10658",
+          "list": "novel",
+          "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
+          "score": 0.784255,
+          "sensitivity": {
+            "gene": "SDC1",
+            "reference_rank": 6.0,
+            "reference_score": 0.784255,
+            "rank_median": 8.0,
+            "rank_p05": 5.0,
+            "rank_p95": 32.0,
+            "rank_span_90": 27.0,
+            "freq_top10": 0.562,
+            "freq_top25": 0.907,
+            "tie_group_size_at_ref": 1,
+            "incomplete_coverage": false,
+            "missing_streams": [],
+            "effective_weight_sum": 1.0
+          },
+          "meta_log2fc": 2.562,
+          "meta_padj": 8.501387260309981e-18,
+          "i2": 0.5264,
+          "n_cohorts_sig": 4,
+          "cohorts": 4,
+          "has_contradiction": false,
+          "ot_score": 0.0,
+          "ot_genetic": 0.0,
+          "drugs": [],
+          "other_drugs": [],
+          "uniprot_accession": "P18827",
+          "direction": "inhibit (higher in RA synovium vs healthy control)",
+          "components": {
+            "expression": 0.8539,
+            "replication": 1.0,
+            "genetics": 0.0,
+            "open_targets": 0.0,
+            "clinical_precedence": 0.0,
+            "tractability": null,
+            "novelty": 1.0
+          },
+          "weighted_components": {
+            "expression": 0.384255,
+            "replication": 0.3,
+            "genetics": 0.0,
+            "novelty": 0.1
+          },
+          "missing_streams": [],
+          "incomplete_coverage": false,
+          "lights": [
+            {
+              "criterion": "Replication",
+              "state": "green",
+              "label": "4/4 cohorts",
+              "explanation": "Significant same-direction shift in 4 of 4 cohorts (meta padj 8.50e-18).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:b3ab837bd076"
+              ]
+            },
+            {
+              "criterion": "Effect size",
+              "state": "green",
+              "label": "+2.56 log2FC",
+              "explanation": "Large pooled transcriptional change (+2.56 log2FC, padj 8.50e-18).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:b3ab837bd076"
+              ]
+            },
+            {
+              "criterion": "Genetics / MR",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Tractability",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "Target-level Open Targets tractability was not fetched for this gene.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Safety",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "Public safety annotations not queried for this gene.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Single-cell",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Proteomics",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Human review",
+              "state": "blue",
+              "label": "Pending review",
+              "explanation": "Automated synthesis; independent specialist review is pending.",
+              "source": "Editorial status",
+              "evidence_ids": []
+            }
+          ],
+          "statement": "SDC1 (RNA) is higher in RA synovium vs healthy control (log2FC 2.56, padj 8.50e-18).",
+          "evidence_ids": [
+            "EV:expression_meta:b3ab837bd076"
           ]
         }
       ],
       "abstentions": [],
       "not_chosen": [
         "CXCL13",
-        "JCHAIN",
-        "BUB1",
-        "IL27RA",
-        "AR",
-        "KMO"
+        "RASGRP1",
+        "CD2",
+        "LAMP3",
+        "LEP",
+        "PLIN1",
+        "MZB1",
+        "CXCL9"
       ]
     },
     {
@@ -1123,163 +1125,34 @@
         "max_padj": 0.05,
         "min_cohorts_sig": 2
       },
-      "eligible_count": 3,
+      "eligible_count": 4,
       "cards": [
-        {
-          "gene": "ADH1B",
-          "hgnc_id": "HGNC:250",
-          "list": "repurposing",
-          "profile_title": "Repurposing leads (clinical drugs in other indications)",
-          "score": 0.68334,
-          "sensitivity": {
-            "gene": "ADH1B",
-            "reference_rank": 5.0,
-            "reference_score": 0.68334,
-            "rank_median": 5.0,
-            "rank_p05": 2.0,
-            "rank_p95": 18.0,
-            "rank_span_90": 16.0,
-            "freq_top10": 0.897,
-            "freq_top25": 0.967,
-            "tie_group_size_at_ref": 3,
-            "incomplete_coverage": false,
-            "missing_streams": [],
-            "effective_weight_sum": 1.0
-          },
-          "meta_log2fc": -3.66,
-          "meta_padj": 1.0620284415088097e-08,
-          "i2": 0.3208,
-          "n_cohorts_sig": 2,
-          "cohorts": 3,
-          "has_contradiction": false,
-          "ot_score": 0.0,
-          "ot_genetic": 0.0,
-          "drugs": [],
-          "other_drugs": [
-            "FOMEPIZOLE (APPROVAL)"
-          ],
-          "uniprot_accession": "P00325",
-          "direction": "restore (lower in RA synovium vs healthy control)",
-          "components": {
-            "expression": 1.0,
-            "replication": 0.6667,
-            "genetics": 0.0,
-            "open_targets": 0.0,
-            "clinical_precedence": 1.0,
-            "tractability": 1.0,
-            "novelty": 0.0
-          },
-          "weighted_components": {
-            "expression": 0.35,
-            "replication": 0.13334,
-            "open_targets": 0.0,
-            "clinical_precedence": 0.2
-          },
-          "missing_streams": [],
-          "incomplete_coverage": false,
-          "lights": [
-            {
-              "criterion": "Replication",
-              "state": "green",
-              "label": "2/3 cohorts",
-              "explanation": "Significant same-direction shift in 2 of 3 cohorts (meta padj 1.06e-08).",
-              "source": "expression_meta",
-              "evidence_ids": [
-                "EV:expression_meta:04289a1f0438"
-              ]
-            },
-            {
-              "criterion": "Effect size",
-              "state": "green",
-              "label": "-3.66 log2FC",
-              "explanation": "Large pooled transcriptional change (-3.66 log2FC, padj 1.06e-08).",
-              "source": "expression_meta",
-              "evidence_ids": [
-                "EV:expression_meta:04289a1f0438"
-              ]
-            },
-            {
-              "criterion": "Genetics / MR",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Tractability",
-              "state": "green",
-              "label": "Clinical precedent",
-              "explanation": "Clinical precedence recorded in Open Targets (SM=clinical, AB=predicted, PROTAC=predicted).",
-              "source": "open_targets_tract",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Safety",
-              "state": "amber",
-              "label": "1 safety event(s)",
-              "explanation": "gnomAD LOEUF=1.1435, Open Targets safety events=1. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
-              "source": "target_safety",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Proteomics",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
-              "source": "Data Coverage",
-              "evidence_ids": []
-            },
-            {
-              "criterion": "Human review",
-              "state": "blue",
-              "label": "Pending review",
-              "explanation": "Automated synthesis; independent specialist review is pending.",
-              "source": "Editorial status",
-              "evidence_ids": []
-            }
-          ],
-          "statement": "ADH1B (RNA) is lower in RA synovium vs healthy control (log2FC -3.66, padj 1.06e-08).",
-          "evidence_ids": [
-            "EV:expression_meta:04289a1f0438",
-            "EV:open_targets_tract:04289a1f0438",
-            "EV:target_safety:04289a1f0438"
-          ]
-        },
         {
           "gene": "TNFRSF17",
           "hgnc_id": "HGNC:11913",
           "list": "repurposing",
           "profile_title": "Repurposing leads (clinical drugs in other indications)",
-          "score": 0.68334,
+          "score": 0.7,
           "sensitivity": {
             "gene": "TNFRSF17",
-            "reference_rank": 5.0,
-            "reference_score": 0.68334,
-            "rank_median": 5.0,
-            "rank_p05": 2.0,
-            "rank_p95": 18.0,
+            "reference_rank": 4.5,
+            "reference_score": 0.7,
+            "rank_median": 5.5,
+            "rank_p05": 4.5,
+            "rank_p95": 20.5,
             "rank_span_90": 16.0,
-            "freq_top10": 0.897,
-            "freq_top25": 0.967,
-            "tie_group_size_at_ref": 3,
+            "freq_top10": 0.82,
+            "freq_top25": 0.965,
+            "tie_group_size_at_ref": 4,
             "incomplete_coverage": false,
             "missing_streams": [],
             "effective_weight_sum": 1.0
           },
-          "meta_log2fc": 4.147,
-          "meta_padj": 4.298947137519228e-08,
-          "i2": 0.6668,
-          "n_cohorts_sig": 2,
-          "cohorts": 3,
+          "meta_log2fc": 4.399,
+          "meta_padj": 9.642370062630382e-35,
+          "i2": 0.5269,
+          "n_cohorts_sig": 3,
+          "cohorts": 4,
           "has_contradiction": false,
           "ot_score": 0.0,
           "ot_genetic": 0.0,
@@ -1293,7 +1166,7 @@
           "direction": "inhibit (higher in RA synovium vs healthy control)",
           "components": {
             "expression": 1.0,
-            "replication": 0.6667,
+            "replication": 0.75,
             "genetics": 0.0,
             "open_targets": 0.0,
             "clinical_precedence": 1.0,
@@ -1302,7 +1175,7 @@
           },
           "weighted_components": {
             "expression": 0.35,
-            "replication": 0.13334,
+            "replication": 0.15,
             "open_targets": 0.0,
             "clinical_precedence": 0.2
           },
@@ -1312,8 +1185,8 @@
             {
               "criterion": "Replication",
               "state": "green",
-              "label": "2/3 cohorts",
-              "explanation": "Significant same-direction shift in 2 of 3 cohorts (meta padj 4.30e-08).",
+              "label": "3/4 cohorts",
+              "explanation": "Significant same-direction shift in 3 of 4 cohorts (meta padj 9.64e-35).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:02e15a14d2ff"
@@ -1322,8 +1195,8 @@
             {
               "criterion": "Effect size",
               "state": "green",
-              "label": "+4.15 log2FC",
-              "explanation": "Large pooled transcriptional change (+4.15 log2FC, padj 4.30e-08).",
+              "label": "+4.40 log2FC",
+              "explanation": "Large pooled transcriptional change (+4.40 log2FC, padj 9.64e-35).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:02e15a14d2ff"
@@ -1378,7 +1251,7 @@
               "evidence_ids": []
             }
           ],
-          "statement": "TNFRSF17 (RNA) is higher in RA synovium vs healthy control (log2FC 4.15, padj 4.30e-08).",
+          "statement": "TNFRSF17 (RNA) is higher in RA synovium vs healthy control (log2FC 4.40, padj 9.64e-35).",
           "evidence_ids": [
             "EV:expression_meta:02e15a14d2ff",
             "EV:open_targets_tract:02e15a14d2ff",
@@ -1386,31 +1259,160 @@
           ]
         },
         {
-          "gene": "SLAMF7",
-          "hgnc_id": "HGNC:21394",
+          "gene": "ADH1B",
+          "hgnc_id": "HGNC:250",
           "list": "repurposing",
           "profile_title": "Repurposing leads (clinical drugs in other indications)",
-          "score": 0.651315,
+          "score": 0.7,
           "sensitivity": {
-            "gene": "SLAMF7",
-            "reference_rank": 8.0,
-            "reference_score": 0.651315,
-            "rank_median": 9.0,
-            "rank_p05": 6.0,
-            "rank_p95": 27.0,
-            "rank_span_90": 21.0,
-            "freq_top10": 0.687,
-            "freq_top25": 0.941,
-            "tie_group_size_at_ref": 1,
+            "gene": "ADH1B",
+            "reference_rank": 4.5,
+            "reference_score": 0.7,
+            "rank_median": 5.5,
+            "rank_p05": 4.5,
+            "rank_p95": 20.5,
+            "rank_span_90": 16.0,
+            "freq_top10": 0.82,
+            "freq_top25": 0.965,
+            "tie_group_size_at_ref": 4,
             "incomplete_coverage": false,
             "missing_streams": [],
             "effective_weight_sum": 1.0
           },
-          "meta_log2fc": 2.725,
-          "meta_padj": 3.71242153134359e-05,
-          "i2": 0.6069,
-          "n_cohorts_sig": 2,
-          "cohorts": 3,
+          "meta_log2fc": -3.567,
+          "meta_padj": 7.228654076467238e-19,
+          "i2": 0.1985,
+          "n_cohorts_sig": 3,
+          "cohorts": 4,
+          "has_contradiction": false,
+          "ot_score": 0.0,
+          "ot_genetic": 0.0,
+          "drugs": [],
+          "other_drugs": [
+            "FOMEPIZOLE (APPROVAL)"
+          ],
+          "uniprot_accession": "P00325",
+          "direction": "restore (lower in RA synovium vs healthy control)",
+          "components": {
+            "expression": 1.0,
+            "replication": 0.75,
+            "genetics": 0.0,
+            "open_targets": 0.0,
+            "clinical_precedence": 1.0,
+            "tractability": 1.0,
+            "novelty": 0.0
+          },
+          "weighted_components": {
+            "expression": 0.35,
+            "replication": 0.15,
+            "open_targets": 0.0,
+            "clinical_precedence": 0.2
+          },
+          "missing_streams": [],
+          "incomplete_coverage": false,
+          "lights": [
+            {
+              "criterion": "Replication",
+              "state": "green",
+              "label": "3/4 cohorts",
+              "explanation": "Significant same-direction shift in 3 of 4 cohorts (meta padj 7.23e-19).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:04289a1f0438"
+              ]
+            },
+            {
+              "criterion": "Effect size",
+              "state": "green",
+              "label": "-3.57 log2FC",
+              "explanation": "Large pooled transcriptional change (-3.57 log2FC, padj 7.23e-19).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:04289a1f0438"
+              ]
+            },
+            {
+              "criterion": "Genetics / MR",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Tractability",
+              "state": "green",
+              "label": "Clinical precedent",
+              "explanation": "Clinical precedence recorded in Open Targets (SM=clinical, AB=predicted, PROTAC=predicted).",
+              "source": "open_targets_tract",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Safety",
+              "state": "amber",
+              "label": "1 safety event(s)",
+              "explanation": "gnomAD LOEUF=1.1435, Open Targets safety events=1. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
+              "source": "target_safety",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Single-cell",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Proteomics",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Human review",
+              "state": "blue",
+              "label": "Pending review",
+              "explanation": "Automated synthesis; independent specialist review is pending.",
+              "source": "Editorial status",
+              "evidence_ids": []
+            }
+          ],
+          "statement": "ADH1B (RNA) is lower in RA synovium vs healthy control (log2FC -3.57, padj 7.23e-19).",
+          "evidence_ids": [
+            "EV:expression_meta:04289a1f0438",
+            "EV:open_targets_tract:04289a1f0438",
+            "EV:target_safety:04289a1f0438"
+          ]
+        },
+        {
+          "gene": "SLAMF7",
+          "hgnc_id": "HGNC:21394",
+          "list": "repurposing",
+          "profile_title": "Repurposing leads (clinical drugs in other indications)",
+          "score": 0.7,
+          "sensitivity": {
+            "gene": "SLAMF7",
+            "reference_rank": 4.5,
+            "reference_score": 0.7,
+            "rank_median": 5.5,
+            "rank_p05": 4.5,
+            "rank_p95": 20.5,
+            "rank_span_90": 16.0,
+            "freq_top10": 0.82,
+            "freq_top25": 0.965,
+            "tie_group_size_at_ref": 4,
+            "incomplete_coverage": false,
+            "missing_streams": [],
+            "effective_weight_sum": 1.0
+          },
+          "meta_log2fc": 3.247,
+          "meta_padj": 5.717810510032418e-06,
+          "i2": 0.8125,
+          "n_cohorts_sig": 3,
+          "cohorts": 4,
           "has_contradiction": false,
           "ot_score": 0.0,
           "ot_genetic": 0.0,
@@ -1421,8 +1423,8 @@
           "uniprot_accession": null,
           "direction": "inhibit (higher in RA synovium vs healthy control)",
           "components": {
-            "expression": 0.9085,
-            "replication": 0.6667,
+            "expression": 1.0,
+            "replication": 0.75,
             "genetics": 0.0,
             "open_targets": 0.0,
             "clinical_precedence": 1.0,
@@ -1430,8 +1432,8 @@
             "novelty": 0.0
           },
           "weighted_components": {
-            "expression": 0.317975,
-            "replication": 0.13334,
+            "expression": 0.35,
+            "replication": 0.15,
             "open_targets": 0.0,
             "clinical_precedence": 0.2
           },
@@ -1441,8 +1443,8 @@
             {
               "criterion": "Replication",
               "state": "green",
-              "label": "2/3 cohorts",
-              "explanation": "Significant same-direction shift in 2 of 3 cohorts (meta padj 3.71e-05).",
+              "label": "3/4 cohorts",
+              "explanation": "Significant same-direction shift in 3 of 4 cohorts (meta padj 5.72e-06).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:096bea857550"
@@ -1451,8 +1453,8 @@
             {
               "criterion": "Effect size",
               "state": "green",
-              "label": "+2.73 log2FC",
-              "explanation": "Large pooled transcriptional change (+2.73 log2FC, padj 3.71e-05).",
+              "label": "+3.25 log2FC",
+              "explanation": "Large pooled transcriptional change (+3.25 log2FC, padj 5.72e-06).",
               "source": "expression_meta",
               "evidence_ids": [
                 "EV:expression_meta:096bea857550"
@@ -1507,112 +1509,86 @@
               "evidence_ids": []
             }
           ],
-          "statement": "SLAMF7 (RNA) is higher in RA synovium vs healthy control (log2FC 2.73, padj 3.71e-05).",
+          "statement": "SLAMF7 (RNA) is higher in RA synovium vs healthy control (log2FC 3.25, padj 5.72e-06).",
           "evidence_ids": [
             "EV:expression_meta:096bea857550",
             "EV:open_targets_tract:096bea857550",
             "EV:target_safety:096bea857550"
           ]
-        }
-      ],
-      "abstentions": [
+        },
         {
+          "gene": "KLB",
+          "hgnc_id": "HGNC:15527",
           "list": "repurposing",
-          "title": "Repurposing leads (clinical drugs in other indications)",
-          "status": "insufficient_evidence",
-          "slots": 1,
-          "nominated": 3,
-          "max_slots": 4,
-          "reason": "3 of 4 slots filled: remaining candidates did not pass min_score >= 0.45, |log2FC| >= 0.75, padj <= 0.05, min_cohorts_sig >= 2, other-indication drug filter."
-        }
-      ],
-      "not_chosen": []
-    },
-    {
-      "key": "biomarker",
-      "title": "Biomarker consistency profile",
-      "description": "Protein-coding genes with the largest, most reproducible transcriptional shifts across all three human synovial cohorts.",
-      "weights": {
-        "expression": 0.55,
-        "replication": 0.45
-      },
-      "thresholds": {
-        "min_score": 0.7,
-        "min_abs_log2fc": 2.0,
-        "max_padj": 0.05,
-        "min_cohorts_sig": 3
-      },
-      "eligible_count": 7,
-      "cards": [
-        {
-          "gene": "CXCL10",
-          "hgnc_id": "HGNC:10637",
-          "list": "biomarker",
-          "profile_title": "Biomarker consistency profile",
-          "score": 0.91277,
+          "profile_title": "Repurposing leads (clinical drugs in other indications)",
+          "score": 0.65,
           "sensitivity": {
-            "gene": "CXCL10",
-            "reference_rank": 5.0,
-            "reference_score": 0.91277,
-            "rank_median": 5.0,
-            "rank_p05": 5.0,
-            "rank_p95": 22.0,
-            "rank_span_90": 17.0,
-            "freq_top10": 0.878,
-            "freq_top25": 0.994,
-            "tie_group_size_at_ref": 1,
+            "gene": "KLB",
+            "reference_rank": 11.5,
+            "reference_score": 0.65,
+            "rank_median": 11.5,
+            "rank_p05": 7.5,
+            "rank_p95": 42.5,
+            "rank_span_90": 35.0,
+            "freq_top10": 0.382,
+            "freq_top25": 0.873,
+            "tie_group_size_at_ref": 2,
             "incomplete_coverage": false,
             "missing_streams": [],
             "effective_weight_sum": 1.0
           },
-          "meta_log2fc": 2.524,
-          "meta_padj": 2.1588237955251736e-21,
+          "meta_log2fc": -3.07,
+          "meta_padj": 1.1844590804212172e-08,
           "i2": 0.0,
-          "n_cohorts_sig": 3,
-          "cohorts": 3,
+          "n_cohorts_sig": 2,
+          "cohorts": 2,
           "has_contradiction": false,
           "ot_score": 0.0,
           "ot_genetic": 0.0,
-          "drugs": [
-            "ELDELUMAB (PHASE_2)"
+          "drugs": [],
+          "other_drugs": [
+            "ALDAFERMIN (PHASE_2_3)",
+            "FAZPILODEMAB (PHASE_2)",
+            "PEGBELFERMIN (PHASE_2)"
           ],
-          "other_drugs": [],
-          "uniprot_accession": "P02778",
-          "direction": "inhibit (higher in RA synovium vs healthy control)",
+          "uniprot_accession": null,
+          "direction": "restore (lower in RA synovium vs healthy control)",
           "components": {
-            "expression": 0.8414,
-            "replication": 1.0,
+            "expression": 1.0,
+            "replication": 0.5,
             "genetics": 0.0,
             "open_targets": 0.0,
             "clinical_precedence": 1.0,
-            "tractability": null,
+            "tractability": 1.0,
             "novelty": 0.0
           },
           "weighted_components": {
-            "expression": 0.46277,
-            "replication": 0.45
+            "expression": 0.35,
+            "replication": 0.1,
+            "open_targets": 0.0,
+            "clinical_precedence": 0.2
           },
           "missing_streams": [],
           "incomplete_coverage": false,
           "lights": [
             {
               "criterion": "Replication",
-              "state": "green",
-              "label": "3/3 cohorts",
-              "explanation": "Significant same-direction shift in 3 of 3 cohorts (meta padj 2.16e-21).",
+              "state": "amber",
+              "label": "2/4 cohorts",
+              "explanation": "Pooled shift significant (padj 1.18e-08) but only 2/4 individual cohorts met padj < 0.05.",
               "source": "expression_meta",
               "evidence_ids": [
-                "EV:expression_meta:d256095548ab"
+                "EV:expression_meta:c4028921f8ac"
               ]
             },
             {
               "criterion": "Effect size",
               "state": "green",
-              "label": "+2.52 log2FC",
-              "explanation": "Large pooled transcriptional change (+2.52 log2FC, padj 2.16e-21).",
+              "label": "-3.07 log2FC",
+              "explanation": "Large pooled transcriptional change (-3.07 log2FC, padj 1.18e-08).",
               "source": "expression_meta",
               "evidence_ids": [
-                "EV:expression_meta:d256095548ab"
+                "EV:expression_meta:c4028921f8ac"
               ]
             },
             {
@@ -1625,18 +1601,18 @@
             },
             {
               "criterion": "Tractability",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "Target-level Open Targets tractability was not fetched for this gene.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "Clinical precedent",
+              "explanation": "Clinical precedence recorded in Open Targets (SM=not_reported, AB=clinical, PROTAC=predicted).",
+              "source": "open_targets_tract",
               "evidence_ids": []
             },
             {
               "criterion": "Safety",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "Public safety annotations not queried for this gene.",
-              "source": "Data Coverage",
+              "state": "amber",
+              "label": "1 safety event(s)",
+              "explanation": "gnomAD LOEUF=0.6403, Open Targets safety events=1. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
+              "source": "target_safety",
               "evidence_ids": []
             },
             {
@@ -1664,30 +1640,544 @@
               "evidence_ids": []
             }
           ],
-          "statement": "CXCL10 (RNA) is higher in RA synovium vs healthy control (log2FC 2.52, padj 2.16e-21).",
+          "statement": "KLB (RNA) is lower in RA synovium vs healthy control (log2FC -3.07, padj 1.18e-08).",
           "evidence_ids": [
-            "EV:expression_meta:d256095548ab"
+            "EV:expression_meta:c4028921f8ac",
+            "EV:open_targets_tract:c4028921f8ac",
+            "EV:target_safety:c4028921f8ac"
           ]
         }
       ],
-      "abstentions": [
+      "abstentions": [],
+      "not_chosen": []
+    },
+    {
+      "key": "biomarker",
+      "title": "Biomarker consistency profile",
+      "description": "Protein-coding genes with the largest, most reproducible transcriptional shifts across all three human synovial cohorts.",
+      "weights": {
+        "expression": 0.55,
+        "replication": 0.45
+      },
+      "thresholds": {
+        "min_score": 0.7,
+        "min_abs_log2fc": 2.0,
+        "max_padj": 0.05,
+        "min_cohorts_sig": 3
+      },
+      "eligible_count": 60,
+      "cards": [
         {
+          "gene": "LAMP3",
+          "hgnc_id": "HGNC:14582",
           "list": "biomarker",
-          "title": "Biomarker consistency profile",
-          "status": "insufficient_evidence",
-          "slots": 3,
-          "nominated": 1,
-          "max_slots": 4,
-          "reason": "1 of 4 slots filled: remaining candidates did not pass min_score >= 0.70, |log2FC| >= 2.00, padj <= 0.05, min_cohorts_sig >= 3."
+          "profile_title": "Biomarker consistency profile",
+          "score": 0.8875,
+          "sensitivity": {
+            "gene": "LAMP3",
+            "reference_rank": 14.5,
+            "reference_score": 0.8875,
+            "rank_median": 14.5,
+            "rank_p05": 10.5,
+            "rank_p95": 16.5,
+            "rank_span_90": 6.0,
+            "freq_top10": 0.0,
+            "freq_top25": 0.989,
+            "tie_group_size_at_ref": 16,
+            "incomplete_coverage": false,
+            "missing_streams": [],
+            "effective_weight_sum": 1.0
+          },
+          "meta_log2fc": 3.128,
+          "meta_padj": 1.404284979283307e-27,
+          "i2": 0.0,
+          "n_cohorts_sig": 3,
+          "cohorts": 4,
+          "has_contradiction": false,
+          "ot_score": 0.0,
+          "ot_genetic": 0.0,
+          "drugs": [],
+          "other_drugs": [],
+          "uniprot_accession": "Q9UQV4",
+          "direction": "inhibit (higher in RA synovium vs healthy control)",
+          "components": {
+            "expression": 1.0,
+            "replication": 0.75,
+            "genetics": 0.0,
+            "open_targets": 0.0,
+            "clinical_precedence": 0.0,
+            "tractability": 0.5,
+            "novelty": 1.0
+          },
+          "weighted_components": {
+            "expression": 0.55,
+            "replication": 0.3375
+          },
+          "missing_streams": [],
+          "incomplete_coverage": false,
+          "lights": [
+            {
+              "criterion": "Replication",
+              "state": "green",
+              "label": "3/4 cohorts",
+              "explanation": "Significant same-direction shift in 3 of 4 cohorts (meta padj 1.40e-27).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:2c60e89d531d"
+              ]
+            },
+            {
+              "criterion": "Effect size",
+              "state": "green",
+              "label": "+3.13 log2FC",
+              "explanation": "Large pooled transcriptional change (+3.13 log2FC, padj 1.40e-27).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:2c60e89d531d"
+              ]
+            },
+            {
+              "criterion": "Genetics / MR",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Tractability",
+              "state": "green",
+              "label": "Predicted SM/AB",
+              "explanation": "Structural/localization tractability predicted (SM=not_reported, AB=predicted, PROTAC=not_reported).",
+              "source": "open_targets_tract",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Safety",
+              "state": "green",
+              "label": "LOEUF 1.0375, 0 events",
+              "explanation": "gnomAD LOEUF=1.0375, Open Targets safety events=0. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
+              "source": "target_safety",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Single-cell",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Proteomics",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Human review",
+              "state": "blue",
+              "label": "Pending review",
+              "explanation": "Automated synthesis; independent specialist review is pending.",
+              "source": "Editorial status",
+              "evidence_ids": []
+            }
+          ],
+          "statement": "LAMP3 (RNA) is higher in RA synovium vs healthy control (log2FC 3.13, padj 1.40e-27).",
+          "evidence_ids": [
+            "EV:expression_meta:2c60e89d531d",
+            "EV:open_targets_tract:2c60e89d531d",
+            "EV:target_safety:2c60e89d531d"
+          ]
+        },
+        {
+          "gene": "LEP",
+          "hgnc_id": "HGNC:6553",
+          "list": "biomarker",
+          "profile_title": "Biomarker consistency profile",
+          "score": 0.8875,
+          "sensitivity": {
+            "gene": "LEP",
+            "reference_rank": 14.5,
+            "reference_score": 0.8875,
+            "rank_median": 14.5,
+            "rank_p05": 10.5,
+            "rank_p95": 16.5,
+            "rank_span_90": 6.0,
+            "freq_top10": 0.0,
+            "freq_top25": 0.989,
+            "tie_group_size_at_ref": 16,
+            "incomplete_coverage": false,
+            "missing_streams": [],
+            "effective_weight_sum": 1.0
+          },
+          "meta_log2fc": -3.059,
+          "meta_padj": 1.8849483416681396e-16,
+          "i2": 0.0,
+          "n_cohorts_sig": 3,
+          "cohorts": 4,
+          "has_contradiction": false,
+          "ot_score": 0.0,
+          "ot_genetic": 0.0,
+          "drugs": [],
+          "other_drugs": [],
+          "uniprot_accession": "P41159",
+          "direction": "restore (lower in RA synovium vs healthy control)",
+          "components": {
+            "expression": 1.0,
+            "replication": 0.75,
+            "genetics": 0.0,
+            "open_targets": 0.0,
+            "clinical_precedence": 0.0,
+            "tractability": 0.5,
+            "novelty": 1.0
+          },
+          "weighted_components": {
+            "expression": 0.55,
+            "replication": 0.3375
+          },
+          "missing_streams": [],
+          "incomplete_coverage": false,
+          "lights": [
+            {
+              "criterion": "Replication",
+              "state": "green",
+              "label": "3/4 cohorts",
+              "explanation": "Significant same-direction shift in 3 of 4 cohorts (meta padj 1.88e-16).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:ee396ec3e51d"
+              ]
+            },
+            {
+              "criterion": "Effect size",
+              "state": "green",
+              "label": "-3.06 log2FC",
+              "explanation": "Large pooled transcriptional change (-3.06 log2FC, padj 1.88e-16).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:ee396ec3e51d"
+              ]
+            },
+            {
+              "criterion": "Genetics / MR",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Tractability",
+              "state": "green",
+              "label": "Predicted SM/AB",
+              "explanation": "Structural/localization tractability predicted (SM=not_reported, AB=predicted, PROTAC=not_reported).",
+              "source": "open_targets_tract",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Safety",
+              "state": "amber",
+              "label": "2 safety event(s)",
+              "explanation": "gnomAD LOEUF=1.2103, Open Targets safety events=2. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
+              "source": "target_safety",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Single-cell",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Proteomics",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Human review",
+              "state": "blue",
+              "label": "Pending review",
+              "explanation": "Automated synthesis; independent specialist review is pending.",
+              "source": "Editorial status",
+              "evidence_ids": []
+            }
+          ],
+          "statement": "LEP (RNA) is lower in RA synovium vs healthy control (log2FC -3.06, padj 1.88e-16).",
+          "evidence_ids": [
+            "EV:expression_meta:ee396ec3e51d",
+            "EV:open_targets_tract:ee396ec3e51d",
+            "EV:target_safety:ee396ec3e51d"
+          ]
+        },
+        {
+          "gene": "PLIN1",
+          "hgnc_id": "HGNC:9076",
+          "list": "biomarker",
+          "profile_title": "Biomarker consistency profile",
+          "score": 0.8875,
+          "sensitivity": {
+            "gene": "PLIN1",
+            "reference_rank": 14.5,
+            "reference_score": 0.8875,
+            "rank_median": 14.5,
+            "rank_p05": 10.5,
+            "rank_p95": 16.5,
+            "rank_span_90": 6.0,
+            "freq_top10": 0.0,
+            "freq_top25": 0.989,
+            "tie_group_size_at_ref": 16,
+            "incomplete_coverage": false,
+            "missing_streams": [],
+            "effective_weight_sum": 1.0
+          },
+          "meta_log2fc": -4.294,
+          "meta_padj": 1.323049369504243e-13,
+          "i2": 0.506,
+          "n_cohorts_sig": 3,
+          "cohorts": 4,
+          "has_contradiction": false,
+          "ot_score": 0.0,
+          "ot_genetic": 0.0,
+          "drugs": [],
+          "other_drugs": [],
+          "uniprot_accession": "O60240",
+          "direction": "restore (lower in RA synovium vs healthy control)",
+          "components": {
+            "expression": 1.0,
+            "replication": 0.75,
+            "genetics": 0.0,
+            "open_targets": 0.0,
+            "clinical_precedence": 0.0,
+            "tractability": 0.5,
+            "novelty": 1.0
+          },
+          "weighted_components": {
+            "expression": 0.55,
+            "replication": 0.3375
+          },
+          "missing_streams": [],
+          "incomplete_coverage": false,
+          "lights": [
+            {
+              "criterion": "Replication",
+              "state": "green",
+              "label": "3/4 cohorts",
+              "explanation": "Significant same-direction shift in 3 of 4 cohorts (meta padj 1.32e-13).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:d065341e7c93"
+              ]
+            },
+            {
+              "criterion": "Effect size",
+              "state": "green",
+              "label": "-4.29 log2FC",
+              "explanation": "Large pooled transcriptional change (-4.29 log2FC, padj 1.32e-13).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:d065341e7c93"
+              ]
+            },
+            {
+              "criterion": "Genetics / MR",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Tractability",
+              "state": "green",
+              "label": "Predicted SM/AB",
+              "explanation": "Structural/localization tractability predicted (SM=predicted_with_ligand, AB=not_reported, PROTAC=predicted).",
+              "source": "open_targets_tract",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Safety",
+              "state": "amber",
+              "label": "1 safety event(s)",
+              "explanation": "gnomAD LOEUF=1.0633, Open Targets safety events=1. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
+              "source": "target_safety",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Single-cell",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Proteomics",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Human review",
+              "state": "blue",
+              "label": "Pending review",
+              "explanation": "Automated synthesis; independent specialist review is pending.",
+              "source": "Editorial status",
+              "evidence_ids": []
+            }
+          ],
+          "statement": "PLIN1 (RNA) is lower in RA synovium vs healthy control (log2FC -4.29, padj 1.32e-13).",
+          "evidence_ids": [
+            "EV:expression_meta:d065341e7c93",
+            "EV:open_targets_tract:d065341e7c93",
+            "EV:target_safety:d065341e7c93"
+          ]
+        },
+        {
+          "gene": "MZB1",
+          "hgnc_id": "HGNC:30125",
+          "list": "biomarker",
+          "profile_title": "Biomarker consistency profile",
+          "score": 0.8875,
+          "sensitivity": {
+            "gene": "MZB1",
+            "reference_rank": 14.5,
+            "reference_score": 0.8875,
+            "rank_median": 14.5,
+            "rank_p05": 10.5,
+            "rank_p95": 16.5,
+            "rank_span_90": 6.0,
+            "freq_top10": 0.0,
+            "freq_top25": 0.989,
+            "tie_group_size_at_ref": 16,
+            "incomplete_coverage": false,
+            "missing_streams": [],
+            "effective_weight_sum": 1.0
+          },
+          "meta_log2fc": 4.271,
+          "meta_padj": 8.627681515511427e-13,
+          "i2": 0.7009,
+          "n_cohorts_sig": 3,
+          "cohorts": 4,
+          "has_contradiction": false,
+          "ot_score": 0.0,
+          "ot_genetic": 0.0,
+          "drugs": [],
+          "other_drugs": [],
+          "uniprot_accession": "Q8WU39",
+          "direction": "inhibit (higher in RA synovium vs healthy control)",
+          "components": {
+            "expression": 1.0,
+            "replication": 0.75,
+            "genetics": 0.0,
+            "open_targets": 0.0,
+            "clinical_precedence": 0.0,
+            "tractability": 0.5,
+            "novelty": 1.0
+          },
+          "weighted_components": {
+            "expression": 0.55,
+            "replication": 0.3375
+          },
+          "missing_streams": [],
+          "incomplete_coverage": false,
+          "lights": [
+            {
+              "criterion": "Replication",
+              "state": "green",
+              "label": "3/4 cohorts",
+              "explanation": "Significant same-direction shift in 3 of 4 cohorts (meta padj 8.63e-13).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:ca63b86c29df"
+              ]
+            },
+            {
+              "criterion": "Effect size",
+              "state": "green",
+              "label": "+4.27 log2FC",
+              "explanation": "Large pooled transcriptional change (+4.27 log2FC, padj 8.63e-13).",
+              "source": "expression_meta",
+              "evidence_ids": [
+                "EV:expression_meta:ca63b86c29df"
+              ]
+            },
+            {
+              "criterion": "Genetics / MR",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No germline genetic association score in Open Targets and no MR connector configured.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Tractability",
+              "state": "green",
+              "label": "Predicted SM/AB",
+              "explanation": "Structural/localization tractability predicted (SM=not_reported, AB=predicted, PROTAC=predicted).",
+              "source": "open_targets_tract",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Safety",
+              "state": "green",
+              "label": "LOEUF 0.9838, 0 events",
+              "explanation": "gnomAD LOEUF=0.9838, Open Targets safety events=0. Constraint reflects germline LoF intolerance, not direct clinical toxicity.",
+              "source": "target_safety",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Single-cell",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Proteomics",
+              "state": "grey",
+              "label": "Not measured",
+              "explanation": "No reviewed proteomics_de.parquet connector active for this atlas.",
+              "source": "Data Coverage",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Human review",
+              "state": "blue",
+              "label": "Pending review",
+              "explanation": "Automated synthesis; independent specialist review is pending.",
+              "source": "Editorial status",
+              "evidence_ids": []
+            }
+          ],
+          "statement": "MZB1 (RNA) is higher in RA synovium vs healthy control (log2FC 4.27, padj 8.63e-13).",
+          "evidence_ids": [
+            "EV:expression_meta:ca63b86c29df",
+            "EV:open_targets_tract:ca63b86c29df",
+            "EV:target_safety:ca63b86c29df"
+          ]
         }
       ],
+      "abstentions": [],
       "not_chosen": [
         "CXCL13",
-        "JCHAIN",
+        "CXCL10",
+        "AIM2",
         "LRRC15",
         "SLAMF8",
         "SDC1",
-        "AIM2"
+        "TNFRSF17",
+        "ADH1B"
       ]
     }
   ]

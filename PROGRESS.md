@@ -101,3 +101,24 @@ tables), documentation. Next: new agent run, clean rebuild, then the final one-a
 
 Final benchmark done (evals/results.md (q)): the team matches the single agent on quality and is about 36 % cheaper and
 2.5 times faster. The project is closed.
+
+## Block 10 — Rheumatoid Arthritis Synovium Atlas Parity (`M25`–`M32`)
+
+### M25 (`ra/gse89408`) — GSE89408 RNA-seq discovery cohort
+- **Pre-download verification:** Recorded exact GEO metadata (`GSE89408`, `GPL11154`, PMIDs `28455435`/`28863153`, 218 samples: 95 established RA + 57 early RA = 152 RA, 28 Normal healthy, 22 OA, 10 arthralgia, 6 undifferentiated arthritis) in `examples/rheumatoid_arthritis_v2/data/README.md` and SHA-256 + dimensions manifest in `examples/rheumatoid_arthritis_v2/data/manifest.json`.
+- **Design:** Primary RA (152) vs Normal healthy (28) meta-analyzed with the 3 replication microarrays (`GSE55235`, `GSE55457`, `GSE77298`; total 191 RA vs 55 healthy). Secondary `GSE89408` contrasts stored separately: `ra_vs_oa` (`control_type=disease_control`, 152 vs 22) and `early_vs_established_ra` (`control_type=stage_comparison`, 57 vs 95).
+- **4-cohort DerSimonian-Laird meta-analysis:** 17,900 HGNC protein-coding genes tested, 2,721 significant (`padj < 0.05`, `|log2FC| >= 0.5`). Per-cohort replication of meta-significant genes:
+  - `GSE89408` (discovery): 99.5% same direction (2,606/2,620), 94.1% nominal `p<0.05`, 90.8% FDR<0.05 & `|log2FC|>=0.5`.
+  - `GSE55235` (replication): 96.1% same direction (1,510/1,571), 68.9% `p<0.05`, 51.4% FDR<0.05.
+  - `GSE55457` (replication): 95.3% same direction (1,497/1,571), 51.6% `p<0.05`, 17.5% FDR<0.05.
+  - `GSE77298` (replication): 93.5% same direction (2,199/2,351), 45.6% `p<0.05`, 7.9% FDR<0.05.
+- **Positive controls (8 checked, 7 replicate significantly in >=2 cohorts; 1 honest platform/control exception):**
+  - `CXCL13` (PMID 18668582, 28150777): meta `+5.460`, `padj 1.73e-74`, `I²=0.00`, **4/4 UP** (`RA vs OA +5.258`).
+  - `CXCL10` (PMID 11243778): meta `+2.998`, `padj 6.21e-09`, `I²=0.76`, **4/4 UP** (`RA vs OA +3.484`).
+  - `CXCL9` (PMID 11243778): meta `+3.058`, `padj 2.50e-12`, `I²=0.58`, **3/4 UP** (`RA vs OA +3.644`).
+  - `MMP1` (PMID 16146751): meta `+5.043`, `padj 3.64e-09`, `I²=0.57`, **2/4 UP** (4/4 positive; `RA vs OA +1.365` ns, confirming OA synovium expresses MMP1).
+  - `MMP3` (PMID 16146751): meta `+2.923`, `padj 4.61e-03`, `I²=0.78`, **2/4 UP** (4/4 positive; `RA vs OA +1.025` ns).
+  - `PTPRC` (PMID 12748655): meta `+2.224`, `padj 8.56e-08`, `I²=0.81`, **2/4 UP** (4/4 positive; `RA vs OA +1.478`).
+  - `IGHG1` (PMID 19127971; HGNC `locus_group=other`, kept in full audit universe and excluded from drug-target universe by protein-coding filter): meta `+2.946`, `padj 8.12e-03`, `I²=0.93`, **2/4 UP** (4/4 positive).
+  - `IL6` (honest exception): strongly upregulated in RNA-seq `GSE89408` (`+4.124`, `padj 2.61e-13`; `RA vs OA +1.952`, `padj 0.0169`) and positive in `GSE77298` (`+0.524` ns), but negative in Woetzel et al. `GPL96` post-mortem/trauma-control cohorts `GSE55235` (`-1.728` ns) and `GSE55457` (`-1.077` ns), yielding heterogeneous meta `+0.515` (`padj=0.86`, `I²=0.96`).
+- **Build status:** `draft_preview` (`approved: false`, new `config_content_sha256` pending human approval).
