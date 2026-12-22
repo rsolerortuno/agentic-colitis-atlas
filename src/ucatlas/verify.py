@@ -123,6 +123,9 @@ def _statements(findings: dict):
             yield f"narrative.sections.{sec}[{i}]", p
     for t in findings.get("targets", []):
         yield f"targets.{t.get('gene')}", t
+    for i, ab in enumerate(findings.get("abstentions", [])):
+        if isinstance(ab, dict) and ab.get("evidence_ids"):
+            yield f"abstentions[{i}]", {"text": ab.get("reason", ""), "evidence_ids": ab["evidence_ids"]}
 
 
 def _relative(path: Path) -> str:
@@ -152,10 +155,10 @@ def verify_final(path: Path) -> dict:
     for d in earlier:
         if not d.get("kept", False):
             unsupported.append({"location": f"dropped earlier ({d.get('where')})", **d})
-    # The orchestrator's decision must follow its fixed rule (decision.py, 2026-11-28): four genes per list of
-    # targets with no therapy in UC, from the list's group A, none with a drug tried or approved in UC or IBD.
+    # The orchestrator's decision must follow its fixed rule (decision.py): up to four genes per list of
+    # targets with no therapy in UC, or explicit insufficient_evidence abstentions, none with a UC/IBD drug.
     from . import decision
-    fp = decision.check(findings) if findings.get("targets") else None
+    fp = decision.check(findings) if (findings.get("targets") or findings.get("abstentions")) else None
     if fp:
         for p in fp["problems"]:
             unsupported.append({"location": "targets", "decision_rule": p})
@@ -164,7 +167,10 @@ def verify_final(path: Path) -> dict:
               "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
               "semantic_failures": sum(1 for u in unsupported if u.get("semantic_failure")),
               "stale": sum(1 for u in unsupported if u.get("stale_evidence")),
-              "decision": None if fp is None else {k: fp[k] for k in ("chosen", "per_list", "problems")},
+              "decision": None if fp is None else {
+                  k: fp[k] for k in ("chosen", "per_list", "abstained_slots", "abstained_per_list",
+                                     "abstention_rate", "conditional_coverage", "problems")
+              },
               "basis": None if basis is None else {"started_utc": basis["started_utc"], "evidence": len(basis["evidence"])},
               "detail": unsupported}
     (path.parent / "verification_final.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
