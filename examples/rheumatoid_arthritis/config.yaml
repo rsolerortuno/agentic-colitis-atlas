@@ -1,0 +1,47 @@
+atlas_id: ra_synovium
+version: 2026.12.22
+disease: rheumatoid arthritis
+mondo_id: MONDO:0008383
+open_targets_id: MONDO_0008383
+template_type: inflammatory
+contrast_label: in RA synovium vs healthy control
+cohorts:
+- gse_id: GSE55235
+  title: Synovial tissue from rheumatoid arthritis vs healthy joint (Berlin cohort,
+    GPL96)
+  platform: GPL96
+  contrast: ra_vs_healthy
+  case_pattern: rheumatoid arthritis
+  control_pattern: healthy control
+  min_samples_per_group: 5
+  notes: ''
+- gse_id: GSE55457
+  title: Synovial membrane from rheumatoid arthritis vs normal control (Jena/Berlin
+    cohort, GPL96)
+  platform: GPL96
+  contrast: ra_vs_healthy
+  case_pattern: rheumatoid arthritis
+  control_pattern: normal control
+  min_samples_per_group: 5
+  notes: ''
+- gse_id: GSE77298
+  title: Synovial biopsies of rheumatoid arthritis vs healthy controls (Nijmegen cohort,
+    GPL570)
+  platform: GPL570
+  contrast: ra_vs_healthy
+  case_pattern: \bRA-\d+|rheumatoid arthritis
+  control_pattern: \bHC-\d+|healthy control
+  min_samples_per_group: 5
+  notes: ''
+license: CC BY 4.0 (original structured outputs; NCBI GEO, Open Targets, and UniProt
+  retain provider terms)
+redistributable: true
+exclusions:
+- Raw GEO series matrices excluded from distributable query package (reconstruct via
+  frozen inputs.json SHA-256).
+- No verbatim copyrighted PubMed abstract excerpts included.
+maintainers:
+- Rafael Soler
+approved: true
+approved_by: Rafael Soler (via Atlas Factory end-to-end demonstration)
+approved_utc: '2026-12-22T18:46:28.087707+00:00'
