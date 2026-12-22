@@ -5,10 +5,10 @@
   "disease": "rheumatoid arthritis",
   "mondo_id": "MONDO:0008383",
   "build_mode": "draft_preview",
-  "config_content_sha256": "8cf54d33ed7c2d4bbed40dc6d7aef13df4fb063d2ebabf85dc5b6d3495fd48d9",
+  "config_content_sha256": "d80ac2765cb0fe4f70ac8eba70487f43d9b86d5fdf6e5beaf4c303af05d8755d",
   "approval_verified": false,
   "approved_by": null,
-  "generated_utc": "2026-12-22T22:59:03.107899+00:00",
+  "generated_utc": "2026-12-22T23:01:29.164187+00:00",
   "missing_data_policy": "explicit_missing_no_redistribution",
   "gene_universe": {
     "source": "cached:hgnc_complete_set.txt (https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt)",
@@ -212,7 +212,7 @@
       "provenance": {
         "source": "NCBI GEO Series Matrix + GPL platform annotations",
         "version": "4 cohorts",
-        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
+        "queried_utc": "2026-12-22T23:01:29.164187+00:00",
         "stable_id": "GSE89408,GSE55235,GSE55457,GSE77298",
         "unit": "log2 expression fold change (case vs control)",
         "population": "Homo sapiens; rheumatoid arthritis (246 samples)",
@@ -240,7 +240,7 @@
       "provenance": {
         "source": "Open Targets Platform GraphQL v4",
         "version": "26.x API",
-        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
+        "queried_utc": "2026-12-22T23:01:29.164187+00:00",
         "stable_id": "MONDO_0008383",
         "unit": "association score [0,1]; clinical stage; SM/AB/PROTAC tractability buckets",
         "population": "Homo sapiens; rheumatoid arthritis",
@@ -268,7 +268,7 @@
       "provenance": {
         "source": "Reactome Pathways GMT",
         "version": "Reactome current (human R-HSA)",
-        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
+        "queried_utc": "2026-12-22T23:01:29.164187+00:00",
         "stable_id": "",
         "unit": "one-sided Fisher exact p-value, BH FDR, fold enrichment",
         "population": "Fixed HGNC protein-coding universe (N=17900)",
@@ -296,7 +296,7 @@
       "provenance": {
         "source": "Open Targets Platform v4 (gnomAD constraint LOEUF + safetyLiabilities)",
         "version": "26.x API",
-        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
+        "queried_utc": "2026-12-22T23:01:29.164187+00:00",
         "stable_id": "",
         "unit": "LOEUF (oeUpper) and curated adverse-event count",
         "population": "Homo sapiens",
@@ -324,7 +324,7 @@
       "provenance": {
         "source": "UniProtKB/Swiss-Prot REST API",
         "version": "reviewed Homo sapiens (9606)",
-        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
+        "queried_utc": "2026-12-22T23:01:29.164187+00:00",
         "stable_id": "",
         "unit": "",
         "population": "",
@@ -352,7 +352,7 @@
       "provenance": {
         "source": "STRING v12.0 REST API (Homo sapiens 9606)",
         "version": "v12.0",
-        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
+        "queried_utc": "2026-12-22T23:01:29.164187+00:00",
         "stable_id": "",
         "unit": "combined_score, experimental_score (escore), database_score (dscore)",
         "population": "",
@@ -380,7 +380,7 @@
       "provenance": {
         "source": "AlphaFold Protein Structure Database (EMBL-EBI)",
         "version": "latest canonical F1 monomer",
-        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
+        "queried_utc": "2026-12-22T23:01:29.164187+00:00",
         "stable_id": "",
         "unit": "3D atomic coordinates (PDB) and residue CA pLDDT [0, 100]",
         "population": "",
@@ -481,17 +481,30 @@
     {
       "key": "treatment_response",
       "kind": "scientific_layer",
-      "requested": false,
+      "requested": true,
       "implemented": true,
-      "available": false,
-      "processed": false,
+      "available": true,
+      "processed": true,
       "reviewed": false,
-      "redistributable": false,
+      "redistributable": true,
       "required": false,
-      "status_code": "not_requested",
-      "status_reason": "No pre-reviewed RA treatment-response parquet configured yet.",
-      "notes": "No pre-reviewed RA treatment-response parquet configured yet.",
-      "provenance": null
+      "status_code": "pending_review",
+      "status_reason": "Validated 39605 rows from data/treatment_response.parquet (sha256=81cd5d680c6f...). Pending explicit human review flag.",
+      "notes": "GSE47726 baseline anti-TNF (3 NR vs 8 R, 0/18,489 genes BH FDR<0.05; explicitly flags non-separating genes) and GSE97165 paired 6-month triple DMARD vs baseline (19 paired patients, 439/21,116 genes BH FDR<0.05: CXCL13 -3.18, MZB1 -3.64, CD40 -0.43; FAP/MMP1 unchanged). Association only, never prediction.",
+      "provenance": {
+        "source": "GSE47726 (PMIDs 31312201, 32843099) + GSE97165 (PMID 28863153); STRAP E-MTAB-13733 audited as FASTQ-only",
+        "version": "adapter_v1.0",
+        "queried_utc": "",
+        "stable_id": "treatment_response",
+        "unit": "treatment-response association (not predictive efficacy)",
+        "population": "Homo sapiens; rheumatoid arthritis; synovium",
+        "method": "Validated optional reviewed parquet connector (treatment_response)",
+        "coverage_count": 39605,
+        "coverage_universe": 15937,
+        "limitations": "GSE47726 baseline anti-TNF (3 NR vs 8 R, 0/18,489 genes BH FDR<0.05; explicitly flags non-separating genes) and GSE97165 paired 6-month triple DMARD vs baseline (19 paired patients, 439/21,116 genes BH FDR<0.05: CXCL13 -3.18, MZB1 -3.64, CD40 -0.43; FAP/MMP1 unchanged). Association only, never prediction.",
+        "license": "Public GEO derived gene-level summary associations under provider terms",
+        "sha256": "81cd5d680c6fdc551d02c2b83da48bd29d7b19b901550856dbc305f59de9b7a8"
+      }
     },
     {
       "key": "literature",

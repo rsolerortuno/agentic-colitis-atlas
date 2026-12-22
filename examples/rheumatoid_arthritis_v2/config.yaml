@@ -134,11 +134,11 @@ layers:
     redistributable: true
     notes: "European Mendelian randomisation (UKB-PPP EUR cis-pQTLs from Open Targets 26.09 -> Ishigaki 2022 European RA GWAS GCST90132223, 22,350/74,823, doi:10.1038/s41588-022-01213-w) with Open Targets RA colocalisation (H4 >= 0.80 or CLPP >= 0.01), Cochran Q, MR-Egger, weighted median, and Steiger sensitivity. Trans-ancestry GCST90132222 kept strictly for locus annotation. Explicit non-target-tissue caveat in every record: GTEx lacks synovium."
   treatment_response:
-    enabled: false
+    enabled: true
     required: false
     reviewed: false
-    redistributable: false
-    notes: No pre-reviewed RA treatment-response parquet configured yet.
+    redistributable: true
+    notes: "Two peer-reviewed GEO synovial treatment cohorts: GSE47726 (baseline pre-anti-TNF, n=3 EULAR non-responders vs n=8 responders at 20w, 0 genes at BH FDR<0.05 — explicitly reports non-separating genes) and GSE97165 (19 paired early RA patients before/after 6-month triple DMARD, 439 genes BH FDR<0.05). Association / pharmacodynamic shift only, never predictive efficacy. STRAP (E-MTAB-13733) verified on BioStudies as FASTQ-only without count matrix or drug-arm column in sdrf.txt."
   literature:
     enabled: false
     required: false
@@ -174,6 +174,20 @@ optional_parquets:
     redistributable: true
     reviewed: false
     notes: "1,689 proteins tested (7,846 harmonised non-MHC European cis-pQTL instruments; 54 BH q<0.05; 13 colocalising H4>=0.80 or CLPP>=0.01; 54/54 Steiger pass). Positive controls: IL6R (OR=0.933, q=1.82e-3, H4=0.989), CD40 (OR=1.558, q=8.89e-11, H4=0.997), PADI4 (OR=1.472, q=8.60e-8, H4=0.999); CTLA4/TNF/TYK2/PTPN22/STAT4 listed as not tested. Every record carries the non-target-tissue caveat."
+  treatment_response:
+    path: data/treatment_response.parquet
+    enabled: true
+    required: false
+    adapter_version: '1.0'
+    expected_sha256: 81cd5d680c6fdc551d02c2b83da48bd29d7b19b901550856dbc305f59de9b7a8
+    source: GSE47726 (PMIDs 31312201, 32843099) + GSE97165 (PMID 28863153); STRAP E-MTAB-13733 audited as FASTQ-only
+    species: Homo sapiens
+    disease: rheumatoid arthritis
+    organ: synovium
+    license: Public GEO derived gene-level summary associations under provider terms
+    redistributable: true
+    reviewed: false
+    notes: "GSE47726 baseline anti-TNF (3 NR vs 8 R, 0/18,489 genes BH FDR<0.05; explicitly flags non-separating genes) and GSE97165 paired 6-month triple DMARD vs baseline (19 paired patients, 439/21,116 genes BH FDR<0.05: CXCL13 -3.18, MZB1 -3.64, CD40 -0.43; FAP/MMP1 unchanged). Association only, never prediction."
 ranking:
   default_profile: target
   profiles:

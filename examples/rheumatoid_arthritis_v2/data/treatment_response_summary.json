@@ -1,0 +1,297 @@
+{
+  "generated_utc": "2026-12-22T23:00:52.848719+00:00",
+  "strap_verification": {
+    "accession": "E-MTAB-13733",
+    "status": "fastq_only_no_count_matrix_or_drug_arm_in_sdrf",
+    "verified_url": "https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/733/E-MTAB-13733/Files/",
+    "details": "Verified live on EMBL-EBI BioStudies: released 2026-01-23 with 210 baseline RA synovial RNA-seq samples (420 paired-end FASTQ URIs on ENA), idf.txt, and sdrf.txt (acr20_response, pathotype). No pre-quantified gene count matrix and no treatment-arm assignment column (etanercept/tocilizumab/rituximab) are deposited in sdrf.txt."
+  },
+  "cohorts": [
+    {
+      "accession": "GSE47726",
+      "pmid": [
+        "31312201",
+        "32843099"
+      ],
+      "platform": "GPL8234",
+      "n_nonresponders": 3,
+      "n_responders": 8,
+      "genes_tested": 18489,
+      "genes_fdr05": 0,
+      "genes_nominal_p05": 1909
+    },
+    {
+      "accession": "GSE97165",
+      "pmid": [
+        "28863153"
+      ],
+      "platform": "GPL11154",
+      "n_paired_patients": 19,
+      "genes_tested": 21116,
+      "genes_fdr05": 439,
+      "genes_down_fdr05": 339,
+      "genes_up_fdr05": 100
+    }
+  ],
+  "non_separating_genes_gse47726": [
+    {
+      "gene": "CXCL13",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 1.9278,
+      "pvalue": 0.036520694609927504,
+      "padj": 0.4589939564166883
+    },
+    {
+      "gene": "MMP1",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 1.9588,
+      "pvalue": 0.06338329631084859,
+      "padj": 0.503184926371243
+    },
+    {
+      "gene": "MMP3",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 1.1197,
+      "pvalue": 0.23536889210793288,
+      "padj": 0.6634913689004274
+    },
+    {
+      "gene": "IL6",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 1.1209,
+      "pvalue": 0.1320554644521825,
+      "padj": 0.57001863065337
+    },
+    {
+      "gene": "IL6R",
+      "study": "GSE47726",
+      "diff_nr_minus_r": -0.1707,
+      "pvalue": 0.3386124132684847,
+      "padj": 0.7287399498220245
+    },
+    {
+      "gene": "TNF",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 0.5785,
+      "pvalue": 0.09233375594133049,
+      "padj": 0.5344892966810456
+    },
+    {
+      "gene": "CXCL9",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 1.0463,
+      "pvalue": 0.2118401981194816,
+      "padj": 0.6467095789746266
+    },
+    {
+      "gene": "CXCL10",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 0.6441,
+      "pvalue": 0.40320265047845716,
+      "padj": 0.760936144071061
+    },
+    {
+      "gene": "PTPRC",
+      "study": "GSE47726",
+      "diff_nr_minus_r": -0.2041,
+      "pvalue": 0.33781481397798685,
+      "padj": 0.7282528247236089
+    },
+    {
+      "gene": "CD40",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 0.2405,
+      "pvalue": 0.22423967202344455,
+      "padj": 0.6532412392749396
+    },
+    {
+      "gene": "PADI4",
+      "study": "GSE47726",
+      "diff_nr_minus_r": -0.075,
+      "pvalue": 0.7445253100348144,
+      "padj": 0.9188919383805412
+    },
+    {
+      "gene": "FAP",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 0.17,
+      "pvalue": 0.5012329742211856,
+      "padj": 0.8130231304437987
+    },
+    {
+      "gene": "PDPN",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 0.1821,
+      "pvalue": 0.6837395769949866,
+      "padj": 0.8969680610634728
+    },
+    {
+      "gene": "SPP1",
+      "study": "GSE47726",
+      "diff_nr_minus_r": 1.7962,
+      "pvalue": 0.16738989004629157,
+      "padj": 0.6051008480384711
+    }
+  ],
+  "tdmard_paired_shifts_gse97165": [
+    {
+      "gene": "CXCL13",
+      "study": "GSE97165",
+      "post_minus_pre": -3.1794,
+      "pvalue": 0.0008491586312602582,
+      "padj": 0.047972205026703414,
+      "sig_fdr05": true
+    },
+    {
+      "gene": "MMP1",
+      "study": "GSE97165",
+      "post_minus_pre": -0.7402,
+      "pvalue": 0.42777261597546573,
+      "padj": 0.6700573392935869,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "MMP3",
+      "study": "GSE97165",
+      "post_minus_pre": -1.655,
+      "pvalue": 0.0891805195680243,
+      "padj": 0.3078816394344727,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "IL6",
+      "study": "GSE97165",
+      "post_minus_pre": -0.7997,
+      "pvalue": 0.17475769892820375,
+      "padj": 0.42538139141993664,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "IL6R",
+      "study": "GSE97165",
+      "post_minus_pre": -0.1755,
+      "pvalue": 0.03169671827925351,
+      "padj": 0.19026291185206476,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "TNF",
+      "study": "GSE97165",
+      "post_minus_pre": -0.2364,
+      "pvalue": 0.4683490680340456,
+      "padj": 0.7001528439367721,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "CXCL9",
+      "study": "GSE97165",
+      "post_minus_pre": -2.4962,
+      "pvalue": 0.0026015612118596857,
+      "padj": 0.06642631989072446,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "CXCL10",
+      "study": "GSE97165",
+      "post_minus_pre": -1.5467,
+      "pvalue": 0.023658155312239807,
+      "padj": 0.16596864038978598,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "PTPRC",
+      "study": "GSE97165",
+      "post_minus_pre": -0.6313,
+      "pvalue": 0.024277902796900012,
+      "padj": 0.16790705834034356,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "CD40",
+      "study": "GSE97165",
+      "post_minus_pre": -0.426,
+      "pvalue": 0.0009602755270154608,
+      "padj": 0.04909728336188491,
+      "sig_fdr05": true
+    },
+    {
+      "gene": "PADI4",
+      "study": "GSE97165",
+      "post_minus_pre": -0.864,
+      "pvalue": 0.04275792015372004,
+      "padj": 0.2185611817879333,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "FAP",
+      "study": "GSE97165",
+      "post_minus_pre": 0.3834,
+      "pvalue": 0.2046804787178588,
+      "padj": 0.4624598854288889,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "PDPN",
+      "study": "GSE97165",
+      "post_minus_pre": -0.2942,
+      "pvalue": 0.42757214689807377,
+      "padj": 0.6700573392935869,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "SPP1",
+      "study": "GSE97165",
+      "post_minus_pre": -1.1127,
+      "pvalue": 0.07631071843936191,
+      "padj": 0.28530048345707615,
+      "sig_fdr05": false
+    },
+    {
+      "gene": "MZB1",
+      "study": "GSE97165",
+      "post_minus_pre": -3.6429,
+      "pvalue": 0.0003991003530947747,
+      "padj": 0.040151260366619236,
+      "sig_fdr05": true
+    }
+  ],
+  "treatment_response_parquet": {
+    "path": "data/treatment_response.parquet",
+    "rows": 39605,
+    "sha256": "81cd5d680c6fdc551d02c2b83da48bd29d7b19b901550856dbc305f59de9b7a8"
+  },
+  "input_checksums": [
+    {
+      "name": "GSE47726_series_matrix.txt.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE47nnn/GSE47726/matrix/GSE47726_series_matrix.txt.gz",
+      "fetch_mode": "live",
+      "bytes": 1041671,
+      "sha256": "8e2ccfa2e989d14a92840cf7069b5f42388d8bd0e5b19db245bcc0bf0d150f2a"
+    },
+    {
+      "name": "GPL8234_family.soft.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL8nnn/GPL8234/soft/GPL8234_family.soft.gz",
+      "fetch_mode": "live",
+      "bytes": 23224367,
+      "sha256": "2c75d7f3d574ddad8d2e267cf9a95e50cf2ab63e140133f5d52a4dbeec751e2d"
+    },
+    {
+      "name": "GSE97165_series_matrix.txt.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97165/matrix/GSE97165_series_matrix.txt.gz",
+      "fetch_mode": "live",
+      "bytes": 3492,
+      "sha256": "0e3415c660d06983615d0e9b4b3e950d3d9106fb9a699cb1ea24c16220104937"
+    },
+    {
+      "name": "GSE97165_GEO_count_matrix.txt.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97165/suppl/GSE97165_GEO_count_matrix.txt.gz",
+      "fetch_mode": "live",
+      "bytes": 1632704,
+      "sha256": "34551ba3a2a157ac6624757726a01dd8a1e60497cb3f0f8ccab4df63078f302e",
+      "dimensions": {
+        "rows": 25224,
+        "cols": 38
+      }
+    }
+  ]
+}

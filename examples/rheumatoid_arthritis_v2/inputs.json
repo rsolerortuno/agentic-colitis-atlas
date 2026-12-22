@@ -5,10 +5,10 @@
   "disease": "rheumatoid arthritis",
   "mondo_id": "MONDO:0008383",
   "build_mode": "draft_preview",
-  "config_content_sha256": "8cf54d33ed7c2d4bbed40dc6d7aef13df4fb063d2ebabf85dc5b6d3495fd48d9",
+  "config_content_sha256": "d80ac2765cb0fe4f70ac8eba70487f43d9b86d5fdf6e5beaf4c303af05d8755d",
   "approved_by": null,
   "approved_utc": null,
-  "generated_utc": "2026-12-22T22:59:03.107899+00:00",
+  "generated_utc": "2026-12-22T23:01:29.164187+00:00",
   "processed_layers": [
     "bulk_expression",
     "open_targets",
@@ -18,7 +18,8 @@
     "string_network",
     "alphafold_structures",
     "single_cell",
-    "genetics_mr"
+    "genetics_mr",
+    "treatment_response"
   ],
   "ranking_profiles": [
     "target",
@@ -242,6 +243,14 @@
       "bytes": 245393,
       "sha256": "a90d20e79a56a07960b2fd13f9bede6cef580b2b3ab18bbc944c92968a2f1732",
       "license": "Public GWAS Catalog (CC0) & Open Targets (CC0) derived summary estimates"
+    },
+    {
+      "name": "data/treatment_response.parquet",
+      "source": "GSE47726 (PMIDs 31312201, 32843099) + GSE97165 (PMID 28863153); STRAP E-MTAB-13733 audited as FASTQ-only",
+      "fetch_mode": "local_connector",
+      "bytes": 995342,
+      "sha256": "81cd5d680c6fdc551d02c2b83da48bd29d7b19b901550856dbc305f59de9b7a8",
+      "license": "Public GEO derived gene-level summary associations under provider terms"
     }
   ]
 }
