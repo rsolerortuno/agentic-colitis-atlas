@@ -273,18 +273,49 @@ def build_candidate_lights(
             source="Data Coverage",
         ))
 
-    # 6. Single-cell specificity (explicit grey unless sc_summary connector loaded)
+    # 6. Single-cell specificity (2-of-2 green, 1-atlas/1-of-2 amber; grey when unavailable)
     sc_rec = (optional_records.get("sc_summary") or {}).get(g)
     if sc_rec:
         sh = float(sc_rec.get("dominant_share", 0.0))
         lin = str(sc_rec.get("dominant_lineage", "unknown"))
+        n_tested = int(sc_rec.get("atlases_tested") or 1)
+        n_agree = int(sc_rec.get("atlases_agree") or 1)
+        rep_tag = f"{n_agree}/{n_tested} atlases" if n_tested >= 2 else "1 atlas"
+        if n_tested >= 2 and n_agree >= 2 and sh >= 0.40:
+            sc_state = "green"
+        else:
+            sc_state = "amber"
         lights.append(TrafficLight(
             criterion="Single-cell",
-            state="green" if sh >= 0.5 else "amber",
-            label=f"{lin} ({sh:.0%})",
-            explanation=f"Reviewed sc_summary ({sc_rec.get('study')}): {lin} accounts for {sh:.0%} share.",
+            state=sc_state,  # type: ignore[arg-type]
+            label=f"{lin} ({sh:.0%}, {rep_tag})",
+            explanation=(
+                f"Reviewed sc_summary ({sc_rec.get('study')}): {lin} accounts for {sh:.0%} share "
+                f"({rep_tag}; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber)."
+            ),
             source="sc_summary",
         ))
+        # 6b. Bulk composition adjustment verdict (intrinsic vs partly_composition vs composition)
+        comp_v = str(sc_rec.get("composition_verdict") or "").strip().lower()
+        if comp_v:
+            ret = sc_rec.get("composition_retained")
+            ret_str = f" ({float(ret):.0%} retained)" if ret is not None else ""
+            if comp_v == "intrinsic":
+                c_state, c_lbl = "green", f"Intrinsic{ret_str}"
+            elif comp_v == "partly_composition":
+                c_state, c_lbl = "amber", f"Partly composition{ret_str}"
+            else:
+                c_state, c_lbl = "red", f"Composition influx{ret_str}"
+            lights.append(TrafficLight(
+                criterion="Composition",
+                state=c_state,  # type: ignore[arg-type]
+                label=c_lbl,
+                explanation=(
+                    f"Bulk composition adjustment ({sc_rec.get('study')} markers): verdict={comp_v}{ret_str}. "
+                    "Separates intrinsic tissue expression shifts from immune-infiltrate abundance."
+                ),
+                source="composition_effect",
+            ))
     else:
         lights.append(TrafficLight(
             criterion="Single-cell",
@@ -294,16 +325,36 @@ def build_candidate_lights(
             source="Data Coverage",
         ))
 
-    # 7. Proteomics (explicit grey unless proteomics_de connector loaded)
+    # 7. Proteomics (explicit grey unless proteomics_de connector loaded; OA/disease control capped at amber)
     pr_rec = (optional_records.get("proteomics_de") or {}).get(g)
     if pr_rec:
         peff = float(pr_rec.get("effect_value", 0.0))
         same_dir = (peff * lfc) > 0
+        contrast_str = str(pr_rec.get("contrast") or "").lower()
+        ctrl_type = str(pr_rec.get("control_type") or "").lower()
+        is_disease_ctrl = (
+            ctrl_type == "disease_control"
+            or "vs_oa" in contrast_str
+            or "osteoarthritis" in contrast_str
+        )
+        if not same_dir:
+            pr_state = "red"
+        elif is_disease_ctrl:
+            pr_state = "amber"
+        else:
+            pr_state = "green"
+        caveat_note = (
+            " Capped at amber because comparator is a disease control (OA), not healthy synovium."
+            if is_disease_ctrl else ""
+        )
         lights.append(TrafficLight(
             criterion="Proteomics",
-            state="green" if same_dir else "red",
-            label=f"{peff:+.2f} {pr_rec.get('effect_unit', '')}",
-            explanation=f"Reviewed proteomics_de ({pr_rec.get('study')}): {peff:+.2f} ({'agrees' if same_dir else 'contradicts'} RNA).",
+            state=pr_state,  # type: ignore[arg-type]
+            label=f"{peff:+.2f} {pr_rec.get('effect_unit', '')}" + (" [OA ctrl]" if is_disease_ctrl else ""),
+            explanation=(
+                f"Reviewed proteomics_de ({pr_rec.get('study')}, {pr_rec.get('contrast')}): "
+                f"{peff:+.2f} ({'agrees' if same_dir else 'contradicts'} RNA).{caveat_note}"
+            ),
             source="proteomics_de",
         ))
     else:

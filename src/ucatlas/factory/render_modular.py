@@ -272,6 +272,7 @@ def _render_html_document(
 
     dec_summary = decisions.get("summary") or {}
     dec_blocks = decisions.get("blocks") or []
+    composition_active = bool(decisions.get("composition_active", False))
     chosen_total = int(dec_summary.get("chosen", 0))
     unique_chosen = int(dec_summary.get("unique_genes_chosen", chosen_total))
     slots_total = int(dec_summary.get("slots_total", 0))
@@ -361,7 +362,7 @@ def _render_html_document(
     ]
 
     nav_groups: list[tuple[str, list[tuple[str, list[tuple[str, str, str, str | None]]]]]] = [
-        ("Findings", [("Target & biomarker lists", findings_nav)]),
+        ("Findings", [("Target & biomarker lists" if composition_active else "Candidate signal & biomarker lists", findings_nav)]),
         ("Evidence & Omics", [("Universal core", omics_nav)] + ([("Optional connectors", opt_nav)] if opt_nav else [])),
         ("Trust & Methods", [("Auditability", trust_nav)]),
     ]
@@ -500,12 +501,26 @@ def _render_html_document(
 
     cond_cov = dec_summary.get("conditional_coverage")
     cond_cov_str = f"{cond_cov:.1%}" if isinstance(cond_cov, (int, float)) else "n/a (100% abstained)"
+    decision_heading = (
+        f"Target decision ({chosen_total}/{slots_total} slots · {unique_chosen} unique genes)"
+        if composition_active
+        else f"Candidate signal decision ({chosen_total}/{slots_total} slots · {unique_chosen} unique genes)"
+    )
+    comp_gate_banner = (
+        ""
+        if composition_active
+        else (
+            '<div class="note"><strong>Composition gate inactive.</strong> Single-cell composition adjustment has not been run on this atlas. '
+            'Nominated genes are labeled <code>candidate signal</code> rather than <code>target</code> until bulk expression shifts are separated from cell-influx effects.</div>'
+        )
+    )
     decision_panel_html = ""
     if dec_blocks:
         decision_panel_html = f"""
 <section class="panel" id="tab-decision" data-name="decision">
   <div class="plainbox"><b>In plain words.</b> Thresholded 0..{decisions.get("policy", {}).get("max_per_list", 4)} selection per configured profile list. Unfilled slots emit explicit <code>insufficient_evidence</code> abstentions rather than forcing weak candidates. This thresholded rule is NOT called calibrated without a separate calibration study.</div>
-  <h2>Target decision ({chosen_total}/{slots_total} slots · {unique_chosen} unique genes)</h2>
+  <h2>{decision_heading}</h2>
+  {comp_gate_banner}
   <div class="kpis">
     <div class="kpi"><b>{chosen_total} / {slots_total}</b><span>slots nominated ({unique_chosen} unique genes)</span></div>
     <div class="kpi"><b>{int(dec_summary.get("abstained_slots", 0))}</b><span>explicitly abstained slots</span></div>

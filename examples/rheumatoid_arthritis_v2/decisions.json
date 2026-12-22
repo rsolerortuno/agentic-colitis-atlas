@@ -3,6 +3,8 @@
   "version": "2026.12.22-core-draft",
   "disease": "rheumatoid arthritis",
   "build_mode": "draft_preview",
+  "composition_active": true,
+  "terminology_mode": "target",
   "decision_evidence_id": "EV:analysis_decision:242288c76b97",
   "policy": {
     "min_per_list": 0,
@@ -59,6 +61,7 @@
           "hgnc_id": "HGNC:10639",
           "list": "target",
           "profile_title": "Convergence target ranking",
+          "terminology_mode": "target",
           "score": 0.84021,
           "sensitivity": {
             "gene": "CXCL13",
@@ -151,10 +154,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "T_NK (75%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): T_NK accounts for 75% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (0% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (0% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -187,6 +198,7 @@
           "hgnc_id": "HGNC:9878",
           "list": "target",
           "profile_title": "Convergence target ranking",
+          "terminology_mode": "target",
           "score": 0.77755,
           "sensitivity": {
             "gene": "RASGRP1",
@@ -279,10 +291,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "T_NK (63%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): T_NK accounts for 63% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "amber",
+              "label": "Partly composition (14% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=partly_composition (14% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -313,6 +333,7 @@
           "hgnc_id": "HGNC:1639",
           "list": "target",
           "profile_title": "Convergence target ranking",
+          "terminology_mode": "target",
           "score": 0.7043,
           "sensitivity": {
             "gene": "CD2",
@@ -405,10 +426,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "T_NK (85%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): T_NK accounts for 85% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (3% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (3% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -439,6 +468,7 @@
           "hgnc_id": "HGNC:10637",
           "list": "target",
           "profile_title": "Convergence target ranking",
+          "terminology_mode": "target",
           "score": 0.64972,
           "sensitivity": {
             "gene": "CXCL10",
@@ -535,10 +565,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "amber",
+              "label": "myeloid (42%, 1/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): myeloid accounts for 42% share (1/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (12% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (12% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -601,6 +639,7 @@
           "hgnc_id": "HGNC:357",
           "list": "novel",
           "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
+          "terminology_mode": "target",
           "score": 0.802795,
           "sensitivity": {
             "gene": "AIM2",
@@ -693,10 +732,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "amber",
+              "label": "B_cell (38%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): B_cell accounts for 38% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "amber",
+              "label": "Partly composition (29% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=partly_composition (29% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -726,6 +773,7 @@
           "hgnc_id": "HGNC:20818",
           "list": "novel",
           "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
+          "terminology_mode": "target",
           "score": 0.79024,
           "sensitivity": {
             "gene": "LRRC15",
@@ -818,10 +866,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "fibroblast (74%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): fibroblast accounts for 74% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (29% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (29% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -851,6 +907,7 @@
           "hgnc_id": "HGNC:21391",
           "list": "novel",
           "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
+          "terminology_mode": "target",
           "score": 0.784615,
           "sensitivity": {
             "gene": "SLAMF8",
@@ -943,10 +1000,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "myeloid (81%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): myeloid accounts for 81% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (0% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (0% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -976,6 +1041,7 @@
           "hgnc_id": "HGNC:10658",
           "list": "novel",
           "profile_title": "First-in-class candidates (no clinical drug in Open Targets)",
+          "terminology_mode": "target",
           "score": 0.784255,
           "sensitivity": {
             "gene": "SDC1",
@@ -1068,10 +1134,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "plasma (70%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): plasma accounts for 70% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "amber",
+              "label": "Partly composition (36% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=partly_composition (36% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -1132,6 +1206,7 @@
           "hgnc_id": "HGNC:11913",
           "list": "repurposing",
           "profile_title": "Repurposing leads (clinical drugs in other indications)",
+          "terminology_mode": "target",
           "score": 0.7,
           "sensitivity": {
             "gene": "TNFRSF17",
@@ -1228,10 +1303,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "plasma (85%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): plasma accounts for 85% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (6% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (6% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -1263,6 +1346,7 @@
           "hgnc_id": "HGNC:250",
           "list": "repurposing",
           "profile_title": "Repurposing leads (clinical drugs in other indications)",
+          "terminology_mode": "target",
           "score": 0.7,
           "sensitivity": {
             "gene": "ADH1B",
@@ -1357,10 +1441,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "fibroblast (65%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): fibroblast accounts for 65% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (53% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (53% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -1392,6 +1484,7 @@
           "hgnc_id": "HGNC:21394",
           "list": "repurposing",
           "profile_title": "Repurposing leads (clinical drugs in other indications)",
+          "terminology_mode": "target",
           "score": 0.7,
           "sensitivity": {
             "gene": "SLAMF7",
@@ -1486,10 +1579,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "plasma (53%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): plasma accounts for 53% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (13% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (13% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -1521,6 +1622,7 @@
           "hgnc_id": "HGNC:15527",
           "list": "repurposing",
           "profile_title": "Repurposing leads (clinical drugs in other indications)",
+          "terminology_mode": "target",
           "score": 0.65,
           "sensitivity": {
             "gene": "KLB",
@@ -1617,10 +1719,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "amber",
+              "label": "T_NK (37%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): T_NK accounts for 37% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (38% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (38% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -1672,6 +1782,7 @@
           "hgnc_id": "HGNC:14582",
           "list": "biomarker",
           "profile_title": "Biomarker consistency profile",
+          "terminology_mode": "target",
           "score": 0.8875,
           "sensitivity": {
             "gene": "LAMP3",
@@ -1762,10 +1873,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "amber",
+              "label": "myeloid (42%, 1/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): myeloid accounts for 42% share (1/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (0% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (0% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -1797,6 +1916,7 @@
           "hgnc_id": "HGNC:6553",
           "list": "biomarker",
           "profile_title": "Biomarker consistency profile",
+          "terminology_mode": "target",
           "score": 0.8875,
           "sensitivity": {
             "gene": "LEP",
@@ -1922,6 +2042,7 @@
           "hgnc_id": "HGNC:9076",
           "list": "biomarker",
           "profile_title": "Biomarker consistency profile",
+          "terminology_mode": "target",
           "score": 0.8875,
           "sensitivity": {
             "gene": "PLIN1",
@@ -2012,10 +2133,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "amber",
+              "label": "fibroblast (79%, 1 atlas)",
+              "explanation": "Reviewed sc_summary (GSE243917): fibroblast accounts for 79% share (1 atlas; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "green",
+              "label": "Intrinsic (60% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917 markers): verdict=intrinsic (60% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {
@@ -2047,6 +2176,7 @@
           "hgnc_id": "HGNC:30125",
           "list": "biomarker",
           "profile_title": "Biomarker consistency profile",
+          "terminology_mode": "target",
           "score": 0.8875,
           "sensitivity": {
             "gene": "MZB1",
@@ -2137,10 +2267,18 @@
             },
             {
               "criterion": "Single-cell",
-              "state": "grey",
-              "label": "Not measured",
-              "explanation": "No open reviewed sc_summary.parquet connector active for this atlas.",
-              "source": "Data Coverage",
+              "state": "green",
+              "label": "plasma (94%, 2/2 atlases)",
+              "explanation": "Reviewed sc_summary (GSE243917+GSE200815+GSE246416): plasma accounts for 94% share (2/2 atlases; green requires 2/2 atlas replication and >=40% share, single-atlas capped at amber).",
+              "source": "sc_summary",
+              "evidence_ids": []
+            },
+            {
+              "criterion": "Composition",
+              "state": "red",
+              "label": "Composition influx (0% retained)",
+              "explanation": "Bulk composition adjustment (GSE243917+GSE200815+GSE246416 markers): verdict=composition (0% retained). Separates intrinsic tissue expression shifts from immune-infiltrate abundance.",
+              "source": "composition_effect",
               "evidence_ids": []
             },
             {

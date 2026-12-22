@@ -110,11 +110,11 @@ layers:
     redistributable: true
     notes: AlphaFold DB canonical monomer PDB models (CC BY 4.0) cached and embedded offline for 3Dmol.js with textual/no-WebGL fallback.
   single_cell:
-    enabled: false
+    enabled: true
     required: false
     reviewed: false
-    redistributable: false
-    notes: Controlled access (AMP-RA Phase 2 Zhang et al. Nature 2023, syn52297840, requires Synapse login and Data Use Agreement; not downloaded automatically).
+    redistributable: true
+    notes: "Two independent open peer-reviewed whole-synovium scRNA-seq atlases (GSE243917: 31,547 cells, 12 donors [11 RA + 1 OA], PMIDs 38036783/38594305; GSE200815+GSE246416: 88,399 QC cells, 9 donors [4 RA + 5 Healthy], PMIDs 35701153/39321281) with 2-of-2 cross-atlas lineage replication and leave-one-out OLS bulk composition adjustment on GSE89408 (152 RA vs 28 Normal). AMP-RA Phase 2 (syn52297840) remains blocked_permissions pending Synapse DUA."
   spatial:
     enabled: false
     required: false
@@ -145,7 +145,21 @@ layers:
     reviewed: false
     redistributable: false
     notes: Live literature is queried externally via MCP hybrid mode (PubMed/bioRxiv/ClinicalTrials outside the frozen atlas).
-optional_parquets: {}
+optional_parquets:
+  sc_summary:
+    path: data/sc_summary.parquet
+    enabled: true
+    required: false
+    adapter_version: '1.0'
+    expected_sha256: 97e4ce1096ba8182f0c191a6b7962e05061011153626de742a49105df81310ac
+    source: GSE243917 (PMIDs 38036783, 38594305) + GSE200815 (PMID 35701153) + GSE246416 (PMID 39321281) + GSE89408 OLS composition adjustment
+    species: Homo sapiens
+    disease: rheumatoid arthritis
+    organ: synovium
+    license: Public GEO metadata/derived gene-level summaries under provider terms (no raw single-cell matrices redistributed)
+    redistributable: true
+    reviewed: false
+    notes: Per-donor pseudobulk lineage attribution across 2 independent synovial scRNA-seq atlases (119,946 cells, 21 donors; 8,287 genes 2/2 replicated; single-atlas/non-replicated capped at amber) plus leave-one-out OLS composition adjustment on GSE89408 (152 RA vs 28 Normal).
 ranking:
   default_profile: target
   profiles:

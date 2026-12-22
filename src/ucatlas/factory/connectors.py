@@ -272,9 +272,18 @@ def validate_and_load_connector(
         return _failed_result(connector_key, layer_key, spec, errors, warnings, "validation_failed")
 
     norm = pd.DataFrame({can: df[src] for can, src in col_map.items()})
+    # Preserve additional non-conflicting metadata columns (e.g., composition_verdict, replication_status, control_type)
+    mapped_src_cols = set(col_map.values())
+    extra_cols: list[str] = []
+    for raw_c in df.columns:
+        if raw_c in mapped_src_cols or raw_c in norm.columns:
+            continue
+        extra_cols.append(raw_c)
+        norm[raw_c] = df[raw_c]
 
-    # Null validation in required fields
-    null_cols = [c for c in norm.columns if norm[c].isna().any() or (norm[c].astype(str).str.strip() == "").any()]
+    # Null validation in required fields only
+    req_cols = list(col_map.keys())
+    null_cols = [c for c in req_cols if norm[c].isna().any() or (norm[c].astype(str).str.strip() == "").any()]
     if null_cols:
         errors.append(f"Null or empty values found in required columns: {null_cols}.")
 

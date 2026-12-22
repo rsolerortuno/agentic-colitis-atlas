@@ -1,19 +1,19 @@
 {
   "atlas_id": "ra_synovium",
-  "generated_utc": "2026-12-22T22:29:53.097167+00:00",
-  "config_content_sha256": "e7b0a04abf491fea2b1513b52db27b1c241055554fdac629006df15b9a539cd4",
+  "generated_utc": "2026-12-22T22:42:04.657778+00:00",
+  "config_content_sha256": "54cde0e86eabd4fefb6e1d6fe299c67d547ef21043f008359348f65df64219ad",
   "files": [
     {
       "name": "GSE89408_series_matrix.txt.gz",
       "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE89nnn/GSE89408/matrix/GSE89408_series_matrix.txt.gz",
-      "fetch_mode": "live",
+      "fetch_mode": "cache",
       "bytes": 8375,
       "sha256": "e256024209bcaba2e892e4046ab7878990610c1a0b610e4d19a7e2f311ea4894"
     },
     {
       "name": "GSE89408_GEO_count_matrix_rename.txt.gz",
       "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE89nnn/GSE89408/suppl/GSE89408_GEO_count_matrix_rename.txt.gz",
-      "fetch_mode": "live",
+      "fetch_mode": "cache",
       "bytes": 8494965,
       "sha256": "27d2e9aa92c48785e9e1562a139e91a280e098cd2ea2b39fd704576e44bdd950",
       "dimensions": {
@@ -138,7 +138,7 @@
     },
     {
       "name": "alphafold/P02778.pdb",
-      "source": "https://alphafold.ebi.ac.uk/files/AF-P02778-F1-model_v6.pdb",
+      "source": "cached:P02778.pdb (https://alphafold.ebi.ac.uk/files/AF-P02778-F1-model_v6.pdb)",
       "bytes": 65852,
       "sha256": "fde90f435802d320dee71d3859a0f107a1131b001c17fdcc4e890f870ca17891",
       "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
@@ -152,14 +152,14 @@
     },
     {
       "name": "alphafold/Q15306.pdb",
-      "source": "https://alphafold.ebi.ac.uk/files/AF-Q15306-F1-model_v6.pdb",
+      "source": "cached:Q15306.pdb (https://alphafold.ebi.ac.uk/files/AF-Q15306-F1-model_v6.pdb)",
       "bytes": 302291,
       "sha256": "25580728e4ab824bf718a7a548879a7861826b454a63b5ad6dd4886c340ebb13",
       "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
     },
     {
       "name": "alphafold/P11836.pdb",
-      "source": "https://alphafold.ebi.ac.uk/files/AF-P11836-F1-model_v6.pdb",
+      "source": "cached:P11836.pdb (https://alphafold.ebi.ac.uk/files/AF-P11836-F1-model_v6.pdb)",
       "bytes": 193427,
       "sha256": "d049e6ece6ec7391a6ed273c7de232419bf9e5113a00ba6b0a60e79026db3e4b",
       "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
@@ -170,6 +170,14 @@
       "bytes": 208655,
       "sha256": "e47ea64f2c5a9ae8427e7ef0828c6b653812d9032191541fe3eb5c2fc7062297",
       "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
+    },
+    {
+      "name": "data/sc_summary.parquet",
+      "source": "GSE243917 (PMIDs 38036783, 38594305) + GSE200815 (PMID 35701153) + GSE246416 (PMID 39321281) + GSE89408 OLS composition adjustment",
+      "fetch_mode": "local_connector",
+      "bytes": 847044,
+      "sha256": "97e4ce1096ba8182f0c191a6b7962e05061011153626de742a49105df81310ac",
+      "license": "Public GEO metadata/derived gene-level summaries under provider terms (no raw single-cell matrices redistributed)"
     }
   ]
 }

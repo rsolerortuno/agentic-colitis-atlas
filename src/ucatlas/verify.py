@@ -175,3 +175,104 @@ def verify_final(path: Path) -> dict:
               "detail": unsupported}
     (path.parent / "verification_final.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report
+
+
+_ALLOWED_TARGET_CONTEXT_RE = (
+    r"open\s+targets?"
+    r"|target_safety"
+    r"|target_universe"
+    r"|target-level"
+    r"|target\s+tissue"
+    r"|non-target"
+    r"|not\s+(?:yet\s+)?(?:authorized|cleared|labelled|labeled)\s+as\s+a?\s*\"?target\"?"
+    r"|rather\s+than\s+\"?targets?\"?"
+    r"|use\s+the\s+word\s+\"?target\"?"
+    r"|target\s+gate"
+    r"|target\s+blank"
+    r"|target=\"_blank\""
+    r"|target_label"
+    r"|data-target"
+)
+
+
+def check_target_gate(
+    decisions_doc: dict,
+    *,
+    report_html: str | None = None,
+    composition_active: bool = False,
+) -> dict:
+    """Enforce the M27 composition gate: no nominated gene may be called a 'target' without active composition checking.
+
+    When `composition_active` is False:
+      - `decisions_doc` must declare `terminology_mode == 'candidate_signal'` and `composition_active == False`.
+      - Decision block titles, card labels, and summary text must NOT claim nominated genes are 'targets'
+        (they must use 'candidate signal' instead).
+      - Rendered report decision headings (if provided) must NOT use 'Target decision' or 'target ranking'
+        as a target claim.
+    When `composition_active` is True:
+      - `decisions_doc` must declare `composition_active == True` and `terminology_mode == 'target'`.
+    """
+    import re
+
+    violations: list[str] = []
+    mode = str(decisions_doc.get("terminology_mode") or "")
+    declared_comp = bool(decisions_doc.get("composition_active", False))
+
+    if composition_active:
+        if not declared_comp:
+            violations.append("decisions.json must set composition_active=True when composition layer is active.")
+        if mode != "target":
+            violations.append(f"Expected terminology_mode='target' when composition layer is active, got {mode!r}.")
+        return {
+            "passed": len(violations) == 0,
+            "composition_active": True,
+            "terminology_mode": mode or "target",
+            "violations": violations,
+        }
+
+    # Composition gate INACTIVE: strictly forbid calling nominated candidates "target(s)"
+    if declared_comp:
+        violations.append("decisions.json declares composition_active=True, but no composition layer is active.")
+    if mode != "candidate_signal":
+        violations.append(
+            f"Composition layer inactive: terminology_mode must be 'candidate_signal', got {mode!r}."
+        )
+
+    allowed_re = re.compile(_ALLOWED_TARGET_CONTEXT_RE, re.I)
+    bare_target_re = re.compile(r"\btargets?\b", re.I)
+
+    def _scan_text(where: str, text: str) -> None:
+        cleaned = allowed_re.sub(" ", str(text or ""))
+        if bare_target_re.search(cleaned):
+            violations.append(
+                f"Unauthorized 'target' wording without active composition layer in {where}: {text[:120]!r}"
+            )
+
+    for blk in decisions_doc.get("blocks") or []:
+        _scan_text(f"decisions.blocks[{blk.get('key')}].title", str(blk.get("title") or ""))
+        for card in blk.get("cards") or []:
+            _scan_text(
+                f"decisions.blocks[{blk.get('key')}].card[{card.get('gene')}].profile_title",
+                str(card.get("profile_title") or ""),
+            )
+            _scan_text(
+                f"decisions.blocks[{blk.get('key')}].card[{card.get('gene')}].statement",
+                str(card.get("statement") or ""),
+            )
+
+    if report_html:
+        # Check decision section heading & tab button label in rendered HTML
+        m_sec = re.search(r'<section[^>]+id="tab-decision"[^>]*>.*?</section>', report_html, re.S)
+        if m_sec:
+            sec_txt = re.sub(r"<[^>]+>", " ", m_sec.group(0))
+            for m_h in re.finditer(r"<h[23][^>]*>(.*?)</h[23]>", m_sec.group(0), re.S):
+                _scan_text("report.html#tab-decision heading", re.sub(r"<[^>]+>", " ", m_h.group(1)))
+            if re.search(r"\btarget\s+decision\b", sec_txt, re.I):
+                violations.append("report.html#tab-decision uses 'Target decision' while composition gate is inactive.")
+
+    return {
+        "passed": len(violations) == 0,
+        "composition_active": False,
+        "terminology_mode": mode or "unknown",
+        "violations": violations,
+    }

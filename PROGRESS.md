@@ -122,3 +122,17 @@ Final benchmark done (evals/results.md (q)): the team matches the single agent o
   - `IGHG1` (PMID 19127971; HGNC `locus_group=other`, kept in full audit universe and excluded from drug-target universe by protein-coding filter): meta `+2.946`, `padj 8.12e-03`, `I²=0.93`, **2/4 UP** (4/4 positive).
   - `IL6` (honest exception): strongly upregulated in RNA-seq `GSE89408` (`+4.124`, `padj 2.61e-13`; `RA vs OA +1.952`, `padj 0.0169`) and positive in `GSE77298` (`+0.524` ns), but negative in Woetzel et al. `GPL96` post-mortem/trauma-control cohorts `GSE55235` (`-1.728` ns) and `GSE55457` (`-1.077` ns), yielding heterogeneous meta `+0.515` (`padj=0.86`, `I²=0.96`).
 - **Build status:** `draft_preview` (`approved: false`, new `config_content_sha256` pending human approval).
+
+### M27 (`ra/singlecell-composition`) — Two-atlas synovial single-cell attribution, bulk composition adjustment, and target gate
+- **Atlases verified & ingested (119,946 cells across 21 whole-synovium donors):**
+  - **Atlas 1 (`GSE243917`, PMIDs `38036783`/`38594305`):** 31,547 author-annotated synovial tissue cells across 12 donors (11 RA + 1 OA) across 6 canonical lineages (`fibroblast`: 9,905, `T_NK`: 8,881, `myeloid`: 7,333, `endothelial_mural`: 2,621, `B_cell`: 1,544, `plasma`: 1,263); 23,290 expressed genes.
+  - **Atlas 2 (`GSE200815` [4 RA, PMID `35701153`] + `GSE246416` [5 Healthy knee synovium, PMID `39321281`]):** 88,399 QC cells across 9 donors on the same 10x `GPL24676` platform; 16,941 expressed genes classified with Atlas-1 lineage markers (`fibroblast`: 22,631, `endothelial_mural`: 25,668, `T_NK`: 11,201, `myeloid`: 10,043, `plasma`: 3,451, `B_cell`: 3,204).
+  - **Excluded with documented justification:** `GSE299518` (only 1 RA synovium donor, no controls), `GSE196150` (>90% FACS-sorted B/plasma cells, no controls), `AMP-RA Phase 2 syn52297840` (`blocked_permissions`, Synapse DUA required).
+- **2-of-2 cross-atlas replication:** 8,287 genes replicated identically across both atlases (`green` when `dominant_share >= 0.40`; single-atlas / 1-of-2 capped at `amber` in `lights.py`).
+- **Leave-one-out OLS bulk composition adjustment on `GSE89408` (152 RA vs 28 Normal, exact `composition.py` rule):** Among 13,347 GSE89408 DE genes: 9,310 `intrinsic`, 710 `partly_composition`, 3,327 `composition`.
+- **Positive controls:**
+  - Fibroblasts (2/2): `MMP1` (66%, `F-1: PRG4+ lining`), `MMP3` (64%, `F-1: PRG4+ lining`), `COL1A1` (68%, `intrinsic` ret=1.37), `FAP` (55%, `intrinsic` ret=0.80, `+1.81 -> +1.44`), `PDPN` (65%, `partly_composition` ret=0.42).
+  - Plasma cells (2/2): `IGHG1` (97%, `composition` ret=0.00, `+5.90 -> -0.07`), `IGKC` (95%), `JCHAIN` (95%), `MZB1` (94%, `composition` ret=0.00, `+4.99 -> -0.38`).
+  - Tph/Tfh & T cells (2/2): `CXCL13` (75%, `T-7: CD4+ Tph`, `composition` ret=0.00, `+5.26 -> -0.02`), `CD3D` (86%, `composition` ret=0.14), `CD3E` (85%, `composition` ret=0.00), `PTPRC` (56%, `partly_composition` ret=0.35).
+  - Myeloid/macrophages (2/2): `CD68` (59%, `composition` ret=0.00), `CD163` (85%, `composition` ret=0.00), `C1QA` (81%, `composition` ret=0.00), `SPP1` (69%, `composition` ret=0.20), `TREM2` (76%, `composition` ret=0.00).
+- **Target gate (`ucatlas.verify.check_target_gate`):** Enforced in `pipeline.py` & `render_modular.py` — blocks `"target"` wording when composition layer is inactive (enforcing `"candidate signal"`), and unlocks `"target"` mode once M27 composition adjustment is active.

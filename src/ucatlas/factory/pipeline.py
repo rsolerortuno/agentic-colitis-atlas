@@ -29,6 +29,7 @@ import yaml
 from scipy import stats as sp_stats
 
 from .. import decision as decision_mod
+from .. import verify as verify_mod
 from ..atlas_app.adapters import DraftClaim
 from ..atlas_app.builder import validate_atlas_dir
 from ..atlas_app.contracts import AtlasFileEntry, AtlasManifest, SUPPORTED_SCHEMA_VERSION
@@ -1687,18 +1688,51 @@ def build_atlas_from_config(
         _register_ev(aeid, "protein_structure", f"AlphaFold {prow['model']} ({g})", f"Predicted monomer v{prow['version']}, {prow['residue_count']} aa, mean pLDDT={prow['mean_plddt']}", prow.get("source_url"))
 
     # Optional connector records into kg.sqlite
+    composition_active = False
     for ckey, cres in connector_results.items():
         if not cres.get("valid"):
             continue
-        for rec in cres["records"][:200]:
+        if ckey == "sc_summary":
+            for rec in cres["records"]:
+                if str(rec.get("composition_verdict") or "").strip().lower() in ("intrinsic", "partly_composition", "composition"):
+                    composition_active = True
+                    break
+        for rec in cres["records"]:
             g = str(rec.get("gene") or "").upper()
             if not g or g not in keep_genes:
                 continue
-            ceid = evidence_id(ckey, cfg.atlas_id, g, str(rec.get("study") or rec.get("section_id") or ""))
+            ceid = evidence_id(ckey, cfg.atlas_id, g, str(rec.get("study") or rec.get("section_id") or rec.get("contrast") or rec.get("comparator") or ""))
             rec["evidence_id"] = ceid
-            gs.add_evidence(ceid, ckey, f"CONNECTOR:{ckey}", date=today, **{k: v for k, v in rec.items() if k != "evidence_id"})
+            clean_props = {
+                k: v for k, v in rec.items()
+                if k != "evidence_id" and not (isinstance(v, float) and math.isnan(v))
+            }
+            gs.add_evidence(ceid, ckey, f"CONNECTOR:{ckey}", date=today, **clean_props)
             gs.add_claim(f"GENE:{g}", f"has_{ckey}", dis_node, ceid)
-            _register_ev(ceid, ckey, f"{ckey} · {g}", json.dumps({k: v for k, v in rec.items() if k != "evidence_id"})[:240])
+            _register_ev(ceid, ckey, f"{ckey} · {g}", json.dumps(clean_props)[:240])
+            if ckey == "sc_summary" and str(rec.get("composition_verdict") or "").strip().lower() in ("intrinsic", "partly_composition", "composition"):
+                comp_eid = evidence_id("composition_effect", cfg.atlas_id, g)
+                gs.add_evidence(
+                    comp_eid, "composition_effect", f"ANALYSIS:composition:{cfg.atlas_id}", date=today,
+                    gene=g, layer="rna",
+                    verdict=str(rec["composition_verdict"]),
+                    retained_fraction=clean_props.get("composition_retained"),
+                    unadjusted_log2fc=clean_props.get("unadjusted_log2fc"),
+                    adjusted_log2fc=clean_props.get("adjusted_log2fc"),
+                    adjusted_padj=clean_props.get("adjusted_padj"),
+                )
+                gs.add_claim(f"GENE:{g}", "composition_assessed_in", dis_node, comp_eid)
+                _register_ev(
+                    comp_eid, "composition_effect", f"Composition · {g}",
+                    f"verdict={rec['composition_verdict']}, retained={clean_props.get('composition_retained')}",
+                )
+
+    terminology_mode = "target" if composition_active else "candidate_signal"
+
+    def _gate_title(raw_title: str) -> str:
+        if composition_active:
+            return raw_title
+        return re.sub(r"\btargets?\b", "candidate signal", raw_title, flags=re.I)
 
     # Per-profile Top 25 rankings with lights, sensitivity, and evidence IDs
     profile_top25: dict[str, list[dict[str, Any]]] = {}
@@ -1804,7 +1838,8 @@ def build_atlas_from_config(
                 "gene": g,
                 "hgnc_id": row.get("hgnc_id", ""),
                 "list": pk,
-                "profile_title": prof.title,
+                "profile_title": _gate_title(prof.title),
+                "terminology_mode": terminology_mode,
                 "score": row["score"],
                 "sensitivity": row.get("sensitivity"),
                 "meta_log2fc": round(row["meta_log2fc"], 3),
@@ -1853,7 +1888,7 @@ def build_atlas_from_config(
             )
             ab_rec = {
                 "list": pk,
-                "title": prof.title,
+                "title": _gate_title(prof.title),
                 "status": decision_mod.ABSTENTION_STATUS,
                 "slots": missing_slots,
                 "nominated": len(picks),
@@ -1866,7 +1901,7 @@ def build_atlas_from_config(
         not_chosen = [r["gene"] for r in eligible if r["gene"] not in {p["gene"] for p in picks}][:8]
         decision_blocks.append({
             "key": pk,
-            "title": prof.title,
+            "title": _gate_title(prof.title),
             "description": prof.description,
             "weights": prof.normalized_weights(),
             "thresholds": {
@@ -2053,6 +2088,8 @@ def build_atlas_from_config(
         "version": cfg.version,
         "disease": cfg.disease,
         "build_mode": build_mode,
+        "composition_active": composition_active,
+        "terminology_mode": terminology_mode,
         "decision_evidence_id": dec_eid,
         "policy": cfg.selection.model_dump(mode="json"),
         "summary": {**decision_check, "unique_genes_chosen": len({t["gene"] for t in decision_targets})},
@@ -2175,6 +2212,15 @@ def build_atlas_from_config(
         split_site_dir=(out_dir / "site") if emit_split_site else None,
     )
 
+    # M27 target gate verification: fail hard if 'target' wording appears without active composition adjustment
+    target_gate = verify_mod.check_target_gate(
+        decisions_doc,
+        report_html=Path(report_path).read_text(encoding="utf-8"),
+        composition_active=composition_active,
+    )
+    if not target_gate["passed"]:
+        raise RuntimeError(f"M27 target gate verification failed: {target_gate['violations']}")
+
     install_res = None
     if install_home is not None:
         install_res = PackageManager(home=install_home).install(cfg.atlas_id, source=pkg_dir)
@@ -2184,6 +2230,9 @@ def build_atlas_from_config(
         "version": cfg.version,
         "disease": cfg.disease,
         "build_mode": build_mode,
+        "composition_active": composition_active,
+        "terminology_mode": terminology_mode,
+        "target_gate": target_gate,
         "config_content_sha256": content_hash,
         "package_dir": str(pkg_dir),
         "report_html": str(report_path),
