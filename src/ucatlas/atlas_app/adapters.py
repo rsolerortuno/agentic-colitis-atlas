@@ -33,6 +33,7 @@ class DraftClaim(BaseModel):
     statement: str = Field(min_length=1)
     gene: str | None = None
     evidence_ids: list[str] = Field(min_length=1)
+    numeric_claims: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class DraftOutput(BaseModel):

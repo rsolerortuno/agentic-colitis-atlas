@@ -84,7 +84,8 @@ def _matches(n: dict, candidates) -> bool:
 # Only these source fields store fractions that can be displayed as percentages.
 # A log fold-change, p-value or score must never silently become a percentage.
 FRACTION_FIELDS = {"share_of_tumor_transcripts", "freq", "loss_freq", "gain_freq",
-                   "p_top10", "p_top25", "p_top100", "cpm_share", "source_share"}
+                   "p_top10", "p_top25", "p_top100", "cpm_share", "source_share",
+                   "retained_fraction", "dominant_lineage_share"}
 PERCENT_FIELDS = {"pct_expressing", "source_pct",
                   "tumour_cells_expressing_pct_weakest_quarter_of_donors",
                   "tumour_cells_expressing_pct_median_donor"}  # already stored on the 0–100 scale

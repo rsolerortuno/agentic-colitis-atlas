@@ -151,6 +151,7 @@ def test_mcp_server_registration_and_client_configs(tmp_path: Path, capsys):
         "search_evidence",
         "get_evidence",
         "plot_data_gene",
+        "numeric_annotation",
         "verify_claims",
     }.issubset(tool_names)
     prompt_names = set(server._prompt_manager._prompts.keys())
@@ -170,3 +171,104 @@ def test_mcp_server_registration_and_client_configs(tmp_path: Path, capsys):
     assert rc == 0
     out = json.loads(capsys.readouterr().out)
     assert "agentic-atlas" in out["mcpServers"]
+
+
+def test_mcp_numeric_annotation_and_structured_numeric_claims(tmp_path: Path):
+    """Verify 100% deterministic numeric verification for non-log2FC metrics (log2_ratio, retained_fraction, i2, spearman_rho)."""
+    from ucatlas.atlas_app.contracts import SUPPORTED_SCHEMA_VERSION
+    from ucatlas.atlas_app.packages import _write_manifest
+    from ucatlas.graph import GraphStore
+
+    src = tmp_path / "src_metrics"
+    src.mkdir()
+    st = GraphStore(src / "kg.sqlite")
+    st.add_node("GENE:SERPINB5", "Gene", "SERPINB5", symbol="SERPINB5")
+    st.add_node("DISEASE:UC", "Disease", "ulcerative colitis")
+
+    ev_prot = "EV:proteomics_de:8e8276a3179a"
+    ev_comp = "EV:composition_effect:8e8276a3179a"
+    ev_meta = "EV:expression_meta:8e8276a3179a"
+    ev_act = "EV:disease_activity:8e8276a3179a"
+
+    st.add_evidence(ev_prot, "proteomics_de", "DATASET:PROTEOMICS_SCHNIERS2019", date="2026-11-28",
+                    gene="SERPINB5", layer="protein", log2_ratio=0.322, padj=0.0396)
+    st.add_evidence(ev_comp, "composition_effect", "ANALYSIS:composition", date="2026-11-28",
+                    gene="SERPINB5", layer="rna", adjusted_log2fc=2.109, adjusted_padj=1e-10, retained_fraction=0.683)
+    st.add_evidence(ev_meta, "expression_meta", "DATASET:META", date="2026-11-28",
+                    gene="SERPINB5", layer="rna", log2fc=3.007, padj=1.19e-30, i2=0.82, significant=True)
+    st.add_evidence(ev_act, "disease_activity", "DATASET:GSE193677", date="2026-11-28",
+                    gene="SERPINB5", cohort="GSE193677", spearman_rho=0.297, padj=3.4e-8)
+
+    for eid in (ev_prot, ev_comp, ev_meta, ev_act):
+        st.add_claim("GENE:SERPINB5", "associated_with", "DISEASE:UC", eid)
+    st.conn.commit()
+    st.conn.close()
+    (src / "chunks.json").write_text("[]", encoding="utf-8")
+    _write_manifest(
+        src,
+        {
+            "atlas_id": "metrics_demo",
+            "version": "1.0.0",
+            "schema_version": SUPPORTED_SCHEMA_VERSION,
+            "title": "Metrics Verification Fixture",
+            "disease": "ulcerative colitis",
+            "contrast_label": "in inflamed UC mucosa",
+            "provenance": "Synthetic metric-binding test fixture",
+            "license": "MIT",
+            "redistributable": True,
+            "exclusions": [],
+            "maintainers": ["Test"],
+            "language": "en",
+            "report_url": None,
+            "is_synthetic": True,
+        },
+        ["kg.sqlite", "chunks.json"],
+    )
+
+    home = tmp_path / "home"
+    PackageManager(home=home).install("metrics_demo", source=src)
+    svc = AtlasMCPService(home=home)
+
+    # 1. Valid annotations for log2_ratio, retained_fraction (as %), i2, spearman_rho
+    a_prot = svc.numeric_annotation("metrics_demo", ev_prot, ["log2_ratio"], "0.322", "native")
+    a_comp = svc.numeric_annotation("metrics_demo", ev_comp, ["retained_fraction"], "68.3", "percent")
+    a_meta = svc.numeric_annotation("metrics_demo", ev_meta, ["i2"], "0.82", "native")
+    a_act = svc.numeric_annotation("metrics_demo", ev_act, ["spearman_rho"], "0.297", "native")
+    assert all("annotation" in x and "numeric_claim" in x for x in (a_prot, a_comp, a_meta, a_act))
+
+    claims = [
+        {
+            "statement": f"SERPINB5 protein shows modest elevation {a_prot['annotation']}.",
+            "gene": "SERPINB5",
+            "evidence_ids": [ev_prot],
+            "numeric_claims": [a_prot["numeric_claim"]],
+        },
+        {
+            "statement": f"SERPINB5 retains {a_comp['annotation']} of its RNA signal after composition adjustment.",
+            "gene": "SERPINB5",
+            "evidence_ids": [ev_comp],
+            "numeric_claims": [a_comp["numeric_claim"]],
+        },
+        {
+            "statement": f"SERPINB5 RNA meta-analysis heterogeneity is {a_meta['annotation']}.",
+            "gene": "SERPINB5",
+            "evidence_ids": [ev_meta],
+            "numeric_claims": [a_meta["numeric_claim"]],
+        },
+        {
+            "statement": f"SERPINB5 tracks endoscopic severity {a_act['annotation']}.",
+            "gene": "SERPINB5",
+            "evidence_ids": [ev_act],
+            "numeric_claims": [a_act["numeric_claim"]],
+        },
+    ]
+    res = svc.verify_claims("metrics_demo", claims)
+    assert res["all_passed"] is True, res["errors"]
+    assert all(c["numbers_checked"] and c["citations_verified"] for c in res["claims"])
+
+    # 2. Rejects altered display value and nonexistent field path
+    bad_val = svc.numeric_annotation("metrics_demo", ev_prot, ["log2_ratio"], "0.999", "native")
+    assert "error" in bad_val and "available_fields" in bad_val
+
+    bad_path = svc.numeric_annotation("metrics_demo", ev_prot, ["nonexistent_metric"], "0.322", "native")
+    assert "error" in bad_path and "available_fields" in bad_path

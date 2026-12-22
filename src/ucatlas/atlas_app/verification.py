@@ -47,7 +47,9 @@ def verify_claims_against_store(
                 )
             valid_ids = chk["valid"]
 
-        stmt_dict = {"gene": claim.gene, "statement": claim.statement, "evidence_ids": valid_ids}
+        stmt_dict: dict = {"gene": claim.gene, "statement": claim.statement, "evidence_ids": valid_ids}
+        if claim.numeric_claims:
+            stmt_dict["numeric_claims"] = claim.numeric_claims
         if claim.gene and store.resolve(claim.gene):
             uc_verify.resolve_gene = lambda g: g  # type: ignore[assignment]
         try:
