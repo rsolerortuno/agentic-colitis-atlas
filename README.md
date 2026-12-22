@@ -507,3 +507,12 @@ tests/               automated tests
 | AUROC | How well a score separates true cases from the rest: 0.5 is chance, 1.0 is perfect |
 | Knowledge graph | A database of claims, each linked to the evidence behind it |
 | MCP server | A program that gives an AI agent a fixed set of tools (here: queries of the graph and the data) |
+
+## 11. Language Policy and Provenance Continuity
+
+All active code, subagent definitions (`.claude/agents/`), slash commands (`.claude/commands/`), launcher scripts
+(`scripts/run_report.*`), documentation, and project briefs (`OBJECTIVE.md`, `docs/OBJECTIVE.md`) are written in
+English. Archived experimental runs under `runs/`, the frozen published report `reports/uc_report.html`, and frozen
+evaluation artifacts preserve the legacy filenames active when those runs were recorded so scientific provenance is
+never altered retroactively. See [docs/english-normalisation.md](docs/english-normalisation.md) for the complete
+old-to-new equivalence table.

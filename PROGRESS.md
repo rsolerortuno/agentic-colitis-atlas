@@ -1,6 +1,6 @@
 # PROGRESS
 
-Spec: [OBJETIVO.md](OBJETIVO.md). A milestone is closed only when its check passes; evidence is recorded below.
+Spec: [OBJECTIVE.md](OBJECTIVE.md). A milestone is closed only when its check passes; evidence is recorded below.
 
 **Current milestone:** M0-M18 passed; review of 2026-11-10 done; four documented limits closed (2026-11-10)
 
@@ -170,3 +170,11 @@ Final benchmark done (evals/results.md (q)): the team matches the single agent o
 - Fixed optional-connector evidence catalog slice (`pipeline.py`: `[:60]` -> `[:120]`), eliminating 54 broken optional-connector citation anchors.
 - Rebuilt `examples/rheumatoid_arthritis_v2/` (`report.html` 7,956,833 bytes + split `site/index.html` 1,661,150 bytes + `package/` passing `atlas validate` with 0 issues): **22 tabs, 703 HTML internal citation anchors (492 unique), 0 broken links, 0 external `<script>`/`<link>` resources, `target_gate.passed = True` (`terminology_mode="target"`).**
 - Approval gate preserved (`approved: false`, `draft_preview`): new `config_content_sha256` = `8e5aef90f19a21bed9c32c4d6cf05488a4ba7d3809a1a19dbcfd11f894e4404d` awaits Rafael's human sign-off.
+
+### M32 (`ra/english-normalisation`) — Full English repository normalisation (separate commits by category)
+- **Step 1 (inventory commit):** Catalogued every Spanish filename, subagent, slash command, launcher, and code/doc reference in `docs/english-normalisation.md` with frozen vs. renameable boundary and old-to-new provenance equivalence table before renaming anything.
+- **Step 2 (files commit):** Renamed root project brief to `OBJECTIVE.md` (translated to English alongside `docs/OBJECTIVE.md`).
+- **Step 3 (agents commit):** `git mv` of all 10 `.claude/agents/*.md` subagents (`expression-agent`, `cell-agent`, `pathway-agent`, `external-agent`, `applied-agent`, `literature-agent`, `claim-reader`, `expert-reviewer`, `literature-classifier`, `relation-extractor`) and all 24 active code/doc/eval references.
+- **Step 4 (skills/launchers commit):** `git mv` of the two `.claude/commands/` report skills to `report.md` and `report_single.md` and the three `scripts/` launchers to `scripts/run_report.ps1`, `scripts/run_report.sh`, and `scripts/run_report_single.ps1`, updating all 19 active references.
+- **Step 5 (comments/strings & policy commit):** Removed remaining Spanish text in `docs/evaluator-pack.md`, ASCII-normalized `docs/ra-before-after.md`, added Language Policy section to `README.md`, and verified `0` Spanish hits outside frozen `runs/`, archived `reports/uc_report.html`, archived `evals/claim_check.json`, bilingual PubMed query synonyms (`config.yaml`/`external.py`), bibliographic proper nouns, and the equivalence table in `docs/english-normalisation.md`.
+- **Verification:** `runs/` and `reports/uc_report.html` bit-for-bit untouched (`git diff` empty); `examples/rheumatoid_arthritis_v2/` 0 numerical drift; `pytest -q -m "not network"` 120 passed, 0 failed; `reports/uc_report.html` HTML check: 821 claims, 2,079 links, 0 external resources. *(Fresh live `claude -p "/report"` run is intentionally left to the user per the Block 10 work-split rule.)*

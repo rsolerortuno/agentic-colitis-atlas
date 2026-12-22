@@ -18,6 +18,7 @@ Historical runs and archived publications retain the exact agent, skill, and scr
 | `evals/claim_check.json` | Frozen `2026-11-28` claim-checker evaluation output recording the reader filename active at evaluation time. |
 | `data/literature/shortlist/classified/batch_004.jsonl` | Cached PubMed bibliographic author metadata (contains a proper-noun accented surname). |
 | `examples/rheumatoid_arthritis/` | Preserved Block 7 historical artifact. |
+| `config.yaml` (L13) & `src/ucatlas/external.py` (L146) | Bilingual PubMed / Europe PMC search synonym `"colitis ulcerosa"` preserved so literature query behavior does not change. |
 | `docs/english-normalisation.md` (this file) | Carries the historical old → new equivalence table below. |
 
 ### Renameable (migrated with `git mv` in one commit per category)

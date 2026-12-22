@@ -9,12 +9,6 @@ This file holds the outreach templates, calibration outline, and availability re
 - **Targets:** 2 primary independent evaluators, 2 backups, and 1 human adjudicator (only if needed to resolve post-consensus disagreements).
 - **Pre-sharing checks:** Agree on confidentiality, any conflicts of interest, expected time commitment, and recognition (acknowledgment by name vs co-authorship if ICMJE criteria are met) before sharing private drafts.
 
-## Invitation template (Spanish)
-
-> Estoy estudiando si un verificador automático mejora la fidelidad de informes científicos generados sobre evidencias biomédicas congeladas. Busco dos personas con experiencia en lectura crítica de resultados biomédicos o bioinformática, ajenas al desarrollo del atlas, que contrasten de forma independiente frases breves con sus registros de evidencia citados, sin conocer qué condición del sistema generó cada frase. Vuestras anotaciones formarán la referencia humana del artículo.
->
-> Propongo empezar con una calibración breve de 10 ejemplos para alinear la rúbrica y, tras medir el tiempo real que lleva, acordar juntos el tamaño del lote y la dedicación. Antes de compartir material acordaremos confidencialidad, posibles conflictos de interés y la forma de reconocimiento (por nombre en agradecimientos o según contribución). ¿Te interesaría participar y tendrías disponibilidad en las próximas semanas?
-
 ## Invitation template (English)
 
 > I am evaluating whether a deterministic verifier improves the factual fidelity of biomedical synthesis reports generated from frozen evidence records. I am looking for two independent readers with biomedical or bioinformatics experience, uninvolved in building the atlas, to judge short claims against their cited evidence records while blinded to the system condition and automated checks. Your annotations will serve as the human reference standard for the paper.
