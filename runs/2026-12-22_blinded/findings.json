@@ -1,0 +1,789 @@
+{
+ "run": "2026-12-22_blinded",
+ "blinded": true,
+ "model": "claude-opus-5-5",
+ "targets": [
+  {
+   "gene": "GENE_26408",
+   "role": "target_and_biomarker",
+   "rationale": "Rank 1 of the target profile (score 4.196, rank_median 1, p_top10 0.997) with meta log2FC 2.8381 (SE 0.4197, padj 1.84e-10) up in 8/8 cohorts and 0 down, paired inflamed-vs-non-inflamed log2FC 1.697, Open Targets genetic association 0.8171 and five clinical-stage antagonists (REPARIXIN PHASE_3), and it is the receptor for ligand GENE_14150 in all 8 top inflamed neutrophil-to-neutrophil ligand-receptor pairs (score 476->3214, log2 change +2.76). Caveat: 96.5% of its inflamed-mucosa transcripts are neutrophil-derived and only 17% of the bulk change survives composition adjustment (2.60 -> 0.44, 'partly_composition'), and baseline elevation in ustekinumab non-responders (+0.97, padj 9.7e-6) is matched by the UNIFI placebo arm (+1.01, padj 0.013) with null interaction, so it is a severity/influx readout plus a neutrophil-recruitment target.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:open_targets_assoc:7d06375723b1",
+    "EV:open_targets_tract:1fce9fb2531f",
+    "EV:communication:b9127b21b2b8",
+    "EV:composition_effect:1fce9fb2531f",
+    "EV:sc_summary:1fce9fb2531f",
+    "EV:treatment_response:1fce9fb2531f"
+   ]
+  },
+  {
+   "gene": "GENE_21464",
+   "role": "target_and_biomarker",
+   "rationale": "Rank 2 in both profiles (target score 3.6674, rank_median 3, p_top10 0.93) with meta log2FC 2.7183 (SE 0.637, padj 8.66e-05, I2 0.988) significant up in 7/8 cohorts, the largest adjusted MSCCR effect (adjusted log2FC 2.972, padj 1.02e-30 vs unadjusted 2.92) and paired log2FC 2.193; it shares the identical ligand GENE_14150 and neutrophil sender states with GENE_26408 (GENE_33970->Neutrophil GENE_31892 685->2019, log2 change +1.56) but with only 3 pairs above threshold vs 8. Neutrophil share is 96.2% with just 19.5% of the bulk increase retained after composition adjustment (2.92 -> 0.57, 'partly_composition'), so it should be prosecuted as one dual-receptor pharmacological axis with GENE_26408 rather than an independent target.",
+   "evidence_ids": [
+    "EV:expression_meta:450a602fd6f8",
+    "EV:expression_adjusted:450a602fd6f8",
+    "EV:communication:38f142b0e549",
+    "EV:sc_summary:450a602fd6f8",
+    "EV:composition_effect:450a602fd6f8"
+   ]
+  },
+  {
+   "gene": "GENE_19942",
+   "role": "target",
+   "rationale": "The best-supported intracellular signalling node: meta log2FC only 0.833 but with padj 2.28e-20 in 8/8 cohorts (paired 0.403), the highest genetics in the set (ot_genetic_association 0.8458, open_targets_score 0.7318), 64.6% of the change intrinsic after composition adjustment (0.59 -> 0.38, padj 3.2e-22) across a mixed myeloid/epithelial distribution (dominant lineage share only 0.371, neutrophil 0.323), and one approved drug (FEDRATINIB HYDROCHLORIDE) plus XL-019/AT-9283 at PHASE_3. It is the only lead with a steroid-selective, placebo-unconfounded response signal (PROTECT corticosteroid non-responders +0.21, padj 0.019; ustekinumab padj 0.33, UNIFI placebo padj 0.32), though its rank is weight-sensitive (rank_median 5, p95 105, p_top10 0.685).",
+   "evidence_ids": [
+    "EV:expression_meta:c36b80d82ff8",
+    "EV:open_targets_assoc:3c2fb97467a0",
+    "EV:open_targets_tract:c36b80d82ff8",
+    "EV:composition_effect:c36b80d82ff8",
+    "EV:treatment_response:c36b80d82ff8"
+   ]
+  },
+  {
+   "gene": "GENE_14965",
+   "role": "target",
+   "rationale": "Rank 4 in both target (3.3575) and convergence (5.4375) profiles with meta log2FC 1.937 (padj 5.18e-15, 8/8 cohorts concordant, paired 1.001), genetics component 0.5911, the highest literature score in the target top 25 (ot_literature 0.9639) and approved/late-stage antibodies (SUGEMALIMAB APPROVAL, ATEZOLIZUMAB PHASE_4). Critically, MR reverses the therapeutic direction: genetically higher protein LOWERS UC risk (OR 0.595 per SD, p=3.5e-10, q=8.6e-8, colocalising; weighted median -0.487, Steiger correct, Egger intercept p=0.51, 3 instruments, heterogeneity p=0.026), so the up-in-tissue signal is compatible with a compensatory brake and the listed blocking agents are the wrong direction; its neutrophil share of 68.7% and tissue_change of only 0.384 mean per-cell confirmation is still needed.",
+   "evidence_ids": [
+    "EV:expression_meta:822a01cbf7e8",
+    "EV:open_targets_assoc:3cad6fefb485",
+    "EV:mendelian_randomization:822a01cbf7e8",
+    "EV:mr_sensitivity:27fd0fb9cfeb",
+    "EV:sc_summary:822a01cbf7e8"
+   ]
+  },
+  {
+   "gene": "GENE_35297",
+   "role": "target",
+   "rationale": "The strongest causal-genetic target in the panel: plasma-protein MR OR 1.539 per SD (p=6.6e-25, q=1.1e-21, 7 instruments) colocalising with the IBD/UC GWAS, rank 1 of 1999 associated targets in Open Targets (score 0.742), with sensitivity supporting direction (weighted median 0.411 p~0, Steiger correct, Egger intercept p=0.47) and antibody plus small-molecule tractability including approved antibodies. Risk-raising direction means inhibition is protective; LOEUF 0.999 with no curated safety liabilities, and instrument colocalisation with psoriasis, vasculitis/Takayasu arteritis, hypothyroidism and mouth ulcers indicates on-target immune pleiotropy that in this direction mostly predicts added benefit.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:9dfc6633064a",
+    "EV:open_targets_assoc:93c96b29b09a",
+    "EV:mr_sensitivity:b5d3be36ead2",
+    "EV:target_safety:9dfc6633064a",
+    "EV:open_targets_tract:9dfc6633064a"
+   ]
+  },
+  {
+   "gene": "GENE_14150",
+   "role": "target_and_biomarker",
+   "rationale": "Convergence rank 3 (score 5.484) with expression, replication, literature and tractability components all 1.000 and inflammation 0.984: meta log2FC 3.6868 (SE 0.2962, padj 3.14e-33, I2 0.874 — the lowest heterogeneity among large-effect candidates), 8/8 cohorts up, paired 1.968, adjusted MSCCR log2FC 2.499 (padj 1.2e-22), biomarker rank 6 (p_top10 1.0), and it is the ligand driving the GENE_26408/GENE_21464 neutrophil amplification loop with two PHASE_2 antibody agents. Its bulk signal is 87.3% neutrophil-derived so it tracks granulocyte abundance, and after adalimumab it falls in Cycling_MNP (coef -1.38, padj 0.025) while rising in undifferentiated enterocytes (+0.77, padj 0.017) and transit-amplifying cells (+0.61, padj 0.038).",
+   "evidence_ids": [
+    "EV:expression_meta:1e78b2f07f0c",
+    "EV:sc_summary:1e78b2f07f0c",
+    "EV:treatment_response:1e78b2f07f0c",
+    "EV:antitnf_singlecell:1e78b2f07f0c"
+   ]
+  },
+  {
+   "gene": "GENE_08822",
+   "role": "target_and_biomarker",
+   "rationale": "Strongest RNA-plus-protein convergence in the panel: meta log2FC 4.3033 (SE 0.4486, padj 5.09e-20, I2 0.897) significant up in 8/8 cohorts and 0 down, paired inflamed-vs-non-inflamed 2.481, adjusted MSCCR log2FC 3.263 (padj 2.06e-36) vs unadjusted 3.316, and independent protein-level replication in Schniers et al. 2019 inflamed UC at diagnosis vs healthy mucosa (log2 ratio 1.468, p 6.1e-11, padj 1.07e-9, significant_by_authors true, 32 samples, replicates_rna_change 'yes'). Convergence rank 10 (score 5.25) with expression/replication/inflammation/literature components all 1.0, but genetics component 0 (ot_genetic_association 0) and no drugs listed, so it is a well-replicated two-modality readout without a causal or pharmacological anchor.",
+   "evidence_ids": [
+    "EV:expression_meta:69eb34ed119c",
+    "EV:expression_adjusted:69eb34ed119c",
+    "EV:proteomics_de:69eb34ed119c"
+   ]
+  },
+  {
+   "gene": "GENE_09536",
+   "role": "target_and_biomarker",
+   "rationale": "The most statistically secure large-effect increase anywhere in the panel (meta log2FC 3.007, padj 1.19e-30, 8/8 cohorts up, 0 down, paired 2.045) with the smallest adjusted padj observed (adjusted MSCCR log2FC 3.189, padj 2.46e-46), concordant but small protein change (log2 ratio 0.322, p 0.0233, padj 0.0396, significant_by_authors false, 32 samples), and an intrinsic cellular basis: 68.3% of the bulk log2FC 3.09 is retained after composition adjustment (2.11, padj 2.9e-21) with neutrophil share 5%. It is strongly epithelial (Smillie share 0.95, replicated 3/3; GSE282122 0.90) and in inflamed mucosa expands into Cycling TA (25.6% of cells) and TA 2 (21.4%) from a <2% healthy baseline, i.e. a real TA/cycling-progenitor expansion; genetics 0 and no drugs, so its target claim rests on expression and composition alone.",
+   "evidence_ids": [
+    "EV:expression_meta:8e8276a3179a",
+    "EV:expression_adjusted:8e8276a3179a",
+    "EV:proteomics_de:8e8276a3179a",
+    "EV:composition_effect:8e8276a3179a",
+    "EV:sc_summary:8e8276a3179a"
+   ]
+  },
+  {
+   "gene": "GENE_34116",
+   "role": "biomarker",
+   "rationale": "The single most robust biomarker in the analysis: rank 1 of the biomarker profile with a perfect score 5.0 and a degenerate robustness interval (rank_p05 = rank_median = rank_p95 = 1, p_top10 1.0), meta log2FC 4.9126 (SE 0.4212, padj 2.92e-29) significant up in 8/8 cohorts and 0 down, paired 2.618, adjusted MSCCR log2FC 3.732 (padj 7.94e-42), and direction-concordant protein (log2 ratio 0.607, p 4.01e-05, padj 0.00013, significant_by_authors false, 27 samples). Against target use: genetics component 0, vital-organ RNA 423.6 nTPM (the highest among leads), retained share only 0.37 ('partly_composition', neutrophil share 0.47), and in the anti-TNF atlas it shows no baseline remission difference yet rises further after adalimumab across fibroblast states (SOX6pos_POSTNpos coef +2.05, padj 5.1e-7; ABCA8pos_WNT2Bpos_FOSlo coef +2.65, padj 1.3e-4) — a stromal compartment anti-TNF does not normalise.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:expression_adjusted:b3f7b3e784f8",
+    "EV:proteomics_de:b3f7b3e784f8",
+    "EV:treatment_response:b3f7b3e784f8",
+    "EV:antitnf_singlecell:b3f7b3e784f8",
+    "EV:discovery_profile:b3f7b3e784f8"
+   ]
+  },
+  {
+   "gene": "GENE_35262",
+   "role": "target_and_biomarker",
+   "rationale": "Target-profile rank 6 (score 3.254) with the saturated expression_up component (1.0), the largest meta effect in the top ten (log2FC 4.141, padj 1.7e-8, 7/8 cohorts) and tissue_change 0.754, and — unlike the top-ranked neutrophil genes — a genuinely intrinsic epithelial basis: 75.4% of the discovery-cohort change survives composition adjustment (2.40 -> 1.81, padj 2.8e-10, 'intrinsic') with neutrophil share 5.2%, epithelial dominance in Smillie (0.78) replicated in all 3 other atlases, and a secretory-progenitor shift in inflamed mucosa (Gubatan Goblet 0.53, Stem/Cycling 0.26). Visium assigns 83% of in-situ signal to Epithelial with the highest spot correlation of any gene inspected (rho 0.29) and mean CPM 144.9 in UC vs 0.0 in healthy; no genetic support (ot_genetic_association 0) and the paired effect (1.346) is well below the cross-sectional one, which also favours a biomarker reading.",
+   "evidence_ids": [
+    "EV:expression_meta:f8e7d679b5ef",
+    "EV:composition_effect:f8e7d679b5ef",
+    "EV:sc_summary:f8e7d679b5ef",
+    "EV:spatial_visium_cell:f8e7d679b5ef"
+   ]
+  },
+  {
+   "gene": "GENE_18518",
+   "role": "target_and_biomarker",
+   "rationale": "The cleanest epithelial-intrinsic candidate in the ranking: bulk log2FC 2.17 retains 92.3% after adjustment for neutrophil/myeloid/plasma/T/epithelial/stromal composition (adjusted log2FC 2.00, padj 2.3e-14, verdict 'intrinsic') with a neutrophil share of only 4%, and its transcripts are epithelial (Smillie share 0.87, dominant lineage replicated in all 3 other atlases; Gubatan Goblet 0.59). Xenium attributes 65.5% of inflamed-section signal to epithelium with no enriched immune neighbours and Visium deconvolution places 64% of in-situ signal in the Epithelial group (UC vs healthy CPM ratio 4.8 log2); it reaches target-profile rank 13 despite zero genetics and zero literature relations, so it is an unexploited epithelial-intrinsic opportunity rather than influx.",
+   "evidence_ids": [
+    "EV:composition_effect:06a651f91802",
+    "EV:sc_summary:06a651f91802",
+    "EV:spatial_summary:06a651f91802",
+    "EV:spatial_visium_cell:06a651f91802",
+    "EV:expression_meta:06a651f91802"
+   ]
+  },
+  {
+   "gene": "GENE_16463",
+   "role": "target",
+   "rationale": "Convergence rank 18 (score 5.0984) with expression 0.951, replication 1.000, inflammation 0.744 and tractability 1.000: meta log2FC 2.854 (padj 1.55e-20), 8/8 cohorts same direction, paired 1.488, ot_literature 0.9517, and the most clinically advanced drug set in the convergence top 25 (CANAKINUMAB APPROVAL, LUTIKIZUMAB and GEVOKIZUMAB PHASE_3, RILONACEPT WITHDRAWAL, CDP-484 PHASE_1_2), making it the fastest-to-test pharmacological hypothesis here. Qualifiers: ot_genetic_association 0, absent from the target-profile top 25, and a neutrophil share of 70.2% places it in the intermediate influx band requiring per-cell confirmation.",
+   "evidence_ids": [
+    "EV:expression_meta:8fc39aea69af",
+    "EV:sc_summary:8fc39aea69af"
+   ]
+  },
+  {
+   "gene": "GENE_26700",
+   "role": "biomarker",
+   "rationale": "The strongest intrinsic downregulation in the data: meta log2FC -3.64 across 8/8 cohorts with 51.6% of the loss retained after composition adjustment (-2.84 -> -1.46, padj 2.5e-19, 'intrinsic'), epithelial-dominant (Smillie 0.83, replicated 3/3; Gubatan Enterocytes 0.69), and expressed in a majority of Immature Enterocytes 2 cells where the expressing fraction falls stepwise from 88.7% (healthy) to 76.6% (non-inflamed) to 72.6% (inflamed) alongside loss of the Enterocyte Progenitor contribution. That combination of dilution plus a real per-cell decrease makes it a mucosal-healing/differentiation readout, not a drug target.",
+   "evidence_ids": [
+    "EV:composition_effect:4db21991931b",
+    "EV:sc_summary:4db21991931b"
+   ]
+  },
+  {
+   "gene": "GENE_33903",
+   "role": "biomarker",
+   "rationale": "The best down-regulated biomarker in the applied layer: biomarker-profile rank 8 (score 4.907) with meta log2FC -4.45 (padj 1.8e-23) in 8/8 cohorts and paired -1.97, lower at baseline in ustekinumab non-responders (-0.56, padj 0.048) and inversely correlated with faecal calprotectin (rho -0.233, padj 0.051), while the UNIFI placebo arm trends identically but misses significance (-1.00, padj 0.081). It pairs with the up-regulated markers to give a bidirectional panel; it is not a target, since expression decreases in disease.",
+   "evidence_ids": [
+    "EV:expression_meta:88cd7649bfb6",
+    "EV:treatment_response:88cd7649bfb6"
+   ]
+  }
+ ],
+ "agent_findings": {
+  "agente-expresion": {
+   "agent": "agente-expresion",
+   "findings": [
+    {
+     "gene": "GENE_26408",
+     "role": "target_and_biomarker",
+     "statement": "Rank 1 in both the 'target' (score 4.196) and 'convergence' (score 6.5952) profiles, with rank_interval_90 median 1 (p05 1, p95 4; p_top10 0.997). Meta-analysis pooled log2FC 2.8381 (SE 0.4197, padj 1.84e-10, I2 0.966), significantly up in 8/8 cohorts and down in 0 (per-cohort log2FC 1.7519-5.0703, e.g. PROTECT paediatric rectum 5.0703, padj 1.63e-18; GSE165512 adult colon 1.7519, padj 0.0068). Paired inflamed vs non-inflamed log2FC 1.697. Change holds after covariate adjustment in MSCCR/GSE193677: adjusted log2FC 2.552 (padj 4.53e-28) vs unadjusted 2.598. Open Targets overall score 0.5345, genetic association 0.8171; tractability component 1 with five clinical-stage drugs listed (REPARIXIN PHASE_3; NAVARIXIN, LADARIXIN, SX-682, NAVARIXIN ANHYDROUS PHASE_2). Protein not quantified in the proteomics study.",
+     "evidence_ids": [
+      "EV:expression_meta:1fce9fb2531f",
+      "EV:expression_adjusted:1fce9fb2531f",
+      "EV:omics_de:452347e79ddf",
+      "EV:omics_de:a51ff376f3d0",
+      "EV:open_targets_assoc:7d06375723b1",
+      "EV:open_targets_tract:1fce9fb2531f"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_21464",
+     "role": "target_and_biomarker",
+     "statement": "Rank 2 in both profiles (target score 3.6674, convergence 6.1119; rank_interval_90 median 3, p05 2, p95 13, p_top10 0.93). Meta-analysis pooled log2FC 2.7183 (SE 0.637, padj 8.66e-05) but very high heterogeneity I2 0.988, significant up in 7/8 cohorts, down in 0. Highest inflammation component of all ranked genes (1.000) with paired inflamed vs non-inflamed log2FC 2.193. Adjusted MSCCR change is actually larger than unadjusted (adjusted log2FC 2.972, padj 1.02e-30, vs unadjusted 2.92; holds_after_adjustment true). Open Targets score 0.3881, genetic association 0.58; same five clinical-stage drugs as GENE_26408 (REPARIXIN PHASE_3; four others PHASE_2), suggesting a shared drug/target class with GENE_26408. Protein not quantified.",
+     "evidence_ids": [
+      "EV:expression_meta:450a602fd6f8",
+      "EV:expression_adjusted:450a602fd6f8",
+      "EV:open_targets_assoc:b086d247accc",
+      "EV:open_targets_tract:450a602fd6f8"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_08822",
+     "role": "target_and_biomarker",
+     "statement": "Strongest RNA-plus-protein convergence in the panel: meta log2FC 4.3033 (SE 0.4486, padj 5.09e-20, I2 0.897), significant up in 8/8 cohorts, down in 0; paired inflamed vs non-inflamed log2FC 2.481; adjusted MSCCR log2FC 3.263 (padj 2.06e-36) vs unadjusted 3.316, holds after adjustment. Independently replicated at protein level in Schniers et al. 2019 inflamed UC at diagnosis vs healthy mucosa: log2 ratio 1.468, p 6.1e-11, padj 1.07e-9, significant_by_authors true, 32 samples quantified, replicates_rna_change 'yes'. Convergence rank 10 (score 5.25, expression/replication/inflammation/literature components all 1.0) but genetics component 0 (ot_genetic_association 0) and no drugs listed; target-profile rank 18 (p_top10 0.137).",
+     "evidence_ids": [
+      "EV:expression_meta:69eb34ed119c",
+      "EV:expression_adjusted:69eb34ed119c",
+      "EV:proteomics_de:69eb34ed119c"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_34116",
+     "role": "biomarker",
+     "statement": "Largest consistent up-change among 8/8-cohort genes: meta log2FC 4.9126 (SE 0.4212, padj 2.92e-29, I2 0.91), 8/8 cohorts significant up, 0 down (4th highest log2FC in top_genes('up',15) and the highest among genes significant in all eight cohorts). Paired inflamed vs non-inflamed log2FC 2.618; adjusted MSCCR log2FC 3.732 (padj 7.94e-42) vs unadjusted 3.819, holds after adjustment. Protein direction concordant but modest and not called significant by the original authors: log2 ratio 0.607, p 4.01e-05, padj 0.00013, significant_by_authors false, 27 samples, replicates_rna_change 'yes'. Genetics component 0 (ot_genetic_association 0), no drugs listed; convergence rank 8 (5.25) but target-profile rank 20 with p_top10 0.013.",
+     "evidence_ids": [
+      "EV:expression_meta:b3f7b3e784f8",
+      "EV:expression_adjusted:b3f7b3e784f8",
+      "EV:proteomics_de:b3f7b3e784f8"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_09536",
+     "role": "biomarker",
+     "statement": "Most statistically robust RNA change in the panel relative to its effect size: meta log2FC 3.007, padj 1.19e-30, 8/8 cohorts significant up, 0 down; expression_up component 1.000 and tissue_change 0.683. Adjusted MSCCR log2FC 3.189 with the smallest adjusted padj observed here (2.46e-46) vs unadjusted 3.09, holds after adjustment; paired inflamed vs non-inflamed log2FC 2.045. Protein concordant in direction but small: log2 ratio 0.322, p 0.0233, padj 0.0396, significant_by_authors false, 32 samples, replicates_rna_change 'yes'. Genetics 0, no drugs.",
+     "evidence_ids": [
+      "EV:expression_meta:8e8276a3179a",
+      "EV:expression_adjusted:8e8276a3179a",
+      "EV:proteomics_de:8e8276a3179a"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_14150",
+     "role": "target_and_biomarker",
+     "statement": "Convergence rank 3 (score 5.484) with expression, replication, literature and tractability components all 1.000 and inflammation 0.984, yet absent from the top 25 of the target profile. Meta log2FC 3.6868 (SE 0.2962, padj 3.14e-33, I2 0.874 — the lowest heterogeneity among the large-effect candidates), 8/8 cohorts significant up, 0 down. Paired inflamed vs non-inflamed log2FC 1.968; adjusted MSCCR log2FC 2.499 (padj 1.2e-22) vs unadjusted 2.284, holds after adjustment. Two PHASE_2 agents listed; ot_genetic_association 0 (open_targets_score 0.1087). Protein not quantified.",
+     "evidence_ids": [
+      "EV:expression_meta:1e78b2f07f0c",
+      "EV:expression_adjusted:1e78b2f07f0c"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_14965",
+     "role": "target",
+     "statement": "Rank 4 in the target profile (score 3.3575) and rank 4 in convergence (5.4375), the only top-5 gene in both with a moderate effect size: meta log2FC 1.937 (padj 5.18e-15), 8/8 cohorts same direction, paired log2FC 1.001. Combines genetics (component 0.591, ot_genetic_association 0.5911) with the highest literature score in the target top 25 (ot_literature 0.9639) and tractability 1.000 with approved/late-stage antibodies (SUGEMALIMAB APPROVAL, ATEZOLIZUMAB PHASE_4, ENVAFOLIMAB/BINTRAFUSP ALFA/ADEBRELIMAB PHASE_3). Rank robustness median 7 (p05 4, p95 35, p_top10 0.683). Protein not quantified.",
+     "evidence_ids": [
+      "EV:expression_meta:822a01cbf7e8",
+      "EV:open_targets_assoc:3cad6fefb485"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_19942",
+     "role": "target",
+     "statement": "Rank 3 in the target profile (score 3.3925) driven almost entirely by non-expression streams: highest tissue_change among the top 5 (0.646) and genetics 0.846 (ot_genetic_association 0.8458, open_targets_score 0.7318, the highest OT overall score in the target top 25), but the weakest expression component of the top five (0.278). Meta log2FC is only 0.833 (padj 2.28e-20, 8/8 cohorts same direction) and paired inflamed vs non-inflamed log2FC 0.403. Rank is weight-sensitive: rank_interval_90 median 5 but p95 105 (p_top10 0.685, p_top25 0.77). Tractability 1.000 with one approved drug (FEDRATINIB HYDROCHLORIDE) and XL-019/AT-9283 at PHASE_3. Protein not quantified.",
+     "evidence_ids": [
+      "EV:expression_meta:c36b80d82ff8",
+      "EV:open_targets_assoc:3c2fb97467a0"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_16463",
+     "role": "target",
+     "statement": "Convergence rank 18 (score 5.0984) with expression 0.951, replication 1.000, inflammation 0.744 and tractability 1.000: meta log2FC 2.854 (padj 1.55e-20), 8/8 cohorts same direction, paired log2FC 1.488. The most clinically advanced tractability set in the convergence top 25 (CANAKINUMAB APPROVAL, LUTIKIZUMAB and GEVOKIZUMAB PHASE_3, RILONACEPT WITHDRAWAL, CDP-484 PHASE_1_2) and ot_literature 0.9517, but ot_genetic_association 0 and it does not appear in the target-profile top 25. Protein not quantified.",
+     "evidence_ids": [
+      "EV:expression_meta:8fc39aea69af"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_41592",
+     "role": "mechanism",
+     "statement": "Large, highly reproducible up-change with no genetic support: meta log2FC 3.66 (padj 2.86e-21), 8/8 cohorts same direction, paired inflamed vs non-inflamed log2FC 1.64, tissue_change 0.438; genetics component 0 (ot_genetic_association 0, open_targets_score 0.1215). Shares the MARIMASTAT/DOXYCYCLINE drug set with GENE_36227 (meta log2FC 4.079, padj 6.36e-14, 8/8 cohorts, paired 2.88) and MARIMASTAT with GENE_18770 (meta log2FC 4.8223, padj 1.22e-19, 8/8 cohorts significant up) — three independently up genes converging on one broad-spectrum inhibitor class. Target-profile ranks 16, 19 and outside top 25 respectively; protein not quantified for GENE_41592.",
+     "evidence_ids": [
+      "EV:expression_meta:221893f3b477",
+      "EV:expression_meta:6751e0cd4352",
+      "EV:expression_meta:de1e9e07b063"
+     ],
+     "key": false
+    }
+   ],
+   "caveats": [
+    "Analysis was fully blinded: gene identities are opaque IDs and no claim here rests on gene identity, pathway membership or drug-name inference beyond the fact that two or more IDs share a drug list.",
+    "Between-cohort heterogeneity is extreme for most large-effect genes (I2 0.874-0.988). The random-effects pooled log2FC for GENE_21464 (I2 0.988, padj 8.66e-05) and for several top_genes('up') entries measured in only 3-5 cohorts (e.g. GENE_38993 padj 0.00228 in 3 cohorts, GENE_40302 I2 0.992 in 5 cohorts) should be treated as imprecise; I prioritised 8/8-cohort genes over raw effect size for that reason.",
+    "Protein-level evidence exists for only 3 of the 9 candidates examined (GENE_08822, GENE_34116, GENE_09536); the other six were not quantified in Schniers et al. 2019, which is absence of measurement, not evidence against them.",
+    "Two of the three protein replications are concordant in sign but were not called significant by the original authors (GENE_34116 log2 ratio 0.607, GENE_09536 log2 ratio 0.322), and the tool's own 'replicates_rna_change' call ('yes') uses a padj < 0.05 criterion that is more permissive than the authors' call.",
+    "The adjusted_change tool reports only one cohort (GSE193677/MSCCR), so covariate robustness is single-cohort evidence; all six genes tested held after adjustment for colon segment, age and sex, which means this stream did not discriminate among them.",
+    "Target-profile rank intervals are wide for everything below rank 2 (e.g. GENE_19942 p95 rank 105, GENE_39793 p95 133), so ordering beyond GENE_26408 and GENE_21464 is weight-dependent and should not be read as a strict priority list.",
+    "Tractability and genetics components come from Open Targets and are outside my expression remit; I report the returned numbers without assessing whether the listed drugs are appropriate for this indication. Several top expression candidates (GENE_08822, GENE_34116, GENE_09536, GENE_41592) have ot_genetic_association exactly 0, which may reflect missing annotation rather than true absence of genetic support.",
+    "Inflamed vs non-inflamed paired log2FC values are smaller than UC vs control values across the board (e.g. GENE_26408 1.697 vs 2.838), so part of each case-control signal reflects tissue inflammation state rather than disease status per se; GENE_39908 had no inflammation evidence id at all and only 3 cohorts.",
+    "I did not query cell-composition, pathway or single-cell tools, so I cannot distinguish genes whose bulk up-change is driven by immune-cell infiltration from genes genuinely induced per cell; the composition specialist should be consulted before any of these are treated as cell-intrinsic targets."
+   ]
+  },
+  "agente-celular": {
+   "agent": "agente-celular",
+   "findings": [
+    {
+     "gene": "GENE_18518",
+     "role": "target_and_biomarker",
+     "statement": "Cleanest intrinsic epithelial change in the ranking: bulk log2FC 2.17 retains 92.3% after adjustment for neutrophil/myeloid/plasma/T/epithelial/stromal composition (adjusted log2FC 2.00, padj 2.3e-14, verdict 'intrinsic'), neutrophil share only 4%. Transcripts come from epithelium (Smillie share 0.87, dominant lineage replicated in all 3 other atlases; inflamed clusters TA 1, Immature Goblet, Secretory TA; Gubatan Goblet 0.59). Xenium attributes 65.5% of inflamed-section signal to epithelium with no enriched immune neighbours, and Visium deconvolution puts 64% of the in-situ signal in the Epithelial group (UC vs healthy CPM ratio 4.8 log2). Despite zero genetics and zero literature relations it ranks 13 in the target profile, so this is a genuine epithelial-intrinsic candidate rather than influx.",
+     "evidence_ids": [
+      "EV:composition_effect:06a651f91802",
+      "EV:sc_summary:06a651f91802",
+      "EV:spatial_summary:06a651f91802",
+      "EV:spatial_visium_cell:06a651f91802",
+      "EV:expression_meta:06a651f91802"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_35262",
+     "role": "target",
+     "statement": "Largest meta-analysis increase among the intrinsic genes (meta log2FC 4.14) and 75.4% of the discovery-cohort change survives composition adjustment (2.40 -> 1.81, padj 2.8e-10, 'intrinsic'); neutrophil share 5.2%. Epithelial-dominant in Smillie (0.78) and replicated in all 3 other atlases; in inflamed mucosa the signal shifts from TA 1 toward Immature Goblet/Secretory TA (Gubatan: Goblet 0.53, Stem/Cycling 0.26), i.e. a secretory-progenitor programme. Not on Xenium or CosMx panels, but Visium deconvolution assigns 83% of in-situ signal to Epithelial with the highest spot correlation of any gene inspected (rho 0.29) and mean CPM 144.9 in UC vs 0.0 in healthy. Tractable but no genetic support (OT genetic association 0).",
+     "evidence_ids": [
+      "EV:composition_effect:f8e7d679b5ef",
+      "EV:sc_summary:f8e7d679b5ef",
+      "EV:spatial_visium:f8e7d679b5ef",
+      "EV:spatial_visium_cell:f8e7d679b5ef",
+      "EV:expression_meta:f8e7d679b5ef"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_09536",
+     "role": "target_and_biomarker",
+     "statement": "Intrinsic epithelial proliferative-compartment change: bulk log2FC 3.09 retains 68.3% adjusted (2.11, padj 2.9e-21), neutrophil share 5%, meta padj 1.2e-30 with 8/8 cohorts concordant and paired inflamed-vs-uninflamed log2FC 2.05. Strongly epithelial (Smillie share 0.95, replicated 3/3; GSE282122 0.90) and in inflamed mucosa expression expands into Cycling TA (25.6% of cells) and TA 2 (21.4%) from a near-silent healthy baseline (<2% of cells) — a TA/cycling-progenitor expansion, not immune influx. Ranks 8 (target) and 12 (convergence) with no genetics, so it is expression- and composition-driven.",
+     "evidence_ids": [
+      "EV:composition_effect:8e8276a3179a",
+      "EV:sc_summary:8e8276a3179a"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_26408",
+     "role": "biomarker",
+     "statement": "Top-ranked gene in both profiles, but cellularly it is a neutrophil-influx readout, not an intrinsic tissue target: 96.5% of its transcripts in inflamed UC mucosa are made by neutrophils, and only 17% of the bulk change survives composition adjustment (2.60 -> 0.44, 'partly_composition'). Xenium attributes 36.5% of inflamed and 81.8% of non-inflamed signal to neutrophils with neutrophils enriched among nearest neighbours (3.6x inflamed padj 0.006; 9.6x non-inflamed), and Visium deconvolution names Neutrophil the composition-corrected source (39.7%) with neutrophil-enriched spot rings. On CosMx it is at background on both panels, so lineage shares there are uninterpretable. Use as an activity/influx biomarker; target claims need a neutrophil-recruitment rationale, which the existing clinical chemokine-receptor antagonists are consistent with.",
+     "evidence_ids": [
+      "EV:sc_summary:1fce9fb2531f",
+      "EV:composition_effect:1fce9fb2531f",
+      "EV:spatial_summary:1fce9fb2531f",
+      "EV:spatial_visium_cell:1fce9fb2531f"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_21464",
+     "role": "biomarker",
+     "statement": "Behaves identically to GENE_26408 and shares its drug set: neutrophil share 96.2% and only 19.5% of the bulk increase retained after composition adjustment (2.92 -> 0.57, 'partly_composition'). Its rank-2 position in both profiles is therefore driven by influx of a cell type, so the two should be treated as one correlated neutrophil axis rather than two independent targets.",
+     "evidence_ids": [
+      "EV:sc_summary:450a602fd6f8",
+      "EV:composition_effect:450a602fd6f8"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_26700",
+     "role": "biomarker",
+     "statement": "Strongest intrinsic downregulation: meta log2FC -3.64, 8/8 cohorts, and 51.6% of the loss retained after composition adjustment (-2.84 -> -1.46, padj 2.5e-19, 'intrinsic'). Epithelial-dominant (Smillie 0.83, replicated 3/3; Gubatan Enterocytes 0.69) and expressed in a majority of Immature Enterocytes 2 cells, where the fraction of expressing cells falls from 88.7% (healthy) to 76.6% (non-inflamed) to 72.6% (inflamed) alongside loss of the Enterocyte Progenitor contribution — loss of mature absorptive enterocyte identity, i.e. dilution plus a real per-cell decrease. Useful as a mucosal-healing/differentiation biomarker rather than a drug target.",
+     "evidence_ids": [
+      "EV:composition_effect:4db21991931b",
+      "EV:sc_summary:4db21991931b"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_19942",
+     "role": "mechanism",
+     "statement": "Mixed-lineage signalling node, not a lineage-specific marker: dominant lineage myeloid with only 0.371 share (macrophages 0.247, plasma 0.131, follicular 0.093) and no atlas replication reported, neutrophil share 0.323. The bulk change is small (meta log2FC 0.83) but highly consistent (padj 2.3e-20, 8/8 cohorts) and 64.6% intrinsic after composition adjustment (0.59 -> 0.38, padj 3.2e-22). Combined with the highest genetics component in the target profile (0.846) and approved/late-stage inhibitors, this is best read as a broadly expressed intracellular mechanism whose per-cell activity rises across macrophages, neutrophils and epithelium rather than a cell-type-restricted target.",
+     "evidence_ids": [
+      "EV:sc_summary:c36b80d82ff8",
+      "EV:composition_effect:c36b80d82ff8"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_14150",
+     "role": "biomarker",
+     "statement": "Rank 3 in the convergence profile with perfect expression/replication/literature/tractability components and a named clinical antibody, but 87.3% of its transcripts in inflamed mucosa are neutrophil-derived, so the bulk signal largely tracks granulocyte abundance. Reasonable as an influx biomarker or as a neutrophil-recruitment target, but it should not be counted as evidence of an intrinsic tissue change.",
+     "evidence_ids": [
+      "EV:sc_summary:1e78b2f07f0c"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_14965",
+     "role": "biomarker",
+     "statement": "Neutrophil share 68.7% — majority-immune-influx, though less extreme than GENE_26408/GENE_21464/GENE_14150. Its target-profile rank 4 rests on a tissue_change component of only 0.384, consistent with a largely composition-driven bulk increase; any target claim needs per-cell confirmation. GENE_16463 (share 70.2%) and GENE_34116 (share 46.6%) sit in the same intermediate band and carry the same caveat.",
+     "evidence_ids": [
+      "EV:sc_summary:822a01cbf7e8",
+      "EV:sc_summary:8fc39aea69af",
+      "EV:sc_summary:b3f7b3e784f8"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_16396",
+     "role": "target",
+     "statement": "The only fully 'intrinsic' entry in the first-in-class discovery screen (retained fraction 0.798, neutrophil share 4.8%, epithelial lineage, antibody-tractable, no clinical drug). Its increase is more modest and less replicated than the ranked genes (meta log2FC 1.52, up in only 4 cohorts) and vital-tissue expression is low (max 3.1 nTPM), but the composition profile makes it the cleanest epithelial-intrinsic novel opportunity in that list. By contrast GENE_01102 in the same list is verdict 'composition' with 89.1% neutrophil share and should be dropped as a target.",
+     "evidence_ids": [
+      "EV:discovery_profile:6eb069569835",
+      "EV:discovery_profile:ca6b62596104"
+     ],
+     "key": false
+    }
+   ],
+   "caveats": [
+    "All gene identities are blinded GENE_XXXXX IDs; no real-gene inference was attempted and none of these statements rests on prior knowledge of gene function.",
+    "Single-cell transcript shares compare cell types, not tissue abundance — dissociation protocols enrich some fractions. Smillie 2019 captures no neutrophils at all, so neutrophil shares come solely from Gubatan 2026 (SCP3755) and GSE282122 has no neutrophil cluster; neutrophil attribution rests on a single atlas.",
+    "Composition adjustment uses six deconvolved proportions from bulk biopsies (n=231 inflamed vs 236 control, discovery cohort only). A 'partly_composition' verdict cannot separate residual per-cell induction from imperfect deconvolution, and an 'intrinsic' verdict does not prove per-cell induction in a specific cell type.",
+    "Visium spot co-variation (55 um, several cells per spot) is weaker evidence of the producing cell than single-cell data; deconvolution-based attributions are model-dependent. Absence of neighbour enrichment is not evidence of absence.",
+    "GENE_35262 is absent from both the Xenium 5K and CosMx panels, so its epithelial attribution rests on spot-level Visium plus four single-cell atlases. GENE_26408 is at background on both CosMx panels, so its CosMx lineage shares were not used.",
+    "GENE_26408 and GENE_21464 share the same drug set and near-identical cellular profiles; treating them as independent converging targets would double-count one neutrophil axis. Several intrinsic epithelial candidates (GENE_18518, GENE_35262, GENE_09536) have zero genetic support, and their rank_interval_90 upper bounds (89, 67, 73) show the ranking is weight-sensitive.",
+    "No protein-level, treatment-response, or cell-cell communication layers were queried within the tool budget; conclusions here are transcript-level only."
+   ]
+  },
+  "agente-vias": {
+   "agent": "agente-vias",
+   "findings": [
+    {
+     "gene": "GENE_26408",
+     "role": "target",
+     "statement": "Top-ranked target-profile gene (rank 1/15, score 4.196, p_top10=0.997 under weight perturbation) and the strongest node in the blinded cell-cell communication map: it acts as the receptor for ligand GENE_14150 in every one of the 8 highest-scoring inflamed ligand-receptor pairs, all of them neutrophil-to-neutrophil (sender states Neutrophil GENE_33970 / GENE_07712; receivers Neutrophil, Neutrophil GENE_31892, GENE_07712, GENE_24027). The pairing is strongly inflammation-gated (score 476->3214, log2 change +2.76 for GENE_33970->Neutrophil; +1.30 for GENE_33970->GENE_31892), consistent with an autocrine/paracrine neutrophil recruitment-amplification loop rather than a stromal signal. Expression meta-analysis log2FC 2.838 (padj 1.8e-10, 8/8 cohorts same direction), retained in paired inflamed-vs-noninflamed mucosa (log2FC 1.697), supported by genetics (OT genetic association 0.817) and already drugged by five clinical-stage small molecules (one at PHASE_3), i.e. receptor-level tractability is demonstrated, not merely predicted.",
+     "evidence_ids": [
+      "EV:communication:b9127b21b2b8",
+      "EV:communication:5e24424d19bf",
+      "EV:expression_meta:1fce9fb2531f",
+      "EV:omics_de:8110a38ac4fd",
+      "EV:open_targets_assoc:7d06375723b1"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_21464",
+     "role": "target",
+     "statement": "Rank 2/15 target profile (score 3.667, p_top10=0.93). Shares the identical ligand GENE_14150 and the identical neutrophil sender states as GENE_26408, with the same inflammation-gated direction (GENE_33970->Neutrophil GENE_31892: 685->2019, log2 change +1.56) but systematically lower co-expression scores (~2.0e3 vs ~3.6e3 peak) and only 3 pairs above threshold vs 8. Expression meta-analysis log2FC 2.718 (padj 8.7e-5, 7/8 cohorts), paired log2FC 2.193 — the largest retained within-patient inflamed-vs-noninflamed effect among the top five. It draws on the same five clinical-stage small molecules as GENE_26408, so the two are very likely co-liganded paralogous receptor subunits of one axis; they should be treated as ONE pharmacological hypothesis, not two independent targets, and a dual blocker is the appropriate test.",
+     "evidence_ids": [
+      "EV:communication:38f142b0e549",
+      "EV:expression_meta:450a602fd6f8"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_19942",
+     "role": "mechanism",
+     "statement": "Rank 3/15 target profile (score 3.393) and the best intracellular-signalling candidate: it carries the highest tissue_change component of the top five (0.646), the most significant meta-analysis padj (2.28e-20, 8/8 cohorts) despite a modest effect size (log2FC 0.833, paired 0.403), the strongest genetics in the set (OT genetic association 0.846, overall OT score 0.732), and an APPROVED drug plus two PHASE_3 agents. Its small-but-ubiquitous expression change with large genetic support is the signature of a signalling hub rather than an effector. This is mechanistically consistent with the pathway layer: JAK-STAT activity is up in 8/8 cohorts (t = 3.9-15.7, all padj<0.001), making a JAK-STAT-family kinase the most probable blinded identity. No ligand-receptor pair passed the single-cell expression threshold, as expected for a cytoplasmic kinase, so the communication layer neither supports nor refutes it.",
+     "evidence_ids": [
+      "EV:expression_meta:c36b80d82ff8",
+      "EV:open_targets_assoc:3c2fb97467a0",
+      "EV:pathway_activity:857e4a238866",
+      "EV:open_targets_tract:c36b80d82ff8"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_01303",
+     "role": "mechanism",
+     "statement": "Rank 7/15 (score 3.222) and the only top-ranked gene acting as a LIGAND in the communication map, giving it a distinct mechanistic role from the receptor-side hits. It signals along two axes: fibroblast-to-endothelium via receptor GENE_38334 (GENE_28592 fibroblast -> GENE_38334 endothelial, 602->1640, log2 change +1.45; crypt-bottom fibroblast, log2 change +1.53) and stroma-to-neutrophil via receptor GENE_06639 (GENE_28592 fibroblast -> Neutrophil GENE_33970, 69->366, log2 change +2.41 — the largest fold change in its set). Critically, the Glial-sender pairs on both receptors move the OPPOSITE way (log2 change -0.27 and -0.36), so the induction is fibroblast-specific, not a global tissue effect. The same GENE_33970 neutrophil state is the dominant sender in the GENE_26408/GENE_21464 axis, placing GENE_01303 upstream as the stromal recruiter that feeds the neutrophil amplification loop. Meta-analysis log2FC 1.947 (padj 5.6e-9, 7/8 cohorts), genetics 0.583, one PHASE_2 antibody.",
+     "evidence_ids": [
+      "EV:communication:c8420cc341e6",
+      "EV:communication:8acc1f99d9c7",
+      "EV:expression_meta:292d1ebb6cb9"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_31999",
+     "role": "mechanism",
+     "statement": "Rank 5/15 (score 3.295). Acts as a ligand to receptor GENE_24963 from Inflammatory fibroblast onto SMC-2, NK, and GENE_38334 endothelial. The reported log2 changes (+16.02, +15.60, +15.33) are artefacts of a zero denominator — score_noninflamed is exactly 0 in all three pairs — so the correct reading is on/off induction confined to the inflammatory fibroblast state, not a ~65,000-fold increase. Absolute scores are low (41-66, vs ~3.6e3 for GENE_26408), meaning few cells or low per-cell expression, so this axis is confidently inflammation-specific but quantitatively minor. Expression meta-analysis is solid (log2FC 2.619, padj 4.4e-14, 7/8 cohorts, paired 1.827) but genetics is weak (0.372) and OT literature very low (0.150); two clinical agents exist (one PHASE_4). Worth following as a fibroblast-mesenchymal mechanism, not as a primary target.",
+     "evidence_ids": [
+      "EV:communication:7b7ab7fd3d40",
+      "EV:communication:a1415576b6bd",
+      "EV:expression_meta:7c68a6ae5c9a"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_35262",
+     "role": "target_and_biomarker",
+     "statement": "Rank 6/15 (score 3.254) with the saturated expression_up component (1.0) and the largest meta-analysis effect size in the top ten (log2FC 4.141, padj 1.7e-8, 7/8 cohorts) plus a high tissue_change component (0.754), but a much smaller paired inflamed-vs-noninflamed effect (1.346) than its cross-sectional effect — the gap suggests part of the signal is disease-state rather than local-inflammation driven, which favours a biomarker reading alongside the target reading. It has NO genetic support (component 0, OT genetic association 0) and no drugs, so causality rests on expression alone. No ligand-receptor pair passed threshold, so it is not a node in the communication map; its role must be established by another layer (cell-type expression or protein level) before it is advanced.",
+     "evidence_ids": [
+      "EV:expression_meta:f8e7d679b5ef",
+      "EV:omics_de:26523643d4ae"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_09536",
+     "role": "biomarker",
+     "statement": "Rank 8/15 (score 3.182) with expression_up saturated at 1.0, meta-analysis log2FC 3.007 at padj 1.19e-30 — the most statistically secure large-effect increase anywhere in the top 15 — replicating in 8/8 cohorts and retained paired (log2FC 2.045, tissue_change 0.683). Like GENE_35262 it has zero genetic support and no drugs, and no ligand-receptor pair above threshold, so there is no mechanistic or causal anchor; the combination of an extremely reproducible large effect with no tractability and no genetics is the classic profile of a readout rather than a target. Best positioned as a disease-activity biomarker.",
+     "evidence_ids": [
+      "EV:expression_meta:8e8276a3179a",
+      "EV:omics_de:66ecf1e5de05"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_14965",
+     "role": "target",
+     "statement": "Rank 4/15 (score 3.358): expression meta-analysis log2FC 1.937 (padj 5.2e-15, 8/8 cohorts, paired 1.001), genetics 0.591, and the highest OT literature score in the top five (0.964), with five clinical-stage antibodies including one APPROVAL and one PHASE_4. The very high literature score against zero recorded literature relations in the graph indicates its drug history is in another indication, so repurposing risk and on-target immune liability need checking before it is ranked against GENE_26408. No ligand-receptor pair passed threshold in the inflamed single-cell data, so it is not connected to the neutrophil axis described above.",
+     "evidence_ids": [
+      "EV:expression_meta:822a01cbf7e8"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_35852",
+     "role": "mechanism",
+     "statement": "Pathway-layer context, not a gene-level target claim. The inflamed UC transcriptome shows a tightly coherent activation signature: NFkB (8/8 cohorts up, t = 4.9-18.8), GENE_35852 (8/8, t = 4.7-17.5), MAPK (8/8, t = 4.1-16.7), JAK-STAT (8/8, t = 3.9-15.7), GENE_07236 (8/8, t = 6.0-25.2), GENE_17132 (8/8, t = 3.0-18.1), GENE_21985 (8/8) and Hypoxia (8/8, t = 5.5-12.1) all rise in every cohort, while p53 is essentially unchanged (1/8 down) and Androgen falls (4/8 down). At the TF level AP1 leads (8/8, t = 5.4-19.5), followed by GENE_23744, GENE_11088, GENE_37543, GENE_35567, GENE_30934 — all 8/8 up. The joint NFkB + AP1 + MAPK + Hypoxia pattern, together with an all-neutrophil top communication map, says the dominant axis is innate/myeloid inflammation under hypoxic stress, which is why the two top-ranked targets are both neutrophil chemoattractant receptors. Note GENE_35852 is reported here as a PROGENy pathway name, so its GENE_XXXXX ID labels a pathway in this blinded encoding and may not denote a drug target.",
+     "evidence_ids": [
+      "EV:pathway_activity:83609ee9d45c",
+      "EV:pathway_activity:354d06d55f30",
+      "EV:pathway_activity:760b4b053494",
+      "EV:pathway_activity:2dff0fb8bf66",
+      "EV:pathway_activity:c1edd8eab753",
+      "EV:pathway_activity:6bce27c2d6df",
+      "EV:tf_activity:a75555334464",
+      "EV:tf_activity:2048d1102daf",
+      "EV:tf_activity:54fef2bd49d6",
+      "EV:tf_activity:120b80784c88"
+     ],
+     "key": true
+    }
+   ],
+   "caveats": [
+    "Blinding was maintained: no gene identity was inferred or asserted. The one mechanistic inference offered (GENE_19942 as a JAK-STAT-family kinase) is derived solely from in-graph evidence — JAK-STAT pathway activity up in 8/8 cohorts plus that gene's approved/PHASE_3 drug set and top genetics — and is explicitly labelled a hypothesis, not an identification.",
+    "A communication score is ligand mean CP10K in sender multiplied by receptor mean CP10K in receiver. It is CO-EXPRESSION, not evidence of signalling: it cannot distinguish a real ligand-receptor interaction from two genes that happen to be high in adjacent cell states, and it does not establish directionality or functional consequence.",
+    "All communication evidence comes from ONE single-cell dataset (Gubatan 2026, SCP3755) with no independent replication, unlike the 8-cohort bulk expression layer. The neutrophil-axis conclusion therefore rests on a single-study foundation and should be replicated before it drives target selection.",
+    "GENE_31999's reported log2 changes of +15 to +16 are division-by-zero artefacts (score_noninflamed = 0 in all three pairs) and must not be read as effect magnitudes. Its absolute scores (41-66) are roughly 50-fold below the top neutrophil pairs, so the axis is specific but small.",
+    "GENE_26408 and GENE_21464 share the same ligand, the same sender cell states and the same five clinical compounds, so they are almost certainly paralogous subunits of a single receptor axis. Counting them as two independent top-ranked targets double-counts one hypothesis and inflates apparent convergence.",
+    "PROGENy pathway activity and TF activity are INFERRED from downstream target-gene expression via decoupler ulm, not measured directly. Pathways and TFs with overlapping regulons (NFkB / GENE_35852 / AP1 / MAPK here) are not statistically independent, so '8/8 cohorts up' across many of them is partly the same signal counted repeatedly, and the apparent breadth of activation is overstated.",
+    "Pathway and TF statistics compare inflamed/UC vs control WITHOUT adjustment for cell composition. Because the top communication pairs are all neutrophil-to-neutrophil, much of the apparent pathway activation may reflect neutrophil INFLUX into inflamed mucosa rather than a per-cell change in signalling state. The paired inflamed-vs-noninflamed and composition-adjusted layers are the ones that bear on this, and they were not queried here.",
+    "Several pathway and TF entries are themselves returned as GENE_XXXXX IDs (GENE_17132, GENE_21985, GENE_07236, GENE_35852, GENE_36977, GENE_37388, and all TFs except AP1). The blinding map does not separate pathway/TF labels from gene labels, so an ID appearing in both layers cannot be assumed to be the same entity, and GENE_35852 in my findings is reported as a pathway, not as a target.",
+    "Four of the eight genes queried (GENE_19942, GENE_14965, GENE_35262, GENE_09536) returned no ligand-receptor pair above threshold. This is uninformative, not negative: dropout in single-cell data, intracellular localisation, and absence from the ligand-receptor reference database all produce the same empty result.",
+    "Rank robustness falls off sharply below the top two. GENE_26408 (p_top10=0.997) and GENE_21464 (0.93) are stable under weight perturbation, but ranks 3-15 have p_top10 of 0.21-0.69 and 95th-percentile ranks as deep as 160 (GENE_39908). Ordering within ranks 3-15 should not be treated as meaningful.",
+    "GENE_35262, GENE_09536, GENE_06726 and GENE_18518 have zero genetic support (genetics component 0), so for them the target-profile score is driven by expression and predicted tractability alone, with nothing bearing on causal direction — these could be consequences of inflammation rather than drivers.",
+    "The target profile deliberately excludes literature and drug history, so these rankings are not a literature-validated list; per the standing project rule, any literature follow-up must use peer-reviewed sources only.",
+    "Only the up direction of TF activity was examined, as instructed. Down-regulated TFs and repressive programmes (e.g. the observed Androgen decrease in 4/8 cohorts) were not characterised and could carry equally relevant mechanism."
+   ]
+  },
+  "agente-externo": {
+   "agent": "agente-externo",
+   "findings": [
+    {
+     "gene": "GENE_35297",
+     "role": "target",
+     "statement": "Strongest genetic target in the panel: plasma-protein MR gives OR 1.539 per SD (p=6.6e-25, q=1.1e-21, 7 instruments) with colocalisation against the IBD/UC GWAS, and it ranks 1 of 1999 associated targets in Open Targets (score 0.742). Direction is risk-raising, so inhibition is the protective direction; MR sensitivity supports it (weighted median 0.411 p~0, Steiger direction correct, Egger intercept p=0.47) although between-instrument heterogeneity is significant. Tractable by antibody and small molecule, with multiple clinical/approved antibodies already in hand, i.e. a de-risked modality. Safety: LOEUF 0.999 (unconstrained, tolerant of loss of function), no curated safety liabilities, but the instrument colocalises with psoriasis, vasculitis/Takayasu arteritis, hypothyroidism and mouth ulcers — on-target pleiotropy across immune-mediated disease, which in this direction mostly predicts added benefit rather than harm.",
+     "evidence_ids": [
+      "EV:mendelian_randomization:9dfc6633064a",
+      "EV:open_targets_assoc:93c96b29b09a",
+      "EV:target_safety:9dfc6633064a",
+      "EV:mr_sensitivity:b5d3be36ead2",
+      "EV:open_targets_tract:9dfc6633064a",
+      "EV:open_targets_drug:852e179db967",
+      "EV:open_targets_drug:0c7cfcd21a93"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_42248",
+     "role": "target",
+     "statement": "Very large protective MR estimate (OR 0.071 per SD, p=8.1e-24, q=6.9e-21) with GWAS colocalisation, and rank 16 of 1999 in Open Targets (score 0.587). It sits in the same signalling axis as GENE_35297 (it names a Reactome pathway that GENE_35297 participates in), so the two are likely one mechanism rather than two independent targets. The estimate rests on a single instrument, so the effect size is not interpretable as a dose-response and no sensitivity analyses (Egger, weighted median) are available.",
+     "evidence_ids": [
+      "EV:mendelian_randomization:dddeb2e6c55d",
+      "EV:open_targets_assoc:d5129675eae7",
+      "EV:open_targets_tract:9dfc6633064a"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_14965",
+     "role": "target",
+     "statement": "A direction-of-effect conflict that should change how this target is read. Expression meta-analysis puts it strongly UP in UC mucosa (log2FC 1.94, padj 5.2e-15, 8/8 cohorts concordant, rank 4 on the target convergence profile), yet MR says genetically HIGHER protein LOWERS UC risk (OR 0.595 per SD, p=3.5e-10, q=8.6e-8, colocalising). The two are compatible with the protein being a compensatory brake induced by inflammation, so the therapeutic direction is agonism, not blockade — and the clinical drugs listed against this target are blocking agents, i.e. the wrong direction for UC and a plausible colitis-risk signal. Sensitivity: weighted median -0.487 (p~0), Steiger correct, Egger intercept p=0.51, but only 3 instruments and significant heterogeneity (p=0.026). LOEUF 0.476 (not strongly constrained), no curated safety events, no PheWAS pleiotropy.",
+     "evidence_ids": [
+      "EV:mendelian_randomization:822a01cbf7e8",
+      "EV:expression_meta:822a01cbf7e8",
+      "EV:target_safety:822a01cbf7e8",
+      "EV:mr_sensitivity:27fd0fb9cfeb"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_39908",
+     "role": "target",
+     "statement": "Second instance of the same up-in-tissue / protective-when-higher conflict: MR OR 0.581 per SD (p=8.1e-11, q=2.3e-8, 8 instruments, colocalising) against a meta-analysis log2FC of +3.20, but the expression side is weak (padj 0.0046, only 3 cohorts, no paired inflamed/non-inflamed value) and the convergence profile gives it tractability_predicted 0 — no modality. Sensitivity is reassuring on direction (weighted median -0.505 p~0, Steiger correct, Egger intercept p=0.28) with significant heterogeneity (p=0.019). Treat as a genetically credible mechanism with no obvious drug handle, not as a near-term target.",
+     "evidence_ids": [
+      "EV:mendelian_randomization:ff22b91be3bc",
+      "EV:expression_meta:ff22b91be3bc",
+      "EV:mr_sensitivity:dbcb55b623df"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_13477",
+     "role": "target",
+     "statement": "Risk-raising plasma MR (OR 1.565 per SD, p=1.3e-19, q=7.4e-17) with GWAS colocalisation and Open Targets rank 55 of 1999 (score 0.411), so inhibition is the protective direction. Only 2 instruments: heterogeneity is non-significant (p=0.554) and Steiger direction is correct, but Egger and weighted median cannot be computed, so horizontal pleiotropy is untested. Note it is a close paralogue of GENE_39793 and the two carry opposite MR directions — any instrument in that locus needs careful assignment before either is prosecuted.",
+     "evidence_ids": [
+      "EV:mendelian_randomization:68277f7b69bc",
+      "EV:open_targets_assoc:6bfc94ca85f5",
+      "EV:mr_sensitivity:b480ee4831d8"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_39793",
+     "role": "mechanism",
+     "statement": "Ranked 9 on the target convergence profile on the strength of a high Open Targets genetic-association score (0.870), but the primary MR is null in the discovery cohort (OR 0.986, p=0.68, q=0.92, 12 instruments) and the gut single-cell eQTL arm is also null (OR 0.969, p=0.31, one cell type, one instrument). It becomes significant only on meta-analysis with the replication cohorts (combined OR 0.927, combined q=0.037; replicates in both external GWAS). So the convergence rank overstates the causal evidence: the genetics stream is credible but modest and protective-when-higher, and tractability is predicted only — no clinical drug.",
+     "evidence_ids": [
+      "EV:mendelian_randomization:532320c14455",
+      "EV:mendelian_randomization_gut:6eaf776adbcb",
+      "EV:open_targets_assoc:cb2f72bdfb24",
+      "EV:open_targets_tract:532320c14455"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_39268",
+     "role": "mechanism",
+     "statement": "Statistically the best-instrumented protective MR in the panel (OR 0.507 per SD, p=1.5e-12, q=6.4e-10, 16 instruments, colocalising), but it is poorly supported as a target: Open Targets rank 428 of 1999 (score 0.194), no approved or clinical drug against it, no tractability record, and its pathway membership is extracellular-matrix and developmental rather than immune. Reads as a causal structural/barrier mechanism worth a mechanistic look, not a druggable entry point.",
+     "evidence_ids": [
+      "EV:mendelian_randomization:5dc3e0b8d4a8",
+      "EV:open_targets_assoc:c81b63458106"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_26408",
+     "role": "target",
+     "statement": "Rank 1 on the target convergence profile and the most robust rank in the table (median rank 1, 90% interval 1-4, p(top10)=0.997): large tissue effect (meta log2FC 2.84, padj 1.8e-10, 8/8 cohorts, paired inflamed-vs-non-inflamed 1.70), a strong Open Targets genetic score (0.817) and five Phase 2/3 antagonists already in clinic. The caveat from my side is that it has NO Mendelian-randomisation support of any kind — no cis-pQTL instrument in UKB-PPP and no gut eQTL instrument in either colon tissue or single-cell layers — so its genetics component is GWAS-proximity-based and causal direction has not been tested. The expression and drug-history evidence is doing all the work.",
+     "evidence_ids": [
+      "EV:expression_meta:1fce9fb2531f",
+      "EV:open_targets_assoc:7d06375723b1",
+      "EV:open_targets_tract:1fce9fb2531f",
+      "EV:open_targets_drug:d584726e0cd6"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_19942",
+     "role": "target",
+     "statement": "Highest Open Targets overall association score among the convergence top 5 (0.732, genetic association 0.846) with an approved drug and three further clinical-stage agents, and the strongest statistical evidence of tissue change in the top 5 (padj 2.3e-20) despite a modest effect size (log2FC 0.83, paired 0.40). Like GENE_26408 it is untested by MR in all three layers — no pQTL and no gut eQTL instrument — so causality is unverified. Its rank is also fragile to weight perturbation (90% rank interval 2-105, p(top10)=0.685).",
+     "evidence_ids": [
+      "EV:expression_meta:c36b80d82ff8",
+      "EV:open_targets_assoc:3c2fb97467a0"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_11479",
+     "role": "mechanism",
+     "statement": "Top gut-tissue MR signal (GTEx transverse colon, OR 1.426 per SD of expression, p=2.8e-21, q=1.7e-17, colocalising with the IBD GWAS) — i.e. the single strongest causal expression signal in the colon wall, risk-raising, so suppression would be protective. It does not appear anywhere in the top-20 target convergence ranking, which means the pipeline's target profile is not capturing it; worth promoting for an explicit look at expression and tractability. Single instrument, so no pleiotropy sensitivity available.",
+     "evidence_ids": [
+      "EV:mendelian_randomization_gut:e0a4e754da38"
+     ],
+     "key": true
+    }
+   ],
+   "caveats": [
+    "BLINDING BREACH — the external MCP tools leak identity and should be patched before any further blinded run. target_safety returns the raw UKB-PPP study name (containing the real gene symbol and UniProt accession) in the `study` field; open_targets_target returns the raw Ensembl gene ID, unblinded drug names (INN suffixes alone reveal target class), and partially unblinded Reactome pathway names ('Interleukin-12 signaling', 'Interleukin-23 signaling'). convergence_ranking also returns unblinded drug names. I have not used any de-blinded name in these findings, but the blind is no longer intact and these results cannot be presented as blinded.",
+    "Direction-of-effect is the central conflict in this panel and is not resolved by the ranking. Two of the convergence top 10 (GENE_14965 rank 4, GENE_39908 rank 10) are strongly UP in UC mucosa yet genetically protective when higher. The convergence 'target' profile scores expression_up and genetics additively without checking that their directions agree, so it will rank a compensatory brake as if it were a driver, and the clinical agents listed against GENE_14965 are antagonists — the wrong direction. Recommend the integrate.py scoring add a direction-concordance term or penalty.",
+    "The two highest-ranked convergence targets (GENE_26408, GENE_19942) have no MR instrument in any of the three layers, so their 'genetics' component reflects GWAS-locus proximity, not a causal estimate. MR coverage is the main asymmetry in this panel: the best-instrumented genes (GENE_39268, GENE_35297) are not the highest-ranked, and the highest-ranked are untested.",
+    "Many strong MR estimates rest on 1-2 instruments (GENE_42248 n=1, GENE_13477 n=2, and every gut-eQTL hit in the top 25 except three), where Egger and weighted median cannot be computed and horizontal pleiotropy is untested. For single-instrument Wald ratios the point estimate (e.g. OR 0.071) should not be read as an effect magnitude.",
+    "Significant between-instrument heterogeneity is present in all three multi-instrument plasma analyses I checked (GENE_35297 p~0, GENE_39908 p=0.019, GENE_14965 p=0.026). Egger intercepts were non-significant and Steiger direction correct in each, so directional pleiotropy is not indicated, but the IVW confidence intervals are likely too narrow.",
+    "GENE_13477 and GENE_39793 appear to be paralogues at the same locus with OPPOSITE MR directions (risk-raising vs protective). Instrument mis-assignment between neighbouring paralogues is a known failure mode for cis-pQTL MR; both estimates need locus-level fine-mapping before either is prosecuted, and a 'significant without colocalisation' result in that region should be treated as likely confounded by a neighbouring causal variant.",
+    "GENE_35297 and GENE_42248 are almost certainly one mechanism, not two independent hits — GENE_42248 names a Reactome pathway in which GENE_35297 participates. They should be counted once when tallying independent genetic support.",
+    "Convergence ranks below ~5 are weakly identified: p(top10) falls to 0.69 by rank 3 and below 0.3 by rank 14, and several 90% rank intervals extend past rank 100 (GENE_39793 2-133, GENE_39908 3-160, GENE_34116 11-170). Rank order within the top 20 should not be treated as a priority order.",
+    "GENE_18518 (rank 13) carries zero Open Targets evidence of any kind (association, genetic and literature scores all 0) and reaches rank 13 purely on expression plus predicted tractability — the profile's floor behaviour, not a finding.",
+    "All MR here is against a single UC GWAS (de Lange 2017) in European ancestry, with UKB-PPP European plasma instruments; portability to other ancestries is untested. Safety screening is limited to gnomAD LOEUF, Open Targets curated liabilities and PheWAS colocalisation — it covers neither on-target tolerability in long-term inhibition nor off-target chemistry, and two of the targets I checked (GENE_39908, GENE_13477) returned no safety block at all, which is missing data rather than a clean profile."
+   ]
+  },
+  "agente-aplicado": {
+   "agent": "agente-aplicado",
+   "findings": [
+    {
+     "gene": "GENE_26408",
+     "role": "target_and_biomarker",
+     "statement": "Rank 1 of the target profile (score 4.196, rank_median 1, p_top10 0.997) and the strongest translational package in the set: meta log2FC +2.84 (padj 1.8e-10), up in 8/8 cohorts, paired inflamed-vs-uninflamed +1.70, genetics component 0.817, and clinical-stage small molecules plus antibody tractability already exist (5 agents, max PHASE_3). Baseline expression is higher in ustekinumab non-responders (diff +0.97, padj 9.7e-6) and in corticosteroid non-responders in PROTECT (+0.69, padj 0.030), BUT the UNIFI placebo arm is equally positive and significant (+1.01, padj 0.013) and all drug-vs-placebo interaction terms are null (ustekinumab log-OR 0.04, padj 0.98), so this reads as a severity/refractoriness marker rather than a drug-specific response mechanism. Discovery profile: neutrophil share 0.965, retained share only 0.17 ('partly_composition'), i.e. the bulk signal is largely neutrophil influx rather than per-cell induction; low vital-organ RNA (6.3 nTPM) is favourable for safety.",
+     "evidence_ids": [
+      "EV:expression_meta:1fce9fb2531f",
+      "EV:treatment_response:1fce9fb2531f",
+      "EV:discovery_profile:1fce9fb2531f",
+      "EV:omics_de:8110a38ac4fd",
+      "EV:open_targets_assoc:7d06375723b1",
+      "EV:open_targets_tract:1fce9fb2531f",
+      "EV:open_targets_drug:d584726e0cd6"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_34116",
+     "role": "biomarker",
+     "statement": "Unambiguous top biomarker: rank 1 of the biomarker profile with a perfect score (5.0) and a degenerate robustness interval (rank_p05 = rank_median = rank_p95 = 1, p_top10 1.0) — the only gene whose biomarker ranking is weight-invariant. Largest replicated increase among leads (meta log2FC +4.91, padj 2.9e-29, 8/8 cohorts, paired +2.62) with concordant disease-activity and inflamed-vs-non-inflamed components. Higher at baseline in ustekinumab non-responders (+0.94, padj 0.0097) but again matched by the UNIFI placebo arm (+1.58, padj 0.020) and null interaction, so it tracks severity, not drug mechanism. Critically for treatment-response biology, in the anti-TNF single-cell atlas it shows no baseline remission/non-remission difference yet rises further AFTER adalimumab across five fibroblast states (SOX6pos_POSTNpos coef +2.05, padj 5.1e-7; ABCA8pos_WNT2Bpos_FOSlo coef +2.65, padj 1.3e-4) — a stromal compartment that anti-TNF does not normalise, which is a mechanistic rationale for combination rather than monotherapy.",
+     "evidence_ids": [
+      "EV:expression_meta:b3f7b3e784f8",
+      "EV:treatment_response:b3f7b3e784f8",
+      "EV:antitnf_singlecell:b3f7b3e784f8",
+      "EV:discovery_profile:b3f7b3e784f8",
+      "EV:omics_de:f4b3cf2b6b53"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_34116",
+     "role": "mechanism",
+     "statement": "Safety/modality caveat on the same gene: its highest vital-organ RNA is 423.6 nTPM (HPA) — by far the highest among the leads examined (vs 6.3 for GENE_26408, 42.6 for GENE_26020) — and the discovery screen classes it 'well studied in UC' (355 UC papers) with no clinical drug despite AB+SM tractability. Combined with a retained share of only 0.37 (partly composition-driven, stromal lineage, neutrophil share 0.47), this argues for using it as a pharmacodynamic/stratification readout or a gut-restricted modality rather than a systemic first-in-class target.",
+     "evidence_ids": [
+      "EV:discovery_profile:b3f7b3e784f8",
+      "EV:expression_meta:b3f7b3e784f8"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_14150",
+     "role": "target_and_biomarker",
+     "statement": "Rank 6 of the biomarker profile (score 4.956, rank interval tight at 6-6, p_top10 1.0) with meta log2FC +3.69 (padj 3.1e-33) in 8/8 cohorts, and it is the only lead here with a gene-directed clinical antibody programme (two PHASE_2 agents). Baseline higher in ustekinumab non-responders (+1.12, padj 1.0e-4) and corticosteroid non-responders (+0.69, padj 0.045); the UNIFI placebo arm is again significant (+1.30, padj 0.015) with null interaction, so severity confounding applies. Anti-TNF atlas adds a distinct mechanism signal: no baseline remission difference, but after adalimumab it falls in Cycling_MNP (coef -1.38, padj 0.025) while rising in undifferentiated enterocytes and transit-amplifying cells (coef +0.77, padj 0.017; +0.61, padj 0.038) — myeloid suppression with an epithelial-repair-compartment shift.",
+     "evidence_ids": [
+      "EV:expression_meta:1e78b2f07f0c",
+      "EV:treatment_response:1e78b2f07f0c",
+      "EV:antitnf_singlecell:1e78b2f07f0c"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_26020",
+     "role": "target",
+     "statement": "Strongest first-in-class opportunity of the discovery screen (meta log2FC +2.29, up in 7 cohorts, passes every filter: no clinical drug, antibody-tractable, vital-organ max 42.6 nTPM, only 14 UC papers). Stromal lineage with a low neutrophil share (0.069) — i.e. not a neutrophil-influx artefact like GENE_26408 — though composition is 'partly_composition' with a retained share of 0.28, so roughly three-quarters of the bulk increase is cell-mix. Baseline higher in ustekinumab non-responders (+0.51, padj 0.0082); the UNIFI placebo arm is also significant (+0.88, padj 0.0040) and the interaction is null (log-OR 0.40, padj 0.87), so the response association is severity-linked and this gene has no evidence of drug-specific predictive value.",
+     "evidence_ids": [
+      "EV:discovery_profile:c77baf64a62b",
+      "EV:treatment_response:c77baf64a62b"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_19942",
+     "role": "target",
+     "statement": "Rank 3 of the target profile (score 3.39) and the most tractable lead by drug maturity — an APPROVAL-stage agent plus PHASE_2/3 molecules — with the highest Open Targets score of the set (0.732) and the strongest genetics component (0.846), but the weakest expression effect (meta log2FC +0.83, padj 2.3e-20; paired only +0.40). Its target-profile rank is the least robust of the top 5 (rank_p95 105, p_top10 0.685), driven by genetics/tractability rather than magnitude. Distinctively, it shows NO association with response in any biologic arm or placebo arm (ustekinumab padj 0.33, placebo UNIFI padj 0.32) yet does separate corticosteroid non-responders in PROTECT (+0.21, padj 0.019) with 5-ASA null — the cleanest steroid-selective, placebo-unconfounded signal observed here, and the one worth following up.",
+     "evidence_ids": [
+      "EV:expression_meta:c36b80d82ff8",
+      "EV:treatment_response:c36b80d82ff8",
+      "EV:open_targets_assoc:3c2fb97467a0",
+      "EV:open_targets_tract:c36b80d82ff8"
+     ],
+     "key": true
+    },
+    {
+     "gene": "GENE_08083",
+     "role": "target_and_biomarker",
+     "statement": "Rank 11 of the biomarker profile (score 4.889; meta log2FC +2.89, padj 7.9e-12, 8/8 cohorts) with an existing PHASE_2 antagonist, making it a ready pharmacological probe. Baseline higher in ustekinumab non-responders (+0.83, padj 4.7e-5) and corticosteroid non-responders (+0.68, padj 0.032), with the same placebo-arm confound (UNIFI +0.92, padj 0.023) and null interactions. No significant cell-state difference in the anti-TNF atlas, so there is no single-cell support for it as an anti-TNF response mechanism.",
+     "evidence_ids": [
+      "EV:expression_meta:cf67e67b4e3b",
+      "EV:treatment_response:cf67e67b4e3b"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_21464",
+     "role": "target",
+     "statement": "Rank 2 of the target profile (score 3.667, robust: rank_median 3, p_top10 0.93) sharing the entire clinical-drug set with GENE_26408 (same five agents, PHASE_2/3) — the two are almost certainly the same pharmacological axis, so they should be treated as one target opportunity, not two independent hits. Meta log2FC +2.72 (padj 8.7e-5), 7 cohorts, paired +2.19, genetics 0.580. Baseline higher in ustekinumab non-responders (+0.47, padj 9.8e-6) and corticosteroid non-responders (+0.84, padj 0.019), with UNIFI placebo also significant (+0.47, padj 0.045) and null interaction.",
+     "evidence_ids": [
+      "EV:expression_meta:450a602fd6f8",
+      "EV:treatment_response:450a602fd6f8"
+     ],
+     "key": false
+    },
+    {
+     "gene": "GENE_33903",
+     "role": "biomarker",
+     "statement": "Best down-regulated biomarker candidate: rank 8 of the biomarker profile (score 4.907) with meta log2FC -4.45 (padj 1.8e-23) in 8/8 cohorts and paired -1.97. Lower at baseline in ustekinumab non-responders (-0.56, padj 0.048) and inversely correlated with faecal calprotectin (rho -0.233, padj 0.051); the UNIFI placebo arm trends identically but misses significance (-1.00, padj 0.081). Useful as a loss-of-barrier/homeostasis readout to pair with the up-regulated markers, giving a bidirectional panel; not a target (expression decreases in disease).",
+     "evidence_ids": [
+      "EV:expression_meta:88cd7649bfb6",
+      "EV:treatment_response:88cd7649bfb6"
+     ],
+     "key": false
+    }
+   ],
+   "caveats": [
+    "BLINDING BREACH — report to the pipeline owner before this analysis is used. The antitnf_singlecell tool leaks real gene symbols on its null path: when a gene has no significant cell-state difference it returns the unblinded symbol in the 'gene' field instead of the GENE_XXXXX ID. This occurred on 2 of 4 calls (GENE_26408 and GENE_08083). I have not propagated the leaked symbols into any finding and all statements above are written from the opaque IDs only, but my context is contaminated for those two IDs. The same tool's successful path is correctly blinded except that it over-applies the mapping to prose, rendering the source journal name as 'GENE_00634 Immunol' — evidence the blinding is a naive string substitution over free text, which both leaks on unmapped paths and corrupts non-gene text.",
+    "Severity confounding is the dominant finding and it is near-universal: every gene with a significant ustekinumab non-responder association (GENE_26408, GENE_21464, GENE_34116, GENE_14150, GENE_08083, GENE_26020) shows a same-direction, similarly sized, significant association in the UNIFI PLACEBO arm. These are markers of baseline disease severity/refractoriness, not drug-specific mechanisms. No gene examined has a significant drug-vs-placebo interaction term — every interaction padj is >0.85. Nothing here supports a predictive (treatment-selection) biomarker claim; all claims are prognostic/associative at best.",
+    "The ustekinumab arm is the only arm with power to detect anything (n=302 non-responders vs 56 responders). Golimumab (27/32), infliximab (16/8), vedolizumab (32/9), etrolizumab (58/12) and infliximab-ACT1 (7/24) are all underpowered, and their padj values cluster near 0.9-1.0 regardless of effect size — several show large point estimates (e.g. GENE_21464 +3.24 in ACT1) that are uninterpretable. Apparent 'ustekinumab-specific' signals are therefore better read as 'only detectable in the one well-powered arm', not as drug selectivity.",
+    "Responder/non-responder ratios are strongly imbalanced in every arm and the direction of imbalance is inconsistent (ustekinumab 302:56 non-responder-heavy; infliximab-ACT1 7:24 responder-heavy), so effect sizes are not comparable across arms.",
+    "Composition confounding undercuts the target claims. Most leads are 'partly_composition' with low retained shares (GENE_26408 0.17, GENE_26020 0.28, GENE_34116 0.37), meaning the majority of the bulk increase reflects changed cell abundance rather than per-cell induction. GENE_26408's 0.965 neutrophil share makes it close to a neutrophil-count proxy. Only GENE_16396 among the novel set is 'intrinsic' (retained 0.80), and that gene replicates in just 4 cohorts.",
+    "GENE_26408 and GENE_21464 share an identical five-drug clinical set and both rank in the top 2 — they are almost certainly the same pharmacological axis. Counting them as two independent targets would double-count the evidence; the same applies to the shared matrix-protease drug set across GENE_41592, GENE_36227 and GENE_18770.",
+    "The anti-TNF single-cell atlas is 6 remission vs 14 non-remission patients. Per the tool's own warning these are leads, not predictors. Notably neither GENE_34116 nor GENE_14150 showed any baseline remission-vs-non-remission difference — the significant results are all after-vs-before treatment, which is a pharmacodynamic observation and cannot support baseline stratification.",
+    "Rank robustness falls off sharply below the top 2 of the target profile: by rank 17-20 the p_top10 values are 0.14, 0.14, 0.06 and 0.01 with rank_p95 reaching 170. Only GENE_26408 (p_top10 0.997) and GENE_21464 (0.93) survive weight perturbation; mid-table target orderings should not be treated as meaningful. The biomarker profile is far more stable, consistent with it resting on replication and effect size rather than on weighted heterogeneous streams.",
+    "Open Targets genetic-association and literature scores covary tightly in these rows and the genetics stream cites the same evidence id as the literature stream for several genes (e.g. GENE_26408, GENE_19942, GENE_39793 all cite one open_targets_assoc id for both). The 'genetics' component may therefore not be independent of literature support, which would inflate the target profile's apparent stream count.",
+    "Faecal calprotectin correlations are weak and none reach significance after correction (best: GENE_33903 rho -0.233 padj 0.051; GENE_34116 rho 0.198 padj 0.095), so no gene here is validated against an objective inflammation measure.",
+    "Per project policy, literature support was not used to support any claim above; findings rest on expression, replication, composition, genetics/tractability and the response datasets. Several leads carry n_literature_relations of 0, so literature-weighted profiles were deliberately avoided.",
+    "All 27 cited evidence ids were verified against the graph via check_evidence_ids and returned valid, with none invalid.",
+    "Coverage limit: 9 genes were profiled for treatment response out of 20 target-profile and 15 biomarker-profile candidates, within the ~20-call budget. GENE_29461, GENE_17425, GENE_16535 and GENE_18770 rank in the biomarker top 5 with tight intervals but were not checked for response or anti-TNF behaviour; GENE_18518 (target rank 13, zero Open Targets evidence across all streams) and the remaining 9 first-in-class opportunities are likewise uncharacterised here."
+   ]
+  }
+ }
+}

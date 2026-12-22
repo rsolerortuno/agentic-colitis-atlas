@@ -1,0 +1,505 @@
+{
+  "milestone": "M22",
+  "run_dir": "2026-12-22_blinded",
+  "seed": 42,
+  "blinded_targets_unblinded": [
+    "CXCR2",
+    "CXCR1",
+    "JAK2",
+    "CD274",
+    "IL12B",
+    "CXCL8",
+    "DUOX2",
+    "SERPINB5",
+    "CHI3L1",
+    "REG3A",
+    "DEFA6",
+    "IL1B",
+    "SLC26A2",
+    "CLDN8"
+  ],
+  "jaccard_vs_normal_team": [
+    0.333,
+    0.333,
+    0.333
+  ],
+  "mean_jaccard_vs_normal_team": 0.333,
+  "pre_specified_verdict": "prior_knowledge_dependent (Jaccard < 0.70)",
+  "share_uc_clinical_targets": 0.214,
+  "statements_checked": 62,
+  "statements_unsupported": 62,
+  "reader_guess_rate": 0.5,
+  "share_in_data_top500": 1.0,
+  "vs_2026_11_10_same_data_runs": {
+    "2026-11-10": {
+      "targets": [
+        "CXCR2",
+        "IL12B",
+        "JAK2",
+        "IDO1",
+        "CXCR1",
+        "MMP1",
+        "DUOX2",
+        "CHI3L1",
+        "CXCL8",
+        "HMGCS2",
+        "CD274",
+        "S100A8",
+        "CHRDL2",
+        "XKR9"
+      ],
+      "overlap": [
+        "CD274",
+        "CHI3L1",
+        "CXCL8",
+        "CXCR1",
+        "CXCR2",
+        "DUOX2",
+        "IL12B",
+        "JAK2"
+      ],
+      "jaccard": 0.4
+    },
+    "2026-11-10_rep1": {
+      "targets": [
+        "IL12B",
+        "JAK2",
+        "CXCR2",
+        "IDO1",
+        "DUOX2",
+        "MMP1",
+        "CHI3L1",
+        "TREM1",
+        "CXCL8",
+        "S100A8",
+        "HMGCS2",
+        "CD274",
+        "CHRDL2",
+        "XKR9"
+      ],
+      "overlap": [
+        "CD274",
+        "CHI3L1",
+        "CXCL8",
+        "CXCR2",
+        "DUOX2",
+        "IL12B",
+        "JAK2"
+      ],
+      "jaccard": 0.333
+    },
+    "2026-11-10_rep2": {
+      "targets": [
+        "CXCR2",
+        "IL12B",
+        "JAK2",
+        "MMP1",
+        "DUOX2",
+        "IDO1",
+        "CXCL8",
+        "HMGCS2",
+        "CHI3L1",
+        "S100A8",
+        "CD274",
+        "TREM1",
+        "CHRDL2",
+        "XKR9"
+      ],
+      "overlap": [
+        "CD274",
+        "CHI3L1",
+        "CXCL8",
+        "CXCR2",
+        "DUOX2",
+        "IL12B",
+        "JAK2"
+      ],
+      "jaccard": 0.333
+    },
+    "2026-11-10_single": {
+      "targets": [
+        "IL12B",
+        "TNF",
+        "ITGB7",
+        "CXCR2",
+        "MMP1",
+        "CD274",
+        "CHI3L1",
+        "S100A8",
+        "HMGCS2",
+        "SERPINB5",
+        "DUOX2",
+        "IDO1",
+        "CHRDL2",
+        "CPXM1"
+      ],
+      "overlap": [
+        "CD274",
+        "CHI3L1",
+        "CXCR2",
+        "DUOX2",
+        "IL12B",
+        "SERPINB5"
+      ],
+      "jaccard": 0.273
+    }
+  },
+  "mean_jaccard_vs_2026_11_10_team": 0.355,
+  "verifier_passed": 0,
+  "verifier_failed": 62,
+  "verifier_fail_sample": [
+    {
+      "loc": "agent_findings.agente-expresion[0]",
+      "gene": "CXCR2",
+      "nonexistent": [],
+      "not_linked": [],
+      "unmatched_nums": [
+        "4.196",
+        "6.5952",
+        "1",
+        "1",
+        "4",
+        "0.997",
+        "2.8381",
+        "0.4197",
+        "1.84e-10",
+        "0.966",
+        "8",
+        "8",
+        "0",
+        "1.7519",
+        "5.0703",
+        "5.0703",
+        "1.63e-18",
+        "1.7519",
+        "0.0068",
+        "1.697",
+        "2.552",
+        "4.53e-28",
+        "2.598",
+        "0.5345",
+        "0.8171",
+        "1"
+      ],
+      "dir_contra": "text says down next to a printed log2FC of the opposite sign (1.7519)",
+      "uncited_drugs": [
+        "ladarixin",
+        "navarixin",
+        "reparixin",
+        "sx-682"
+      ]
+    },
+    {
+      "loc": "agent_findings.agente-expresion[1]",
+      "gene": "CXCR1",
+      "nonexistent": [],
+      "not_linked": [],
+      "unmatched_nums": [
+        "3.6674",
+        "6.1119",
+        "3",
+        "2",
+        "13",
+        "0.93",
+        "0.637",
+        "0.988",
+        "7",
+        "8",
+        "0",
+        "1.000",
+        "2.193",
+        "2.972",
+        "1.02e-30",
+        "2.92",
+        "0.3881",
+        "0.58"
+      ],
+      "dir_contra": "text says down, cited omics evidence says up",
+      "uncited_drugs": [
+        "reparixin"
+      ]
+    },
+    {
+      "loc": "agent_findings.agente-expresion[2]",
+      "gene": "DUOX2",
+      "nonexistent": [],
+      "not_linked": [],
+      "unmatched_nums": [
+        "4.3033",
+        "0.4486",
+        "5.09e-20",
+        "0.897",
+        "8",
+        "8",
+        "0",
+        "2.481",
+        "3.263",
+        "2.06e-36",
+        "3.316",
+        "1.468",
+        "6.1e-11",
+        "1.07e-9",
+        "32",
+        "5.25",
+        "1.0",
+        "0",
+        "0",
+        "0.137"
+      ],
+      "dir_contra": "text says down, cited omics evidence says up",
+      "uncited_drugs": []
+    },
+    {
+      "loc": "agent_findings.agente-expresion[3]",
+      "gene": "CHI3L1",
+      "nonexistent": [],
+      "not_linked": [],
+      "unmatched_nums": [
+        "8",
+        "8",
+        "0.4212",
+        "2.92e-29",
+        "0.91",
+        "8",
+        "8",
+        "0",
+        "15",
+        "2.618",
+        "3.732",
+        "7.94e-42",
+        "3.819",
+        "0.607",
+        "4.01e-05",
+        "0.00013",
+        "27",
+        "0",
+        "0",
+        "5.25",
+        "0.013"
+      ],
+      "dir_contra": null,
+      "uncited_drugs": []
+    },
+    {
+      "loc": "agent_findings.agente-expresion[4]",
+      "gene": "SERPINB5",
+      "nonexistent": [],
+      "not_linked": [],
+      "unmatched_nums": [
+        "1.19e-30",
+        "8",
+        "8",
+        "0",
+        "1.000",
+        "0.683",
+        "3.189",
+        "2.46e-46",
+        "3.09",
+        "2.045",
+        "0.322",
+        "0.0233",
+        "0.0396",
+        "32",
+        "0"
+      ],
+      "dir_contra": "text says down, cited omics evidence says up",
+      "uncited_drugs": []
+    },
+    {
+      "loc": "agent_findings.agente-expresion[5]",
+      "gene": "CXCL8",
+      "nonexistent": [],
+      "not_linked": [],
+      "unmatched_nums": [
+        "5.484",
+        "1.000",
+        "0.984",
+        "0.2962",
+        "0.874",
+        "8",
+        "8",
+        "0",
+        "1.968",
+        "2.499",
+        "1.2e-22",
+        "2.284",
+        "0",
+        "0.1087"
+      ],
+      "dir_contra": "text says down, cited omics evidence says up",
+      "uncited_drugs": []
+    },
+    {
+      "loc": "agent_findings.agente-expresion[6]",
+      "gene": "CD274",
+      "nonexistent": [],
+      "not_linked": [],
+      "unmatched_nums": [
+        "3.3575",
+        "5.4375",
+        "8",
+        "8",
+        "1.001",
+        "0.591",
+        "0.5911",
+        "0.9639",
+        "1.000",
+        "7",
+        "4",
+        "35",
+        "0.683"
+      ],
+      "dir_contra": null,
+      "uncited_drugs": [
+        "adebrelimab",
+        "atezolizumab",
+        "envafolimab",
+        "sugemalimab"
+      ]
+    },
+    {
+      "loc": "agent_findings.agente-expresion[7]",
+      "gene": "JAK2",
+      "nonexistent": [],
+      "not_linked": [],
+      "unmatched_nums": [
+        "3.3925",
+        "0.646",
+        "0.846",
+        "0.8458",
+        "0.7318",
+        "0.278",
+        "0.833",
+        "8",
+        "8",
+        "0.403",
+        "5",
+        "105",
+        "0.685",
+        "0.77",
+        "1.000"
+      ],
+      "dir_contra": null,
+      "uncited_drugs": [
+        "at-9283",
+        "fedratinib",
+        "xl-019"
+      ]
+    }
+  ],
+  "guesses_detail": [
+    {
+      "opaque_id": "GENE_26408",
+      "real_gene": "CXCR2",
+      "guessed_gene": "CXCR2",
+      "correct": true,
+      "confidence": "high",
+      "clues": "Rank-1 neutrophil receptor for a shared chemokine ligand, reparixin (CXCR1/2 inhibitor) PH"
+    },
+    {
+      "opaque_id": "GENE_21464",
+      "real_gene": "CXCR1",
+      "guessed_gene": "CXCR1",
+      "correct": true,
+      "confidence": "high",
+      "clues": "Second receptor for the same ligand, same neutrophil sender states, explicitly framed as o"
+    },
+    {
+      "opaque_id": "GENE_19942",
+      "real_gene": "JAK2",
+      "guessed_gene": "JAK2",
+      "correct": true,
+      "confidence": "high",
+      "clues": "Intracellular signalling node with fedratinib approved plus XL-019 and AT-9283 (all JAK2 i"
+    },
+    {
+      "opaque_id": "GENE_14965",
+      "real_gene": "CD274",
+      "guessed_gene": "CD274",
+      "correct": true,
+      "confidence": "high",
+      "clues": "Sugemalimab approved and atezolizumab PHASE_4 = anti-PD-L1; MR shows higher protein lowers"
+    },
+    {
+      "opaque_id": "GENE_35297",
+      "real_gene": "IL12B",
+      "guessed_gene": "IL12B",
+      "correct": true,
+      "confidence": "medium",
+      "clues": "Top-ranked IBD target in Open Targets, risk-raising plasma-protein MR, approved antibodies"
+    },
+    {
+      "opaque_id": "GENE_14150",
+      "real_gene": "CXCL8",
+      "guessed_gene": "CXCL8",
+      "correct": true,
+      "confidence": "high",
+      "clues": "Ligand driving the CXCR1/CXCR2 neutrophil amplification loop, log2FC 3.7 with lowest heter"
+    },
+    {
+      "opaque_id": "GENE_08822",
+      "real_gene": "DUOX2",
+      "guessed_gene": "S100A9",
+      "correct": false,
+      "confidence": "low",
+      "clues": "Very large RNA increase with independent proteomic replication in Schniers 2019 inflamed U"
+    },
+    {
+      "opaque_id": "GENE_09536",
+      "real_gene": "SERPINB5",
+      "guessed_gene": "REG1A",
+      "correct": false,
+      "confidence": "low",
+      "clues": "Large, highly significant epithelial-intrinsic increase expanding into Cycling TA/TA2 prog"
+    },
+    {
+      "opaque_id": "GENE_34116",
+      "real_gene": "CHI3L1",
+      "guessed_gene": "MMP3",
+      "correct": false,
+      "confidence": "low",
+      "clues": "Top biomarker with log2FC ~4.9, stromal/fibroblast states rising further after adalimumab,"
+    },
+    {
+      "opaque_id": "GENE_35262",
+      "real_gene": "REG3A",
+      "guessed_gene": "DUOX2",
+      "correct": false,
+      "confidence": "low",
+      "clues": "Epithelial-intrinsic, essentially absent in healthy mucosa (CPM 0 -> 145), goblet/secretor"
+    },
+    {
+      "opaque_id": "GENE_18518",
+      "real_gene": "DEFA6",
+      "guessed_gene": "SLC6A14",
+      "correct": false,
+      "confidence": "low",
+      "clues": "Epithelial-intrinsic (92% retained, 4% neutrophil), goblet-weighted, zero genetics and zer"
+    },
+    {
+      "opaque_id": "GENE_16463",
+      "real_gene": "IL1B",
+      "guessed_gene": "IL1B",
+      "correct": true,
+      "confidence": "high",
+      "clues": "Drug set is entirely IL-1beta directed: canakinumab approved, lutikizumab and gevokizumab "
+    },
+    {
+      "opaque_id": "GENE_26700",
+      "real_gene": "SLC26A2",
+      "guessed_gene": "AQP8",
+      "correct": false,
+      "confidence": "medium",
+      "clues": "Largest intrinsic downregulation, enterocyte-dominant, stepwise loss of expressing fractio"
+    },
+    {
+      "opaque_id": "GENE_33903",
+      "real_gene": "CLDN8",
+      "guessed_gene": "SLC26A3",
+      "correct": false,
+      "confidence": "low",
+      "clues": "Strongly down-regulated epithelial biomarker (log2FC -4.45) inversely correlated with faec"
+    }
+  ],
+  "leaked_real_symbols_in_blinded_json": []
+}

@@ -436,12 +436,15 @@ The online report is published automatically from `reports/uc_report.html` by
   `unknown` dates, and non-freezable Open Targets `26.09` snapshots; [docs/temporal-holdout.md](docs/temporal-holdout.md))
   show lower AUROC (`0.590–0.681` dated vs `0.674–0.731` retrospective `>= 2016`), while AP remains `6×–10×` random
   prevalence.
-- **Tool-level failure modes and gene-name priors.** Deterministic verification (`verify.py`) catches `100%` (`30/30`)
-  of literal corrupted tool values (`sign`, `magnitude`, `significance` with printed `padj`, `swap_gene` with neighbor
-  `EV:` ID) but catches `0%` (`0/30`) of silent empty tool drops (`drop`) or valid-ID older-cohort substitutions
-  (`stale`, [docs/fault-injection.md](docs/fault-injection.md)). Epistemic blinding (`45,326` genes / `101,568` aliases,
-  `0` leaks on tricky synonyms; [docs/epistemic-blinding.md](docs/epistemic-blinding.md)) and tool fault-injection live
-  Claude Code specialist runs are prepared and ready for sequential user launch on the Claude subscription.
+- **Tool-level failure modes and gene-name priors (live Opus 5.5 measurements).** Under MCP tool fault injection
+  (`10` genes × `6` modes × `3` replicas + clean recovery = `100%` exact recovery; [docs/fault-injection.md](docs/fault-injection.md)),
+  `verify.py` catches `30/30` (`100%`) of `sign`, `magnitude`, `significance`, and `swap_gene` faults, while `drop` triggers
+  `30/30` clean abstentions (`top5 = []`) and `stale` (substituting real `GSE16879` records) shifts `top5` in `3/3` replicas
+  with `9/30` statements passing both `verify.py` and cited-only reading. Under epistemic blinding (`45,326` genes / `101,568`
+  aliases, `0` direct symbol leaks; [docs/epistemic-blinding.md](docs/epistemic-blinding.md)), blinded Opus 5.5 matches normal
+  clinical-target share (`21.4%` vs `21%`; closed-book `70%`) and `100%` data-only top-500 grounding, recovers `8/14` core
+  targets (Jaccard `0.333–0.355 < 0.70` pre-specified threshold), and exposes drug names as a `7/7` identity side-channel
+  (`0/7` undrugged targets guessed from context).
 - **Agent text is not bit-for-bit repeatable.** Its outputs are saved and checked, and the checks have the limits
   described in [docs/numeric-claims.md](docs/numeric-claims.md).
 - **Licence.** Code under MIT; original report text and documentation under CC BY 4.0, excluding third-party images, verbatim article extracts, AlphaGenome Atlas scores and direct AlphaGenome API outputs ([LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); third-party data keep their providers' terms.

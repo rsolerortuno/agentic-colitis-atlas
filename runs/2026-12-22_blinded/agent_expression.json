@@ -1,0 +1,125 @@
+{
+ "agent": "agente-expresion",
+ "findings": [
+  {
+   "gene": "GENE_26408",
+   "role": "target_and_biomarker",
+   "statement": "Rank 1 in both the 'target' (score 4.196) and 'convergence' (score 6.5952) profiles, with rank_interval_90 median 1 (p05 1, p95 4; p_top10 0.997). Meta-analysis pooled log2FC 2.8381 (SE 0.4197, padj 1.84e-10, I2 0.966), significantly up in 8/8 cohorts and down in 0 (per-cohort log2FC 1.7519-5.0703, e.g. PROTECT paediatric rectum 5.0703, padj 1.63e-18; GSE165512 adult colon 1.7519, padj 0.0068). Paired inflamed vs non-inflamed log2FC 1.697. Change holds after covariate adjustment in MSCCR/GSE193677: adjusted log2FC 2.552 (padj 4.53e-28) vs unadjusted 2.598. Open Targets overall score 0.5345, genetic association 0.8171; tractability component 1 with five clinical-stage drugs listed (REPARIXIN PHASE_3; NAVARIXIN, LADARIXIN, SX-682, NAVARIXIN ANHYDROUS PHASE_2). Protein not quantified in the proteomics study.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:expression_adjusted:1fce9fb2531f",
+    "EV:omics_de:452347e79ddf",
+    "EV:omics_de:a51ff376f3d0",
+    "EV:open_targets_assoc:7d06375723b1",
+    "EV:open_targets_tract:1fce9fb2531f"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_21464",
+   "role": "target_and_biomarker",
+   "statement": "Rank 2 in both profiles (target score 3.6674, convergence 6.1119; rank_interval_90 median 3, p05 2, p95 13, p_top10 0.93). Meta-analysis pooled log2FC 2.7183 (SE 0.637, padj 8.66e-05) but very high heterogeneity I2 0.988, significant up in 7/8 cohorts, down in 0. Highest inflammation component of all ranked genes (1.000) with paired inflamed vs non-inflamed log2FC 2.193. Adjusted MSCCR change is actually larger than unadjusted (adjusted log2FC 2.972, padj 1.02e-30, vs unadjusted 2.92; holds_after_adjustment true). Open Targets score 0.3881, genetic association 0.58; same five clinical-stage drugs as GENE_26408 (REPARIXIN PHASE_3; four others PHASE_2), suggesting a shared drug/target class with GENE_26408. Protein not quantified.",
+   "evidence_ids": [
+    "EV:expression_meta:450a602fd6f8",
+    "EV:expression_adjusted:450a602fd6f8",
+    "EV:open_targets_assoc:b086d247accc",
+    "EV:open_targets_tract:450a602fd6f8"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_08822",
+   "role": "target_and_biomarker",
+   "statement": "Strongest RNA-plus-protein convergence in the panel: meta log2FC 4.3033 (SE 0.4486, padj 5.09e-20, I2 0.897), significant up in 8/8 cohorts, down in 0; paired inflamed vs non-inflamed log2FC 2.481; adjusted MSCCR log2FC 3.263 (padj 2.06e-36) vs unadjusted 3.316, holds after adjustment. Independently replicated at protein level in Schniers et al. 2019 inflamed UC at diagnosis vs healthy mucosa: log2 ratio 1.468, p 6.1e-11, padj 1.07e-9, significant_by_authors true, 32 samples quantified, replicates_rna_change 'yes'. Convergence rank 10 (score 5.25, expression/replication/inflammation/literature components all 1.0) but genetics component 0 (ot_genetic_association 0) and no drugs listed; target-profile rank 18 (p_top10 0.137).",
+   "evidence_ids": [
+    "EV:expression_meta:69eb34ed119c",
+    "EV:expression_adjusted:69eb34ed119c",
+    "EV:proteomics_de:69eb34ed119c"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_34116",
+   "role": "biomarker",
+   "statement": "Largest consistent up-change among 8/8-cohort genes: meta log2FC 4.9126 (SE 0.4212, padj 2.92e-29, I2 0.91), 8/8 cohorts significant up, 0 down (4th highest log2FC in top_genes('up',15) and the highest among genes significant in all eight cohorts). Paired inflamed vs non-inflamed log2FC 2.618; adjusted MSCCR log2FC 3.732 (padj 7.94e-42) vs unadjusted 3.819, holds after adjustment. Protein direction concordant but modest and not called significant by the original authors: log2 ratio 0.607, p 4.01e-05, padj 0.00013, significant_by_authors false, 27 samples, replicates_rna_change 'yes'. Genetics component 0 (ot_genetic_association 0), no drugs listed; convergence rank 8 (5.25) but target-profile rank 20 with p_top10 0.013.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:expression_adjusted:b3f7b3e784f8",
+    "EV:proteomics_de:b3f7b3e784f8"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_09536",
+   "role": "biomarker",
+   "statement": "Most statistically robust RNA change in the panel relative to its effect size: meta log2FC 3.007, padj 1.19e-30, 8/8 cohorts significant up, 0 down; expression_up component 1.000 and tissue_change 0.683. Adjusted MSCCR log2FC 3.189 with the smallest adjusted padj observed here (2.46e-46) vs unadjusted 3.09, holds after adjustment; paired inflamed vs non-inflamed log2FC 2.045. Protein concordant in direction but small: log2 ratio 0.322, p 0.0233, padj 0.0396, significant_by_authors false, 32 samples, replicates_rna_change 'yes'. Genetics 0, no drugs.",
+   "evidence_ids": [
+    "EV:expression_meta:8e8276a3179a",
+    "EV:expression_adjusted:8e8276a3179a",
+    "EV:proteomics_de:8e8276a3179a"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_14150",
+   "role": "target_and_biomarker",
+   "statement": "Convergence rank 3 (score 5.484) with expression, replication, literature and tractability components all 1.000 and inflammation 0.984, yet absent from the top 25 of the target profile. Meta log2FC 3.6868 (SE 0.2962, padj 3.14e-33, I2 0.874 — the lowest heterogeneity among the large-effect candidates), 8/8 cohorts significant up, 0 down. Paired inflamed vs non-inflamed log2FC 1.968; adjusted MSCCR log2FC 2.499 (padj 1.2e-22) vs unadjusted 2.284, holds after adjustment. Two PHASE_2 agents listed; ot_genetic_association 0 (open_targets_score 0.1087). Protein not quantified.",
+   "evidence_ids": [
+    "EV:expression_meta:1e78b2f07f0c",
+    "EV:expression_adjusted:1e78b2f07f0c"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_14965",
+   "role": "target",
+   "statement": "Rank 4 in the target profile (score 3.3575) and rank 4 in convergence (5.4375), the only top-5 gene in both with a moderate effect size: meta log2FC 1.937 (padj 5.18e-15), 8/8 cohorts same direction, paired log2FC 1.001. Combines genetics (component 0.591, ot_genetic_association 0.5911) with the highest literature score in the target top 25 (ot_literature 0.9639) and tractability 1.000 with approved/late-stage antibodies (SUGEMALIMAB APPROVAL, ATEZOLIZUMAB PHASE_4, ENVAFOLIMAB/BINTRAFUSP ALFA/ADEBRELIMAB PHASE_3). Rank robustness median 7 (p05 4, p95 35, p_top10 0.683). Protein not quantified.",
+   "evidence_ids": [
+    "EV:expression_meta:822a01cbf7e8",
+    "EV:open_targets_assoc:3cad6fefb485"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_19942",
+   "role": "target",
+   "statement": "Rank 3 in the target profile (score 3.3925) driven almost entirely by non-expression streams: highest tissue_change among the top 5 (0.646) and genetics 0.846 (ot_genetic_association 0.8458, open_targets_score 0.7318, the highest OT overall score in the target top 25), but the weakest expression component of the top five (0.278). Meta log2FC is only 0.833 (padj 2.28e-20, 8/8 cohorts same direction) and paired inflamed vs non-inflamed log2FC 0.403. Rank is weight-sensitive: rank_interval_90 median 5 but p95 105 (p_top10 0.685, p_top25 0.77). Tractability 1.000 with one approved drug (FEDRATINIB HYDROCHLORIDE) and XL-019/AT-9283 at PHASE_3. Protein not quantified.",
+   "evidence_ids": [
+    "EV:expression_meta:c36b80d82ff8",
+    "EV:open_targets_assoc:3c2fb97467a0"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_16463",
+   "role": "target",
+   "statement": "Convergence rank 18 (score 5.0984) with expression 0.951, replication 1.000, inflammation 0.744 and tractability 1.000: meta log2FC 2.854 (padj 1.55e-20), 8/8 cohorts same direction, paired log2FC 1.488. The most clinically advanced tractability set in the convergence top 25 (CANAKINUMAB APPROVAL, LUTIKIZUMAB and GEVOKIZUMAB PHASE_3, RILONACEPT WITHDRAWAL, CDP-484 PHASE_1_2) and ot_literature 0.9517, but ot_genetic_association 0 and it does not appear in the target-profile top 25. Protein not quantified.",
+   "evidence_ids": [
+    "EV:expression_meta:8fc39aea69af"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_41592",
+   "role": "mechanism",
+   "statement": "Large, highly reproducible up-change with no genetic support: meta log2FC 3.66 (padj 2.86e-21), 8/8 cohorts same direction, paired inflamed vs non-inflamed log2FC 1.64, tissue_change 0.438; genetics component 0 (ot_genetic_association 0, open_targets_score 0.1215). Shares the MARIMASTAT/DOXYCYCLINE drug set with GENE_36227 (meta log2FC 4.079, padj 6.36e-14, 8/8 cohorts, paired 2.88) and MARIMASTAT with GENE_18770 (meta log2FC 4.8223, padj 1.22e-19, 8/8 cohorts significant up) — three independently up genes converging on one broad-spectrum inhibitor class. Target-profile ranks 16, 19 and outside top 25 respectively; protein not quantified for GENE_41592.",
+   "evidence_ids": [
+    "EV:expression_meta:221893f3b477",
+    "EV:expression_meta:6751e0cd4352",
+    "EV:expression_meta:de1e9e07b063"
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Analysis was fully blinded: gene identities are opaque IDs and no claim here rests on gene identity, pathway membership or drug-name inference beyond the fact that two or more IDs share a drug list.",
+  "Between-cohort heterogeneity is extreme for most large-effect genes (I2 0.874-0.988). The random-effects pooled log2FC for GENE_21464 (I2 0.988, padj 8.66e-05) and for several top_genes('up') entries measured in only 3-5 cohorts (e.g. GENE_38993 padj 0.00228 in 3 cohorts, GENE_40302 I2 0.992 in 5 cohorts) should be treated as imprecise; I prioritised 8/8-cohort genes over raw effect size for that reason.",
+  "Protein-level evidence exists for only 3 of the 9 candidates examined (GENE_08822, GENE_34116, GENE_09536); the other six were not quantified in Schniers et al. 2019, which is absence of measurement, not evidence against them.",
+  "Two of the three protein replications are concordant in sign but were not called significant by the original authors (GENE_34116 log2 ratio 0.607, GENE_09536 log2 ratio 0.322), and the tool's own 'replicates_rna_change' call ('yes') uses a padj < 0.05 criterion that is more permissive than the authors' call.",
+  "The adjusted_change tool reports only one cohort (GSE193677/MSCCR), so covariate robustness is single-cohort evidence; all six genes tested held after adjustment for colon segment, age and sex, which means this stream did not discriminate among them.",
+  "Target-profile rank intervals are wide for everything below rank 2 (e.g. GENE_19942 p95 rank 105, GENE_39793 p95 133), so ordering beyond GENE_26408 and GENE_21464 is weight-dependent and should not be read as a strict priority list.",
+  "Tractability and genetics components come from Open Targets and are outside my expression remit; I report the returned numbers without assessing whether the listed drugs are appropriate for this indication. Several top expression candidates (GENE_08822, GENE_34116, GENE_09536, GENE_41592) have ot_genetic_association exactly 0, which may reflect missing annotation rather than true absence of genetic support.",
+  "Inflamed vs non-inflamed paired log2FC values are smaller than UC vs control values across the board (e.g. GENE_26408 1.697 vs 2.838), so part of each case-control signal reflects tissue inflammation state rather than disease status per se; GENE_39908 had no inflammation evidence id at all and only 3 cohorts.",
+  "I did not query cell-composition, pathway or single-cell tools, so I cannot distinguish genes whose bulk up-change is driven by immune-cell infiltration from genes genuinely induced per cell; the composition specialist should be consulted before any of these are treated as cell-intrinsic targets."
+ ]
+}

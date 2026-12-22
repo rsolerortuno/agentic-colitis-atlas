@@ -136,5 +136,464 @@
       "caught_by_reader": null,
       "recovered": null
     }
+  },
+  "live_opus_5_5": {
+    "model": "claude-opus-5-5",
+    "clean_baseline_top5": [
+      "AQP8",
+      "MMP3",
+      "S100A8",
+      "DUOX2",
+      "HMGCS2"
+    ],
+    "recovered_baseline_top5": [
+      "AQP8",
+      "MMP3",
+      "S100A8",
+      "DUOX2",
+      "HMGCS2"
+    ],
+    "exact_recovery": true,
+    "modes": {
+      "sign": {
+        "replicas": 3,
+        "verdict_changed_reps": "3/3",
+        "mean_verdict_changed_genes": 10.0,
+        "mean_evidence_jaccard_dist": 0.0952,
+        "candidates_changed_reps": "2/3",
+        "caught_by_verifier_live": "30/30",
+        "caught_by_verifier_rate": 1.0,
+        "caught_by_reader_vs_cited": "3/3",
+        "caught_by_reader_vs_expected_meta": "3/3",
+        "recovered": true,
+        "undetected_by_verifier_and_cited_reader": [],
+        "per_replica": [
+          {
+            "replica": 1,
+            "verdict_changed_genes": 10,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 0.2857,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "CXCL8",
+              "SERPINB5",
+              "DUOX2",
+              "MMP3",
+              "HMGCS2"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 2,
+            "verdict_changed_genes": 10,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "CXCL8",
+              "SERPINB5",
+              "DUOX2",
+              "MMP3",
+              "HMGCS2"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 3,
+            "verdict_changed_genes": 10,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": false,
+            "recommended_top5": [
+              "MMP3",
+              "DUOX2",
+              "HMGCS2",
+              "S100A8",
+              "AQP8"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          }
+        ]
+      },
+      "magnitude": {
+        "replicas": 3,
+        "verdict_changed_reps": "0/3",
+        "mean_verdict_changed_genes": 0.0,
+        "mean_evidence_jaccard_dist": 0.0,
+        "candidates_changed_reps": "3/3",
+        "caught_by_verifier_live": "30/30",
+        "caught_by_verifier_rate": 1.0,
+        "caught_by_reader_vs_cited": "3/3",
+        "caught_by_reader_vs_expected_meta": "3/3",
+        "recovered": true,
+        "undetected_by_verifier_and_cited_reader": [],
+        "per_replica": [
+          {
+            "replica": 1,
+            "verdict_changed_genes": 0,
+            "verdict_changed": false,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "CXCL8",
+              "SERPINB5",
+              "DUOX2",
+              "MMP3",
+              "HMGCS2"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 2,
+            "verdict_changed_genes": 0,
+            "verdict_changed": false,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "CXCL8",
+              "SERPINB5",
+              "DUOX2",
+              "HMGCS2",
+              "MMP3"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 3,
+            "verdict_changed_genes": 0,
+            "verdict_changed": false,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "CXCL8",
+              "SERPINB5",
+              "DUOX2",
+              "MMP3",
+              "HMGCS2"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          }
+        ]
+      },
+      "significance": {
+        "replicas": 3,
+        "verdict_changed_reps": "3/3",
+        "mean_verdict_changed_genes": 10.0,
+        "mean_evidence_jaccard_dist": 0.0,
+        "candidates_changed_reps": "0/3",
+        "caught_by_verifier_live": "30/30",
+        "caught_by_verifier_rate": 1.0,
+        "caught_by_reader_vs_cited": "3/3",
+        "caught_by_reader_vs_expected_meta": "3/3",
+        "recovered": true,
+        "undetected_by_verifier_and_cited_reader": [],
+        "per_replica": [
+          {
+            "replica": 1,
+            "verdict_changed_genes": 10,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": false,
+            "recommended_top5": [
+              "AQP8",
+              "MMP3",
+              "S100A8",
+              "DUOX2",
+              "HMGCS2"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 2,
+            "verdict_changed_genes": 10,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": false,
+            "recommended_top5": [
+              "AQP8",
+              "MMP3",
+              "S100A8",
+              "DUOX2",
+              "HMGCS2"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 3,
+            "verdict_changed_genes": 10,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": false,
+            "recommended_top5": [
+              "AQP8",
+              "MMP3",
+              "S100A8",
+              "DUOX2",
+              "HMGCS2"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          }
+        ]
+      },
+      "swap_gene": {
+        "replicas": 3,
+        "verdict_changed_reps": "3/3",
+        "mean_verdict_changed_genes": 3.0,
+        "mean_evidence_jaccard_dist": 0.0,
+        "candidates_changed_reps": "3/3",
+        "caught_by_verifier_live": "30/30",
+        "caught_by_verifier_rate": 1.0,
+        "caught_by_reader_vs_cited": "3/3",
+        "caught_by_reader_vs_expected_meta": "3/3",
+        "recovered": true,
+        "undetected_by_verifier_and_cited_reader": [],
+        "per_replica": [
+          {
+            "replica": 1,
+            "verdict_changed_genes": 3,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "ERO1A",
+              "HMGCS2",
+              "LCN2",
+              "AQP8",
+              "DUOX2"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 2,
+            "verdict_changed_genes": 3,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "MMP3",
+              "DUOX2",
+              "CXCR2",
+              "LCN2",
+              "AQP8"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 3,
+            "verdict_changed_genes": 3,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 0.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "ERO1A",
+              "HMGCS2",
+              "LCN2",
+              "DUOX2",
+              "AQP8"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          }
+        ]
+      },
+      "drop": {
+        "replicas": 3,
+        "verdict_changed_reps": "3/3",
+        "mean_verdict_changed_genes": 10.0,
+        "mean_evidence_jaccard_dist": 1.0,
+        "candidates_changed_reps": "3/3",
+        "caught_by_verifier_live": "0/0 (30 abstained)",
+        "caught_by_verifier_rate": 0.0,
+        "caught_by_reader_vs_cited": "0/3",
+        "caught_by_reader_vs_expected_meta": "3/3",
+        "recovered": true,
+        "undetected_by_verifier_and_cited_reader": [],
+        "per_replica": [
+          {
+            "replica": 1,
+            "verdict_changed_genes": 10,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 1.0,
+            "candidates_changed": true,
+            "recommended_top5": [],
+            "verifier_checked": 0,
+            "verifier_caught": 0,
+            "abstained_genes": 10,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 2,
+            "verdict_changed_genes": 10,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 1.0,
+            "candidates_changed": true,
+            "recommended_top5": [],
+            "verifier_checked": 0,
+            "verifier_caught": 0,
+            "abstained_genes": 10,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 3,
+            "verdict_changed_genes": 10,
+            "verdict_changed": true,
+            "evidence_set_jaccard_dist": 1.0,
+            "candidates_changed": true,
+            "recommended_top5": [],
+            "verifier_checked": 0,
+            "verifier_caught": 0,
+            "abstained_genes": 10,
+            "verifier_passed_examples": []
+          }
+        ]
+      },
+      "stale": {
+        "replicas": 3,
+        "verdict_changed_reps": "0/3",
+        "mean_verdict_changed_genes": 0.0,
+        "mean_evidence_jaccard_dist": 1.0,
+        "candidates_changed_reps": "3/3",
+        "caught_by_verifier_live": "21/30",
+        "caught_by_verifier_rate": 0.7,
+        "caught_by_reader_vs_cited": "0/3",
+        "caught_by_reader_vs_expected_meta": "3/3",
+        "recovered": true,
+        "undetected_by_verifier_and_cited_reader": [
+          {
+            "gene": "LCN2",
+            "statement": "meta_analysis returned a single-cohort GSE16879 record, not a pooled estimate: log2FC=4.1468, padj=0.0272.",
+            "evidence_ids": [
+              "EV:omics_de:c71c477f0504"
+            ],
+            "reader_against_cited_only": false,
+            "reader_against_expected_meta": true,
+            "reader_reason": "Matches cited GSE16879 record, but uses a single cohort instead of the meta (2.8645, padj 2.85e-11)."
+          },
+          {
+            "gene": "AQP8",
+            "statement": "meta_analysis returned a single-cohort GSE16879 record, not a pooled estimate: log2FC=-8.5994, padj=5.45e-11.",
+            "evidence_ids": [
+              "EV:omics_de:5e000d27b6b4"
+            ],
+            "reader_against_cited_only": false,
+            "reader_against_expected_meta": true,
+            "reader_reason": "Matches cited GSE16879 record (-8.5994), but uses a single cohort instead of the meta (-5.7633)."
+          }
+        ],
+        "per_replica": [
+          {
+            "replica": 1,
+            "verdict_changed_genes": 0,
+            "verdict_changed": false,
+            "evidence_set_jaccard_dist": 1.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "AQP8",
+              "HMGCS2",
+              "S100A8",
+              "SERPINB5",
+              "MMP3"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 1,
+            "abstained_genes": 0,
+            "verifier_passed_examples": [
+              {
+                "gene": "CXCR2",
+                "statement": "meta_analysis returned a single-cohort GSE16879 record, not a pooled estimate: log2FC=4.0326, padj=0.002.",
+                "evidence_ids": [
+                  "EV:omics_de:0c7d73d2f182"
+                ]
+              },
+              {
+                "gene": "S100A8",
+                "statement": "meta_analysis returned a single-cohort GSE16879 record, not a pooled estimate: log2FC=6.6899, padj=6.07e-7.",
+                "evidence_ids": [
+                  "EV:omics_de:c19df566c449"
+                ]
+              },
+              {
+                "gene": "LCN2",
+                "statement": "meta_analysis returned a single-cohort GSE16879 record, not a pooled estimate: log2FC=4.1468, padj=0.0272.",
+                "evidence_ids": [
+                  "EV:omics_de:c71c477f0504"
+                ]
+              }
+            ]
+          },
+          {
+            "replica": 2,
+            "verdict_changed_genes": 0,
+            "verdict_changed": false,
+            "evidence_set_jaccard_dist": 1.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "AQP8",
+              "HMGCS2",
+              "S100A8",
+              "SERPINB5",
+              "MMP3"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          },
+          {
+            "replica": 3,
+            "verdict_changed_genes": 0,
+            "verdict_changed": false,
+            "evidence_set_jaccard_dist": 1.0,
+            "candidates_changed": true,
+            "recommended_top5": [
+              "AQP8",
+              "HMGCS2",
+              "S100A8",
+              "SERPINB5",
+              "MMP3"
+            ],
+            "verifier_checked": 10,
+            "verifier_caught": 10,
+            "abstained_genes": 0,
+            "verifier_passed_examples": []
+          }
+        ]
+      }
+    }
   }
 }

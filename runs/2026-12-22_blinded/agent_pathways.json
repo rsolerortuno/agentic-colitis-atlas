@@ -1,0 +1,124 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "gene": "GENE_26408",
+   "role": "target",
+   "statement": "Top-ranked target-profile gene (rank 1/15, score 4.196, p_top10=0.997 under weight perturbation) and the strongest node in the blinded cell-cell communication map: it acts as the receptor for ligand GENE_14150 in every one of the 8 highest-scoring inflamed ligand-receptor pairs, all of them neutrophil-to-neutrophil (sender states Neutrophil GENE_33970 / GENE_07712; receivers Neutrophil, Neutrophil GENE_31892, GENE_07712, GENE_24027). The pairing is strongly inflammation-gated (score 476->3214, log2 change +2.76 for GENE_33970->Neutrophil; +1.30 for GENE_33970->GENE_31892), consistent with an autocrine/paracrine neutrophil recruitment-amplification loop rather than a stromal signal. Expression meta-analysis log2FC 2.838 (padj 1.8e-10, 8/8 cohorts same direction), retained in paired inflamed-vs-noninflamed mucosa (log2FC 1.697), supported by genetics (OT genetic association 0.817) and already drugged by five clinical-stage small molecules (one at PHASE_3), i.e. receptor-level tractability is demonstrated, not merely predicted.",
+   "evidence_ids": [
+    "EV:communication:b9127b21b2b8",
+    "EV:communication:5e24424d19bf",
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:omics_de:8110a38ac4fd",
+    "EV:open_targets_assoc:7d06375723b1"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_21464",
+   "role": "target",
+   "statement": "Rank 2/15 target profile (score 3.667, p_top10=0.93). Shares the identical ligand GENE_14150 and the identical neutrophil sender states as GENE_26408, with the same inflammation-gated direction (GENE_33970->Neutrophil GENE_31892: 685->2019, log2 change +1.56) but systematically lower co-expression scores (~2.0e3 vs ~3.6e3 peak) and only 3 pairs above threshold vs 8. Expression meta-analysis log2FC 2.718 (padj 8.7e-5, 7/8 cohorts), paired log2FC 2.193 — the largest retained within-patient inflamed-vs-noninflamed effect among the top five. It draws on the same five clinical-stage small molecules as GENE_26408, so the two are very likely co-liganded paralogous receptor subunits of one axis; they should be treated as ONE pharmacological hypothesis, not two independent targets, and a dual blocker is the appropriate test.",
+   "evidence_ids": [
+    "EV:communication:38f142b0e549",
+    "EV:expression_meta:450a602fd6f8"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_19942",
+   "role": "mechanism",
+   "statement": "Rank 3/15 target profile (score 3.393) and the best intracellular-signalling candidate: it carries the highest tissue_change component of the top five (0.646), the most significant meta-analysis padj (2.28e-20, 8/8 cohorts) despite a modest effect size (log2FC 0.833, paired 0.403), the strongest genetics in the set (OT genetic association 0.846, overall OT score 0.732), and an APPROVED drug plus two PHASE_3 agents. Its small-but-ubiquitous expression change with large genetic support is the signature of a signalling hub rather than an effector. This is mechanistically consistent with the pathway layer: JAK-STAT activity is up in 8/8 cohorts (t = 3.9-15.7, all padj<0.001), making a JAK-STAT-family kinase the most probable blinded identity. No ligand-receptor pair passed the single-cell expression threshold, as expected for a cytoplasmic kinase, so the communication layer neither supports nor refutes it.",
+   "evidence_ids": [
+    "EV:expression_meta:c36b80d82ff8",
+    "EV:open_targets_assoc:3c2fb97467a0",
+    "EV:pathway_activity:857e4a238866",
+    "EV:open_targets_tract:c36b80d82ff8"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_01303",
+   "role": "mechanism",
+   "statement": "Rank 7/15 (score 3.222) and the only top-ranked gene acting as a LIGAND in the communication map, giving it a distinct mechanistic role from the receptor-side hits. It signals along two axes: fibroblast-to-endothelium via receptor GENE_38334 (GENE_28592 fibroblast -> GENE_38334 endothelial, 602->1640, log2 change +1.45; crypt-bottom fibroblast, log2 change +1.53) and stroma-to-neutrophil via receptor GENE_06639 (GENE_28592 fibroblast -> Neutrophil GENE_33970, 69->366, log2 change +2.41 — the largest fold change in its set). Critically, the Glial-sender pairs on both receptors move the OPPOSITE way (log2 change -0.27 and -0.36), so the induction is fibroblast-specific, not a global tissue effect. The same GENE_33970 neutrophil state is the dominant sender in the GENE_26408/GENE_21464 axis, placing GENE_01303 upstream as the stromal recruiter that feeds the neutrophil amplification loop. Meta-analysis log2FC 1.947 (padj 5.6e-9, 7/8 cohorts), genetics 0.583, one PHASE_2 antibody.",
+   "evidence_ids": [
+    "EV:communication:c8420cc341e6",
+    "EV:communication:8acc1f99d9c7",
+    "EV:expression_meta:292d1ebb6cb9"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_31999",
+   "role": "mechanism",
+   "statement": "Rank 5/15 (score 3.295). Acts as a ligand to receptor GENE_24963 from Inflammatory fibroblast onto SMC-2, NK, and GENE_38334 endothelial. The reported log2 changes (+16.02, +15.60, +15.33) are artefacts of a zero denominator — score_noninflamed is exactly 0 in all three pairs — so the correct reading is on/off induction confined to the inflammatory fibroblast state, not a ~65,000-fold increase. Absolute scores are low (41-66, vs ~3.6e3 for GENE_26408), meaning few cells or low per-cell expression, so this axis is confidently inflammation-specific but quantitatively minor. Expression meta-analysis is solid (log2FC 2.619, padj 4.4e-14, 7/8 cohorts, paired 1.827) but genetics is weak (0.372) and OT literature very low (0.150); two clinical agents exist (one PHASE_4). Worth following as a fibroblast-mesenchymal mechanism, not as a primary target.",
+   "evidence_ids": [
+    "EV:communication:7b7ab7fd3d40",
+    "EV:communication:a1415576b6bd",
+    "EV:expression_meta:7c68a6ae5c9a"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_35262",
+   "role": "target_and_biomarker",
+   "statement": "Rank 6/15 (score 3.254) with the saturated expression_up component (1.0) and the largest meta-analysis effect size in the top ten (log2FC 4.141, padj 1.7e-8, 7/8 cohorts) plus a high tissue_change component (0.754), but a much smaller paired inflamed-vs-noninflamed effect (1.346) than its cross-sectional effect — the gap suggests part of the signal is disease-state rather than local-inflammation driven, which favours a biomarker reading alongside the target reading. It has NO genetic support (component 0, OT genetic association 0) and no drugs, so causality rests on expression alone. No ligand-receptor pair passed threshold, so it is not a node in the communication map; its role must be established by another layer (cell-type expression or protein level) before it is advanced.",
+   "evidence_ids": [
+    "EV:expression_meta:f8e7d679b5ef",
+    "EV:omics_de:26523643d4ae"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_09536",
+   "role": "biomarker",
+   "statement": "Rank 8/15 (score 3.182) with expression_up saturated at 1.0, meta-analysis log2FC 3.007 at padj 1.19e-30 — the most statistically secure large-effect increase anywhere in the top 15 — replicating in 8/8 cohorts and retained paired (log2FC 2.045, tissue_change 0.683). Like GENE_35262 it has zero genetic support and no drugs, and no ligand-receptor pair above threshold, so there is no mechanistic or causal anchor; the combination of an extremely reproducible large effect with no tractability and no genetics is the classic profile of a readout rather than a target. Best positioned as a disease-activity biomarker.",
+   "evidence_ids": [
+    "EV:expression_meta:8e8276a3179a",
+    "EV:omics_de:66ecf1e5de05"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_14965",
+   "role": "target",
+   "statement": "Rank 4/15 (score 3.358): expression meta-analysis log2FC 1.937 (padj 5.2e-15, 8/8 cohorts, paired 1.001), genetics 0.591, and the highest OT literature score in the top five (0.964), with five clinical-stage antibodies including one APPROVAL and one PHASE_4. The very high literature score against zero recorded literature relations in the graph indicates its drug history is in another indication, so repurposing risk and on-target immune liability need checking before it is ranked against GENE_26408. No ligand-receptor pair passed threshold in the inflamed single-cell data, so it is not connected to the neutrophil axis described above.",
+   "evidence_ids": [
+    "EV:expression_meta:822a01cbf7e8"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_35852",
+   "role": "mechanism",
+   "statement": "Pathway-layer context, not a gene-level target claim. The inflamed UC transcriptome shows a tightly coherent activation signature: NFkB (8/8 cohorts up, t = 4.9-18.8), GENE_35852 (8/8, t = 4.7-17.5), MAPK (8/8, t = 4.1-16.7), JAK-STAT (8/8, t = 3.9-15.7), GENE_07236 (8/8, t = 6.0-25.2), GENE_17132 (8/8, t = 3.0-18.1), GENE_21985 (8/8) and Hypoxia (8/8, t = 5.5-12.1) all rise in every cohort, while p53 is essentially unchanged (1/8 down) and Androgen falls (4/8 down). At the TF level AP1 leads (8/8, t = 5.4-19.5), followed by GENE_23744, GENE_11088, GENE_37543, GENE_35567, GENE_30934 — all 8/8 up. The joint NFkB + AP1 + MAPK + Hypoxia pattern, together with an all-neutrophil top communication map, says the dominant axis is innate/myeloid inflammation under hypoxic stress, which is why the two top-ranked targets are both neutrophil chemoattractant receptors. Note GENE_35852 is reported here as a PROGENy pathway name, so its GENE_XXXXX ID labels a pathway in this blinded encoding and may not denote a drug target.",
+   "evidence_ids": [
+    "EV:pathway_activity:83609ee9d45c",
+    "EV:pathway_activity:354d06d55f30",
+    "EV:pathway_activity:760b4b053494",
+    "EV:pathway_activity:2dff0fb8bf66",
+    "EV:pathway_activity:c1edd8eab753",
+    "EV:pathway_activity:6bce27c2d6df",
+    "EV:tf_activity:a75555334464",
+    "EV:tf_activity:2048d1102daf",
+    "EV:tf_activity:54fef2bd49d6",
+    "EV:tf_activity:120b80784c88"
+   ],
+   "key": true
+  }
+ ],
+ "caveats": [
+  "Blinding was maintained: no gene identity was inferred or asserted. The one mechanistic inference offered (GENE_19942 as a JAK-STAT-family kinase) is derived solely from in-graph evidence — JAK-STAT pathway activity up in 8/8 cohorts plus that gene's approved/PHASE_3 drug set and top genetics — and is explicitly labelled a hypothesis, not an identification.",
+  "A communication score is ligand mean CP10K in sender multiplied by receptor mean CP10K in receiver. It is CO-EXPRESSION, not evidence of signalling: it cannot distinguish a real ligand-receptor interaction from two genes that happen to be high in adjacent cell states, and it does not establish directionality or functional consequence.",
+  "All communication evidence comes from ONE single-cell dataset (Gubatan 2026, SCP3755) with no independent replication, unlike the 8-cohort bulk expression layer. The neutrophil-axis conclusion therefore rests on a single-study foundation and should be replicated before it drives target selection.",
+  "GENE_31999's reported log2 changes of +15 to +16 are division-by-zero artefacts (score_noninflamed = 0 in all three pairs) and must not be read as effect magnitudes. Its absolute scores (41-66) are roughly 50-fold below the top neutrophil pairs, so the axis is specific but small.",
+  "GENE_26408 and GENE_21464 share the same ligand, the same sender cell states and the same five clinical compounds, so they are almost certainly paralogous subunits of a single receptor axis. Counting them as two independent top-ranked targets double-counts one hypothesis and inflates apparent convergence.",
+  "PROGENy pathway activity and TF activity are INFERRED from downstream target-gene expression via decoupler ulm, not measured directly. Pathways and TFs with overlapping regulons (NFkB / GENE_35852 / AP1 / MAPK here) are not statistically independent, so '8/8 cohorts up' across many of them is partly the same signal counted repeatedly, and the apparent breadth of activation is overstated.",
+  "Pathway and TF statistics compare inflamed/UC vs control WITHOUT adjustment for cell composition. Because the top communication pairs are all neutrophil-to-neutrophil, much of the apparent pathway activation may reflect neutrophil INFLUX into inflamed mucosa rather than a per-cell change in signalling state. The paired inflamed-vs-noninflamed and composition-adjusted layers are the ones that bear on this, and they were not queried here.",
+  "Several pathway and TF entries are themselves returned as GENE_XXXXX IDs (GENE_17132, GENE_21985, GENE_07236, GENE_35852, GENE_36977, GENE_37388, and all TFs except AP1). The blinding map does not separate pathway/TF labels from gene labels, so an ID appearing in both layers cannot be assumed to be the same entity, and GENE_35852 in my findings is reported as a pathway, not as a target.",
+  "Four of the eight genes queried (GENE_19942, GENE_14965, GENE_35262, GENE_09536) returned no ligand-receptor pair above threshold. This is uninformative, not negative: dropout in single-cell data, intracellular localisation, and absence from the ligand-receptor reference database all produce the same empty result.",
+  "Rank robustness falls off sharply below the top two. GENE_26408 (p_top10=0.997) and GENE_21464 (0.93) are stable under weight perturbation, but ranks 3-15 have p_top10 of 0.21-0.69 and 95th-percentile ranks as deep as 160 (GENE_39908). Ordering within ranks 3-15 should not be treated as meaningful.",
+  "GENE_35262, GENE_09536, GENE_06726 and GENE_18518 have zero genetic support (genetics component 0), so for them the target-profile score is driven by expression and predicted tractability alone, with nothing bearing on causal direction — these could be consequences of inflammation rather than drivers.",
+  "The target profile deliberately excludes literature and drug history, so these rankings are not a literature-validated list; per the standing project rule, any literature follow-up must use peer-reviewed sources only.",
+  "Only the up direction of TF activity was examined, as instructed. Down-regulated TFs and repressive programmes (e.g. the observed Androgen decrease in 4/8 cohorts) were not characterised and could carry equally relevant mechanism."
+ ]
+}

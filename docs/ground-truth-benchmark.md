@@ -8,7 +8,7 @@
 
 - **Function:** Multi-omic ranking + LangGraph/MCP query & verification architecture; calibrated slot abstention.
 - **Evidence:** Strongest axis: SHA-256 provenance, stale-evidence invalidation, deterministic claim/number/direction checks (37/48 direction sabotage, 0 FP on 140 statements).
-- **Validation:** Retrospective clinical target recovery (this benchmark) + strictly dated `2016`/`2020` temporal holdout with frozen inputs (`docs/temporal-holdout.md`, M19–M20) + MCP tool fault-injection harness (`docs/fault-injection.md`, M21) + epistemic blinding harness (`docs/epistemic-blinding.md`, M22) + cross-cohort replication (PROTECT/RISK) + second indication software portability (ccRCC) + content-hashed experimental pre-registration of the 16 decision targets (`preregistration.json`, `docs/preregistration.md`, M23); prospective wet-lab and clinical validation remain absent (and live Claude Code M21/M22 runs + external Zenodo/OSF DOI deposit remain pending author execution).
+- **Validation:** Retrospective clinical target recovery (this benchmark) + strictly dated `2016`/`2020` temporal holdout with frozen inputs (`docs/temporal-holdout.md`, M19–M20) + live Opus 5.5 MCP tool fault injection (`docs/fault-injection.md`, M21) + live Opus 5.5 epistemic blinding (`docs/epistemic-blinding.md`, M22) + cross-cohort replication (PROTECT/RISK) + second indication software portability (ccRCC) + content-hashed experimental pre-registration of the 16 decision targets (`preregistration.json`, `docs/preregistration.md`, M23); prospective wet-lab and clinical validation remain absent (external Zenodo/OSF DOI deposit pending author action).
 
 ## 2. Explicit Ground-Truth Reference Sets
 

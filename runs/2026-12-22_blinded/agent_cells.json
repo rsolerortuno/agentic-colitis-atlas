@@ -1,0 +1,122 @@
+{
+ "agent": "agente-celular",
+ "findings": [
+  {
+   "gene": "GENE_18518",
+   "role": "target_and_biomarker",
+   "statement": "Cleanest intrinsic epithelial change in the ranking: bulk log2FC 2.17 retains 92.3% after adjustment for neutrophil/myeloid/plasma/T/epithelial/stromal composition (adjusted log2FC 2.00, padj 2.3e-14, verdict 'intrinsic'), neutrophil share only 4%. Transcripts come from epithelium (Smillie share 0.87, dominant lineage replicated in all 3 other atlases; inflamed clusters TA 1, Immature Goblet, Secretory TA; Gubatan Goblet 0.59). Xenium attributes 65.5% of inflamed-section signal to epithelium with no enriched immune neighbours, and Visium deconvolution puts 64% of the in-situ signal in the Epithelial group (UC vs healthy CPM ratio 4.8 log2). Despite zero genetics and zero literature relations it ranks 13 in the target profile, so this is a genuine epithelial-intrinsic candidate rather than influx.",
+   "evidence_ids": [
+    "EV:composition_effect:06a651f91802",
+    "EV:sc_summary:06a651f91802",
+    "EV:spatial_summary:06a651f91802",
+    "EV:spatial_visium_cell:06a651f91802",
+    "EV:expression_meta:06a651f91802"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_35262",
+   "role": "target",
+   "statement": "Largest meta-analysis increase among the intrinsic genes (meta log2FC 4.14) and 75.4% of the discovery-cohort change survives composition adjustment (2.40 -> 1.81, padj 2.8e-10, 'intrinsic'); neutrophil share 5.2%. Epithelial-dominant in Smillie (0.78) and replicated in all 3 other atlases; in inflamed mucosa the signal shifts from TA 1 toward Immature Goblet/Secretory TA (Gubatan: Goblet 0.53, Stem/Cycling 0.26), i.e. a secretory-progenitor programme. Not on Xenium or CosMx panels, but Visium deconvolution assigns 83% of in-situ signal to Epithelial with the highest spot correlation of any gene inspected (rho 0.29) and mean CPM 144.9 in UC vs 0.0 in healthy. Tractable but no genetic support (OT genetic association 0).",
+   "evidence_ids": [
+    "EV:composition_effect:f8e7d679b5ef",
+    "EV:sc_summary:f8e7d679b5ef",
+    "EV:spatial_visium:f8e7d679b5ef",
+    "EV:spatial_visium_cell:f8e7d679b5ef",
+    "EV:expression_meta:f8e7d679b5ef"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_09536",
+   "role": "target_and_biomarker",
+   "statement": "Intrinsic epithelial proliferative-compartment change: bulk log2FC 3.09 retains 68.3% adjusted (2.11, padj 2.9e-21), neutrophil share 5%, meta padj 1.2e-30 with 8/8 cohorts concordant and paired inflamed-vs-uninflamed log2FC 2.05. Strongly epithelial (Smillie share 0.95, replicated 3/3; GSE282122 0.90) and in inflamed mucosa expression expands into Cycling TA (25.6% of cells) and TA 2 (21.4%) from a near-silent healthy baseline (<2% of cells) — a TA/cycling-progenitor expansion, not immune influx. Ranks 8 (target) and 12 (convergence) with no genetics, so it is expression- and composition-driven.",
+   "evidence_ids": [
+    "EV:composition_effect:8e8276a3179a",
+    "EV:sc_summary:8e8276a3179a"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_26408",
+   "role": "biomarker",
+   "statement": "Top-ranked gene in both profiles, but cellularly it is a neutrophil-influx readout, not an intrinsic tissue target: 96.5% of its transcripts in inflamed UC mucosa are made by neutrophils, and only 17% of the bulk change survives composition adjustment (2.60 -> 0.44, 'partly_composition'). Xenium attributes 36.5% of inflamed and 81.8% of non-inflamed signal to neutrophils with neutrophils enriched among nearest neighbours (3.6x inflamed padj 0.006; 9.6x non-inflamed), and Visium deconvolution names Neutrophil the composition-corrected source (39.7%) with neutrophil-enriched spot rings. On CosMx it is at background on both panels, so lineage shares there are uninterpretable. Use as an activity/influx biomarker; target claims need a neutrophil-recruitment rationale, which the existing clinical chemokine-receptor antagonists are consistent with.",
+   "evidence_ids": [
+    "EV:sc_summary:1fce9fb2531f",
+    "EV:composition_effect:1fce9fb2531f",
+    "EV:spatial_summary:1fce9fb2531f",
+    "EV:spatial_visium_cell:1fce9fb2531f"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_21464",
+   "role": "biomarker",
+   "statement": "Behaves identically to GENE_26408 and shares its drug set: neutrophil share 96.2% and only 19.5% of the bulk increase retained after composition adjustment (2.92 -> 0.57, 'partly_composition'). Its rank-2 position in both profiles is therefore driven by influx of a cell type, so the two should be treated as one correlated neutrophil axis rather than two independent targets.",
+   "evidence_ids": [
+    "EV:sc_summary:450a602fd6f8",
+    "EV:composition_effect:450a602fd6f8"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_26700",
+   "role": "biomarker",
+   "statement": "Strongest intrinsic downregulation: meta log2FC -3.64, 8/8 cohorts, and 51.6% of the loss retained after composition adjustment (-2.84 -> -1.46, padj 2.5e-19, 'intrinsic'). Epithelial-dominant (Smillie 0.83, replicated 3/3; Gubatan Enterocytes 0.69) and expressed in a majority of Immature Enterocytes 2 cells, where the fraction of expressing cells falls from 88.7% (healthy) to 76.6% (non-inflamed) to 72.6% (inflamed) alongside loss of the Enterocyte Progenitor contribution — loss of mature absorptive enterocyte identity, i.e. dilution plus a real per-cell decrease. Useful as a mucosal-healing/differentiation biomarker rather than a drug target.",
+   "evidence_ids": [
+    "EV:composition_effect:4db21991931b",
+    "EV:sc_summary:4db21991931b"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_19942",
+   "role": "mechanism",
+   "statement": "Mixed-lineage signalling node, not a lineage-specific marker: dominant lineage myeloid with only 0.371 share (macrophages 0.247, plasma 0.131, follicular 0.093) and no atlas replication reported, neutrophil share 0.323. The bulk change is small (meta log2FC 0.83) but highly consistent (padj 2.3e-20, 8/8 cohorts) and 64.6% intrinsic after composition adjustment (0.59 -> 0.38, padj 3.2e-22). Combined with the highest genetics component in the target profile (0.846) and approved/late-stage inhibitors, this is best read as a broadly expressed intracellular mechanism whose per-cell activity rises across macrophages, neutrophils and epithelium rather than a cell-type-restricted target.",
+   "evidence_ids": [
+    "EV:sc_summary:c36b80d82ff8",
+    "EV:composition_effect:c36b80d82ff8"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_14150",
+   "role": "biomarker",
+   "statement": "Rank 3 in the convergence profile with perfect expression/replication/literature/tractability components and a named clinical antibody, but 87.3% of its transcripts in inflamed mucosa are neutrophil-derived, so the bulk signal largely tracks granulocyte abundance. Reasonable as an influx biomarker or as a neutrophil-recruitment target, but it should not be counted as evidence of an intrinsic tissue change.",
+   "evidence_ids": [
+    "EV:sc_summary:1e78b2f07f0c"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_14965",
+   "role": "biomarker",
+   "statement": "Neutrophil share 68.7% — majority-immune-influx, though less extreme than GENE_26408/GENE_21464/GENE_14150. Its target-profile rank 4 rests on a tissue_change component of only 0.384, consistent with a largely composition-driven bulk increase; any target claim needs per-cell confirmation. GENE_16463 (share 70.2%) and GENE_34116 (share 46.6%) sit in the same intermediate band and carry the same caveat.",
+   "evidence_ids": [
+    "EV:sc_summary:822a01cbf7e8",
+    "EV:sc_summary:8fc39aea69af",
+    "EV:sc_summary:b3f7b3e784f8"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_16396",
+   "role": "target",
+   "statement": "The only fully 'intrinsic' entry in the first-in-class discovery screen (retained fraction 0.798, neutrophil share 4.8%, epithelial lineage, antibody-tractable, no clinical drug). Its increase is more modest and less replicated than the ranked genes (meta log2FC 1.52, up in only 4 cohorts) and vital-tissue expression is low (max 3.1 nTPM), but the composition profile makes it the cleanest epithelial-intrinsic novel opportunity in that list. By contrast GENE_01102 in the same list is verdict 'composition' with 89.1% neutrophil share and should be dropped as a target.",
+   "evidence_ids": [
+    "EV:discovery_profile:6eb069569835",
+    "EV:discovery_profile:ca6b62596104"
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "All gene identities are blinded GENE_XXXXX IDs; no real-gene inference was attempted and none of these statements rests on prior knowledge of gene function.",
+  "Single-cell transcript shares compare cell types, not tissue abundance — dissociation protocols enrich some fractions. Smillie 2019 captures no neutrophils at all, so neutrophil shares come solely from Gubatan 2026 (SCP3755) and GSE282122 has no neutrophil cluster; neutrophil attribution rests on a single atlas.",
+  "Composition adjustment uses six deconvolved proportions from bulk biopsies (n=231 inflamed vs 236 control, discovery cohort only). A 'partly_composition' verdict cannot separate residual per-cell induction from imperfect deconvolution, and an 'intrinsic' verdict does not prove per-cell induction in a specific cell type.",
+  "Visium spot co-variation (55 um, several cells per spot) is weaker evidence of the producing cell than single-cell data; deconvolution-based attributions are model-dependent. Absence of neighbour enrichment is not evidence of absence.",
+  "GENE_35262 is absent from both the Xenium 5K and CosMx panels, so its epithelial attribution rests on spot-level Visium plus four single-cell atlases. GENE_26408 is at background on both CosMx panels, so its CosMx lineage shares were not used.",
+  "GENE_26408 and GENE_21464 share the same drug set and near-identical cellular profiles; treating them as independent converging targets would double-count one neutrophil axis. Several intrinsic epithelial candidates (GENE_18518, GENE_35262, GENE_09536) have zero genetic support, and their rank_interval_90 upper bounds (89, 67, 73) show the ranking is weight-sensitive.",
+  "No protein-level, treatment-response, or cell-cell communication layers were queried within the tool budget; conclusions here are transcript-level only."
+ ]
+}

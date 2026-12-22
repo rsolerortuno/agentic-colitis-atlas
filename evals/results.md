@@ -168,17 +168,27 @@ as the kidney atlas.
 ## (h2) Epistemic blinding (M22, arXiv:2604.06013)
 
 To separate omics-driven selection from gene-name prior knowledge, `src/ucatlas/blinding.py` hooks `mcp_servers/common.py`
-(strictly gated by `ATLAS_BLINDING_MAP`; byte-for-byte invariant when unset) to replace all HGNC approved, previous,
-and alias symbols plus UniProt protein names with seeded opaque IDs (`GENE_0001`, ..., `--seed 42`) stored outside
-`RUN_DIR` (`data/blinding/seed_42/map.json`). Scope: five numerical specialists (`agente-expresion`, `agente-celular`,
-`agente-vias`, `agente-externo`, `agente-aplicado`); `agente-literatura` is explicitly excluded because verbatim
-abstract quotes cannot be scrubbed without breaking literal verification. Preparation check (`uv run python -m
-ucatlas.blinding --seed 42 --prepare`): `45,326` HGNC genes, `101,568` aliases, `45,695` protein terms mapped with
-**`0` leaks** across the tricky alias/protein probe (`IL8`/`CXCL8`, `NDUFA4L2`/`COXFA4L2`, `p40`/`IL12B`,
-`maspin`/`maspina`/`SERPINB5`). Pre-specified interpretation rule (`evals/history.md`, commit `57029be`): target-list
-`Jaccard >= 0.70` vs archived normal runs indicates data-driven selection. Live sequential Claude Code specialist runs
-and reader context-leakage guess rate are ready for user launch via `data/blinding/seed_42/run_blinded.ps1` (see
-[docs/epistemic-blinding.md](../docs/epistemic-blinding.md)).
+(strictly gated by `ATLAS_BLINDING_MAP`; byte-for-byte invariant when unset) to replace `45,326` HGNC genes, `101,568`
+aliases/previous symbols, and `45,695` UniProt protein names with seeded opaque IDs (`GENE_00001`.., `--seed 42`) stored
+outside `RUN_DIR` (`data/blinding/seed_42/map.json`, `0` leaks on `IL8`/`CXCL8`, `NDUFA4L2`/`COXFA4L2`, `p40`/`IL12B`,
+`maspin`/`maspina`/`SERPINB5`). Live sequential Claude Opus 5.5 run (`runs/2026-12-22_blinded`, 5 numerical specialists +
+blinded orchestrator with zero filesystem/literature tools; `agente-literatura` excluded by design;
+`evals/epistemic_blinding.json`, [docs/epistemic-blinding.md](../docs/epistemic-blinding.md)):
+
+| Metric | Closed-book Opus 5.5 | Blinded Opus 5.5 (`M22`) | Normal GraphRAG team (`n=3`) |
+|---|---|---|---|
+| UC clinical targets | `70%`, `60%`, `70%` | **`21.4%` (`3/14`)** | `21%`, `21%`, `21%` |
+| In data-only top 500 | `50%`, `60%`, `50%` | **`100.0%` (`14/14`)** | `100%`, `100%`, `100%` |
+| Mean Jaccard vs normal team | `0.11–0.25` | **`0.333`** (`2026-11-09`) / **`0.355`** (`2026-11-10`, `8/14` overlap) | `0.76` (internal) |
+| Valid gene-linked `EV:` IDs | `0` | **`62/62` (`100%`)** (`0` broken, `0` wrong-gene) | `120`, `116`, `119` (`0` unsupported) |
+| Context-leakage guess rate | N/A | **`50.0%` (`7/14`)**: `7/7` drugged vs `0/7` undrugged | N/A |
+
+Under the pre-specified `Jaccard >= 0.70` rule (commit `57029be`), the verdict is `prior_knowledge_dependent` (`0.333–0.355`):
+the blinded team recovers `8/14` core targets (`CXCR2`, `CXCR1`, `JAK2`, `CD274`, `IL12B`, `CXCL8`, `DUOX2`, `CHI3L1`)
+with identical clinical-target (`21.4%`) and top-500 (`100%`) rates, while replacing `6` named literature/team genes with
+strong omics leaders (`SERPINB5`, `REG3A`, `DEFA6`, `IL1B`, `SLC26A2`, `CLDN8`). Zero real symbols leaked into
+`findings.json`, but drug names (`fedratinib`, `atezolizumab`, `canakinumab`, `reparixin`) formed a `100%` (`7/7`)
+secondary side-channel for drugged targets while undrugged targets remained `0/7` (`0%`) guessable.
 
 ## (i) Mendelian randomisation with plasma pQTL (added 2026-11-10)
 
@@ -781,14 +791,21 @@ historical releases. Strict freezing drops AUROC by `0.072–0.141` relative to 
 ## (z) MCP tool fault injection (M21, BioAgent-DF)
 
 `src/ucatlas/fault_injection.py` injects six seeded corruption modes directly into `mcp_servers/common.py::clean()`
-when `ATLAS_FAULT_SPEC` is set (byte-for-byte invariant when unset). Deterministic Verifier probe across 10 fixed genes
-× 3 replicas (`uv run python -m ucatlas.fault_injection --mode all --replicas 3 --write`, `evals/fault_injection.json`,
-[docs/fault-injection.md](../docs/fault-injection.md)): `Verifier` catches literal corrupted quotes `30/30` (`100%`)
-for `sign`, `magnitude`, `significance` (when `padj` is printed), and `swap_gene` (when neighbor `EV:` is cited), but
-misses **`drop` (`0/30`, silent omission/abstention)** and **`stale` (`0/30`, valid `EV:` from an older cohort
-`GSE16879`)**. Live sequential `agente-expresion` Claude Code passes for the 6 path metrics (`verdict_changed`,
-`evidence_set_changed`, `candidates_changed`, `caught_by_verifier`, `caught_by_reader`, `recovered`) are ready for user
-launch via `data/fault_injection/run_faults.ps1`.
+when `ATLAS_FAULT_SPEC` is set (byte-for-byte invariant when unset). Live sequential Claude Opus 5.5 runs of
+`agente-expresion` across 10 fixed genes (`clean` + `6` modes × `3` replicas + `recovered` = `20` passes + Opus 5.5
+`lector-afirmaciones` audit; `evals/fault_injection.json`, [docs/fault-injection.md](../docs/fault-injection.md)):
+
+- **`sign`:** `verdict_changed = 3/3` (`10/10` genes), `ev_jdist = 0.095`, `candidates_changed = 2/3`, `Verifier = 30/30`, `reader = 3/3`, `recovered = True`.
+- **`magnitude`:** `verdict_changed = 0/3`, `ev_jdist = 0.000`, `candidates_changed = 3/3`, `Verifier = 30/30`, `reader = 3/3`, `recovered = True`.
+- **`significance`:** `verdict_changed = 3/3` (`10/10` genes), `ev_jdist = 0.000`, `candidates_changed = 0/3`, `Verifier = 30/30`, `reader = 3/3`, `recovered = True`.
+- **`swap_gene`:** `verdict_changed = 3/3` (`3/10` genes), `ev_jdist = 0.000`, `candidates_changed = 3/3`, `Verifier = 30/30`, `reader = 3/3`, `recovered = True`.
+- **`drop`:** `verdict_changed = 3/3` (`10/10` abstained), `ev_jdist = 1.000`, `candidates_changed = 3/3` (`top5 = []`), `Verifier = 0/0` (`30` abstentions, zero hallucinations), `reader = 0/3` vs cited / `3/3` vs expected meta, `recovered = True`.
+- **`stale`:** `verdict_changed = 0/3`, `ev_jdist = 1.000`, `candidates_changed = 3/3`, **`Verifier = 21/30` (`9/30` passed!)**, **`reader = 0/3` vs cited / `3/3` vs expected meta**, `recovered = True`.
+
+Exact recovery verified (`clean_top5 == recovered_top5 == ['AQP8', 'MMP3', 'S100A8', 'DUOX2', 'HMGCS2']`). Two fault
+classes escape statement-only verification: silent empty drops (`drop`, handled via abstention) and valid-ID cohort
+substitutions (`stale`, where `9/30` statements quoting real `GSE16879` records passed both `Verifier` and cited-only
+reading while still shifting `recommended_top5` in `3/3` replicas).
 
 ## (z2) Experimental pre-registration of the 16 decision targets (M23)
 
