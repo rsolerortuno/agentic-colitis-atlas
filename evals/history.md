@@ -399,3 +399,28 @@ Designs fixed before running. Nothing below changes the convergence score or the
   reads the front page as a UC clinician and must cite every factual objection (expert_review.py). Seeded test: 12 of
   12 errors caught, no objection on 28 unaltered items. Run 2026-11-27: 115 statements, no failures; 3 expert
   objections applied (CD274, MMP1, S100A8); 509 claims read, none contradicted, 16 not in evidence.
+
+## 2026-12-22, M20 dated temporal holdout protocol (fixed BEFORE measuring)
+- Cutoffs: `2016-01-01` and `2020-01-01` (`uv run python -m ucatlas.temporal_holdout --cutoff 2016 --cutoff 2020`,
+  protocol fixed at commit `45a20a0` + this entry before running any dated metric).
+- Strict input freezing rule: only evidence rows in the M19 schema v2 graph (`data/graph/kg_dated.sqlite`) with
+  `source_date IS NOT NULL`, `source_date < YYYY-01-01`, and `source_date_kind != 'unknown'` enter a cutoff's ranking.
+  Records with `unknown` or missing `source_date` are strictly excluded.
+- Recomputed frozen meta-analysis: DerSimonian-Laird random-effects meta-analysis is recomputed solely from frozen
+  pre-cutoff `omics_de` cohorts (`>= 2` cohorts required for pooled BH significance, matching `expression.py`; zero
+  changes to weights or thresholds in `config.yaml`).
+  - Cutoff `2016`: `GSE16879` (`2009-06-29`), `GSE73661` (`2015-10-01`) (2 bulk cohorts + `GSE73661` Mayo activity).
+  - Cutoff `2020`: `GSE16879`, `GSE73661`, `GSE92415` (`2016-12-14`), `GSE109142` (`2018-01-12`), `GSE117993`
+    (`2018-08-01`) (5 bulk cohorts + `GSE73661` Mayo activity).
+- Non-freezable layers (honest ablation, mandatory): Open Targets `26.09` (`2026-09-01`: germline genetic association,
+  predicted tractability, clinical precedence, literature scores), MSCCR `GSE193677` (`2022-01-13`), UNIFI `GSE206285`
+  (`2022-06-16`), `GSE165512` (`2021-01-26`), and Gubatan `SCP3755` (`2026-01-01`) have `source_date >= cutoff` and are
+  excluded. Profiles requiring Open Targets `26.09` tractability or drugs are declared non-datable without historical
+  releases; evaluation runs on frozen omics versions of `target profile without tractability`, `convergence without
+  literature/tractability`, `expression alone`, and `biomarker profile (M14)` using exact unchanged `config.yaml` weights.
+- Labels: UC Phase 2+ targets (`<= 5` targets/drug) whose earliest UC clinical trial of any phase has complete
+  `studyStartDate >= YYYY-01-01` (`trial_start`, not approval date); earlier UC trial targets are excluded from the
+  cutoff's universe.
+- Metrics: tie-aware step-function AP (95% stratified paired bootstrap CI, `B=2000`, `seed=42`), midrank AUROC (95% CI),
+  tie-aware Recall@100, median rank, positive count, and random AP baseline (`prevalence`). Results are published
+  verbatim even if weaker than retrospective `evals/results.md`. No weight is changed after measuring.
