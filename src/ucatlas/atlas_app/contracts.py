@@ -38,6 +38,7 @@ class AtlasManifest(BaseModel):
     is_synthetic: bool = False
     total_bytes: int = Field(ge=0)
     files: list[AtlasFileEntry] = Field(min_length=1)
+    optional_assets: list[AtlasFileEntry] = Field(default_factory=list)
 
 
 class AtlasRef(BaseModel):
@@ -153,3 +154,19 @@ class AnswerResponse(BaseModel):
     limitations: list[str] = Field(default_factory=list)
     remote_disclosure: str | None = None
     trace: QueryTrace
+
+
+class FeedbackRequest(BaseModel):
+    """Voluntary structured rating linked to query_id (no free-text storage by default)."""
+    model_config = ConfigDict(extra="forbid")
+    query_id: str = Field(min_length=6, max_length=64)
+    rating: Literal["up", "down"]
+    category: Literal["citation_quality", "accuracy", "abstention", "chart", "other"] = "citation_quality"
+
+
+class FeedbackResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    recorded: bool
+    query_id: str
+    rating: Literal["up", "down"]
+    category: str

@@ -152,6 +152,11 @@ def main(argv: list[str] | None = None) -> int:
     p_prev.add_argument("--limit", type=int, default=5)
     p_prev.add_argument("--json", action="store_true", dest="as_json")
 
+    p_srv = sub.add_parser("serve", help="Run the local FastAPI web UI and OpenAPI service over installed read-only packages")
+    p_srv.add_argument("--host", default="127.0.0.1")
+    p_srv.add_argument("--port", type=int, default=8000)
+    p_srv.add_argument("--public-only", action="store_true", help="Expose only packages marked redistributable=True")
+
     args = ap.parse_args(argv)
     pm = PackageManager(home=args.home)
 
@@ -329,6 +334,13 @@ def main(argv: list[str] | None = None) -> int:
                 for g in rep["rollback_guidance"]:
                     print(f"    * {g}")
             return 0 if rep["validation"]["valid"] else 1
+        if args.cmd == "serve":
+            import uvicorn
+            from .api import create_app
+
+            app = create_app(home=args.home, public_only=args.public_only)
+            uvicorn.run(app, host=args.host, port=args.port)
+            return 0
     except (PackageError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

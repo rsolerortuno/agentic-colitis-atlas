@@ -30,5 +30,6 @@ jobs:
           uv run --frozen atlas init "$BUILDER_DIR" --atlas-id ci_sample --disease "sample inflammatory disease"
           uv run --frozen atlas validate "$BUILDER_DIR"
           uv run --frozen atlas preview "$BUILDER_DIR"
+          uv run --frozen python -c "from pathlib import Path; import os; from fastapi.testclient import TestClient; from ucatlas.atlas_app.api import create_app; c = TestClient(create_app(home=Path(os.environ['ATLAS_HOME']))); assert c.get('/ready').status_code == 200; assert c.post('/v1/ask', json={'question':'Which cohorts appear in the report?','atlas_id':'demo'}).json()['status'] == 'answered'"
           uv run --frozen python evals/eval_ask_atlas.py --check
       - run: uv run pytest -q -m "not network"

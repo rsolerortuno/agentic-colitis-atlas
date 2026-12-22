@@ -364,6 +364,8 @@ class ReadOnlyAtlasStore:
         composition_or_purity: list[dict[str, Any]] = []
         genetics_and_dependency: list[dict[str, Any]] = []
         safety_and_drugs: list[dict[str, Any]] = []
+        spatial_records: list[dict[str, Any]] = []
+        single_cell_records: list[dict[str, Any]] = []
 
         for ev in evs:
             et = ev["type"]
@@ -439,6 +441,48 @@ class ReadOnlyAtlasStore:
                         "vital_protein_enriched", "vital_protein_max_tissue", "suitability", "surface_call",
                     ) if k in ev},
                 })
+            elif et in ("spatial_visium", "spatial_visium_cell", "spatial_cosmx", "spatial_summary", "spatial_expresser", "spatial_neighborhood"):
+                spatial_records.append({
+                    "evidence_id": ev["evidence_id"],
+                    "type": et,
+                    "source": ev["source"],
+                    "data": {k: ev[k] for k in (
+                        "platform", "compartment", "compartment_rho", "second_compartment", "second_rho",
+                        "log2_ratio_uc_vs_healthy", "mean_cpm_healthy", "mean_cpm_uc", "median_spots_expressing_pct",
+                        "top_in_situ_expresser", "in_situ_contribution", "in_situ_expressers",
+                        "lineage_share_by_panel", "attribution_by_state", "enriched_neighbours", "enriched_neighbors",
+                        "cell_group", "composition_corrected_share", "log2_enrichment", "padj",
+                    ) if k in ev},
+                })
+            elif et in ("sc_summary", "sc_replication_4atlas", "sc_lineage_gse282122", "sc_celltype_expression"):
+                single_cell_records.append({
+                    "evidence_id": ev["evidence_id"],
+                    "type": et,
+                    "source": ev["source"],
+                    "data": {k: ev[k] for k in (
+                        "dominant_lineage", "dominant_lineage_share", "neutrophil_share_inflamed",
+                        "lineage_share_healthy", "lineage_share_inflamed", "lineage_share_noninflamed",
+                        "mean_cp10k_healthy", "mean_cp10k_inflamed", "mean_cp10k_noninflamed",
+                        "lineage_smillie", "lineage_garrido", "lineage_gubatan", "lineage_gse282122",
+                        "cell_group", "cpm_share", "pct_expressing", "share_of_tumor_transcripts", "tissue",
+                    ) if k in ev},
+                })
+
+        # Load optional lightweight coordinate assets (e.g. spatial_coords.json / umap_coords.json) if declared in manifest
+        optional_coords: dict[str, Any] = {}
+        for asset in self.manifest.optional_assets:
+            fp = self.pkg_dir / asset.filename
+            if fp.exists() and fp.suffix.lower() == ".json":
+                try:
+                    raw = json.loads(fp.read_text(encoding="utf-8"))
+                    if isinstance(raw, dict):
+                        gene_key = node["name"].upper()
+                        if gene_key in raw:
+                            optional_coords[asset.filename] = raw[gene_key]
+                        elif node["name"] in raw:
+                            optional_coords[asset.filename] = raw[node["name"]]
+                except Exception:
+                    continue
 
         expression_series.sort(key=lambda r: (evidence_priority(r["type"]), str(r["layer"]), str(r["cohort"]), r["evidence_id"]))
         return {
@@ -453,6 +497,9 @@ class ReadOnlyAtlasStore:
             "composition_or_purity": composition_or_purity,
             "genetics_and_dependency": genetics_and_dependency,
             "safety_and_drugs": safety_and_drugs,
+            "spatial": spatial_records,
+            "single_cell": single_cell_records,
+            "optional_assets": optional_coords,
             "total_evidence_records": len(evs),
         }
 
