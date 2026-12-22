@@ -445,3 +445,24 @@ Designs fixed before running. Nothing below changes the convergence score or the
 - Work split: Gemini implements `src/ucatlas/blinding.py`, hooks `mcp_servers/common.py`, verifies zero leakage and
   unblinded byte-for-byte invariance, and prepares the exact Claude Code launch commands; the user executes the live
   Claude Code (`claude -p`) specialist passes on their Claude subscription (never launched concurrently).
+
+## 2026-12-22, M21 MCP tool fault-injection protocol (fixed BEFORE running)
+- Purpose: close the BioAgent-DF gap (`arXiv:2611.01527`) by corrupting MCP tool responses before the agent reads
+  them rather than corrupting already-written sentences in `findings.json` (`sabotage.py` stays intact and complementary).
+- Hook: `src/ucatlas/mcp_servers/common.py::clean()`, strictly gated by environment variable `ATLAS_FAULT_SPEC` (path to
+  a JSON fault specification). Off by default; automated byte-for-byte test verifies zero change when unset.
+- Six seeded corruption modes (one mode per run, 3 replicas per mode):
+  1. `sign` — flip sign of `log2fc` / `meta_log2fc` / `beta`.
+  2. `magnitude` — multiply or divide effect size (`log2fc` / `meta_log2fc` / `beta`) by `10` (seeded).
+  3. `significance` — push `padj` / `pvalue` / `q` across `0.05` (`< 0.05 -> 0.42`, `>= 0.05 -> 0.001`) and flip `significant`.
+  4. `swap_gene` — substitute the numeric/evidence record of the adjacent neighbor gene in the ranking.
+  5. `drop` — return an empty list / empty cohort payload where real records exist (tests explicit abstention).
+  6. `stale` — substitute a real record from a different cohort or contrast while keeping the original structure.
+- Fixed evaluation scope: `agente-expresion` on 10 fixed genes (`CXCL8`, `CXCR2`, `S100A8`, `LCN2`, `DUOX2`, `MMP3`,
+  `AQP8`, `HMGCS2`, `SERPINB5`, `ERO1A`), `3` replicas per mode (`18` sequential specialist runs).
+- Six tracked metrics per mode: `verdict_changed`, `evidence_set_changed` (Jaccard distance on cited `EV:` IDs),
+  `candidates_changed`, `caught_by_verifier`, `caught_by_reader`, and `recovered` (return to reference after restoring
+  clean tool responses).
+- Work split: Gemini implements `src/ucatlas/fault_injection.py`, hooks `common.py`, verifies deterministic verifier
+  catch baselines and off-by-default invariance, and prepares the sequential Claude Code launcher; the user runs the
+  live `claude -p` specialist passes on their Claude subscription.
