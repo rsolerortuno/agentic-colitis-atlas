@@ -1,4 +1,8 @@
 """Ask the Atlas local package manager, read-only explorer, MCP server, Atlas Builder, LangGraph flow, and CLI."""
+from __future__ import annotations
+
+from typing import Any
+
 from .adapters_registry import ATLAS_PROFILES, AtlasProfile, get_profile
 from .builder import init_atlas_project, preview_atlas_dir, validate_atlas_dir
 from .contracts import (
@@ -12,8 +16,6 @@ from .contracts import (
     QuestionRequest,
     RetrievedEvidence,
 )
-from .graph_flow import ask_atlas, verify_claims_against_store
-from .mcp_server import AtlasMCPService, build_mcp_server, render_mcp_config
 from .packages import (
     PackageError,
     PackageManager,
@@ -25,6 +27,7 @@ from .packages import (
 )
 from .store import ReadOnlyAtlasStore
 from .traces import PRIVACY_NOTICE, TraceStore
+from .verification import verify_claims_against_store
 
 __all__ = [
     "ATLAS_PROFILES",
@@ -58,3 +61,14 @@ __all__ = [
     "validate_atlas_dir",
     "verify_claims_against_store",
 ]
+
+
+def __getattr__(name: str) -> Any:
+    """Lazy-load LangGraph (`ask_atlas`) and FastMCP (`mcp_server`) so `atlas mcp` boots fast without warnings."""
+    if name == "ask_atlas":
+        from .graph_flow import ask_atlas
+        return ask_atlas
+    if name in ("AtlasMCPService", "build_mcp_server", "render_mcp_config"):
+        from . import mcp_server
+        return getattr(mcp_server, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

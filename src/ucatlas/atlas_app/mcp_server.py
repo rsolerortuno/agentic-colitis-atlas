@@ -13,8 +13,8 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP
 
 from .adapters import DraftClaim
-from .graph_flow import verify_claims_against_store
 from .packages import PackageError, PackageManager, atlas_home
+from .verification import verify_claims_against_store
 
 
 class AtlasMCPService:
