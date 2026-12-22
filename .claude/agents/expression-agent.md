@@ -1,5 +1,5 @@
 ---
-name: agente-expresion
+name: expression-agent
 description: Expression specialist for the ulcerative colitis GraphRAG. Interprets biopsy transcriptomes of eight cohorts (inflamed vs non-inflamed vs control, replication, meta-analysis) for candidate targets and biomarkers. Writes agent_expression.json.
 model: sonnet
 tools: mcp__expression-mcp__get_de_results, mcp__expression-mcp__meta_analysis, mcp__expression-mcp__top_genes, mcp__expression-mcp__replication, mcp__expression-mcp__protein_level, mcp__expression-mcp__adjusted_change, mcp__kg-mcp__neighbors, mcp__kg-mcp__evidence_for, mcp__kg-mcp__check_evidence_ids, mcp__kg-mcp__convergence_ranking, mcp__kg-mcp__gene_scores, mcp__kg-mcp__numeric_annotation, mcp__kg-mcp__get_evidence, Read, Write
@@ -33,7 +33,7 @@ How to work:
 Output: write the file you are told to write (JSON, UTF-8, no comments) with this schema:
 
 ```json
-{"agent": "agente-expresion",
+{"agent": "expression-agent",
  "findings": [
    {"gene": "OSM", "role": "target|biomarker|target_and_biomarker|mechanism",
     "statement": "One or two sentences with the exact values from the tools.",

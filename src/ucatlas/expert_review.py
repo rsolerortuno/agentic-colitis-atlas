@@ -10,7 +10,7 @@ expert-style reviews of run 2026-11-23 found such problems by hand. This module 
    orchestrator's decision (four targets per list of targets with no therapy in UC, decision.py), each card with its
    list, the gene's dossier and the orchestrator's rationale, numbers written out, in data/expert_review/<run>/
    input.json, with opaque ids (key.json maps them back).
-2. The reviewer subagent (.claude/agents/revisor-experto.md) reads it as a UC clinician would, with PubMed search, and
+2. The reviewer subagent (.claude/agents/expert-reviewer.md) reads it as a UC clinician would, with PubMed search, and
    writes review.json: a verdict per decision card (support, concerns or against, with reasons; a reason that states a
    fact needs a PMID and a verbatim abstract sentence) and objections to the text. Two kinds of objection:
    - factual: the text says something the literature contradicts, or leaves out a fact a clinician would expect.

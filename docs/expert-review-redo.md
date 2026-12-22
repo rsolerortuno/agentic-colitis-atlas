@@ -15,7 +15,7 @@ paragraphs and the 16 decision cards, each with its list, the gene's dossier and
 written by `uv run python -m ucatlas.expert_review prepare <run>` from `runs/<run>/narrative.json`. Its opaque item
 ids (C01, C02, ...) map back to the narrative through `key.json`.
 
-The instructions are `.claude/agents/revisor-experto.md` (everything after the front matter). The reviewer may only
+The instructions are `.claude/agents/expert-reviewer.md` (everything after the front matter). The reviewer may only
 search PubMed: with the kg-mcp tools `pubmed_search` and `pubmed_abstract`, or, when those are not loaded, with
 
 ```
@@ -27,7 +27,7 @@ It writes `data/expert_review/<run>/review.json`.
 
 ## Prompt for the reviewer
 
-> Read the file `.claude/agents/revisor-experto.md` and follow its instructions exactly (everything after the front
+> Read the file `.claude/agents/expert-reviewer.md` and follow its instructions exactly (everything after the front
 > matter is your role and task). Search the literature only with `uv run python -m ucatlas.pubmed_quotes search
 > "<query>" -n 8` and `uv run python -m ucatlas.pubmed_quotes abstract <pmid>` (set PYTHONIOENCODING=utf-8). Do not
 > read any other file of the repository and do not run any other command of the project.

@@ -10,7 +10,7 @@ Direct library calls bypass the command guards and cannot establish first-pass p
  Capture at the producer boundary, before any command that reads, edits or verifies the output. Save the actual task instructions, versioned agent definition and the exact evidence shown, including tool responses, under the ignored .drafts directory. A list of IDs alone cannot substitute for the evidence. Keep these records private.
 
 ```bash
-python scripts/capture_draft.py runs/EXAMPLE expression --stage specialist --model MODEL_VERSION --prompt runs/EXAMPLE/.drafts/task.txt --prompt .claude/agents/agente-expresion.md --evidence runs/EXAMPLE/.drafts/evidence.json --file runs/EXAMPLE/agent_expression.json
+python scripts/capture_draft.py runs/EXAMPLE expression --stage specialist --model MODEL_VERSION --prompt runs/EXAMPLE/.drafts/task.txt --prompt .claude/agents/expression-agent.md --evidence runs/EXAMPLE/.drafts/evidence.json --file runs/EXAMPLE/agent_expression.json
 ```
 
 Replace placeholders with actual values. Repeat for each specialist, using a distinct task ID. For the complete initial narrative use task summary, stage narrative, the orchestration prompt, its own frozen inputs and narrative.json. Record before coverage or review. Pass --attempt 2 for the next version. Replace --file PATH with --failure timeout, provider, interrupted or missing when no file was produced. Record an empty file as-is. The script refuses overwrites and missing predecessors. A hash chain is a consistency check, not protection against deletion.

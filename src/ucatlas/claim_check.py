@@ -11,7 +11,7 @@ a gene the statement cites nothing about). This module adds a reading check:
    is written for the direction-flipped copies of the verifier sabotage test (sabotage.corrupt_direction), in separate
    batches with opaque ids (key.json says which is which). JSONL batches in data/claim_check/<run>/batches (not in
    the repository: they contain abstracts).
-2. The reader subagent (.claude/agents/lector-afirmaciones.md, Claude Code subscription) splits each statement into
+2. The reader subagent (.claude/agents/claim-reader.md, Claude Code subscription) splits each statement into
    claims about data or papers and gives each one a verdict: supported, contradicted (the evidence says otherwise) or
    not_in_evidence (nothing cited says it), with a quote copied verbatim from the evidence for the first two.
    Interpretation, recommendations and placement in the ranking are not claims about the evidence and are skipped.
@@ -294,7 +294,7 @@ def summarize(run: str, write: bool = True) -> dict:
     caught_locs = sorted(loc for loc in flip if loc in real and caught(loc))
     out = {
         "run": run,
-        "reader": ".claude/agents/lector-afirmaciones.md (Claude Code subscription)",
+        "reader": ".claude/agents/claim-reader.md (Claude Code subscription)",
         "statements": len(real),
         "claims": sum(len(r["claims"]) for r in real.values()),
         "claims_contradicted": sum(len(bad(r, "contradicted")) for r in real.values()),

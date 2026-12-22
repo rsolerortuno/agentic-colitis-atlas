@@ -23,12 +23,12 @@ For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/firs
 
 2. Launch the specialists **in parallel** (one message, one Agent/Task call each), each with this prompt (replace RUN
    with the absolute path):
-   - `agente-expresion`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_expression.json."
-   - `agente-literatura`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_literature.json."
-   - `agente-externo`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_external.json."
-   - `agente-celular`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_cells.json."
-   - `agente-vias`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_pathways.json."
-   - `agente-aplicado`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_applied.json."
+   - `expression-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_expression.json."
+   - `literature-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_literature.json."
+   - `external-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_external.json."
+   - `cell-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_cells.json."
+   - `pathway-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_pathways.json."
+   - `applied-agent`: "Question: <question>. Decision pool: RUN/decision_pool.json. Write your output to RUN/agent_applied.json."
 
 2a. For a first-pass evaluation, archive each specialist output (or agent_single.json) before any
    validation, repair or retry. Use the actual model ID, saved task prompt and frozen evidence bundle as
@@ -40,7 +40,7 @@ For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/firs
 
 3b. Reading check of the agents (revision loop). Run `uv run python -m ucatlas.claim_check prepare-agents <RUN date>`.
    It writes batches of the verified findings with their cited records to `data/claim_check/<RUN date>/agents/batches/`
-   and prints them. Launch `lector-afirmaciones` agents in parallel (one per two or three batches; prompt: "Process
+   and prints them. Launch `claim-reader` agents in parallel (one per two or three batches; prompt: "Process
    <input> -> <output>" with the outputs in `data/claim_check/<RUN date>/agents/read/`, same file names). Then run
    `uv run python -m ucatlas.claim_check revisions <RUN date>`: it writes `RUN/revisions_<agent>.json` with each
    finding's claims that are contradicted or not in the cited evidence. For each agent with revisions, resume that
@@ -120,7 +120,7 @@ For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/firs
      edits.
    - Every claim of a paragraph needs a cited record that says it, as for the specialists (drug names and stages,
      comparisons with other genes through `rank_context`, protein function, results of other analyses, papers): see
-     "Every claim needs its own record" in `.claude/agents/agente-externo.md`. A drug named without a cited record that
+     "Every claim needs its own record" in `.claude/agents/external-agent.md`. A drug named without a cited record that
      contains the name fails verification. What no record supports is left out or written as interpretation.
    - Every summary/section paragraph and every target MUST cite evidence ids copied from the verified agent files or
      from `convergence.json`. A paragraph that discusses one specific gene should carry `"gene": "<symbol>"` and cite
@@ -136,7 +136,7 @@ For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/firs
    results are findings: report them. Re-run the script until no key finding is left uncited without a reason.
 
 4c. Expert review of the summary and the decision. Run `uv run python -m ucatlas.expert_review prepare <RUN date>`, then launch one
-   `revisor-experto` agent with: "Process <input> -> <output>" (the paths it printed). Then run
+   `expert-reviewer` agent with: "Process <input> -> <output>" (the paths it printed). Then run
    `uv run python -m ucatlas.expert_review validate <RUN date>`: it keeps factual objections and factual verdict
    reasons only when their PubMed quote is verbatim and the paper peer-reviewed (and registers the quote as citable
    evidence), keeps framing objections and judgement reasons, and writes `RUN/revisions_expert.json` and
@@ -150,7 +150,7 @@ For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/firs
    printed paths, and run `uv run python -m ucatlas.expert_review validate <RUN date> --second-pass`. Once.
 
 4d. Reading check of the narrative. Run `uv run python -m ucatlas.claim_check prepare-narrative <RUN date>`, launch
-   `lector-afirmaciones` agents on its batches as in 3b (outputs in `data/claim_check/<RUN date>/narrative/read/`),
+   `claim-reader` agents on its batches as in 3b (outputs in `data/claim_check/<RUN date>/narrative/read/`),
    then `uv run python -m ucatlas.claim_check revisions-narrative <RUN date>`, which writes
    `RUN/revisions_narrative.json`. Fix each listed claim in `narrative.json` (cite the supporting record, correct, or
    remove). Once.
@@ -161,7 +161,7 @@ For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/firs
    dropped statements; do not discard substantive results merely to obtain `unsupported claims: 0`.
 
 6. Final reading check, for the report: `uv run python -m ucatlas.claim_check prepare <RUN date>`, launch
-   `lector-afirmaciones` agents on `data/claim_check/<RUN date>/batches/` (outputs in `.../read/`), then
+   `claim-reader` agents on `data/claim_check/<RUN date>/batches/` (outputs in `.../read/`), then
    `uv run python -m ucatlas.sabotage <RUN date>` and `uv run python -m ucatlas.claim_check summarize <RUN date>`. Claims
    still contradicted or not in the cited evidence are shown in the report, not hidden.
 

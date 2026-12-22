@@ -480,11 +480,11 @@ tests/               automated tests
 | `mcp_servers/` | The tools the agents use |
 | `evaluate.py`, `qa.py`, `baselines.py`, `sabotage.py`, `agent_benchmark.py` | Tests against clinical targets, known-answer questions, a memory-only model, corrupted statements, one agent vs the team |
 | `drug_literature.py` | What a drug binds and how it did in its trials: verbatim sentences from twelve peer-reviewed papers (trials of ustekinumab, mirikizumab, risankizumab, guselkumab, tofacitinib, upadacitinib, filgotinib, deucravacitinib, brepocitinib and two CXCR2 antagonists, and a JAK-selectivity study), checked against PubMed, plus the NLM MeSH names of navarixin; the drug tags of the candidates use them |
-| `claim_check.py` | Reading check: a reader subagent (`.claude/agents/lector-afirmaciones.md`) checks each claim against the evidence its statement cites, on the real statements and the sabotage copies |
+| `claim_check.py` | Reading check: a reader subagent (`.claude/agents/claim-reader.md`) checks each claim against the evidence its statement cites, on the real statements and the sabotage copies |
 | `clinical_list.py` | Fifth target list: genes with a drug tried in UC or IBD that the omics back (significant in the meta-analysis, same direction in at least 5 of 8 cohorts, more than 100 UC papers), plus every gene with a drug approved in UC or IBD, marked, on the same convergence and data-only ranks |
 | `decision.py` | The orchestrator's decision: the pool (group A of each list of targets with no therapy in UC) with a dossier per gene, the rule checked by `verify.py final`, and the decision tab's data |
 | `pubmed_quotes.py` | PubMed search and the registration of verbatim sentences from peer-reviewed, non-retracted papers as citable evidence during a run (`data/pubmed_quotes.json`) |
-| `expert_review.py` | LLM-assisted review of the summary and the decision by a reviewer subagent (`.claude/agents/revisor-experto.md`): a cited verdict per candidate, cited factual and framing objections, validation against PubMed, and the seeded-error measurement; `docs/expert-review-redo.md` redoes it on a saved run |
+| `expert_review.py` | LLM-assisted review of the summary and the decision by a reviewer subagent (`.claude/agents/expert-reviewer.md`): a cited verdict per candidate, cited factual and framing objections, validation against PubMed, and the seeded-error measurement; `docs/expert-review-redo.md` redoes it on a saved run |
 | `render.py`, `report_figures.py`, `report_extra.py`, `report_help.py`, `report_text.py`, `report_assets/` | The HTML report: figures, plain-language help, tissue and protein viewers |
 
 ## 10. Glossary

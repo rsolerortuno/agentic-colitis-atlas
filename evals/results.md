@@ -127,7 +127,7 @@ expression directions (AUC, mouse versus human).
 
 The deterministic checks cannot tell whether a claim is contained in what is cited. claim_check.py gives every
 statement that passes verification, with the full records it cites and the abstracts of cited papers, to a reader
-subagent (.claude/agents/lector-afirmaciones.md; this first time run as general-purpose agents on the same model and
+subagent (.claude/agents/claim-reader.md; this first time run as general-purpose agents on the same model and
 instructions, because a new agent type loads only in a new session). The reader splits each statement into claims and
 calls each supported, contradicted or not in the evidence, with a quote that must be verbatim in the evidence (all
 were). The 53 direction-flipped copies were mixed in under opaque ids.
@@ -647,7 +647,7 @@ Four changes, so that the review done by hand in (g4) and (g5) is part of every 
   PubMed for a fact no record holds and cite it only after registering a sentence: the paper must be a peer-reviewed
   journal article (not a preprint, comment, letter, editorial or erratum), not retracted, and the sentence verbatim in
   its abstract. Registered sentences are stored in `data/pubmed_quotes.json` and become pubmed_quote evidence.
-- Expert review (`expert_review.py`, `.claude/agents/revisor-experto.md`, step 4c of /informe). A reviewer prompted
+- Expert review (`expert_review.py`, `.claude/agents/expert-reviewer.md`, step 4c of /informe). A reviewer prompted
   as an IBD gastroenterologist and translational scientist reads the front page (summary and cards, as rendered) and
   writes objections: factual ones must give a PMID and a verbatim abstract sentence of a peer-reviewed paper, checked
   as above, and are discarded otherwise; framing ones may only reword, reorder or remove. The orchestrator applies

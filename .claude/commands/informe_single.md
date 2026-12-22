@@ -15,9 +15,9 @@ For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/firs
    analysis: it deletes the agent files.
 
 2. Do the six specialists' work yourself, without subagents. Read the six definitions in `.claude/agents/`
-   (agente-expresion, agente-literatura, agente-externo, agente-celular, agente-vias, agente-aplicado) and, for each,
+   (expression-agent, literature-agent, external-agent, cell-agent, pathway-agent, applied-agent) and, for each,
    use the same MCP tools and follow the same rules (evidence ids, numeric annotations, key findings). Write all
-   findings to ONE file, `RUN/agent_single.json`, with the same schema (`"agent": "agente-single"`), about as many
+   findings to ONE file, `RUN/agent_single.json`, with the same schema (`"agent": "single-agent"`), about as many
    findings in total as the six specialists together (70-90), each with the gene, role, evidence ids, numeric claims
    and `"key": true` on the decisive ones.
 

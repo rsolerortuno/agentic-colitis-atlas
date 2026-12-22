@@ -353,7 +353,7 @@ Designs fixed before running. Nothing below changes the convergence score or the
   which a reading check would catch, then asked for both fixes. Deterministic: a negation counts only before the
   direction word, a clause naming several genes is checked when it contradicts every gene it names, and a clause naming
   none takes the gene of the previous clause (direction 46/53, 19/21 with bulk evidence; no real statement flagged; 2
-  tests). Reading: claim_check.py and the reader subagent lector-afirmaciones (run this time as general-purpose agents
+  tests). Reading: claim_check.py and the reader subagent claim-reader (run this time as general-purpose agents
   with the same instructions and model, since a new agent type loads only in a new session) checked 606 claims of the
   115 statements against their cited records and abstracts. 3 claims are contradicted by their own evidence and were
   confirmed by hand (IDO1 "single mouse study", MMP1-high neighbourhood "not reported", the CXCR2 receiver state);
