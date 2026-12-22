@@ -390,7 +390,11 @@ The online report is published automatically from `reports/uc_report.html` by
 
 ## 8. Limits and open issues
 
-- **Public data, no laboratory validation.** Nothing here was tested in the laboratory or in patients.
+- **Public data, pre-registered but no laboratory validation.** Nothing here has been tested in the laboratory or in
+  patients. The 16 decision targets of `runs/2026-11-28` are frozen with predicted directions, primary human cell
+  systems, quantitative success thresholds, and explicit falsification criteria in [preregistration.json](preregistration.json)
+  (`content_sha256: 44ecf2aa12139e37573041391552e3ff501b0a63d44e5a21870d245e76885870`, frozen `2026-11-28`) and
+  [docs/preregistration.md](docs/preregistration.md); external Zenodo/OSF DOI deposit is pending author action.
 - **Bulk biopsies mix cells.** The composition adjustment separates tissue change from cell influx, but lineage
   scores also rise when resident cells become activated, so it can over-correct.
 - **Only one single-cell dataset captures neutrophils**, and it has no healthy controls; the others miss neutrophil
@@ -427,7 +431,17 @@ The online report is published automatically from `reports/uc_report.html` by
   once.
 - **Platforms differ.** Microarrays compress fold changes and GSE16879 is MAS5 data on a log2 scale; the meta-analysis
   pools directions and precision, not exact sizes. Genes measured in one cohort only get no pooled significance.
-- **Gold sets are small** and clinical targets are druggable by construction; the temporal check is retrospective.
+- **Gold sets are small** and clinical targets are druggable by construction. Alongside the retrospective benchmark,
+  strictly dated temporal holdouts (`source_date < 2016-01-01` and `< 2020-01-01`, excluding post-cutoff cohorts,
+  `unknown` dates, and non-freezable Open Targets `26.09` snapshots; [docs/temporal-holdout.md](docs/temporal-holdout.md))
+  show lower AUROC (`0.590–0.681` dated vs `0.674–0.731` retrospective `>= 2016`), while AP remains `6×–10×` random
+  prevalence.
+- **Tool-level failure modes and gene-name priors.** Deterministic verification (`verify.py`) catches `100%` (`30/30`)
+  of literal corrupted tool values (`sign`, `magnitude`, `significance` with printed `padj`, `swap_gene` with neighbor
+  `EV:` ID) but catches `0%` (`0/30`) of silent empty tool drops (`drop`) or valid-ID older-cohort substitutions
+  (`stale`, [docs/fault-injection.md](docs/fault-injection.md)). Epistemic blinding (`45,326` genes / `101,568` aliases,
+  `0` leaks on tricky synonyms; [docs/epistemic-blinding.md](docs/epistemic-blinding.md)) and tool fault-injection live
+  Claude Code specialist runs are prepared and ready for sequential user launch on the Claude subscription.
 - **Agent text is not bit-for-bit repeatable.** Its outputs are saved and checked, and the checks have the limits
   described in [docs/numeric-claims.md](docs/numeric-claims.md).
 - **Licence.** Code under MIT; original report text and documentation under CC BY 4.0, excluding third-party images, verbatim article extracts, AlphaGenome Atlas scores and direct AlphaGenome API outputs ([LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); third-party data keep their providers' terms.
@@ -479,6 +493,7 @@ tests/               automated tests
 | `verify.py`, `semantic.py`, `provenance.py`, `coverage.py`, `assemble.py` | Sentence checks, the stale-evidence guard, key-finding coverage |
 | `mcp_servers/` | The tools the agents use |
 | `evaluate.py`, `qa.py`, `baselines.py`, `sabotage.py`, `agent_benchmark.py` | Tests against clinical targets, known-answer questions, a memory-only model, corrupted statements, one agent vs the team |
+| `source_dates.py`, `temporal_holdout.py`, `fault_injection.py`, `blinding.py`, `preregistration.py` | Block 9 methodological suite: scientific `source_date` schema v2 & backfill (`M19`), strictly dated 2016/2020 temporal holdout (`M20`), 6-mode MCP tool fault injection (`M21`), epistemic blinding scrubber (`M22`), and reproducible SHA-256 16-target pre-registration (`M23`) |
 | `drug_literature.py` | What a drug binds and how it did in its trials: verbatim sentences from twelve peer-reviewed papers (trials of ustekinumab, mirikizumab, risankizumab, guselkumab, tofacitinib, upadacitinib, filgotinib, deucravacitinib, brepocitinib and two CXCR2 antagonists, and a JAK-selectivity study), checked against PubMed, plus the NLM MeSH names of navarixin; the drug tags of the candidates use them |
 | `claim_check.py` | Reading check: a reader subagent (`.claude/agents/lector-afirmaciones.md`) checks each claim against the evidence its statement cites, on the real statements and the sabotage copies |
 | `clinical_list.py` | Fifth target list: genes with a drug tried in UC or IBD that the omics back (significant in the meta-analysis, same direction in at least 5 of 8 cohorts, more than 100 UC papers), plus every gene with a drug approved in UC or IBD, marked, on the same convergence and data-only ranks |
@@ -486,6 +501,15 @@ tests/               automated tests
 | `pubmed_quotes.py` | PubMed search and the registration of verbatim sentences from peer-reviewed, non-retracted papers as citable evidence during a run (`data/pubmed_quotes.json`) |
 | `expert_review.py` | LLM-assisted review of the summary and the decision by a reviewer subagent (`.claude/agents/revisor-experto.md`): a cited verdict per candidate, cited factual and framing objections, validation against PubMed, and the seeded-error measurement; `docs/expert-review-redo.md` redoes it on a saved run |
 | `render.py`, `report_figures.py`, `report_extra.py`, `report_help.py`, `report_text.py`, `report_assets/` | The HTML report: figures, plain-language help, tissue and protein viewers |
+
+### 2026 comparative references
+
+- **Dated temporal evaluation:** arXiv:2611.34247 (motivates freezing all scientific inputs prior to historical trial cutoffs in `M19`–`M20`).
+- **Tool-level fault injection (BioAgent-DF):** arXiv:2611.01527 (motivates corrupting MCP tool responses rather than finished text in `M21`).
+- **Epistemic blinding:** arXiv:2604.06013 (motivates opaque gene identifiers to separate data-driven prioritization from model prior knowledge in `M22`).
+- **FEV evaluation framework:** Pham & Hy 2026, arXiv:2607.27556 (Function, Evidence, Validation framework for 109 agentic systems).
+- **Multi-step omics target agents:** Medea (Sui et al. 2026, bioRxiv `10.64898/2026.01.16.696667`) and LungChat (Rajdeo et al. 2026, bioRxiv `10.64898/2026.08.08.743577`).
+- **Prospective experimental validation standard:** *Science* `aeg6779`, OriGene, and Robin (motivates falsifiable `M23` pre-registration while keeping absence of wet-lab validation explicit).
 
 ## 10. Glossary
 

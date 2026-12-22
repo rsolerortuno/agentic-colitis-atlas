@@ -165,6 +165,21 @@ The closed-book model lists the drugs already used in UC (TNF, IL-23, α4β7, JA
 candidates the data support, most of them not yet drug targets in UC, each with checkable evidence. The same pattern
 as the kidney atlas.
 
+## (h2) Epistemic blinding (M22, arXiv:2604.06013)
+
+To separate omics-driven selection from gene-name prior knowledge, `src/ucatlas/blinding.py` hooks `mcp_servers/common.py`
+(strictly gated by `ATLAS_BLINDING_MAP`; byte-for-byte invariant when unset) to replace all HGNC approved, previous,
+and alias symbols plus UniProt protein names with seeded opaque IDs (`GENE_0001`, ..., `--seed 42`) stored outside
+`RUN_DIR` (`data/blinding/seed_42/map.json`). Scope: five numerical specialists (`agente-expresion`, `agente-celular`,
+`agente-vias`, `agente-externo`, `agente-aplicado`); `agente-literatura` is explicitly excluded because verbatim
+abstract quotes cannot be scrubbed without breaking literal verification. Preparation check (`uv run python -m
+ucatlas.blinding --seed 42 --prepare`): `45,326` HGNC genes, `101,568` aliases, `45,695` protein terms mapped with
+**`0` leaks** across the tricky alias/protein probe (`IL8`/`CXCL8`, `NDUFA4L2`/`COXFA4L2`, `p40`/`IL12B`,
+`maspin`/`maspina`/`SERPINB5`). Pre-specified interpretation rule (`evals/history.md`, commit `57029be`): target-list
+`Jaccard >= 0.70` vs archived normal runs indicates data-driven selection. Live sequential Claude Code specialist runs
+and reader context-leakage guess rate are ready for user launch via `data/blinding/seed_42/run_blinded.ps1` (see
+[docs/epistemic-blinding.md](../docs/epistemic-blinding.md)).
+
 ## (i) Mendelian randomisation with plasma pQTL (added 2026-11-10)
 
 `uv run python -m ucatlas.mr` (data/processed/mr_pqtl.parquet). UKB-PPP cis-pQTL instruments (Open Targets 26.09
@@ -740,3 +755,47 @@ disease. Its verdicts are the ones shown: CPXM1 and SERPINB5 support; CFB, SELP,
 the pool's other gene was set aside; TUFM no longer against). The six changed statements and their flipped copies were
 read again with the same ids (2 flips caught; "TUFM is a ubiquitous mitochondrial gene" still not in the cited
 evidence). The Sonnet review is kept with the input it was made on (`*_sonnet.json`).
+
+## (y) Dated temporal holdout (M19–M20, strictly frozen inputs)
+
+Built on M19 scientific source dates (`docs/source-dates.md`: `384,137/384,503` dated = `99.90%`, `100.00%` across all
+7 ranking layers on migrated copy `kg_dated.sqlite`; published `data/graph/kg.sqlite` unchanged). Cutoffs (`2016-01-01`
+and `2020-01-01`), exclusion of `unknown` dates, `trial_start` labels, and honest ablation of non-freezable Open Targets
+`26.09` snapshots were fixed prior to running (`evals/history.md`, commits `45a20a0` / `99ff951`). Rebuild:
+`uv run python -m ucatlas.temporal_holdout --cutoff 2016 --cutoff 2020 --write` (`evals/temporal_holdout.json`,
+[docs/temporal-holdout.md](../docs/temporal-holdout.md)):
+
+| Cutoff (`source_date < cutoff`) | Frozen cohorts (`max_date`) | Frozen universe (positives, random AP) | Profile (unchanged `config.yaml` weights) | Dated AP (95% CI) | Dated AUROC (95% CI) | Retro ≥ 2016 AP / AUROC |
+|---|---|---|---:|---:|---:|---:|
+| `2016` | `GSE16879`, `GSE73661` (`2015-10-01`) | `20,654` (`20`, `0.000968`) | `target profile without tractability` | `0.0093` (`0.0019–0.0378`) | `0.602` (`0.492–0.715`) | `0.0135` / `0.674` |
+| `2016` | `GSE16879`, `GSE73661` (`2015-10-01`) | `20,654` (`20`, `0.000968`) | `convergence without literature/tractability` | `0.0065` (`0.0015–0.0268`) | `0.590` (`0.471–0.719`) | `0.0080` / `0.731` |
+| `2016` | `GSE16879`, `GSE73661` (`2015-10-01`) | `20,654` (`20`, `0.000968`) | `expression alone` | `0.0070` (`0.0019–0.0267`) | `0.600` (`0.475–0.730`) | `0.0029` / `0.686` |
+| `2020` | 5 cohorts (`2018-08-01`) | `23,893` (`13`, `0.000544`) | `convergence without literature/tractability` | `0.0052` (`0.0010–0.0218`) | `0.681` (`0.524–0.832`) | — |
+| `2020` | 5 cohorts (`2018-08-01`) | `23,893` (`13`, `0.000544`) | `expression alone` | `0.0032` (`0.0009–0.0130`) | `0.670` (`0.514–0.820`) | — |
+| `2020` | 5 cohorts (`2018-08-01`) | `23,893` (`13`, `0.000544`) | `target profile without tractability` | `0.0036` (`0.0008–0.0155`) | `0.614` (`0.478–0.762`) | — |
+
+Profiles requiring Open Targets `26.09` tractability, drugs, or germline genetics are declared non-datable without
+historical releases. Strict freezing drops AUROC by `0.072–0.141` relative to retrospective `>= 2016` while AP stays
+`6×–10×` above the random baseline; zero post-cutoff or `unknown` leakage is enforced by `tests/test_temporal_holdout.py`.
+
+## (z) MCP tool fault injection (M21, BioAgent-DF)
+
+`src/ucatlas/fault_injection.py` injects six seeded corruption modes directly into `mcp_servers/common.py::clean()`
+when `ATLAS_FAULT_SPEC` is set (byte-for-byte invariant when unset). Deterministic Verifier probe across 10 fixed genes
+× 3 replicas (`uv run python -m ucatlas.fault_injection --mode all --replicas 3 --write`, `evals/fault_injection.json`,
+[docs/fault-injection.md](../docs/fault-injection.md)): `Verifier` catches literal corrupted quotes `30/30` (`100%`)
+for `sign`, `magnitude`, `significance` (when `padj` is printed), and `swap_gene` (when neighbor `EV:` is cited), but
+misses **`drop` (`0/30`, silent omission/abstention)** and **`stale` (`0/30`, valid `EV:` from an older cohort
+`GSE16879`)**. Live sequential `agente-expresion` Claude Code passes for the 6 path metrics (`verdict_changed`,
+`evidence_set_changed`, `candidates_changed`, `caught_by_verifier`, `caught_by_reader`, `recovered`) are ready for user
+launch via `data/fault_injection/run_faults.ps1`.
+
+## (z2) Experimental pre-registration of the 16 decision targets (M23)
+
+`uv run python -m ucatlas.preregistration --run 2026-11-28` freezes all 16 decision targets (`4` per list: `SDR16C5`,
+`CYP4X1`, `CPXM1`, `CHRDL2`; `SERPINB5`, `CXCL1`, `CHI3L1`, `REG1B`; `INHBA`, `CFB`, `LY96`, `SELP`; `TUFM`, `CEBPB`,
+`FIGNL1`, `CFAP90`) with predicted direction, primary human cell system, perturbation, quantitative success criteria,
+and explicit `FALSIFIED` criteria in `preregistration.json` (`content_sha256:
+44ecf2aa12139e37573041391552e3ff501b0a63d44e5a21870d245e76885870`, verified byte-for-byte reproducible) and
+[docs/preregistration.md](../docs/preregistration.md). External Zenodo/OSF timestamp deposit remains pending author
+action; no wet-lab validation has been performed.
