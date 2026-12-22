@@ -153,9 +153,12 @@ def test_mcp_server_registration_and_client_configs(tmp_path: Path, capsys):
         "plot_data_gene",
         "numeric_annotation",
         "verify_claims",
+        "discover_disease_datasets",
+        "draft_atlas_config",
+        "validate_atlas_config",
     }.issubset(tool_names)
     prompt_names = set(server._prompt_manager._prompts.keys())
-    assert "verified_atlas_answer" in prompt_names
+    assert {"verified_atlas_answer", "design_new_atlas"}.issubset(prompt_names)
 
     for client in ("claude-desktop", "claude-code", "antigravity", "generic"):
         cfg = render_mcp_config(client=client, home=tmp_path)
