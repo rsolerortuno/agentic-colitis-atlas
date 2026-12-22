@@ -1,5 +1,12 @@
 # Reproducing the ulcerative colitis atlas
 
+## Snapshot boundaries
+
+The supplied input manifest points to runs/2026-11-11. The archived November 28 report is a later release.
+Do not claim a clean reproduction of that report from the November 11 inventory. Keep both versions separate.
+The benchmark tables can be checked without clinical data or model credentials using
+'uv run pytest -q tests/test_result_consistency.py'. See [the audit](phase-1.md).
+
 ## What you need
 
 - [uv](https://docs.astral.sh/uv/) (Python 3.12 and every package are pinned in `uv.lock`).
