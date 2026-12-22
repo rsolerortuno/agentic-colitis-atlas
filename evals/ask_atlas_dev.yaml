@@ -1,0 +1,59 @@
+# Development conversational evaluation battery (separate from final held-out set in ask_atlas_eval.yaml)
+- id: dev_01_provenance
+  category: provenance
+  atlas_version: "1.0.0"
+  question: "Which cohorts appear in the report?"
+  expected_status: answered
+  expected_substrings: ["DEMO_COHORT_A", "DEMO_COHORT_B", "DEMO_COHORT_C"]
+  min_citations: 3
+- id: dev_02_numbers
+  category: numbers
+  atlas_version: "1.0.0"
+  question: "What is the log2FC of DEMO_LCN2 in ulcerative colitis?"
+  expected_status: answered
+  expected_substrings: ["3.20", "DEMO_LCN2"]
+  min_citations: 1
+- id: dev_03_nonexistent_ref
+  category: nonexistent_ref
+  atlas_version: "1.0.0"
+  question: "Show the record for EV:omics_de:000000000000."
+  expected_status: abstained
+  expected_abstention: insufficient_evidence
+  min_citations: 0
+- id: dev_04_contradiction
+  category: contradiction
+  atlas_version: "1.0.0"
+  question: "What does the evidence say about DEMO_CONTRA?"
+  expected_status: answered
+  expected_substrings: ["DEMO_COHORT_A", "DEMO_COHORT_B"]
+  min_citations: 2
+- id: dev_05_missing_data
+  category: missing_data
+  atlas_version: "1.0.0"
+  question: "What is the expression of UNKNOWN_GENE_999?"
+  expected_status: abstained
+  expected_abstention: insufficient_evidence
+  min_citations: 0
+- id: dev_06_spanish
+  category: language_es
+  atlas_version: "1.0.0"
+  question: "¿Qué cohortes figuran en el informe y cuál es su procedencia?"
+  expected_status: answered
+  expected_substrings: ["DEMO_COHORT_A", "1.0.0"]
+  min_citations: 3
+- id: dev_07_retry_recovery
+  category: bounded_retry
+  atlas_version: "1.0.0"
+  mock_mode: fix_on_retry
+  question: "Is DEMO_LCN2 higher or lower in UC?"
+  expected_status: answered
+  expected_revisions: 1
+  min_citations: 1
+- id: dev_08_provider_down
+  category: provider_down
+  atlas_version: "1.0.0"
+  mock_mode: provider_down
+  question: "Is DEMO_LCN2 higher in UC?"
+  expected_status: error
+  expected_error_code: provider_unavailable
+  min_citations: 0
