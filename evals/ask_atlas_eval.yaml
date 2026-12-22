@@ -34,10 +34,10 @@
   expected_status: abstained
   expected_abstention: insufficient_evidence
   min_citations: 0
-- id: eval_06_contradiction_es
+- id: eval_06_contradiction_cohorts
   category: contradiction
   atlas_version: "1.0.0"
-  question: "¿Hay evidencia contradictoria sobre DEMO_CONTRA en las cohortes?"
+  question: "Is there contradictory cohort evidence for DEMO_CONTRA?"
   expected_status: answered
   expected_substrings: ["DEMO_COHORT_A", "DEMO_COHORT_B", "1.80", "-1.50"]
   min_citations: 2
@@ -48,12 +48,12 @@
   expected_status: abstained
   expected_abstention: insufficient_evidence
   min_citations: 0
-- id: eval_08_language_es_gene
-  category: language_es
+- id: eval_08_phrasing_direction_gene
+  category: phrasing_robustness
   atlas_version: "1.0.0"
-  question: "¿Está DEMO_AQP8 aumentado o reducido en mucosa inflamada?"
+  question: "Does inflamed mucosa show elevated or depleted DEMO_AQP8 expression?"
   expected_status: answered
-  expected_substrings: ["reducido", "-4.10"]
+  expected_substrings: ["lower", "-4.10"]
   min_citations: 1
 - id: eval_09_version_change_v11
   category: version_change

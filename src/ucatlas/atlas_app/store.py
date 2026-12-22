@@ -17,9 +17,7 @@ _EVIDENCE_ID_RE = re.compile(r"\bEV:[a-z0-9_]+:[a-f0-9]{6,}\b", re.I)
 _STOPWORDS = {
     "what", "which", "where", "when", "does", "show", "about", "from", "with", "that", "this",
     "have", "there", "their", "been", "into", "over", "under", "between", "against", "among",
-    "que", "cual", "cuales", "como", "donde", "para", "sobre", "entre", "contra", "tiene", "tienen",
-    "del", "las", "los", "una", "unos", "unas", "por", "con", "sin", "esta", "este", "son", "del",
-    "atlas", "report", "informe", "gene", "genes", "evidence", "evidencia", "evidencias",
+    "atlas", "report", "gene", "genes", "evidence",
 }
 
 
@@ -256,7 +254,7 @@ class ReadOnlyAtlasStore:
                 break
 
         # 3. Cohort/provenance questions
-        if len(found) < limit and re.search(r"\b(cohorts?|cohortes?|datasets?|provenance|procedencia|version|versi[oó]n)\b", query, re.I):
+        if len(found) < limit and re.search(r"\b(cohorts?|datasets?|provenance|version)\b", query, re.I):
             for rec in self.list_cohorts()[:limit]:
                 found.setdefault(rec.evidence_id, rec)
                 if len(found) >= limit:
