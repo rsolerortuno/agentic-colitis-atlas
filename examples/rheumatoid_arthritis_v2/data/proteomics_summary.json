@@ -1,0 +1,101 @@
+{
+  "generated_utc": "2026-12-22T23:03:43.139953+00:00",
+  "studies": [
+    {
+      "accession": "PXD062696",
+      "doi": "10.3390/proteomes13020017",
+      "ra_donors": 6,
+      "healthy_donors": 3,
+      "quantified_genes": 2709,
+      "control_type": "healthy (Normal Healthy LCM)",
+      "sig_fdr05": 434,
+      "sig_nom_p05": 887
+    },
+    {
+      "accession": "PXD027703",
+      "doi": "10.1021/acs.jproteome.1c00399",
+      "total_xml_rows": 4822,
+      "quantified_genes": 3495,
+      "control_type": "disease_control (OA)",
+      "n_pools": "3 RA pools (10 patients) vs 3 OA pools (12 patients)",
+      "sig_fdr05": 0,
+      "sig_nom_p05_fc12": 356
+    }
+  ],
+  "rna_protein_correlations": {
+    "PXD062696_vs_GSE89408_RA_vs_Normal": {
+      "n_shared": 2510,
+      "spearman_rho_all": 0.2422,
+      "spearman_p_all": 8.06152707580903e-35,
+      "same_direction_all": 0.5765,
+      "n_rna_sig_shared": 1476,
+      "spearman_rho_rna_sig": 0.3225,
+      "same_direction_rna_sig": 0.6057
+    },
+    "PXD062696_vs_4cohort_RNA_meta": {
+      "n_shared": 614,
+      "spearman_rho_all": 0.5258,
+      "spearman_p_all": 5.93942508004092e-45,
+      "same_direction_all": 0.7068,
+      "n_rna_sig_shared": 337,
+      "spearman_rho_rna_sig": 0.5997,
+      "same_direction_rna_sig": 0.7715
+    },
+    "PXD027703_vs_GSE89408_RA_vs_Normal": {
+      "n_shared": 3166,
+      "spearman_rho_all": 0.2335,
+      "spearman_p_all": 1.880607905439428e-40,
+      "same_direction_all": 0.5818,
+      "n_rna_sig_shared": 1862,
+      "spearman_rho_rna_sig": 0.2935,
+      "same_direction_rna_sig": 0.6187
+    },
+    "PXD027703_vs_GSE89408_RA_vs_OA": {
+      "n_shared": 759,
+      "spearman_rho_all": 0.4213,
+      "spearman_p_all": 5.181456864140541e-34,
+      "same_direction_all": 0.6561,
+      "n_rna_sig_shared": 158,
+      "spearman_rho_rna_sig": 0.5946,
+      "same_direction_rna_sig": 0.8165
+    },
+    "PXD027703_vs_4cohort_RNA_meta": {
+      "n_shared": 763,
+      "spearman_rho_all": 0.3955,
+      "spearman_p_all": 5.636391869639866e-30,
+      "same_direction_all": 0.6553,
+      "n_rna_sig_shared": 448,
+      "spearman_rho_rna_sig": 0.4296,
+      "same_direction_rna_sig": 0.6987
+    }
+  },
+  "proteomics_de_parquet": {
+    "path": "data/proteomics_de.parquet",
+    "rows": 6204,
+    "unique_genes": 4382,
+    "sha256": "055025ee0e1cdcbc248f91907e4989338992e2834d68e14b44e9c4f242050ec7"
+  },
+  "input_checksums": [
+    {
+      "name": "PXD027703_Prot.xml",
+      "source": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/12/PXD027703/Prot.xml",
+      "fetch_mode": "live",
+      "bytes": 10072462,
+      "sha256": "3dd3786637827f6cd7e5f0652986919c75bf0a8ed260c8b39084b628313e8346"
+    },
+    {
+      "name": "PXD062696_pg_matrix.tsv",
+      "source": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/06/PXD062696/report-first-pass.pg_matrix.tsv",
+      "fetch_mode": "live",
+      "bytes": 904944,
+      "sha256": "9f91416434619fcbfdd7a55b63cbc7cac1df4fd0c036c14fb824c2676f9084b8"
+    },
+    {
+      "name": "PXD062696_experiment_design.xlsx",
+      "source": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/06/PXD062696/experiment_design.xlsx",
+      "fetch_mode": "live",
+      "bytes": 10280,
+      "sha256": "bf36f9e2d3be9491af628be35ebfd8e5a7f05dbdf815c7161b58d6d7fa1a37b1"
+    }
+  ]
+}

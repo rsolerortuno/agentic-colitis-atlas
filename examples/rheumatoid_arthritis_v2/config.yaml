@@ -122,11 +122,11 @@ layers:
     redistributable: false
     notes: No open pre-summarized synovial spatial parquet configured yet.
   proteomics:
-    enabled: false
+    enabled: true
     required: false
     reviewed: false
-    redistributable: false
-    notes: No open pre-summarized synovial proteomics DE parquet configured yet.
+    redistributable: true
+    notes: "Two peer-reviewed PRIDE synovial proteomics cohorts (4,382 unique proteins, 6,204 contrast rows): PXD062696 (Proteomes 2025, donor-aggregated LCM FFPE RA n=6 vs Normal Healthy n=3; 2,709 genes, 434 BH FDR<0.05; RNA-protein rho=0.60, 77.2% direction replication on meta-sig genes) and PXD027703 (J Proteome Res 2021, TMT RA 10 patients vs OA 12 patients in 3 pools each; 3,495 genes; RNA-protein rho=0.595 / 81.6% vs GSE89408 RA-vs-OA). Explicit OA-control caveat embedded in every PXD027703 record and protein traffic light capped at amber when support is OA-controlled only."
   genetics_mr:
     enabled: true
     required: false
@@ -188,6 +188,20 @@ optional_parquets:
     redistributable: true
     reviewed: false
     notes: "GSE47726 baseline anti-TNF (3 NR vs 8 R, 0/18,489 genes BH FDR<0.05; explicitly flags non-separating genes) and GSE97165 paired 6-month triple DMARD vs baseline (19 paired patients, 439/21,116 genes BH FDR<0.05: CXCL13 -3.18, MZB1 -3.64, CD40 -0.43; FAP/MMP1 unchanged). Association only, never prediction."
+  proteomics_de:
+    path: data/proteomics_de.parquet
+    enabled: true
+    required: false
+    adapter_version: '1.0'
+    expected_sha256: 055025ee0e1cdcbc248f91907e4989338992e2834d68e14b44e9c4f242050ec7
+    source: PXD062696 (Proteomes 2025, doi:10.3390/proteomes13020017) + PXD027703 (J Proteome Res 2021, doi:10.1021/acs.jproteome.1c00399)
+    species: Homo sapiens
+    disease: rheumatoid arthritis
+    organ: synovium
+    license: Public PRIDE ProteomeXchange derived gene-level summary statistics under provider terms
+    redistributable: true
+    reviewed: false
+    notes: "4,382 unique synovial proteins (6,204 rows): PXD062696 RA vs Normal Healthy (6 vs 3 donors; rho=0.526 all / 0.600 RNA-sig, 77.2% replication vs 4-cohort RNA meta) and PXD027703 TMT RA vs OA (3 vs 3 pools; rho=0.421 all / 0.595 RNA-sig, 81.6% vs GSE89408 RA-vs-OA). Every PXD027703 record embeds the OA disease-control caveat and is capped at amber in lights.py."
 ranking:
   default_profile: target
   profiles:
