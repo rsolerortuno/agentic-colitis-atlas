@@ -1,0 +1,199 @@
+{
+  "schema_version": "2.0",
+  "atlas_id": "ra_synovium",
+  "version": "2026.12.22-core-draft",
+  "disease": "rheumatoid arthritis",
+  "mondo_id": "MONDO:0008383",
+  "build_mode": "draft_preview",
+  "config_content_sha256": "4e0cbb567e4f6ff8acfa9362c2351452a01b8f1bbc8199189d4df69204649a5b",
+  "approved_by": null,
+  "approved_utc": null,
+  "generated_utc": "2026-12-22T20:27:41.460425+00:00",
+  "processed_layers": [
+    "bulk_expression",
+    "open_targets",
+    "pathways",
+    "safety",
+    "uniprot",
+    "string_network",
+    "alphafold_structures"
+  ],
+  "ranking_profiles": [
+    "target",
+    "novel",
+    "repurposing",
+    "biomarker"
+  ],
+  "sensitivity": {
+    "method": "dirichlet",
+    "n_replicates": 1000,
+    "seed": 42,
+    "concentration": 20.0,
+    "tie_policy": "average",
+    "top_k": 25,
+    "rationale": "Dirichlet(20 * reference_weights) over 1,000 reproducible draws on the fixed HGNC protein-coding universe."
+  },
+  "exclusions": [
+    "Raw GEO series matrices and cached third-party downloads excluded from git and distributable packages (reconstruct via frozen inputs.json SHA-256).",
+    "Controlled-access AMP-RA Phase 2 single-cell data (syn52297840) excluded pending Synapse DUA.",
+    "No verbatim copyrighted PubMed abstract excerpts included."
+  ],
+  "cohort_overlap_audit": {
+    "duplicate_gsm_count": 0,
+    "duplicate_gsms": {},
+    "shared_pubweds": {
+      "24690414": [
+        "GSE55235",
+        "GSE55457"
+      ]
+    },
+    "affiliations": [
+      "GSE55457: Affiliated with: GSE55235"
+    ],
+    "notes": [
+      "No duplicate GEO sample (GSM) accessions detected across included cohorts.",
+      "Multicenter/shared publication note: cohorts GSE55235, GSE55457 share PubMed ID 24690414 (distinct recruitment centers and distinct GSM accessions; not completely independent publications).",
+      "GSE55457: Affiliated with: GSE55235"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "GSE55235_series_matrix.txt.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE55nnn/GSE55235/matrix/GSE55235_series_matrix.txt.gz",
+      "fetch_mode": "cache",
+      "bytes": 1374133,
+      "sha256": "a9d2ad2cc673a5a06aa7ea95c4eb830488505e2ec99f78422af5eb1a1047b57d"
+    },
+    {
+      "name": "GPL96.annot.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL96/annot/GPL96.annot.gz",
+      "fetch_mode": "cache",
+      "bytes": 4522748,
+      "sha256": "88e0b22362bac779eb220b3b185c80faa6510a92b9358eaad159a561ab4351c4"
+    },
+    {
+      "name": "GSE55457_series_matrix.txt.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE55nnn/GSE55457/matrix/GSE55457_series_matrix.txt.gz",
+      "fetch_mode": "cache",
+      "bytes": 1687146,
+      "sha256": "9817a63dc041dd684c1039258bd2f6f0dfa7e1f5d0fb26f09577c294ca508596"
+    },
+    {
+      "name": "GPL96.annot.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL96/annot/GPL96.annot.gz",
+      "fetch_mode": "cache",
+      "bytes": 4522748,
+      "sha256": "88e0b22362bac779eb220b3b185c80faa6510a92b9358eaad159a561ab4351c4"
+    },
+    {
+      "name": "GSE77298_series_matrix.txt.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE77nnn/GSE77298/matrix/GSE77298_series_matrix.txt.gz",
+      "fetch_mode": "cache",
+      "bytes": 2503144,
+      "sha256": "313ada8fe34055890c82a5b419916b39b096d450638acaade437524d2f374c75"
+    },
+    {
+      "name": "GPL570.annot.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz",
+      "fetch_mode": "cache",
+      "bytes": 8471521,
+      "sha256": "d7cd44352127b1e34f3a720ebea86093ef255a38f1612a85a2962b71bde8f394"
+    },
+    {
+      "name": "opentargets_MONDO_0008383.json",
+      "source": "https://api.platform.opentargets.org/api/v4/graphql (MONDO_0008383)",
+      "fetch_mode": "cache",
+      "bytes": 198525,
+      "sha256": "766ebfe4d052d1e4ba608cdc5d14d861531594ab2b0f2685778c8cb9927a1156"
+    },
+    {
+      "name": "hgnc_complete_set.txt",
+      "source": "cached:hgnc_complete_set.txt (https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt)",
+      "bytes": 16994064,
+      "sha256": "3944cdad7affce5bc2c7d63d7079d7e68762ed28ef414fc287cc0f57c4b0d78f"
+    },
+    {
+      "name": "opentargets_target_details.json",
+      "source": "https://api.platform.opentargets.org/api/v4/graphql (targets batch, n=78)",
+      "bytes": 1071496,
+      "sha256": "3ac32c724fe0f8434015d6a6e8eafee28bc5f65041ce16611c310c8003e1b17e"
+    },
+    {
+      "name": "ReactomePathways.gmt.zip",
+      "source": "cached:ReactomePathways.gmt.zip (https://reactome.org/download/current/ReactomePathways.gmt.zip)",
+      "bytes": 303347,
+      "sha256": "417d34232f689fbfcd9c6f292eaf4acc6d4b3c94da1151652fbb33a4024f4c36",
+      "license": "CC0 1.0 (Reactome)"
+    },
+    {
+      "name": "uniprot_top.json",
+      "source": "https://rest.uniprot.org/uniprotkb/search",
+      "fetch_mode": "cache",
+      "bytes": 1682931,
+      "sha256": "eb882947081d114e36e3819fd8fb419903fdeb684d0a4049315aabffb9c7f00d"
+    },
+    {
+      "name": "string_network.json",
+      "source": "cached:string_network.json (https://string-db.org/api/json/network)",
+      "bytes": 4916,
+      "sha256": "32374c5f0a2e242f468be0cd93ae7a89f08694af923df8f39e43c6eedb8dc2fa",
+      "license": "CC BY 4.0 (STRING Consortium)"
+    },
+    {
+      "name": "alphafold/O43927.pdb",
+      "source": "cached:O43927.pdb (https://alphafold.ebi.ac.uk/files/AF-O43927-F1-model_v6.pdb)",
+      "bytes": 76463,
+      "sha256": "2cfccc8a09438f5eca9f3ab138939e7b23472c4b0c4a2ce37e6b08dfce6b8793",
+      "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
+    },
+    {
+      "name": "alphafold/O95267.pdb",
+      "source": "cached:O95267.pdb (https://alphafold.ebi.ac.uk/files/AF-O95267-F1-model_v6.pdb)",
+      "bytes": 523097,
+      "sha256": "3fd9c24e1cb4cf2e7311f8613003b4cadb04158bd369c274631c5d2e2aae08ba",
+      "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
+    },
+    {
+      "name": "alphafold/P06729.pdb",
+      "source": "cached:P06729.pdb (https://alphafold.ebi.ac.uk/files/AF-P06729-F1-model_v6.pdb)",
+      "bytes": 231173,
+      "sha256": "c46b23bb555a1c9684db4d30fe2b55e2b35c3c19752f4ce14141c95399a46842",
+      "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
+    },
+    {
+      "name": "alphafold/P01591.pdb",
+      "source": "cached:P01591.pdb (https://alphafold.ebi.ac.uk/files/AF-P01591-F1-model_v6.pdb)",
+      "bytes": 107405,
+      "sha256": "af802502ad2a1c1d080117119c2700ec160e6f7e8614897222c8e2b35a778a1b",
+      "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
+    },
+    {
+      "name": "alphafold/Q8TF66.pdb",
+      "source": "cached:Q8TF66.pdb (https://alphafold.ebi.ac.uk/files/AF-Q8TF66-F1-model_v6.pdb)",
+      "bytes": 373976,
+      "sha256": "cb82121541879816df08332f82902a59825026acac09cf4e7d2a07d5e0e8b66c",
+      "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
+    },
+    {
+      "name": "alphafold/O14788.pdb",
+      "source": "cached:O14788.pdb (https://alphafold.ebi.ac.uk/files/AF-O14788-F1-model_v6.pdb)",
+      "bytes": 208655,
+      "sha256": "e47ea64f2c5a9ae8427e7ef0828c6b653812d9032191541fe3eb5c2fc7062297",
+      "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
+    },
+    {
+      "name": "alphafold/Q1L5Z9.pdb",
+      "source": "cached:Q1L5Z9.pdb (https://alphafold.ebi.ac.uk/files/AF-Q1L5Z9-F1-model_v6.pdb)",
+      "bytes": 482759,
+      "sha256": "dc7cb10fee34a8f0a6426d2002f56af44787360214f564d36e65f0d2f4b1b79f",
+      "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
+    },
+    {
+      "name": "alphafold/Q9HBE5.pdb",
+      "source": "cached:Q9HBE5.pdb (https://alphafold.ebi.ac.uk/files/AF-Q9HBE5-F1-model_v6.pdb)",
+      "bytes": 345059,
+      "sha256": "a677f32c9a3fe82103b347cc2de43175d7831d73899706e6a5d94a7de68514e6",
+      "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)"
+    }
+  ]
+}

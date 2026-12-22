@@ -1,0 +1,546 @@
+{
+  "schema_version": "2.0",
+  "atlas_id": "ra_synovium",
+  "version": "2026.12.22-core-draft",
+  "disease": "rheumatoid arthritis",
+  "mondo_id": "MONDO:0008383",
+  "build_mode": "draft_preview",
+  "config_content_sha256": "4e0cbb567e4f6ff8acfa9362c2351452a01b8f1bbc8199189d4df69204649a5b",
+  "approval_verified": false,
+  "approved_by": null,
+  "generated_utc": "2026-12-22T20:27:41.460425+00:00",
+  "missing_data_policy": "explicit_missing_no_redistribution",
+  "gene_universe": {
+    "source": "cached:hgnc_complete_set.txt (https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt)",
+    "version": "hgnc_complete_set",
+    "sha256": "3944cdad7affce5bc2c7d63d7079d7e68762ed28ef414fc287cc0f57c4b0d78f",
+    "hgnc_total_entries": 45326,
+    "allow_previous_symbols": true,
+    "allow_alias_symbols": false,
+    "denominators": {
+      "measured_raw_entries": 21723,
+      "measured_unique_inputs": 21723,
+      "hgnc_resolved_unique": 19509,
+      "protein_coding_target_universe": 17198
+    },
+    "input_duplicates": 0,
+    "mapped_symbol_collisions": 31,
+    "mapped_collision_examples": {
+      "FGF13": [
+        "LINC00889",
+        "FGF13"
+      ],
+      "MICAL2": [
+        "MICAL2",
+        "MICALCL"
+      ],
+      "LINC00299": [
+        "LINC00298",
+        "LINC00299"
+      ],
+      "LCOR": [
+        "LCOR",
+        "C10ORF12"
+      ],
+      "TMC6": [
+        "TMC6",
+        "TNRC6C-AS1"
+      ],
+      "TMEM8B": [
+        "LINC00950",
+        "TMEM8B"
+      ],
+      "SEPTIN4": [
+        "SEPT4",
+        "C17ORF47"
+      ],
+      "ENTPD3-AS1": [
+        "EIF1B-AS1",
+        "ENTPD3-AS1"
+      ],
+      "MACF1": [
+        "KIAA0754",
+        "MACF1"
+      ],
+      "NEBL": [
+        "C10ORF113",
+        "NEBL"
+      ],
+      "MIR497HG": [
+        "MIR497HG",
+        "ALOX12-AS1"
+      ],
+      "ARHGAP42": [
+        "TMEM133",
+        "ARHGAP42"
+      ],
+      "RNF32-DT": [
+        "LINC01006",
+        "C7ORF13"
+      ],
+      "DLGAP2": [
+        "ERICH1-AS1",
+        "DLGAP2"
+      ],
+      "KMT2E-AS1": [
+        "KMT2E-AS1",
+        "LHFPL3-AS2",
+        "LINC01004"
+      ]
+    },
+    "match_counts": {
+      "approved": 18385,
+      "previous_symbol": 1157,
+      "unmatched": 2177,
+      "ambiguous_previous": 4
+    },
+    "non_coding_excluded_total": 2311,
+    "excluded_by_locus_group": {
+      "non-coding RNA (RNA, long non-coding)": 1470,
+      "pseudogene (pseudogene)": 466,
+      "non-coding RNA (RNA, micro)": 137,
+      "other (readthrough)": 99,
+      "non-coding RNA (RNA, small nucleolar)": 54,
+      "other (complex locus constituent)": 41,
+      "other (unknown)": 20,
+      "other (immunoglobulin gene)": 14,
+      "other (endogenous retrovirus)": 12,
+      "other (T cell receptor gene)": 7,
+      "pseudogene (immunoglobulin pseudogene)": 3,
+      "non-coding RNA (RNA, ribosomal)": 1,
+      "non-coding RNA (RNA, misc)": 1
+    },
+    "withdrawn_count": 0,
+    "withdrawn_examples": [],
+    "ambiguous_count": 4,
+    "ambiguous_examples": [
+      {
+        "input": "STRA13",
+        "match_type": "ambiguous_previous",
+        "candidates": [
+          "BHLHE40",
+          "CENPX"
+        ]
+      },
+      {
+        "input": "C18ORF21",
+        "match_type": "ambiguous_previous",
+        "candidates": [
+          "RMP24",
+          "RMP24P1"
+        ]
+      },
+      {
+        "input": "MUM1",
+        "match_type": "ambiguous_previous",
+        "candidates": [
+          "IRF4",
+          "PWWP3A"
+        ]
+      },
+      {
+        "input": "GGTA1P",
+        "match_type": "ambiguous_previous",
+        "candidates": [
+          "GGTA1",
+          "GGTA2P"
+        ]
+      }
+    ],
+    "unmatched_count": 2177,
+    "unmatched_examples": [
+      "LOC101929272",
+      "LOC101927562",
+      "LOC102723479",
+      "LOC101927490",
+      "LOC101060091",
+      "LOC101926951",
+      "RAD51L3-RFFL",
+      "LOC101928405",
+      "CYAT1",
+      "LOC730101",
+      "LOC101930168",
+      "LOC100287576",
+      "LOC101927798",
+      "LOC100421171",
+      "MGC40069",
+      "PIR-FIGF",
+      "LOC643659",
+      "LOC101930400",
+      "LOC101928865",
+      "WTH3DI"
+    ]
+  },
+  "layers": [
+    {
+      "key": "bulk_expression",
+      "kind": "scientific_layer",
+      "requested": true,
+      "implemented": true,
+      "available": true,
+      "processed": true,
+      "reviewed": false,
+      "redistributable": true,
+      "required": true,
+      "status_code": "functional_real",
+      "status_reason": "Processed 3 cohorts (66 samples); 21690 genes meta-analyzed (17198 HGNC protein-coding).",
+      "notes": "Three human synovial biopsy GEO cohorts (GSE55235, GSE55457, GSE77298) with DerSimonian-Laird random-effects meta-analysis and HGNC protein-coding resolution.",
+      "provenance": {
+        "source": "NCBI GEO Series Matrix + GPL platform annotations",
+        "version": "3 cohorts",
+        "queried_utc": "2026-12-22T20:27:41.460425+00:00",
+        "stable_id": "GSE55235,GSE55457,GSE77298",
+        "unit": "log2 expression fold change (case vs control)",
+        "population": "Homo sapiens; rheumatoid arthritis (66 samples)",
+        "method": "Per-cohort Welch t-test + BH FDR; DerSimonian-Laird random-effects meta-analysis",
+        "coverage_count": 17198,
+        "coverage_universe": 21690,
+        "limitations": "No duplicate GEO sample (GSM) accessions detected across included cohorts.; Multicenter/shared publication note: cohorts GSE55235, GSE55457 share PubMed ID 24690414 (distinct recruitment centers and distinct GSM accessions; not completely independent publications).; GSE55457: Affiliated with: GSE55235",
+        "license": "Public GEO metadata/matrices under provider terms",
+        "sha256": ""
+      }
+    },
+    {
+      "key": "open_targets",
+      "kind": "scientific_layer",
+      "requested": true,
+      "implemented": true,
+      "available": true,
+      "processed": true,
+      "reviewed": false,
+      "redistributable": true,
+      "required": false,
+      "status_code": "functional_real",
+      "status_reason": "Loaded 500 disease associations, 649 index-disease drugs, 97 other-indication drugs, and 78 target tractability profiles.",
+      "notes": "Open Targets GraphQL v4 disease associations, target-level SM/AB/PROTAC tractability, and split clinical drug precedence (RA vs other indications).",
+      "provenance": {
+        "source": "Open Targets Platform GraphQL v4",
+        "version": "26.x API",
+        "queried_utc": "2026-12-22T20:27:41.460425+00:00",
+        "stable_id": "MONDO_0008383",
+        "unit": "association score [0,1]; clinical stage; SM/AB/PROTAC tractability buckets",
+        "population": "Homo sapiens; rheumatoid arthritis",
+        "method": "Disease associatedTargets + drugAndClinicalCandidates + batched target tractability/drugs",
+        "coverage_count": 500,
+        "coverage_universe": 17198,
+        "limitations": "Reflects Open Targets snapshot as of query date; absence of drug record is not proof of global novelty.",
+        "license": "CC0 1.0 / Open Targets public API terms",
+        "sha256": ""
+      }
+    },
+    {
+      "key": "pathways",
+      "kind": "scientific_layer",
+      "requested": true,
+      "implemented": true,
+      "available": true,
+      "processed": true,
+      "reviewed": false,
+      "redistributable": true,
+      "required": false,
+      "status_code": "functional_real",
+      "status_reason": "Reactome ORA: 62 up and 0 down pathways significant (BH FDR < 0.05); TF activity inference not run (explicitly separated).",
+      "notes": "Reactome Pathways GMT (CC0 1.0) one-sided Fisher ORA with within-direction BH FDR (strictly separated from TF activity inference).",
+      "provenance": {
+        "source": "Reactome Pathways GMT",
+        "version": "Reactome current (human R-HSA)",
+        "queried_utc": "2026-12-22T20:27:41.460425+00:00",
+        "stable_id": "",
+        "unit": "one-sided Fisher exact p-value, BH FDR, fold enrichment",
+        "population": "Fixed HGNC protein-coding universe (N=17198)",
+        "method": "One-sided Fisher exact over-representation analysis (ORA) with within-direction Benjamini-Hochberg FDR",
+        "coverage_count": 1729,
+        "coverage_universe": 17198,
+        "limitations": "ORA detects statistical enrichment of differentially expressed genes in curated pathway memberships; it does NOT establish causal pathway activation.; MSigDB Hallmark is not bundled by default due to separate redistribution terms; Reactome (CC0 1.0) is used as the default open collection.",
+        "license": "CC0 1.0 (Reactome)",
+        "sha256": ""
+      }
+    },
+    {
+      "key": "safety",
+      "kind": "scientific_layer",
+      "requested": true,
+      "implemented": true,
+      "available": true,
+      "processed": true,
+      "reviewed": false,
+      "redistributable": true,
+      "required": false,
+      "status_code": "functional_real",
+      "status_reason": "Evaluated 78 top candidates (78 with LOEUF or safety liability records).",
+      "notes": "Public target safety annotations from Open Targets v4 (gnomAD LOEUF constraint and curated safety liabilities).",
+      "provenance": {
+        "source": "Open Targets Platform v4 (gnomAD constraint LOEUF + safetyLiabilities)",
+        "version": "26.x API",
+        "queried_utc": "2026-12-22T20:27:41.460425+00:00",
+        "stable_id": "",
+        "unit": "LOEUF (oeUpper) and curated adverse-event count",
+        "population": "Homo sapiens",
+        "method": "Target-level batched GraphQL retrieval",
+        "coverage_count": 78,
+        "coverage_universe": 78,
+        "limitations": "Absence of safety events is NOT proof of clinical safety; LOEUF reflects germline constraint, not clinical toxicity.",
+        "license": "CC0 1.0 / Open Targets & gnomAD public terms",
+        "sha256": ""
+      }
+    },
+    {
+      "key": "uniprot",
+      "kind": "scientific_layer",
+      "requested": true,
+      "implemented": true,
+      "available": true,
+      "processed": true,
+      "reviewed": false,
+      "redistributable": true,
+      "required": false,
+      "status_code": "functional_real",
+      "status_reason": "Resolved 34 reviewed human Swiss-Prot entries.",
+      "notes": "UniProtKB/Swiss-Prot reviewed human protein entries (CC BY 4.0) for top protein-coding candidates.",
+      "provenance": {
+        "source": "UniProtKB/Swiss-Prot REST API",
+        "version": "reviewed Homo sapiens (9606)",
+        "queried_utc": "2026-12-22T20:27:41.460425+00:00",
+        "stable_id": "",
+        "unit": "",
+        "population": "",
+        "method": "",
+        "coverage_count": 34,
+        "coverage_universe": 35,
+        "limitations": "",
+        "license": "CC BY 4.0 (UniProt Consortium)",
+        "sha256": ""
+      }
+    },
+    {
+      "key": "string_network",
+      "kind": "scientific_layer",
+      "requested": true,
+      "implemented": true,
+      "available": true,
+      "processed": true,
+      "reviewed": false,
+      "redistributable": true,
+      "required": false,
+      "status_code": "functional_real",
+      "status_reason": "Loaded 18 high-confidence STRING interactions (score >= 0.70).",
+      "notes": "STRING v12.0 high-confidence (score >= 0.70) physical and functional protein associations (CC BY 4.0) combined with internal atlas edges.",
+      "provenance": {
+        "source": "STRING v12.0 REST API (Homo sapiens 9606)",
+        "version": "v12.0",
+        "queried_utc": "2026-12-22T20:27:41.460425+00:00",
+        "stable_id": "",
+        "unit": "combined_score, experimental_score (escore), database_score (dscore)",
+        "population": "",
+        "method": "",
+        "coverage_count": 18,
+        "coverage_universe": null,
+        "limitations": "Differentiates experimental physical vs functional associations; does not establish causality.",
+        "license": "CC BY 4.0 (STRING Consortium)",
+        "sha256": ""
+      }
+    },
+    {
+      "key": "alphafold_structures",
+      "kind": "scientific_layer",
+      "requested": true,
+      "implemented": true,
+      "available": true,
+      "processed": true,
+      "reviewed": false,
+      "redistributable": true,
+      "required": false,
+      "status_code": "functional_real",
+      "status_reason": "Packaged 8 canonical AlphaFold DB monomer PDBs (26 unavailable/capped).",
+      "notes": "AlphaFold DB canonical monomer PDB models (CC BY 4.0) cached and embedded offline for 3Dmol.js with textual/no-WebGL fallback.",
+      "provenance": {
+        "source": "AlphaFold Protein Structure Database (EMBL-EBI)",
+        "version": "latest canonical F1 monomer",
+        "queried_utc": "2026-12-22T20:27:41.460425+00:00",
+        "stable_id": "",
+        "unit": "3D atomic coordinates (PDB) and residue CA pLDDT [0, 100]",
+        "population": "",
+        "method": "",
+        "coverage_count": 8,
+        "coverage_universe": 34,
+        "limitations": "AlphaFold DB entries are predicted computational monomer models (pLDDT measures local coordinate confidence, not ligand binding, clinical efficacy, or safety). Experimental structures are labeled separately.",
+        "license": "CC BY 4.0 (AlphaFold Protein Structure Database, EMBL-EBI / Google DeepMind)",
+        "sha256": ""
+      }
+    },
+    {
+      "key": "proteomics",
+      "kind": "scientific_layer",
+      "requested": false,
+      "implemented": true,
+      "available": false,
+      "processed": false,
+      "reviewed": false,
+      "redistributable": false,
+      "required": false,
+      "status_code": "not_requested",
+      "status_reason": "No open pre-summarized synovial proteomics DE parquet configured yet.",
+      "notes": "No open pre-summarized synovial proteomics DE parquet configured yet.",
+      "provenance": null
+    },
+    {
+      "key": "single_cell",
+      "kind": "scientific_layer",
+      "requested": false,
+      "implemented": true,
+      "available": false,
+      "processed": false,
+      "reviewed": false,
+      "redistributable": false,
+      "required": false,
+      "status_code": "not_requested",
+      "status_reason": "Controlled access (AMP-RA Phase 2 Zhang et al. Nature 2023, syn52297840, requires Synapse login and Data Use Agreement; not downloaded automatically).",
+      "notes": "Controlled access (AMP-RA Phase 2 Zhang et al. Nature 2023, syn52297840, requires Synapse login and Data Use Agreement; not downloaded automatically).",
+      "provenance": null
+    },
+    {
+      "key": "spatial",
+      "kind": "scientific_layer",
+      "requested": false,
+      "implemented": true,
+      "available": false,
+      "processed": false,
+      "reviewed": false,
+      "redistributable": false,
+      "required": false,
+      "status_code": "not_requested",
+      "status_reason": "No open pre-summarized synovial spatial parquet configured yet.",
+      "notes": "No open pre-summarized synovial spatial parquet configured yet.",
+      "provenance": null
+    },
+    {
+      "key": "genetics_mr",
+      "kind": "scientific_layer",
+      "requested": false,
+      "implemented": true,
+      "available": false,
+      "processed": false,
+      "reviewed": false,
+      "redistributable": false,
+      "required": false,
+      "status_code": "not_requested",
+      "status_reason": "No pre-reviewed RA Mendelian randomisation parquet configured yet (Open Targets germline association score is kept separate from causal MR).",
+      "notes": "No pre-reviewed RA Mendelian randomisation parquet configured yet (Open Targets germline association score is kept separate from causal MR).",
+      "provenance": null
+    },
+    {
+      "key": "treatment_response",
+      "kind": "scientific_layer",
+      "requested": false,
+      "implemented": true,
+      "available": false,
+      "processed": false,
+      "reviewed": false,
+      "redistributable": false,
+      "required": false,
+      "status_code": "not_requested",
+      "status_reason": "No pre-reviewed RA treatment-response parquet configured yet.",
+      "notes": "No pre-reviewed RA treatment-response parquet configured yet.",
+      "provenance": null
+    },
+    {
+      "key": "literature",
+      "kind": "scientific_layer",
+      "requested": false,
+      "implemented": false,
+      "available": false,
+      "processed": false,
+      "reviewed": false,
+      "redistributable": false,
+      "required": false,
+      "status_code": "not_requested",
+      "status_reason": "Live literature is queried externally via MCP hybrid mode (PubMed/bioRxiv/ClinicalTrials outside the frozen atlas).",
+      "notes": "Live literature is queried externally via MCP hybrid mode (PubMed/bioRxiv/ClinicalTrials outside the frozen atlas).",
+      "provenance": null
+    }
+  ],
+  "presentation_modules": [
+    {
+      "key": "traffic_lights",
+      "kind": "presentation_module",
+      "enabled": true,
+      "offline_capable": true,
+      "fallback_available": true,
+      "depends_on_layers": [
+        "bulk_expression",
+        "open_targets"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "dirichlet_stability_charts",
+      "kind": "presentation_module",
+      "enabled": true,
+      "offline_capable": true,
+      "fallback_available": true,
+      "depends_on_layers": [
+        "bulk_expression"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "forest_plot",
+      "kind": "presentation_module",
+      "enabled": true,
+      "offline_capable": true,
+      "fallback_available": true,
+      "depends_on_layers": [
+        "bulk_expression"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "component_heatmap",
+      "kind": "presentation_module",
+      "enabled": true,
+      "offline_capable": true,
+      "fallback_available": true,
+      "depends_on_layers": [
+        "bulk_expression"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "cytoscape_network_view",
+      "kind": "presentation_module",
+      "enabled": true,
+      "offline_capable": true,
+      "fallback_available": true,
+      "depends_on_layers": [
+        "bulk_expression",
+        "string_network"
+      ],
+      "notes": ""
+    },
+    {
+      "key": "protein_3d_viewer",
+      "kind": "presentation_module",
+      "enabled": true,
+      "offline_capable": true,
+      "fallback_available": true,
+      "depends_on_layers": [
+        "uniprot",
+        "alphafold_structures"
+      ],
+      "notes": "Includes textual/no-WebGL fallback table."
+    },
+    {
+      "key": "evidence_modal",
+      "kind": "presentation_module",
+      "enabled": true,
+      "offline_capable": true,
+      "fallback_available": true,
+      "depends_on_layers": [
+        "bulk_expression"
+      ],
+      "notes": ""
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

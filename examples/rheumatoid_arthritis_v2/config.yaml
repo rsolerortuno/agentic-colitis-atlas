@@ -1,0 +1,209 @@
+schema_version: '2.0'
+atlas_id: ra_synovium
+version: 2026.12.22-core-draft
+disease: rheumatoid arthritis
+mondo_id: MONDO:0008383
+open_targets_id: MONDO_0008383
+template_type: inflammatory
+contrast_label: in RA synovium vs healthy control
+cohorts:
+- gse_id: GSE55235
+  title: Synovial tissue from rheumatoid arthritis vs healthy joint (Charite Berlin cohort, GPL96; Woetzel et al. PMID 24690414)
+  platform: GPL96
+  contrast: ra_vs_healthy
+  case_pattern: rheumatoid arthritis
+  control_pattern: healthy control
+  min_samples_per_group: 5
+  notes: Osteoarthritis samples in GSE55235 are excluded by the contrast regex. Shares PMID 24690414 multicenter study with GSE55457 (distinct recruitment center and distinct GSM accessions).
+- gse_id: GSE55457
+  title: Synovial membrane from rheumatoid arthritis vs normal control (Jena University Hospital cohort, GPL96; Woetzel et al. PMID 24690414)
+  platform: GPL96
+  contrast: ra_vs_healthy
+  case_pattern: rheumatoid arthritis
+  control_pattern: normal control
+  min_samples_per_group: 5
+  notes: Osteoarthritis samples in GSE55457 are excluded by the contrast regex. Affiliated multicenter study with GSE55235 (distinct GSMs).
+- gse_id: GSE77298
+  title: Synovial biopsies of rheumatoid arthritis vs healthy controls (Radboud UMC Nijmegen cohort, GPL570; Broeren et al. PMID 26711533)
+  platform: GPL570
+  contrast: ra_vs_healthy
+  case_pattern: \bRA-\d+|rheumatoid arthritis
+  control_pattern: \bHC-\d+|healthy control
+  min_samples_per_group: 5
+  notes: Independent medical center and platform (GPL570).
+gene_universe:
+  protein_coding_only_for_targets: true
+  keep_full_universe_for_audit: true
+  hgnc_release: hgnc_complete_set
+  allow_previous_symbols: true
+  allow_alias_symbols: false
+layers:
+  bulk_expression:
+    enabled: true
+    required: true
+    reviewed: false
+    redistributable: true
+    notes: Three human synovial biopsy GEO cohorts (GSE55235, GSE55457, GSE77298) with DerSimonian-Laird random-effects meta-analysis and HGNC protein-coding resolution.
+  open_targets:
+    enabled: true
+    required: false
+    reviewed: false
+    redistributable: true
+    notes: Open Targets GraphQL v4 disease associations, target-level SM/AB/PROTAC tractability, and split clinical drug precedence (RA vs other indications).
+  pathways:
+    enabled: true
+    required: false
+    reviewed: false
+    redistributable: true
+    notes: Reactome Pathways GMT (CC0 1.0) one-sided Fisher ORA with within-direction BH FDR (strictly separated from TF activity inference).
+  safety:
+    enabled: true
+    required: false
+    reviewed: false
+    redistributable: true
+    notes: Public target safety annotations from Open Targets v4 (gnomAD LOEUF constraint and curated safety liabilities).
+  uniprot:
+    enabled: true
+    required: false
+    reviewed: false
+    redistributable: true
+    notes: UniProtKB/Swiss-Prot reviewed human protein entries (CC BY 4.0) for top protein-coding candidates.
+  string_network:
+    enabled: true
+    required: false
+    reviewed: false
+    redistributable: true
+    notes: STRING v12.0 high-confidence (score >= 0.70) physical and functional protein associations (CC BY 4.0) combined with internal atlas edges.
+  alphafold_structures:
+    enabled: true
+    required: false
+    reviewed: false
+    redistributable: true
+    notes: AlphaFold DB canonical monomer PDB models (CC BY 4.0) cached and embedded offline for 3Dmol.js with textual/no-WebGL fallback.
+  single_cell:
+    enabled: false
+    required: false
+    reviewed: false
+    redistributable: false
+    notes: Controlled access (AMP-RA Phase 2 Zhang et al. Nature 2023, syn52297840, requires Synapse login and Data Use Agreement; not downloaded automatically).
+  spatial:
+    enabled: false
+    required: false
+    reviewed: false
+    redistributable: false
+    notes: No open pre-summarized synovial spatial parquet configured yet.
+  proteomics:
+    enabled: false
+    required: false
+    reviewed: false
+    redistributable: false
+    notes: No open pre-summarized synovial proteomics DE parquet configured yet.
+  genetics_mr:
+    enabled: false
+    required: false
+    reviewed: false
+    redistributable: false
+    notes: No pre-reviewed RA Mendelian randomisation parquet configured yet (Open Targets germline association score is kept separate from causal MR).
+  treatment_response:
+    enabled: false
+    required: false
+    reviewed: false
+    redistributable: false
+    notes: No pre-reviewed RA treatment-response parquet configured yet.
+  literature:
+    enabled: false
+    required: false
+    reviewed: false
+    redistributable: false
+    notes: Live literature is queried externally via MCP hybrid mode (PubMed/bioRxiv/ClinicalTrials outside the frozen atlas).
+optional_parquets: {}
+ranking:
+  default_profile: target
+  profiles:
+  - key: target
+    title: Convergence target ranking
+    description: Balanced multi-stream convergence across pooled expression, cross-cohort replication, Open Targets genetics, and overall association on the HGNC protein-coding universe.
+    weights:
+      expression: 0.40
+      replication: 0.25
+      genetics: 0.20
+      open_targets: 0.15
+    require_undrugged: false
+    require_clinical_drug: false
+    require_other_disease_drug: false
+    require_genetic_support: false
+    min_score: 0.50
+    min_abs_log2fc: 1.0
+    max_padj: 0.05
+    min_cohorts_sig: 2
+  - key: novel
+    title: First-in-class candidates (no clinical drug in Open Targets)
+    description: Strongly replicated synovial protein-coding changes with no clinical drug recorded in Open Targets (any indication as of query date).
+    weights:
+      expression: 0.45
+      replication: 0.30
+      genetics: 0.15
+      novelty: 0.10
+    require_undrugged: true
+    require_clinical_drug: false
+    require_other_disease_drug: false
+    require_genetic_support: false
+    min_score: 0.55
+    min_abs_log2fc: 1.5
+    max_padj: 0.05
+    min_cohorts_sig: 3
+  - key: repurposing
+    title: Repurposing leads (clinical drugs in other indications)
+    description: Synovial-dysregulated protein-coding genes with selective clinical compounds recorded outside RA in Open Targets (documentary context only).
+    weights:
+      expression: 0.35
+      replication: 0.20
+      open_targets: 0.25
+      clinical_precedence: 0.20
+    require_undrugged: false
+    require_clinical_drug: false
+    require_other_disease_drug: true
+    require_genetic_support: false
+    min_score: 0.45
+    min_abs_log2fc: 0.75
+    max_padj: 0.05
+    min_cohorts_sig: 2
+  - key: biomarker
+    title: Biomarker consistency profile
+    description: Protein-coding genes with the largest, most reproducible transcriptional shifts across all three human synovial cohorts.
+    weights:
+      expression: 0.55
+      replication: 0.45
+    require_undrugged: false
+    require_clinical_drug: false
+    require_other_disease_drug: false
+    require_genetic_support: false
+    min_score: 0.70
+    min_abs_log2fc: 2.0
+    max_padj: 0.05
+    min_cohorts_sig: 3
+sensitivity:
+  method: dirichlet
+  n_replicates: 1000
+  seed: 42
+  concentration: 20.0
+  tie_policy: average
+  top_k: 25
+  rationale: Dirichlet(20 * reference_weights) over 1,000 reproducible draws on the fixed HGNC protein-coding universe.
+selection:
+  min_per_list: 0
+  max_per_list: 4
+  allow_abstention: true
+  deduplicate_across_lists: true
+license: CC BY 4.0 (original structured outputs; NCBI GEO, HGNC, Open Targets, Reactome CC0, UniProt CC BY 4.0, STRING CC BY 4.0, and AlphaFold DB CC BY 4.0 retain provider terms)
+redistributable: true
+exclusions:
+- Raw GEO series matrices and cached third-party downloads excluded from git and distributable packages (reconstruct via frozen inputs.json SHA-256).
+- Controlled-access AMP-RA Phase 2 single-cell data (syn52297840) excluded pending Synapse DUA.
+- No verbatim copyrighted PubMed abstract excerpts included.
+maintainers:
+- Rafael Soler
+approved: false
+approved_by: null
+approved_utc: null
+approved_config_sha256: null
