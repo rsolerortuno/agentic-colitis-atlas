@@ -631,7 +631,6 @@ def build_atlas_from_config(
     else:
         local_fbs = [
             Path(__file__).resolve().parents[3] / "data" / "raw" / "hgnc_complete_set.txt",
-            Path(r"C:\Users\rafae\Documents\uc-graphrag\data\raw\hgnc_complete_set.txt"),
         ]
         hgnc_ref, hgnc_ck = load_or_fetch_hgnc(cache_dir, local_fallbacks=local_fbs)
         checksums.append(hgnc_ck)
