@@ -5,10 +5,10 @@
   "disease": "rheumatoid arthritis",
   "mondo_id": "MONDO:0008383",
   "build_mode": "draft_preview",
-  "config_content_sha256": "54cde0e86eabd4fefb6e1d6fe299c67d547ef21043f008359348f65df64219ad",
+  "config_content_sha256": "8cf54d33ed7c2d4bbed40dc6d7aef13df4fb063d2ebabf85dc5b6d3495fd48d9",
   "approved_by": null,
   "approved_utc": null,
-  "generated_utc": "2026-12-22T22:42:04.657778+00:00",
+  "generated_utc": "2026-12-22T22:59:03.107899+00:00",
   "processed_layers": [
     "bulk_expression",
     "open_targets",
@@ -17,7 +17,8 @@
     "uniprot",
     "string_network",
     "alphafold_structures",
-    "single_cell"
+    "single_cell",
+    "genetics_mr"
   ],
   "ranking_profiles": [
     "target",
@@ -233,6 +234,14 @@
       "bytes": 847044,
       "sha256": "97e4ce1096ba8182f0c191a6b7962e05061011153626de742a49105df81310ac",
       "license": "Public GEO metadata/derived gene-level summaries under provider terms (no raw single-cell matrices redistributed)"
+    },
+    {
+      "name": "data/mr_results.parquet",
+      "source": "UKB-PPP EUR cis-pQTL (Open Targets 26.09) -> Ishigaki 2022 EUR RA GWAS (GCST90132223, doi:10.1038/s41588-022-01213-w)",
+      "fetch_mode": "local_connector",
+      "bytes": 245393,
+      "sha256": "a90d20e79a56a07960b2fd13f9bede6cef580b2b3ab18bbc944c92968a2f1732",
+      "license": "Public GWAS Catalog (CC0) & Open Targets (CC0) derived summary estimates"
     }
   ]
 }

@@ -1,0 +1,116 @@
+{
+  "generated_utc": "2026-12-22T22:58:25.154220+00:00",
+  "outcome_gwas_eur": {
+    "accession": "GCST90132223",
+    "cases": 22350,
+    "controls": 74823,
+    "doi": "10.1038/s41588-022-01213-w",
+    "name": "GCST90132223_ishigaki2022_EUR.h.tsv.gz",
+    "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90132001-GCST90133000/GCST90132223/harmonised/GCST90132223.h.tsv.gz",
+    "fetch_mode": "cache",
+    "bytes": 365067300,
+    "sha256": "a766c883f681bbb05ff197bd7cd74d8ad7cf584248e9aba317b70fd56f6775b3"
+  },
+  "locus_annotation_gwas_trans": {
+    "accession": "GCST90132222",
+    "cases": 35871,
+    "controls": 240149,
+    "note": "Locus annotation only; never mixed into European MR",
+    "name": "GCST90132222_ishigaki2022_TRANS.h.tsv.gz",
+    "source": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90132001-GCST90133000/GCST90132222/harmonised/GCST90132222.h.tsv.gz",
+    "fetch_mode": "live",
+    "bytes": 601486818,
+    "sha256": "c2e3ac3e6151d9a0f7a04e704eda62fb9aa8cc68e4518d63e1b83869ad70f34d"
+  },
+  "exposure_pqtl": {
+    "source": "Open Targets 26.09 UKB-PPP EUR cis-pQTL",
+    "sha256": "39d271ab20ae0ac64fa9cc9514c6f6e252188fab2d11e66f304617c172ddb7d0"
+  },
+  "tissue_caveat": "Plasma cis-pQTL (UKB-PPP European) vs European RA GWAS (Ishigaki 2022 GCST90132223); GTEx does not include synovium, so plasma/blood immune is NOT synovial target tissue.",
+  "proteins_tested": 1689,
+  "significant_bh05": 54,
+  "colocalising_among_sig": 13,
+  "steiger_correct_among_sig": 54,
+  "sig_with_3plus_instruments": 36,
+  "egger_intercept_ok_among_3plus": 33,
+  "weighted_median_agrees_among_3plus": 36,
+  "positive_controls": [
+    {
+      "gene": "IL6R",
+      "status": "tested",
+      "or_per_sd": 0.9327,
+      "beta": -0.0697,
+      "pvalue": 2.6867826456997868e-05,
+      "padj": 0.001815190355434776,
+      "n_instruments": 24,
+      "steiger_pass": true,
+      "coloc_pass": true,
+      "coloc_h4": 0.9891,
+      "coloc_clpp": 0.0795,
+      "diagnostics": "method=IVW; Steiger=pass; het_p=0.000185; Egger_int_p=0.147; WM_beta=-0.081(p=5.4e-06); coloc_RA=PASS(H4=0.9891,CLPP=0.0795); trans_locus_p=1.82e-09"
+    },
+    {
+      "gene": "CTLA4",
+      "status": "not_tested",
+      "reason": "not_in_UKB_PPP_Olink_panel"
+    },
+    {
+      "gene": "TNF",
+      "status": "not_tested",
+      "reason": "no_cis_pQTL_at_5e-8"
+    },
+    {
+      "gene": "TYK2",
+      "status": "not_tested",
+      "reason": "not_in_UKB_PPP_Olink_panel"
+    },
+    {
+      "gene": "PADI4",
+      "status": "tested",
+      "or_per_sd": 1.472,
+      "beta": 0.3866,
+      "pvalue": 2.037581394670052e-10,
+      "padj": 8.603687438994296e-08,
+      "n_instruments": 3,
+      "steiger_pass": true,
+      "coloc_pass": true,
+      "coloc_h4": 0.9994,
+      "coloc_clpp": 0.6067,
+      "diagnostics": "method=IVW; Steiger=pass; het_p=0.0668; Egger_int_p=0.791; WM_beta=+0.382(p=1.3e-09); coloc_RA=PASS(H4=0.9994,CLPP=0.6067); trans_locus_p=9.42e-28"
+    },
+    {
+      "gene": "PTPN22",
+      "status": "not_tested",
+      "reason": "not_in_UKB_PPP_Olink_panel"
+    },
+    {
+      "gene": "STAT4",
+      "status": "not_tested",
+      "reason": "not_in_UKB_PPP_Olink_panel"
+    },
+    {
+      "gene": "CD40",
+      "status": "tested",
+      "or_per_sd": 1.5583,
+      "beta": 0.4436,
+      "pvalue": 1.0530343765444606e-13,
+      "padj": 8.89287530991797e-11,
+      "n_instruments": 3,
+      "steiger_pass": true,
+      "coloc_pass": true,
+      "coloc_h4": 0.9965,
+      "coloc_clpp": 0.207,
+      "diagnostics": "method=IVW; Steiger=pass; het_p=0.00231; Egger_int_p=0.689; WM_beta=+0.448(p=2.8e-13); coloc_RA=PASS(H4=0.9965,CLPP=0.207); trans_locus_p=1.75e-20"
+    },
+    {
+      "gene": "IL6",
+      "status": "not_tested",
+      "reason": "no_cis_pQTL_at_5e-8"
+    }
+  ],
+  "mr_results_parquet": {
+    "path": "data/mr_results.parquet",
+    "rows": 1689,
+    "sha256": "a90d20e79a56a07960b2fd13f9bede6cef580b2b3ab18bbc944c92968a2f1732"
+  }
+}

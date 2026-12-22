@@ -128,11 +128,11 @@ layers:
     redistributable: false
     notes: No open pre-summarized synovial proteomics DE parquet configured yet.
   genetics_mr:
-    enabled: false
+    enabled: true
     required: false
     reviewed: false
-    redistributable: false
-    notes: No pre-reviewed RA Mendelian randomisation parquet configured yet (Open Targets germline association score is kept separate from causal MR).
+    redistributable: true
+    notes: "European Mendelian randomisation (UKB-PPP EUR cis-pQTLs from Open Targets 26.09 -> Ishigaki 2022 European RA GWAS GCST90132223, 22,350/74,823, doi:10.1038/s41588-022-01213-w) with Open Targets RA colocalisation (H4 >= 0.80 or CLPP >= 0.01), Cochran Q, MR-Egger, weighted median, and Steiger sensitivity. Trans-ancestry GCST90132222 kept strictly for locus annotation. Explicit non-target-tissue caveat in every record: GTEx lacks synovium."
   treatment_response:
     enabled: false
     required: false
@@ -160,6 +160,20 @@ optional_parquets:
     redistributable: true
     reviewed: false
     notes: Per-donor pseudobulk lineage attribution across 2 independent synovial scRNA-seq atlases (119,946 cells, 21 donors; 8,287 genes 2/2 replicated; single-atlas/non-replicated capped at amber) plus leave-one-out OLS composition adjustment on GSE89408 (152 RA vs 28 Normal).
+  mr_results:
+    path: data/mr_results.parquet
+    enabled: true
+    required: false
+    adapter_version: '1.0'
+    expected_sha256: a90d20e79a56a07960b2fd13f9bede6cef580b2b3ab18bbc944c92968a2f1732
+    source: UKB-PPP EUR cis-pQTL (Open Targets 26.09) -> Ishigaki 2022 EUR RA GWAS (GCST90132223, doi:10.1038/s41588-022-01213-w)
+    species: Homo sapiens
+    disease: rheumatoid arthritis
+    organ: plasma (non-target-tissue caveat; GTEx lacks synovium)
+    license: Public GWAS Catalog (CC0) & Open Targets (CC0) derived summary estimates
+    redistributable: true
+    reviewed: false
+    notes: "1,689 proteins tested (7,846 harmonised non-MHC European cis-pQTL instruments; 54 BH q<0.05; 13 colocalising H4>=0.80 or CLPP>=0.01; 54/54 Steiger pass). Positive controls: IL6R (OR=0.933, q=1.82e-3, H4=0.989), CD40 (OR=1.558, q=8.89e-11, H4=0.997), PADI4 (OR=1.472, q=8.60e-8, H4=0.999); CTLA4/TNF/TYK2/PTPN22/STAT4 listed as not tested. Every record carries the non-target-tissue caveat."
 ranking:
   default_profile: target
   profiles:

@@ -136,3 +136,13 @@ Final benchmark done (evals/results.md (q)): the team matches the single agent o
   - Tph/Tfh & T cells (2/2): `CXCL13` (75%, `T-7: CD4+ Tph`, `composition` ret=0.00, `+5.26 -> -0.02`), `CD3D` (86%, `composition` ret=0.14), `CD3E` (85%, `composition` ret=0.00), `PTPRC` (56%, `partly_composition` ret=0.35).
   - Myeloid/macrophages (2/2): `CD68` (59%, `composition` ret=0.00), `CD163` (85%, `composition` ret=0.00), `C1QA` (81%, `composition` ret=0.00), `SPP1` (69%, `composition` ret=0.20), `TREM2` (76%, `composition` ret=0.00).
 - **Target gate (`ucatlas.verify.check_target_gate`):** Enforced in `pipeline.py` & `render_modular.py` — blocks `"target"` wording when composition layer is inactive (enforcing `"candidate signal"`), and unlocks `"target"` mode once M27 composition adjustment is active.
+
+### M26 (`ra/genetics-mr`) — European RA GWAS + UKB-PPP cis-pQTL Mendelian randomisation, colocalisation & sensitivity
+- **Matched-ancestry design:** European UKB-PPP plasma cis-pQTL credible sets (Open Targets 26.09 SuSiE, `p < 5e-8`, outside MHC `chr6:25-34 Mb`, non-palindromic) -> Ishigaki et al. *Nat Genet* 2022 European RA GWAS (`GCST90132223`, 22,350 cases / 74,823 controls, `doi:10.1038/s41588-022-01213-w`). Multi-ancestry `GCST90132222` (35,871 / 240,149) kept strictly for lead-locus annotation (`trans_ancestry_locus_p`), never mixed into European MR.
+- **Explicit non-target-tissue caveat in every record:** GTEx does not include synovium; plasma pQTL / blood immune is NOT synovial target tissue.
+- **Results:** 1,689 proteins tested (7,846 harmonised instruments); **54 BH `q < 0.05`**; **13 colocalising (`H4 >= 0.80` or `CLPP >= 0.01`)**; **54/54 pass Steiger direction**; among 36 significant proteins with `>= 3` instruments, **33/36 pass MR-Egger intercept (`p >= 0.05`)** and **36/36 agree on weighted median (`p < 0.05`)**.
+- **Positive controls:**
+  - `IL6R` (tocilizumab): `OR = 0.933` per SD soluble IL6R (`beta = -0.070`, `p = 2.69e-05`, `q = 1.82e-03`, `n = 24`, `Egger_int_p = 0.147`, `WM = -0.081 p=5.4e-06`, `H4 = 0.9891`, `CLPP = 0.0795`, `Steiger = True`).
+  - `CD40`: `OR = 1.558` (`q = 8.89e-11`, `n = 3`, `H4 = 0.9965`, `CLPP = 0.207`, `Steiger = True`).
+  - `PADI4`: `OR = 1.472` (`q = 8.60e-08`, `n = 3`, `H4 = 0.9994`, `CLPP = 0.6067`, `Steiger = True`).
+  - Explicitly listed as **not tested** (never as evidence against): `CTLA4` (`not_in_UKB_PPP_Olink_panel`), `TNF` (`no_cis_pQTL_at_5e-8`), `TYK2`/`PTPN22`/`STAT4` (`not_in_UKB_PPP_Olink_panel`), `IL6` (`no_cis_pQTL_at_5e-8`).

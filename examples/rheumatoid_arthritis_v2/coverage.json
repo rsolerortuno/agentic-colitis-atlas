@@ -5,10 +5,10 @@
   "disease": "rheumatoid arthritis",
   "mondo_id": "MONDO:0008383",
   "build_mode": "draft_preview",
-  "config_content_sha256": "54cde0e86eabd4fefb6e1d6fe299c67d547ef21043f008359348f65df64219ad",
+  "config_content_sha256": "8cf54d33ed7c2d4bbed40dc6d7aef13df4fb063d2ebabf85dc5b6d3495fd48d9",
   "approval_verified": false,
   "approved_by": null,
-  "generated_utc": "2026-12-22T22:42:04.657778+00:00",
+  "generated_utc": "2026-12-22T22:59:03.107899+00:00",
   "missing_data_policy": "explicit_missing_no_redistribution",
   "gene_universe": {
     "source": "cached:hgnc_complete_set.txt (https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt)",
@@ -212,7 +212,7 @@
       "provenance": {
         "source": "NCBI GEO Series Matrix + GPL platform annotations",
         "version": "4 cohorts",
-        "queried_utc": "2026-12-22T22:42:04.657778+00:00",
+        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
         "stable_id": "GSE89408,GSE55235,GSE55457,GSE77298",
         "unit": "log2 expression fold change (case vs control)",
         "population": "Homo sapiens; rheumatoid arthritis (246 samples)",
@@ -240,7 +240,7 @@
       "provenance": {
         "source": "Open Targets Platform GraphQL v4",
         "version": "26.x API",
-        "queried_utc": "2026-12-22T22:42:04.657778+00:00",
+        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
         "stable_id": "MONDO_0008383",
         "unit": "association score [0,1]; clinical stage; SM/AB/PROTAC tractability buckets",
         "population": "Homo sapiens; rheumatoid arthritis",
@@ -268,7 +268,7 @@
       "provenance": {
         "source": "Reactome Pathways GMT",
         "version": "Reactome current (human R-HSA)",
-        "queried_utc": "2026-12-22T22:42:04.657778+00:00",
+        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
         "stable_id": "",
         "unit": "one-sided Fisher exact p-value, BH FDR, fold enrichment",
         "population": "Fixed HGNC protein-coding universe (N=17900)",
@@ -296,7 +296,7 @@
       "provenance": {
         "source": "Open Targets Platform v4 (gnomAD constraint LOEUF + safetyLiabilities)",
         "version": "26.x API",
-        "queried_utc": "2026-12-22T22:42:04.657778+00:00",
+        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
         "stable_id": "",
         "unit": "LOEUF (oeUpper) and curated adverse-event count",
         "population": "Homo sapiens",
@@ -324,7 +324,7 @@
       "provenance": {
         "source": "UniProtKB/Swiss-Prot REST API",
         "version": "reviewed Homo sapiens (9606)",
-        "queried_utc": "2026-12-22T22:42:04.657778+00:00",
+        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
         "stable_id": "",
         "unit": "",
         "population": "",
@@ -352,7 +352,7 @@
       "provenance": {
         "source": "STRING v12.0 REST API (Homo sapiens 9606)",
         "version": "v12.0",
-        "queried_utc": "2026-12-22T22:42:04.657778+00:00",
+        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
         "stable_id": "",
         "unit": "combined_score, experimental_score (escore), database_score (dscore)",
         "population": "",
@@ -380,7 +380,7 @@
       "provenance": {
         "source": "AlphaFold Protein Structure Database (EMBL-EBI)",
         "version": "latest canonical F1 monomer",
-        "queried_utc": "2026-12-22T22:42:04.657778+00:00",
+        "queried_utc": "2026-12-22T22:59:03.107899+00:00",
         "stable_id": "",
         "unit": "3D atomic coordinates (PDB) and residue CA pLDDT [0, 100]",
         "population": "",
@@ -453,17 +453,30 @@
     {
       "key": "genetics_mr",
       "kind": "scientific_layer",
-      "requested": false,
+      "requested": true,
       "implemented": true,
-      "available": false,
-      "processed": false,
+      "available": true,
+      "processed": true,
       "reviewed": false,
-      "redistributable": false,
+      "redistributable": true,
       "required": false,
-      "status_code": "not_requested",
-      "status_reason": "No pre-reviewed RA Mendelian randomisation parquet configured yet (Open Targets germline association score is kept separate from causal MR).",
-      "notes": "No pre-reviewed RA Mendelian randomisation parquet configured yet (Open Targets germline association score is kept separate from causal MR).",
-      "provenance": null
+      "status_code": "pending_review",
+      "status_reason": "Validated 1689 rows from data/mr_results.parquet (sha256=a90d20e79a56...). Pending explicit human review flag.",
+      "notes": "1,689 proteins tested (7,846 harmonised non-MHC European cis-pQTL instruments; 54 BH q<0.05; 13 colocalising H4>=0.80 or CLPP>=0.01; 54/54 Steiger pass). Positive controls: IL6R (OR=0.933, q=1.82e-3, H4=0.989), CD40 (OR=1.558, q=8.89e-11, H4=0.997), PADI4 (OR=1.472, q=8.60e-8, H4=0.999); CTLA4/TNF/TYK2/PTPN22/STAT4 listed as not tested. Every record carries the non-target-tissue caveat.",
+      "provenance": {
+        "source": "UKB-PPP EUR cis-pQTL (Open Targets 26.09) -> Ishigaki 2022 EUR RA GWAS (GCST90132223, doi:10.1038/s41588-022-01213-w)",
+        "version": "adapter_v1.0",
+        "queried_utc": "",
+        "stable_id": "mr_results",
+        "unit": "Mendelian randomisation effect per SD (OR or beta)",
+        "population": "Homo sapiens; rheumatoid arthritis; plasma (non-target-tissue caveat; GTEx lacks synovium)",
+        "method": "Validated optional reviewed parquet connector (mr_results)",
+        "coverage_count": 1689,
+        "coverage_universe": 1659,
+        "limitations": "1,689 proteins tested (7,846 harmonised non-MHC European cis-pQTL instruments; 54 BH q<0.05; 13 colocalising H4>=0.80 or CLPP>=0.01; 54/54 Steiger pass). Positive controls: IL6R (OR=0.933, q=1.82e-3, H4=0.989), CD40 (OR=1.558, q=8.89e-11, H4=0.997), PADI4 (OR=1.472, q=8.60e-8, H4=0.999); CTLA4/TNF/TYK2/PTPN22/STAT4 listed as not tested. Every record carries the non-target-tissue caveat.",
+        "license": "Public GWAS Catalog (CC0) & Open Targets (CC0) derived summary estimates",
+        "sha256": "a90d20e79a56a07960b2fd13f9bede6cef580b2b3ab18bbc944c92968a2f1732"
+      }
     },
     {
       "key": "treatment_response",
