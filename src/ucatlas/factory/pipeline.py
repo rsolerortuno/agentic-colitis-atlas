@@ -2158,7 +2158,7 @@ def build_atlas_from_config(
             referenced_eids.add(str(e["ev"]))
     for cres in connector_results.values():
         if cres.get("valid"):
-            for rec in cres["records"][:60]:
+            for rec in cres["records"][:120]:
                 if rec.get("evidence_id"):
                     referenced_eids.add(str(rec["evidence_id"]))
 
