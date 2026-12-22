@@ -17,12 +17,18 @@ jobs:
       - run: uv sync --frozen
       - name: Check published benchmark against its stored snapshot
         run: uv run --frozen python -c "from ucatlas.publication import regenerate; regenerate(check=True)"
-      - name: Ask the Atlas clean-install offline smoke check (Linux CI)
+      - name: Ask the Atlas clean-install, MCP config & Atlas Builder offline smoke check (Linux CI)
         run: |
           export ATLAS_HOME="$(mktemp -d)"
+          export BUILDER_DIR="$(mktemp -d)/sample_atlas"
           uv run --frozen atlas install demo
           uv run --frozen atlas doctor
           uv run --frozen atlas explore --atlas demo --cohorts
           uv run --frozen atlas ask "Which cohorts appear in the report?" --atlas demo --json > /dev/null
+          uv run --frozen atlas mcp config --client claude-desktop > /dev/null
+          uv run --frozen atlas mcp config --client codex > /dev/null
+          uv run --frozen atlas init "$BUILDER_DIR" --atlas-id ci_sample --disease "sample inflammatory disease"
+          uv run --frozen atlas validate "$BUILDER_DIR"
+          uv run --frozen atlas preview "$BUILDER_DIR"
           uv run --frozen python evals/eval_ask_atlas.py --check
       - run: uv run pytest -q -m "not network"

@@ -6,8 +6,10 @@ import json
 from pathlib import Path
 import sys
 
+from .builder import init_atlas_project, preview_atlas_dir, validate_atlas_dir
 from .contracts import AnswerResponse, QuestionRequest
 from .graph_flow import ask_atlas
+from .mcp_server import render_mcp_config, run_stdio_server
 from .packages import PackageError, PackageManager
 from .traces import PRIVACY_NOTICE, TraceStore
 
@@ -49,11 +51,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--home", type=Path, default=None, help="Override ATLAS_HOME package directory")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p_inst = sub.add_parser("install", help="Install an atlas package (demo, colitis, or from --source)")
+    p_inst = sub.add_parser("install", help="Install an atlas package (demo, colitis, ccrcc, or from --source)")
     p_inst.add_argument("atlas_id")
     p_inst.add_argument("--source", type=Path, default=None, help="Local directory containing manifest.json + package files")
     p_inst.add_argument("--version", default=None, help="Expected or generated version")
-    p_inst.add_argument("--source-kg", type=Path, default=None, help="Local kg.sqlite path for exporting colitis")
+    p_inst.add_argument("--source-kg", type=Path, default=None, help="Local kg.sqlite path for exporting colitis/ccrcc")
+    p_inst.add_argument(
+        "--local-full",
+        action="store_true",
+        help="Include 100% of local kg.sqlite for private personal research only (marks package redistributable=false)",
+    )
     p_inst.add_argument("--json", action="store_true", dest="as_json")
 
     p_upd = sub.add_parser("update", help="Atomically update an installed atlas package")
@@ -113,13 +120,69 @@ def main(argv: list[str] | None = None) -> int:
     p_trp.add_argument("--days", type=int, default=None)
     p_trp.add_argument("--json", action="store_true", dest="as_json")
 
+    p_mcp = sub.add_parser("mcp", help="Run universal read-only MCP stdio server or print client setup config")
+    mcp_sub = p_mcp.add_subparsers(dest="mcp_cmd")
+    p_mcp_cfg = mcp_sub.add_parser("config", help="Print ready-to-paste MCP client configuration")
+    p_mcp_cfg.add_argument(
+        "--client",
+        choices=["claude-desktop", "claude-code", "antigravity", "codex", "generic"],
+        default="generic",
+    )
+
+    p_init = sub.add_parser("init", help="Scaffold a new documentary atlas workspace (Atlas Builder)")
+    p_init.add_argument("dest_dir", type=Path)
+    p_init.add_argument("--atlas-id", required=True)
+    p_init.add_argument("--disease", required=True)
+    p_init.add_argument("--title", default=None)
+    p_init.add_argument("--version", default="0.1.0")
+    p_init.add_argument("--language", default="en")
+    p_init.add_argument("--maintainer", action="append", default=None)
+    p_init.add_argument("--license", dest="license_str", default="UNLICENSED (author must confirm licence before redistribution)")
+    p_init.add_argument("--provenance", default=None)
+    p_init.add_argument("--contrast-label", default="in disease vs control")
+    p_init.add_argument("--report-url", default=None)
+    p_init.add_argument("--json", action="store_true", dest="as_json")
+
+    p_val = sub.add_parser("validate", help="Validate manifest, checksums, IDs, citations, duplicates, and source ambiguity")
+    p_val.add_argument("pkg_dir", type=Path)
+    p_val.add_argument("--json", action="store_true", dest="as_json")
+
+    p_prev = sub.add_parser("preview", help="Generate a safe read-only preview and issue log for a candidate atlas")
+    p_prev.add_argument("pkg_dir", type=Path)
+    p_prev.add_argument("--limit", type=int, default=5)
+    p_prev.add_argument("--json", action="store_true", dest="as_json")
+
     args = ap.parse_args(argv)
     pm = PackageManager(home=args.home)
 
     try:
         if args.cmd == "install":
-            res = pm.install(args.atlas_id, source=args.source, version=args.version, source_kg=args.source_kg)
-            print(json.dumps(res, indent=2) if args.as_json else f"Installed {res['atlas_id']}@{res['version']} ({res['total_bytes']:,} bytes in {res['elapsed_ms']} ms) -> {res['path']}")
+            res = pm.install(
+                args.atlas_id,
+                source=args.source,
+                version=args.version,
+                source_kg=args.source_kg,
+                local_full=args.local_full,
+            )
+            if args.as_json:
+                print(json.dumps(res, indent=2))
+            else:
+                print(
+                    f"Installed {res['atlas_id']}@{res['version']} "
+                    f"({res['total_bytes']:,} bytes in {res['elapsed_ms']} ms, redistributable={res['redistributable']}) -> {res['path']}"
+                )
+                if args.local_full:
+                    print(
+                        "WARNING: --local-full package includes all local kg.sqlite records and is marked "
+                        "redistributable=False (private local research only; do NOT redistribute).",
+                        file=sys.stderr,
+                    )
+                elif not res["redistributable"]:
+                    print(
+                        f"NOTE: {res['atlas_id']}@{res['version']} is marked redistributable=False "
+                        "(confirm source licence before external redistribution).",
+                        file=sys.stderr,
+                    )
             return 0
         if args.cmd == "update":
             res = pm.update(args.atlas_id, source=args.source, version=args.version)
@@ -219,7 +282,54 @@ def main(argv: list[str] | None = None) -> int:
                 res = ts.purge(older_than_days=args.days)
                 print(json.dumps(res, indent=2) if args.as_json else f"Purged {res['removed']} trace(s); {res['remaining']} remaining")
                 return 0
-    except PackageError as exc:
+        if args.cmd == "mcp":
+            if args.mcp_cmd == "config":
+                print(render_mcp_config(client=args.client, home=args.home), end="")
+                return 0
+            run_stdio_server(home=args.home)
+            return 0
+        if args.cmd == "init":
+            res = init_atlas_project(
+                args.dest_dir,
+                atlas_id=args.atlas_id,
+                disease=args.disease,
+                title=args.title,
+                version=args.version,
+                language=args.language,
+                maintainers=args.maintainer,
+                license_str=args.license_str,
+                provenance=args.provenance,
+                contrast_label=args.contrast_label,
+                report_url=args.report_url,
+            )
+            print(json.dumps(res, indent=2) if args.as_json else f"Initialized atlas workspace {res['atlas_id']}@{res['version']} -> {res['path']}")
+            return 0
+        if args.cmd == "validate":
+            rep = validate_atlas_dir(args.pkg_dir)
+            if args.as_json:
+                print(json.dumps(rep, indent=2))
+            else:
+                state = "VALID (activation allowed)" if rep["valid"] else "INVALID (activation blocked)"
+                print(f"atlas validate: {state} | atlas={rep['atlas_id']}@{rep['version']} | errors={rep['error_count']} warnings={rep['warning_count']}")
+                for iss in rep["issues"]:
+                    print(f"  - [{iss['severity'].upper()}] {iss['code']}: {iss['message']}")
+            return 0 if rep["valid"] else 1
+        if args.cmd == "preview":
+            rep = preview_atlas_dir(args.pkg_dir, sample_limit=args.limit)
+            if args.as_json:
+                print(json.dumps(rep, indent=2))
+            else:
+                val = rep["validation"]
+                print(f"atlas preview: {val['atlas_id']}@{val['version']} | valid={val['valid']} | errors={val['error_count']} warnings={val['warning_count']}")
+                print(f"  counts: {val.get('summary', {})}")
+                print(f"  cohorts: {len(rep['cohorts'])} | evidence_types: {len(rep['evidence_by_type'])}")
+                for rec in rep["sample_records"]:
+                    print(f"  - [{rec['evidence_id']}] {rec['excerpt']}")
+                print("  rollback:")
+                for g in rep["rollback_guidance"]:
+                    print(f"    * {g}")
+            return 0 if rep["validation"]["valid"] else 1
+    except (PackageError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     return 0
