@@ -468,21 +468,16 @@ window.atlasPayload=async function(id){var el=document.getElementById(id);var sr
 </tbody></table></div>
 <p class="small">The overall order of every score is stable (rho ≥ 0.9). The exact top 10 of the novelty ordering is not: it only orders genes within the first-in-class screen, while the filters decide which genes are first-in-class.</p>{% endif %}
 
-<h2>Evaluation against outcomes the scores do not see {{ q('outcomes') }}</h2>
+<h2>Retrospective evaluation against clinical references {{ q('outcomes') }}</h2>
 <p class="small">Gold sets: {{ evals.gold_sets.uc_clinical_targets | length }} UC clinical targets (phase ≥ 2 with at least two trials or approval, drugs with ≤ 5 targets) and the {{ evals.gold_sets.temporal_wide_targets | length }} targets first tried in UC on or after {{ evals.gold_sets.cutoff_wide }} ({{ evals.gold_sets.temporal_wide_targets | join(", ") }}), with older UC targets removed from the universe. The convergence score includes literature and drug history, so its clinical-target AUROC is partly circular.</p>
 <div class="howbox"><h4>How to read this evaluation</h4><ul>
 <li>We take genes the clinic did use as targets in UC and ask whether each score ranks them above the other genes. AUROC is the chance that a true target outranks a random gene: 0.5 is a coin flip and 1.0 is perfect.</li>
-<li>Recall at 100 is the share of true targets among the top 100 genes. The 95 % interval comes from resampling the true targets.</li>
-<li>The target and biomarker profiles use no literature or drug history, so they could not simply look up the answer.</li>
+<li>Recall at 100 is the fraction of all reference targets recovered in the top 100. The 95 % interval comes from resampling the true targets.</li>
+<li>The target profile omits direct drug history. The ligand-history sensitivity analysis addresses indirect reuse.</li>
 <li>Clinical targets are mostly druggable proteins, so a score that only flags druggability also does well. The tractability rows show how much of the result that explains.</li>
 <li>The post-2016 set is retrospective, because the data used today were not frozen in 2016. Read it as a hint, not as a proof.</li></ul></div>
 {{ plot('outcomes', figs.outcomes) }}
-<div class="tw"><table><thead><tr><th>Gold set</th><th>Score</th><th>n</th><th>AUROC (95 % CI)</th><th>Recall@100</th><th>Median rank</th></tr></thead><tbody>
-{% for key, label in [("clinical_targets", "UC clinical targets"), ("temporal_wide", "First UC trial ≥ " ~ (evals.gold_sets.cutoff_wide or "")[:4])] %}
-{% for sname, m in evals[key].items() %}<tr><td>{{ label }}</td><td>{{ sname }}</td><td class="num">{{ m.n_gold }}</td>
-<td class="num">{{ m.auroc }} ({{ m.auroc_ci95[0] }}–{{ m.auroc_ci95[1] }})</td><td class="num">{{ (m.recall_at_100 * 100) | round(0) | int }} %</td>
-<td class="num">{{ "{:,}".format(m.median_rank) if m.median_rank is not none else "—" }}</td></tr>{% endfor %}
-{% endfor %}</tbody></table></div>
+{{ benchmark_table | safe }}
 <p class="small">Known-answer questions answered by an agent with the tools: {{ extra.qa }}. MR as a check: among the {{ G.plasma.clinical_tested }} UC clinical targets with a plasma instrument, {{ G.plasma.clinical_significant | join(", ") or "none" }} significant.</p>
 
 {% set cb = baselines.closed_book %}{% set pl = baselines.pipeline %}
@@ -538,7 +533,7 @@ All statistics are computed by deterministic Python code; the language models on
 {% if verification %}Automatic checks: {{ verification.statements }} retained statements checked; {{ verification.unsupported }} failures, {{ verification.stale }} citing changed evidence.
 {% if verification.unsupported == 0 %}No failures detected by the automatic checks.{% endif %}
 These checks do not constitute complete scientific validation.{% endif %}
-{% for name, a in f.agent_findings.items() %} Agent {{ name }}: {{ a.findings | length }} verified findings.{% endfor %}</p>
+{% for name, a in f.agent_findings.items() %} Agent {{ name }}: {{ a.findings | length }} findings that passed automated checks.{% endfor %}</p>
 <h2>Limitations</h2>
 <ul>{% for l in f.narrative.limitations %}<li>{{ l.text }}</li>{% endfor %}</ul>
 <h2>What is still missing</h2>
@@ -562,7 +557,7 @@ These checks do not constitute complete scientific validation.{% endif %}
 </section>
 
 </main>
-<div class="wrap"><footer>Ulcerative colitis agentic multi-omics GraphRAG. Data: GEO GSE193677, GSE206285, GSE92415, GSE16879, GSE73661, GSE109142, GSE117993, GSE165512 (biopsies), SCP259, CZ CELLxGENE (Garrido-Trigo 2023), SCP3755 and GSE282122 (single cell), GSE312420, GSE339323, GSE312415 and GSE189184 (spatial); GSE72819 and GSE23597 (treatment response); UKB-PPP, GTEx v10, CEDAR and IBDverse via Open Targets 26.09; GWAS Catalog GCST004133; FinnGen R12; Schniers et al. 2019 proteomics; MGI; PubTator3; Europe PMC; Open Targets; STRING; UniProt; AlphaFold DB; PDBe-KB; Human Protein Atlas; HGNC. Code MIT licence, report CC BY 4.0. Not medical advice.</footer></div>
+<div class="wrap"><footer>Ulcerative colitis agentic multi-omics GraphRAG. Data: GEO GSE193677, GSE206285, GSE92415, GSE16879, GSE73661, GSE109142, GSE117993, GSE165512 (biopsies), SCP259, CZ CELLxGENE (Garrido-Trigo 2023), SCP3755 and GSE282122 (single cell), GSE312420, GSE339323, GSE312415 and GSE189184 (spatial); GSE72819 and GSE23597 (treatment response); UKB-PPP, GTEx v10, CEDAR and IBDverse via Open Targets 26.09; GWAS Catalog GCST004133; FinnGen R12; Schniers et al. 2019 proteomics; MGI; PubTator3; Europe PMC; Open Targets; STRING; UniProt; AlphaFold DB; PDBe-KB; Human Protein Atlas; HGNC. Code MIT licence; original report text CC BY 4.0 (excluding third-party images, verbatim quotes and AlphaGenome outputs; see LICENSE and THIRD_PARTY_NOTICES.md). Not medical advice.</footer></div>
 
 <script>
 (function(){

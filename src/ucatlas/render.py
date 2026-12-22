@@ -948,7 +948,9 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     viewer_p = PROCESSED / "spatial_viewer.json"
     arch_p = ROOT / "assets" / "uc-architecture.svg"   # the architecture figure of the README, on the overview
     architecture_svg = base64.b64encode(arch_p.read_bytes()).decode() if arch_p.exists() else None
+    from .publication import editorial_view, html_table
     html_out = env.get_template("report.html.j2").render(
+        benchmark_table=html_table(evals),
         f=f, top25=ranking[:25], drugind=drugind, top_reading=top_reading, sw=sw, evidence=ev_views, figs=figs, nav=NAV, nav_text=NAV_TEXT, kpis=kpis,
         badges=badges(f, cell), DEC=DEC, previous_run=PREVIOUS_RUN, expert=expert, architecture_svg=architecture_svg, CL=CL, cell=cell, third=third, SL=SL, GT=GT,
         score_sens=layers.get("score_sensitivity", {}), negctl=layers.get("negative_control", {}), G=G, S=S, D=D, T=T, layers=layers, extra=extra, replication=rep,
@@ -968,5 +970,6 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         viewer_b64=gzip_b64(viewer_p.read_text(encoding="utf-8") if viewer_p.exists() else "null"),
         network_json=json.dumps(network(f, store)))
     out = out or REPORTS / "uc_report.html"
+    html_out = editorial_view(html_out, findings_path.parent.name)
     out.write_text(html_out, encoding="utf-8")
     return out

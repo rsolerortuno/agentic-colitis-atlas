@@ -15,4 +15,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: uv sync --frozen
+      - name: Check published benchmark against its stored snapshot
+        run: uv run --frozen python -c "from ucatlas.publication import regenerate; regenerate(check=True)"
       - run: uv run pytest -q -m "not network"

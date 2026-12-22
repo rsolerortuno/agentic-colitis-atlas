@@ -2,6 +2,11 @@
 
 **A reproducible, evidence-based screen for drug targets and biomarkers in ulcerative colitis (UC), ending in which new targets, not yet treated by any drug in UC, to test first.**
 
+[Publication audit](docs/phase-1.md) · [Publication status](docs/publication-status.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [First-pass protocol](docs/first-pass.md) · [Objective guide](docs/OBJECTIVE.md)
+
+The archived November 28 report is newer than the November 11 input manifest. Full reproduction of
+that later snapshot remains unconfirmed. The review labels and excerpts in the current HTML are editorial changes.
+
 ## Explore the interactive atlas
 
 ### [Open the live report →](https://rsolerortuno.github.io/agentic-colitis-atlas/)
@@ -294,17 +299,36 @@ differ by week-4 remission, again mostly severity; faecal calprotectin follows t
 
 ## 6. How the results were checked
 
+<!-- benchmark:start -->
+Retrospective recovery of clinical references. The 59 labels are distinct from the 16 decision cards. Convergence v1 reuses literature and drug history. The target profile excludes direct clinical history but predicted tractability can include ligand history. Earlier trials were excluded from the temporal comparisons, but inputs were not frozen at the cutoffs. The 2018 set is small and the 2016 expansion was exploratory. Tied scores can make single-run top-100 counts unstable.
+
+| Reference | Score | Universe | AUROC (95% CI) | Recall@100 | Median rank |
+| --- | --- | --- | --- | --- | --- |
+| UC clinical targets | convergence v1 (incl. literature + drugs) | 26,551 | 0.874 (0.836–0.916) | 10/59 (16.9%) | 1,108 |
+| UC clinical targets | expression alone | 26,551 | 0.778 (0.721–0.839) | 3/59 (5.1%) | 3,454 |
+| UC clinical targets | target profile (M14) | 26,551 | 0.845 (0.803–0.883) | 7/59 (11.9%) | 2,756 |
+| UC clinical targets | predicted tractability alone | 26,551 | 0.819 (0.761–0.868) | 0/59 (0.0%) | 3,619 |
+| First UC trial ≥ 2018 | convergence v1 (incl. literature + drugs) | 26,496 | 0.770 (0.591–0.933) | 0/4 (0.0%) | 5,766 |
+| First UC trial ≥ 2018 | expression alone | 26,496 | 0.665 (0.450–0.823) | 0/4 (0.0%) | 7,020 |
+| First UC trial ≥ 2018 | target profile (M14) | 26,496 | 0.755 (0.716–0.797) | 0/4 (0.0%) | 5,953 |
+| First UC trial ≥ 2018 | predicted tractability alone | 26,496 | 0.937 (0.929–0.944) | 0/4 (0.0%) | 1,626 |
+| First UC trial ≥ 2016 | convergence v1 (incl. literature + drugs) | 26,460 | 0.806 (0.717–0.894) | 3/20 (15.0%) | 2,550 |
+| First UC trial ≥ 2016 | expression alone | 26,460 | 0.703 (0.583–0.822) | 1/20 (5.0%) | 5,530 |
+| First UC trial ≥ 2016 | target profile (M14) | 26,460 | 0.798 (0.718–0.872) | 3/20 (15.0%) | 5,437 |
+| First UC trial ≥ 2016 | predicted tractability alone | 26,460 | 0.775 (0.645–0.880) | 1/20 (5.0%) | 4,024 |
+<!-- benchmark:end -->
+
+The automatic checks cover evidence links, numeric bindings, precision and limited direction rules. Sonnet reviewed an earlier draft. Codex reviewed the corrected text. Neither is a human review. The 12 seeded cases tested Sonnet only. In the archived run of 28 November, a model reader flagged 6 of 677 atomic claims across 140 statements as absent from the cited evidence. The historical audit below retains the original wording.
+
+
 | Check | Result |
 |---|---|
 | Agent text against its evidence | 140 statements checked, no failures detected by the automatic checks; 36 of 36 key findings of the specialists reach the report |
 | Decision rule (`decision.py`, Orchestrator decision tab) | Four genes from group A of each list of targets with no therapy in UC (first-in-class, well known with no drug, repurposing, genetics first), none with a drug tried or approved in UC or IBD, each choice citing evidence; the run fails otherwise. Run 2026-11-28: 16 genes, 0 problems; the not-chosen genes of each pool are listed with the reason |
 | Drug names | A named drug must be in a cited peer-reviewed paper record (23 trial and pharmacology papers, 40 verbatim quotes checked against PubMed) or a treatment arm; Open Targets alone no longer suffices |
-| Expert review of the summary and the decision (`expert_review.py`, reviewer subagent) | A verdict per decision card (support, concerns, against) and objections to the text; every fact it adds needs a PMID and a verbatim abstract sentence of a peer-reviewed, non-retracted paper, checked against PubMed; framing objections may only reword or remove. Run 2026-11-28, reviewed twice (the Opus 5.5 reviewer was stopped twice by the model's safeguards; `docs/expert-review-redo.md` redoes a review): Claude Sonnet first, whose 3 cited factual objections were applied, then Codex on the corrected text, whose verdicts are shown (2 support, 10 concerns, 4 against: CFB, SELP, FIGNL1, CFAP90, each kept with an answer on its card) and whose 5 wording objections were applied. On 12 errors seeded blind into copies of the cards the Sonnet reviewer caught 10 (6 of 7 factual, 4 of 5 framing), all with a valid objection, and raised 24 objections on 28 unaltered items; Codex was not measured. A language-model review aid |
+| LLM-assisted review of the summary and the decision (`expert_review.py`, reviewer subagent) | A verdict per decision card (support, concerns, against) and objections to the text; every fact it adds needs a PMID and a verbatim abstract sentence of a peer-reviewed, non-retracted paper, checked against PubMed; framing objections may only reword or remove. Run 2026-11-28, reviewed twice (the Opus 5.5 reviewer was stopped twice by the model's safeguards; `docs/expert-review-redo.md` redoes a review): Claude Sonnet first, whose 3 cited factual objections were applied, then Codex on the corrected text, whose verdicts are shown (2 support, 10 concerns, 4 against: CFB, SELP, FIGNL1, CFAP90, each kept with an answer on its card) and whose 5 wording objections were applied. On 12 errors seeded blind into copies of the cards the Sonnet reviewer caught 10 (6 of 7 factual, 4 of 5 framing), all with a valid objection, and raised 24 objections on 28 unaltered items; Codex was not measured. A language-model review aid |
 | Deliberately corrupted copies of those statements | Caught: 100 % of changed numbers (92/92), other-gene attributions (109/109) and swapped evidence (109/109); 62 % of all flipped directions (30/48) and 92 % where the sentence cites bulk expression evidence (11/12); the reader subagent caught 47 of the 48 |
-| Reading check: each claim against the evidence its statement cites (reader subagent, `claim_check.py`) | 677 claims in the 140 statements: none contradicted by its own evidence and 6 (1 %) not in the cited evidence, listed in the report. The specialists fixed what the reader flagged in their findings, and the orchestrator in the narrative, once before verification. On the 48 direction-flipped copies the reader caught 47 (the deterministic checks 30). A language-model review aid, not part of the deterministic verification |
-| Target profile against 59 UC clinical targets | AUROC 0.85; predicted tractability alone gives 0.82, so the gain is in early enrichment: 12 % of the clinical targets in the profile's top 100 against 2 %. Without the "high-quality ligand" bucket (medicinal-chemistry history) 0.83 |
-| Targets first tried in UC from 2016 on (20 genes) | Target profile AUROC 0.80; 3 of the 20 (MAP3K8, OSMR, IL1B) in its top 100. Predicted tractability alone is a yes/no value and cannot order a top 100. Retrospective: the data are not frozen at 2016 |
-| Convergence score (includes literature and drug history) | AUROC 0.87, partly circular; data-only version 0.78 |
+| Reading check: each claim against the evidence its statement cites (reader subagent, `claim_check.py`) | 677 claims in the 140 statements: none contradicted by its own evidence and 6/677 (0.89 %) not in the cited evidence, listed in the report. The specialists fixed what the reader flagged in their findings, and the orchestrator in the narrative, once before verification. On the 48 direction-flipped copies the reader caught 47 (the deterministic checks 30). A language-model review aid, not part of the deterministic verification |
 | Mendelian randomisation positive controls | IL12B (ustekinumab target) is the strongest of 1,693 proteins; IL10 and CD274 protective. Only 15 of the 59 clinical targets have a plasma instrument |
 | Visium compartments against single-cell attribution | Neutrophil, epithelial and fibroblast genes land in the expected compartment (automated test) |
 | Visium deconvolution, held-out genes (never markers) | S100A8, LCN2, DUOX2, MMP3 and CHI3L1 follow the share of their single-cell cell group (Spearman 0.18–0.61); low-count genes such as CXCR2 follow weakly (0.07) |
@@ -320,17 +344,16 @@ differ by week-4 remission, again mostly severity; faecal calprotectin follows t
 | CosMx single cells | 23 of 109 candidate genes on the 6K panel above background (epithelial, myeloid, plasma genes); the neutrophil and stromal candidates are not resolved |
 | Weight stability of the other scores | Biologic, immune and pocket scores: median rank correlation 0.97-0.99 under random weights; the novelty ordering's exact top 10 is unstable (it only orders the table) |
 | Pocket score against UC small-molecule targets | The 9 controls (JAK1, JAK3, TYK2, S1PR1, S1PR5, PDE4B, PTGS2, PPARG, DHODH) rank 7 to 46 of 85 proteins; detected cavities cover a median 53 % of experimentally ligand-bound residues (36 proteins) |
-| Biomarker profile against UC clinical targets | AUROC 0.79 (biomarkers are not meant to be drug targets; reported for completeness) |
 | Known-answer questions answered with the project's tools | 10 of 10 |
 | Agents against a model answering from memory | The memory-only model lists the drugs already used in UC (60–70 % clinical targets, nothing citable); the pipeline lists data-supported candidates with checked evidence |
-| Repeat agent runs (data of 2026-11-10) | Three team runs: 116–124 statements, 0 unsupported; target-list overlap (Jaccard) 0.87–1.0; CXCR2, IL12B and JAK2 in the first three of each |
-| Single agent against multi-agent (data of 2026-11-10) | Same quality (0 unsupported; 10–11 of 12 checklist facts); the team was about 36 % cheaper ($4.79 vs $7.52 on average) and 2.5 times faster (7.6 vs 19.3 minutes); the single agent cited less of its evidence (82 % vs 90–98 %) |
+| Repeat agent runs (data of 2026-11-10) | Three team runs: 116–124 statements, 0 failures detected by the automated rules; target-list overlap (Jaccard) 0.87–1.0; CXCR2, IL12B and JAK2 in the first three of each |
+| Single agent against multi-agent (data of 2026-11-10) | Same quality (0 failures detected by the automated rules; 10–11 of 12 checklist facts); the team was about 36 % cheaper ($4.79 vs $7.52 on average) and 2.5 times faster (7.6 vs 19.3 minutes); the single agent cited less of its evidence (82 % vs 90–98 %) |
 | Drugs by indication | Of the 1,515 genes with a clinical drug, 111 have one in UC and 40 in Crohn's disease or IBD; 873 only for other diseases. 59 genes of the discovery screen are repurposing leads (drugs only for other diseases), 41 with an inhibitor in the clinic. Approvals known only from an ATC code are not counted as approved (epacadostat, IDO1) |
 | Single-cell lineage in four atlases | For 1,029 genes the Smillie 2019 lineage is also dominant in 815 of 1,020 (Garrido-Trigo 2023), 645 of 903 (Gubatan 2026) and 867 of 1,022 (GSE282122); 822 replicate in at least two of the three. GSE282122 typing: every canonical marker of eight lineages is highest in its own lineage; no neutrophil cluster |
 | Crypt-niche flag for stromal genes | Threshold 62 % of fibroblast RNA in WNT2B+/RSPO3+ fibroblasts, halfway between COL1A2 (52 %) and WNT2B, GREM1, RSPO3 (62–83 %); no shortlist gene is flagged (group A stromal genes 13–54 %) |
-| Report validator | 851 claims, 1,635 evidence records, 1,827 citation links, all resolvable, no external resources |
+| Report validator | 821 claims, 1,766 evidence records, 2,079 citation links, all resolvable, no external resources (2026-11-28 report verified against `kg.sqlite`) |
 | Knowledge graph | 592,208 claims, 0 without a resolvable evidence record |
-| Clean rebuild | `uv run ucatlas run-all` from frozen inputs (7,096 files, SHA-256) re-creates every table and the report |
+| Clean rebuild | `uv run ucatlas run-all` from frozen inputs (`reproducibility/inputs.json`, 7,096 files, SHA-256, pinned to the 2026-11-11 snapshot; see [docs/reproduction.md](docs/reproduction.md) for snapshot boundaries against the 2026-11-28 editorial release) |
 
 A control is a known case scored the same way as the candidates. Known UC targets (IL12B, IL23R, ITGB7, JAK, S1PR1)
 change little in biopsies, so expression-led rankings put them low; the genetics layer recovers several of them.
@@ -404,8 +427,7 @@ The online report is published automatically from `reports/uc_report.html` by
 - **Gold sets are small** and clinical targets are druggable by construction; the temporal check is retrospective.
 - **Agent text is not bit-for-bit repeatable.** Its outputs are saved and checked, and the checks have the limits
   described in [docs/numeric-claims.md](docs/numeric-claims.md).
-- **Licence.** Code under MIT, report and documentation under CC BY 4.0 ([LICENSE](LICENSE)); third-party data keep
-  their providers' terms.
+- **Licence.** Code under MIT; original report text and documentation under CC BY 4.0, excluding third-party images, verbatim article extracts, AlphaGenome Atlas scores and direct AlphaGenome API outputs ([LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); third-party data keep their providers' terms.
 
 **Decisions made after seeing data** (not pre-registered, logged with their effect in
 [evals/history.md](evals/history.md)):
@@ -459,7 +481,7 @@ tests/               automated tests
 | `clinical_list.py` | Fifth target list: genes with a drug tried in UC or IBD that the omics back (significant in the meta-analysis, same direction in at least 5 of 8 cohorts, more than 100 UC papers), plus every gene with a drug approved in UC or IBD, marked, on the same convergence and data-only ranks |
 | `decision.py` | The orchestrator's decision: the pool (group A of each list of targets with no therapy in UC) with a dossier per gene, the rule checked by `verify.py final`, and the decision tab's data |
 | `pubmed_quotes.py` | PubMed search and the registration of verbatim sentences from peer-reviewed, non-retracted papers as citable evidence during a run (`data/pubmed_quotes.json`) |
-| `expert_review.py` | Expert review of the summary and the decision by a reviewer subagent (`.claude/agents/revisor-experto.md`): a cited verdict per candidate, cited factual and framing objections, validation against PubMed, and the seeded-error measurement; `docs/expert-review-redo.md` redoes it on a saved run |
+| `expert_review.py` | LLM-assisted review of the summary and the decision by a reviewer subagent (`.claude/agents/revisor-experto.md`): a cited verdict per candidate, cited factual and framing objections, validation against PubMed, and the seeded-error measurement; `docs/expert-review-redo.md` redoes it on a saved run |
 | `render.py`, `report_figures.py`, `report_extra.py`, `report_help.py`, `report_text.py`, `report_assets/` | The HTML report: figures, plain-language help, tissue and protein viewers |
 
 ## 10. Glossary

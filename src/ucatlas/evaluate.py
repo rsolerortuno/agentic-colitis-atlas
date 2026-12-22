@@ -136,7 +136,7 @@ def run() -> dict:
            "clinical_targets": {k: metrics(t, c, allc) for k, c in scores.items()},
            "temporal_holdout": {k: metrics(t, c, hold, exclude=pre) for k, c in scores.items()},
            "temporal_wide": {k: metrics(t, c, wide, exclude=earlier | (allc - wide)) for k, c in scores.items()},
-           "clinical_table": clin.assign(first_trial=clin["first_trial"].dt.date.astype(str)).to_dict("records")}
+           "clinical_table": json.loads(clin.assign(first_trial=clin["first_trial"].dt.strftime("%Y-%m-%d")).to_json(orient="records"))}
     (PROCESSED.parents[1] / "evals").mkdir(exist_ok=True)
     (PROCESSED.parents[1] / "evals" / "results.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     return out

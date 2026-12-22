@@ -1,56 +1,52 @@
 # Evaluation (M8)
 
 Rebuild: `uv run python -m ucatlas.evaluate` (results.json) and `uv run python -m ucatlas.qa` (qa_answers.json).
-Decisions were fixed before measuring ([history.md](history.md)). **Numbers updated on 2026-11-10** after three RNA-seq
-cohorts were added to the meta-analysis (eight cohorts) and single-cohort genes lost their pooled significance;
-the previous values are in the git history.
+The benchmark below reflects the stored eight-cohort snapshot in [results.json](results.json).
+AUROC intervals resample reference genes. Counts are reconstructed only when the rounded rate determines one integer.
+See [history](history.md) for protocol changes and [the original tables](https://github.com/rsolerortuno/agentic-colitis-atlas/blob/af36c9c/evals/results.md) for prior wording.
+Regenerate the publication tables with `uv run python -m ucatlas.publication`.
 
-## (a) Recovery of ulcerative colitis clinical targets
+## (a–b, e) Clinical and temporal benchmarks, including M14 profiles
 
-Gold set: 59 genes targeted by drugs tested in UC in phase 2 or later (≥ 2 trials or an approval; Open Targets 26.09
-clinical precedence). Universe: 24,788 genes. AUROC with a bootstrap 95 % interval over the gold genes.
+<!-- benchmark:start -->
+Retrospective recovery of clinical references. The 59 labels are distinct from the 16 decision cards. Convergence v1 reuses literature and drug history. The target profile excludes direct clinical history but predicted tractability can include ligand history. Earlier trials were excluded from the temporal comparisons, but inputs were not frozen at the cutoffs. The 2018 set is small and the 2016 expansion was exploratory. Tied scores can make single-run top-100 counts unstable.
 
-| Score | AUROC | 95 % CI | Recall@100 | Median rank |
-|---|---|---|---|---|
-| Convergence v1 (includes literature and drug history) | 0.88 | 0.84–0.92 | 17 % | 1,119 |
-| Convergence without literature and tractability (data only) | 0.78 | 0.72–0.85 | 8 % | 2,742 |
-| Expression alone | 0.76 | 0.70–0.83 | 5 % | 3,318 |
-| Genetics alone | 0.55 | 0.47–0.64 | 7 % | 12,514 |
-| Tractability alone | 0.82 | 0.75–0.89 | 59 % | 75 |
-
-**Reading.**
-- The data-only score recovers clinical targets well above chance (AUROC 0.78), but the convergence score is
-  partly circular: its tractability stream scores 1 for any gene with a clinical drug, and UC clinical targets by
-  definition have one. That is why tractability alone reaches 61 % recall@100.
-- UC clinical targets are mostly cytokines, receptors and integrins (TNF, IL-23, α4β7, JAK, S1P) whose bulk mRNA
-  changes little in biopsies. Expression-led rankings therefore put them low, as the kidney atlas found for
-  mutational drivers. The target and biomarker profiles of M14 (without literature and drug history, and with
-  genetics weighted) are where this should improve.
-
-## (b) Temporal subsets
-
-**Strict** (as decided first): only 4 UC clinical targets had their first UC trial on or after 2018-01-01, so the
-intervals are very wide (target profile AUROC 0.75; recall@100 0). Too small to conclude; kept for continuity.
-
-**Wider** (added 2026-11-10 after the strict subset proved too small; history.md): targets of a drug with ≤ 5 targets
-that reached phase 2+ in UC (one trial is enough), first UC trial of any phase on or after 2016-01-01, complete dates;
-earlier UC targets removed from the universe. 20 genes (CD40LG, EPCAM, GIPR, GLP1R, HMGCR, HRH1, IL1A, IL1B, IL1RAP,
-IL36R, IL4R, MAP3K8, NR1H4, OSMR, PPARA, PTAFR, SELPLG, SLC5A2, SLC6A2, XDH).
-
-| Score | AUROC | 95 % CI | Recall@100 |
-|---|---|---|---|
-| Convergence v1 | 0.81 | 0.72–0.90 | 15 % |
-| Convergence, data only | 0.75 | 0.63–0.86 | 15 % |
-| Target profile | 0.81 | 0.73–0.88 | 15 % |
-| Target profile, tractability without ligand history | 0.82 | 0.74–0.89 | 15 % |
-| Predicted tractability alone | 0.79 | 0.67–0.88 | 0 % |
-| Tractability alone (clinical drug history) | 0.61 | 0.48–0.73 | 20 % |
-| Expression alone | 0.71 | 0.57–0.82 | 5 % |
-
-Reading: on targets that entered UC trials recently, the data-driven profiles keep their AUROC and put three of the 20
-in their top 100 (MAP3K8, OSMR, IL1B), where predicted tractability alone puts none. Retrospective: the data
-are not frozen at 2016, and several of these genes (GLP1R, SLC5A2, HMGCR) come from repurposing trials of metabolic
-drugs that no expression signal would predict.
+| Reference | Score | Universe | AUROC (95% CI) | Recall@100 | Median rank |
+| --- | --- | --- | --- | --- | --- |
+| UC clinical targets | convergence v1 (incl. literature + drugs) | 26,551 | 0.874 (0.836–0.916) | 10/59 (16.9%) | 1,108 |
+| UC clinical targets | convergence without literature/tractability | 26,551 | 0.775 (0.715–0.838) | 5/59 (8.5%) | 2,801 |
+| UC clinical targets | expression alone | 26,551 | 0.778 (0.721–0.839) | 3/59 (5.1%) | 3,454 |
+| UC clinical targets | genetics alone | 26,551 | 0.549 (0.473–0.632) | 4/59 (6.8%) | 11,152 |
+| UC clinical targets | tractability alone | 26,551 | 0.782 (0.708–0.864) | 35/59 (59.3%) | 75 |
+| UC clinical targets | target profile (M14) | 26,551 | 0.845 (0.803–0.883) | 7/59 (11.9%) | 2,756 |
+| UC clinical targets | target profile without tractability | 26,551 | 0.739 (0.679–0.804) | 8/59 (13.6%) | 4,955 |
+| UC clinical targets | predicted tractability alone | 26,551 | 0.819 (0.761–0.868) | 0/59 (0.0%) | 3,619 |
+| UC clinical targets | biomarker profile (M14) | 26,551 | 0.786 (0.733–0.842) | 3/59 (5.1%) | 3,516 |
+| UC clinical targets | target profile, tractability without ligand history | 26,551 | 0.826 (0.784–0.868) | 7/59 (11.9%) | 3,646 |
+| UC clinical targets | predicted tractability without ligand history, alone | 26,551 | 0.733 (0.654–0.795) | 0/59 (0.0%) | 3,372 |
+| First UC trial ≥ 2018 | convergence v1 (incl. literature + drugs) | 26,496 | 0.770 (0.591–0.933) | 0/4 (0.0%) | 5,766 |
+| First UC trial ≥ 2018 | convergence without literature/tractability | 26,496 | 0.714 (0.545–0.869) | 0/4 (0.0%) | 7,007 |
+| First UC trial ≥ 2018 | expression alone | 26,496 | 0.665 (0.450–0.823) | 0/4 (0.0%) | 7,020 |
+| First UC trial ≥ 2018 | genetics alone | 26,496 | 0.736 (0.621–0.894) | 0/4 (0.0%) | 8,227 |
+| First UC trial ≥ 2018 | tractability alone | 26,496 | 0.676 (0.634–0.715) | 0/4 (0.0%) | 8,362 |
+| First UC trial ≥ 2018 | target profile (M14) | 26,496 | 0.755 (0.716–0.797) | 0/4 (0.0%) | 5,953 |
+| First UC trial ≥ 2018 | target profile without tractability | 26,496 | 0.505 (0.332–0.681) | 0/4 (0.0%) | 9,284 |
+| First UC trial ≥ 2018 | predicted tractability alone | 26,496 | 0.937 (0.929–0.944) | 0/4 (0.0%) | 1,626 |
+| First UC trial ≥ 2018 | biomarker profile (M14) | 26,496 | 0.707 (0.518–0.848) | 0/4 (0.0%) | 6,096 |
+| First UC trial ≥ 2018 | target profile, tractability without ligand history | 26,496 | 0.772 (0.739–0.807) | 0/4 (0.0%) | 5,680 |
+| First UC trial ≥ 2018 | predicted tractability without ligand history, alone | 26,496 | 0.952 (0.946–0.958) | 0/4 (0.0%) | 1,229 |
+| First UC trial ≥ 2016 | convergence v1 (incl. literature + drugs) | 26,460 | 0.806 (0.717–0.894) | 3/20 (15.0%) | 2,550 |
+| First UC trial ≥ 2016 | convergence without literature/tractability | 26,460 | 0.731 (0.616–0.837) | 2/20 (10.0%) | 3,618 |
+| First UC trial ≥ 2016 | expression alone | 26,460 | 0.703 (0.583–0.822) | 1/20 (5.0%) | 5,530 |
+| First UC trial ≥ 2016 | genetics alone | 26,460 | 0.527 (0.370–0.681) | 2/20 (10.0%) | 11,645 |
+| First UC trial ≥ 2016 | tractability alone | 26,460 | 0.544 (0.393–0.705) | 3/20 (15.0%) | 9,405 |
+| First UC trial ≥ 2016 | target profile (M14) | 26,460 | 0.798 (0.718–0.872) | 3/20 (15.0%) | 5,437 |
+| First UC trial ≥ 2016 | target profile without tractability | 26,460 | 0.674 (0.556–0.797) | 2/20 (10.0%) | 7,062 |
+| First UC trial ≥ 2016 | predicted tractability alone | 26,460 | 0.775 (0.645–0.880) | 1/20 (5.0%) | 4,024 |
+| First UC trial ≥ 2016 | biomarker profile (M14) | 26,460 | 0.711 (0.596–0.827) | 1/20 (5.0%) | 5,298 |
+| First UC trial ≥ 2016 | target profile, tractability without ligand history | 26,460 | 0.811 (0.735–0.881) | 3/20 (15.0%) | 5,170 |
+| First UC trial ≥ 2016 | predicted tractability without ligand history, alone | 26,460 | 0.784 (0.652–0.889) | 1/20 (5.0%) | 3,099 |
+<!-- benchmark:end -->
 
 ## (c) Known-answer questions (`claude -p`, Sonnet 5.5, project MCP servers)
 
@@ -61,25 +57,7 @@ drugs that no expression signal would predict.
 
 See [history.md](history.md).
 
-## (e) M14 profiles (decided before measuring; same gold set; corrected in the review of 2026-11-10)
-
-| Score | AUROC | 95 % CI | Recall@100 |
-|---|---|---|---|
-| Target profile (expression up, tissue change, genetics, predicted tractability) | 0.85 | 0.80–0.89 | 12 % |
-| Target profile without tractability | 0.75 | 0.68–0.81 | 14 % |
-| Predicted tractability alone | 0.83 | 0.77–0.87 | 2 % |
-| Target profile, tractability without ligand history | 0.83 | 0.78–0.87 | 12 % |
-| Predicted tractability without ligand history, alone | 0.74 | 0.67–0.81 | 2 % |
-| Biomarker profile | 0.79 | 0.73–0.85 | 7 % |
-
-**Correction.** The first version of this table took predicted tractability only for the ~1,100 genes enriched
-through the Open Targets API, which are mostly genes already associated with UC; every other gene counted as not
-tractable. That favoured clinical targets and made "tractability alone" look as good as the profile. With the Open
-Targets bulk table for every gene (same buckets as the kidney atlas), the target profile matches tractability on
-AUROC (0.84 vs 0.83) but recovers far more clinical targets in its top 100 (14 % vs 2 %), and without the
-medicinal-chemistry ligand bucket it beats tractability clearly (0.81 vs 0.75). As in the kidney atlas, the gain is
-in early enrichment. Convergence v1 keeps its original tractability stream (enriched genes only, a known bias that
-inflates its 0.88); it is not changed because the published narratives were written from it.
+### Activity and other outcomes
 
 Disease activity: many genes track the Mayo endoscopic score in MSCCR (one value per patient, n = 375; for example
 S100A8 rho 0.49, LCN2 0.33) but none reach significance in GSE73661, where baseline scores are mostly 2–3 and n = 67.
