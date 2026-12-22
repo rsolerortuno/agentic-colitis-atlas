@@ -34,7 +34,7 @@ def celltype_expression(gene: str) -> dict:
     GSE282122 has no neutrophil cluster. Shares compare cell types, not tissue abundance (dissociation protocols enrich
     some fractions)."""
     g = canonical_gene(gene)
-    return _record("sc_summary", g) or {"gene": g, "message": "not measured in the single-cell datasets"}
+    return _record("sc_summary", g) or clean({"gene": g, "message": "not measured in the single-cell datasets"})
 
 
 @lru_cache(maxsize=1)
@@ -55,7 +55,7 @@ def neutrophil_genes(genes: list[str]) -> list[dict]:
         g = canonical_gene(gene)
         out.append({"gene": g, "neutrophil_share": round(float(n[g]), 3) if g in n.index else None,
                     "evidence_id": evidence_id("sc_summary", g) if _record("sc_summary", g) else None})
-    return out
+    return clean(out)
 
 
 @mcp.tool()
@@ -65,7 +65,7 @@ def composition_effect(gene: str) -> dict:
     inflamed UC vs control in the discovery cohort, and the verdict ('intrinsic' when the adjusted change stays
     significant in the same direction, 'composition' when it does not)."""
     g = canonical_gene(gene)
-    return _record("composition_effect", g) or {"gene": g, "message": "composition effect not computed for this gene"}
+    return _record("composition_effect", g) or clean({"gene": g, "message": "composition effect not computed for this gene"})
 
 
 @mcp.tool()
@@ -91,7 +91,7 @@ def spatial_context(gene: str) -> dict:
            "visium": _record("spatial_visium", g) or {"message": "not analysed in Visium (not a top candidate) or expressed in < 20 spots"},
            "visium_cells": _record("spatial_visium_cell", g) or {"message": "not deconvolved (not a top candidate or expressed in < 20 spots)"},
            "cosmx": _record("spatial_cosmx", g) or {"message": "not on the CosMx panels or not analysed"}}
-    return out
+    return clean(out)
 
 
 @mcp.tool()
@@ -100,7 +100,7 @@ def discovery_profile(gene: str) -> dict:
     neutrophil share, UC papers in Europe PMC, clinical drug, tractability, highest vital-organ RNA (HPA) and status
     ('first-in-class opportunity' when it passes every filter)."""
     g = canonical_gene(gene)
-    return _record("discovery_profile", g) or {"gene": g, "message": "not in the discovery pool (not up in UC)"}
+    return _record("discovery_profile", g) or clean({"gene": g, "message": "not in the discovery pool (not up in UC)"})
 
 
 @mcp.tool()

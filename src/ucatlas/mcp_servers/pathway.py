@@ -39,7 +39,7 @@ def tf_activity(tf: str) -> dict:
     """Transcription-factor activity (CollecTRI regulons, decoupler ulm) of one TF, inflamed or UC vs control in
     eight cohorts. Activity is inferred from the TF's target genes, not from its own mRNA."""
     g = canonical_gene(tf)
-    return _rec(evidence_id("tf_activity", g)) or {"tf": g, "message": "no CollecTRI regulon for this TF"}
+    return _rec(evidence_id("tf_activity", g)) or clean({"tf": g, "message": "no CollecTRI regulon for this TF"})
 
 
 @mcp.tool()
@@ -70,7 +70,7 @@ def communication(gene: str, n: int = 10) -> list[dict]:
         rec = _rec(eid)
         if rec:
             out.append(rec)
-    return out or [{"gene": g, "message": "no ligand-receptor pair with this gene above the expression thresholds"}]
+    return out or clean([{"gene": g, "message": "no ligand-receptor pair with this gene above the expression thresholds"}])
 
 
 @mcp.tool()
@@ -81,7 +81,7 @@ def treatment_response(gene: str) -> dict:
     drug-vs-placebo interaction (logistic) for ustekinumab and golimumab. Many genes also separate placebo
     non-responders, i.e. they mark severity rather than a drug-specific mechanism: compare with the placebo arm."""
     g = canonical_gene(gene)
-    return _rec(evidence_id("treatment_response", g)) or {"gene": g, "message": "not assessed"}
+    return _rec(evidence_id("treatment_response", g)) or clean({"gene": g, "message": "not assessed"})
 
 
 @mcp.tool()

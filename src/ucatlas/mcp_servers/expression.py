@@ -31,10 +31,10 @@ def _meta() -> pd.DataFrame:
 
 
 def _de_row(r) -> dict:
-    return clean({"gene": r.gene, "cohort": r.cohort, "cohort_text": COHORT_TEXT[r.cohort], "contrast": r.contrast,
-                  "log2fc": round(r.log2fc, 4), "se": round(r.se, 4), "padj": float(f"{r.padj:.3g}"),
-                  "n_disease": int(r.n1), "n_control": int(r.n2),
-                  "evidence_id": existing(evidence_id("omics_de", r.cohort, r.contrast, r.gene))})
+    return {"gene": r.gene, "cohort": r.cohort, "cohort_text": COHORT_TEXT[r.cohort], "contrast": r.contrast,
+            "log2fc": round(r.log2fc, 4), "se": round(r.se, 4), "padj": float(f"{r.padj:.3g}"),
+            "n_disease": int(r.n1), "n_control": int(r.n2),
+            "evidence_id": existing(evidence_id("omics_de", r.cohort, r.contrast, r.gene))}
 
 
 @mcp.tool()
@@ -45,8 +45,8 @@ def get_de_results(gene: str) -> list[dict]:
     g = canonical_gene(gene)
     rows = _de()[_de()["gene"] == g]
     if rows.empty:
-        return [{"gene": g, "message": "not measured in the cohorts"}]
-    return [_de_row(r) for r in rows.itertuples()]
+        return clean([{"gene": g, "message": "not measured in the cohorts"}])
+    return clean([_de_row(r) for r in rows.itertuples()])
 
 
 @mcp.tool()
@@ -55,7 +55,7 @@ def meta_analysis(gene: str) -> dict:
     padj, heterogeneity I2, cohorts with a significant change up / down. Cite the returned evidence_id."""
     g = canonical_gene(gene)
     if g not in _meta().index:
-        return {"gene": g, "message": "not in the meta-analysis"}
+        return clean({"gene": g, "message": "not in the meta-analysis"})
     r = _meta().loc[g]
     return clean({"gene": g, "log2fc": round(r.meta_log2fc, 4), "se": round(r.meta_se, 4),
                   "padj": float(f"{r.meta_padj:.3g}"), "i2": round(r.i2, 3), "cohorts": int(r.k),
@@ -103,7 +103,7 @@ def protein_level(gene: str) -> dict:
     padj, the authors' significance call, and whether the gene's meta-analysis RNA change replicates at protein level
     (same sign, padj < 0.05). Cite the evidence_id. Not measured is not evidence against the gene."""
     g = canonical_gene(gene)
-    return _rec("proteomics_de", g) or {"gene": g, "message": "protein not quantified in the proteomics study"}
+    return _rec("proteomics_de", g) or clean({"gene": g, "message": "protein not quantified in the proteomics study"})
 
 
 @mcp.tool()
@@ -112,7 +112,7 @@ def adjusted_change(gene: str) -> dict:
     (standard errors clustered by patient): adjusted log2FC and padj, the unadjusted log2FC, and whether the change
     holds (same sign, at least half the size, padj < 0.05). Cite the evidence_id."""
     g = canonical_gene(gene)
-    return _rec("expression_adjusted", g) or {"gene": g, "message": "no adjusted estimate (not significant in the meta-analysis)"}
+    return _rec("expression_adjusted", g) or clean({"gene": g, "message": "no adjusted estimate (not significant in the meta-analysis)"})
 
 
 if __name__ == "__main__":
