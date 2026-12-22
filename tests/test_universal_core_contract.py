@@ -3,7 +3,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 import yaml
+from pydantic import ValidationError
 
 from ucatlas.factory.config_schema import (
     AtlasFactoryConfig,
@@ -87,16 +89,16 @@ def test_unimplemented_layer_never_silently_active_and_absolute_parquet_rejected
     assert any(i["code"] == "layer_not_implemented" and i["severity"] == "error" for i in d_req["validation"]["issues"])
 
     # Absolute path in optional_parquets is forbidden
-    d_abs = draft_atlas_config(
-        tmp_path / "abs",
-        atlas_id="abs_bad",
-        disease="sample disease",
-        mondo_id="MONDO:0001234",
-        cohorts=[{"gse_id": "GSE10001", "case_pattern": "case", "control_pattern": "ctrl"}],
-        optional_parquets={"sc_summary": {"path": "C:/secret/sc_summary.parquet"}},
-        approved=False,
-    )
-    assert d_abs["ready_to_build"] is False and "error" in d_abs
+    with pytest.raises(ValidationError, match="relative to config directory"):
+        draft_atlas_config(
+            tmp_path / "abs",
+            atlas_id="abs_bad",
+            disease="sample disease",
+            mondo_id="MONDO:0001234",
+            cohorts=[{"gse_id": "GSE10001", "case_pattern": "case", "control_pattern": "ctrl"}],
+            optional_parquets={"sc_summary": {"path": "C:/secret/sc_summary.parquet"}},
+            approved=False,
+        )
 
 
 def test_lifecycle_and_presentation_contracts_separate_explicitly():
