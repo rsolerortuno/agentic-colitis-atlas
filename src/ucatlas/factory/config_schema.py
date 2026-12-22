@@ -1,6 +1,13 @@
-"""Strict Pydantic v2 schema and conversational YAML drafter/validator for Atlas Factory configs."""
+"""Strict Pydantic v2 schema and conversational YAML drafter/validator for Universal Atlas Core configs.
+
+Supports schema_version "1.0" (Block 7 legacy compatibility) and "2.0" (Universal Atlas Core with
+6-state layer lifecycle, HGNC protein-coding controls, Dirichlet sensitivity settings, optional
+reviewed parquet connectors, and content-hash-linked human approval).
+"""
 from __future__ import annotations
 
+import hashlib
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
@@ -8,25 +15,31 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .contracts import IMPLEMENTED_CORE_LAYERS, SCIENTIFIC_LAYER_ORDER
+
+SUPPORTED_CONFIG_SCHEMA_VERSIONS = ("1.0", "2.0")
+CURRENT_CONFIG_SCHEMA_VERSION = "2.0"
+
 ALLOWED_RANKING_STREAMS = frozenset({
     "expression",
     "replication",
     "genetics",
     "open_targets",
     "clinical_precedence",
+    "tractability",
     "novelty",
 })
 
-CANONICAL_LAYER_NAMES = (
-    "bulk_expression",
-    "proteomics",
-    "single_cell",
-    "spatial",
-    "genetics_mr",
-    "open_targets",
-    "uniprot",
-    "safety",
-    "literature",
+CANONICAL_LAYER_NAMES = SCIENTIFIC_LAYER_ORDER
+
+OPTIONAL_CONNECTOR_KEYS = (
+    "sc_summary",
+    "spatial_summary",
+    "proteomics_de",
+    "mr_results",
+    "treatment_response",
+    "tf_activity",
+    "dart_scores",
 )
 
 
@@ -45,44 +58,72 @@ class CohortSpec(BaseModel):
 class LayerSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
     enabled: bool = False
+    required: bool = False
+    reviewed: bool = False
+    redistributable: bool = True
     notes: str = ""
 
 
 class AtlasLayersConfig(BaseModel):
-    """Explicit per-layer availability map; inactive layers are cleanly omitted or marked in the unified report."""
+    """Explicit scientific layer request map (never conflated with presentation widgets)."""
     model_config = ConfigDict(extra="forbid")
     bulk_expression: LayerSpec = Field(
         default_factory=lambda: LayerSpec(
             enabled=True,
-            notes="GEO case-vs-control bulk expression cohorts and DerSimonian-Laird meta-analysis.",
+            required=True,
+            notes="GEO case-vs-control bulk expression cohorts and DerSimonian-Laird random-effects meta-analysis.",
         )
-    )
-    proteomics: LayerSpec = Field(
-        default_factory=lambda: LayerSpec(enabled=False, notes="Not configured for this atlas.")
-    )
-    single_cell: LayerSpec = Field(
-        default_factory=lambda: LayerSpec(enabled=False, notes="Not configured for this atlas.")
-    )
-    spatial: LayerSpec = Field(
-        default_factory=lambda: LayerSpec(enabled=False, notes="Not configured for this atlas.")
-    )
-    genetics_mr: LayerSpec = Field(
-        default_factory=lambda: LayerSpec(enabled=False, notes="Not configured for this atlas.")
     )
     open_targets: LayerSpec = Field(
         default_factory=lambda: LayerSpec(
             enabled=True,
-            notes="Open Targets disease associations, genetic score, and clinical drug precedence.",
+            notes="Open Targets disease associations, tractability (SM/AB/PROTAC), safety liabilities, and clinical drugs.",
+        )
+    )
+    pathways: LayerSpec = Field(
+        default_factory=lambda: LayerSpec(
+            enabled=False,
+            notes="Versioned Reactome/Hallmark over-representation analysis (separate from TF activity inference).",
+        )
+    )
+    safety: LayerSpec = Field(
+        default_factory=lambda: LayerSpec(
+            enabled=False,
+            notes="Public target safety annotations (gnomAD LOEUF constraint and Open Targets safety liabilities).",
         )
     )
     uniprot: LayerSpec = Field(
         default_factory=lambda: LayerSpec(
             enabled=True,
-            notes="UniProtKB/Swiss-Prot reviewed protein annotations for top candidates.",
+            notes="UniProtKB/Swiss-Prot reviewed human protein annotations.",
         )
     )
-    safety: LayerSpec = Field(
-        default_factory=lambda: LayerSpec(enabled=False, notes="Not configured for this atlas.")
+    string_network: LayerSpec = Field(
+        default_factory=lambda: LayerSpec(
+            enabled=False,
+            notes="STRING functional/physical protein association network (CC BY 4.0) with internal atlas fallback.",
+        )
+    )
+    alphafold_structures: LayerSpec = Field(
+        default_factory=lambda: LayerSpec(
+            enabled=False,
+            notes="AlphaFold DB predicted monomer structures cached by UniProt accession (CC BY 4.0).",
+        )
+    )
+    proteomics: LayerSpec = Field(
+        default_factory=lambda: LayerSpec(enabled=False, notes="Optional reviewed proteomics_de.parquet connector.")
+    )
+    single_cell: LayerSpec = Field(
+        default_factory=lambda: LayerSpec(enabled=False, notes="Optional reviewed sc_summary.parquet connector.")
+    )
+    spatial: LayerSpec = Field(
+        default_factory=lambda: LayerSpec(enabled=False, notes="Optional reviewed spatial_summary.parquet connector.")
+    )
+    genetics_mr: LayerSpec = Field(
+        default_factory=lambda: LayerSpec(enabled=False, notes="Optional reviewed mr_results.parquet connector.")
+    )
+    treatment_response: LayerSpec = Field(
+        default_factory=lambda: LayerSpec(enabled=False, notes="Optional reviewed treatment_response.parquet connector.")
     )
     literature: LayerSpec = Field(
         default_factory=lambda: LayerSpec(
@@ -98,6 +139,57 @@ class AtlasLayersConfig(BaseModel):
         return [name for name in CANONICAL_LAYER_NAMES if not getattr(self, name).enabled]
 
 
+class OptionalParquetSpec(BaseModel):
+    """Declarative optional reviewed parquet connector entry (strictly relative paths)."""
+    model_config = ConfigDict(extra="forbid")
+    path: str = Field(min_length=1)
+    enabled: bool = True
+    required: bool = False
+    adapter_version: str = "1.0"
+    expected_sha256: str | None = None
+    source: str = ""
+    species: str = "Homo sapiens"
+    disease: str = ""
+    organ: str = ""
+    license: str = "unspecified"
+    redistributable: bool = False
+    reviewed: bool = False
+    reviewed_by: str | None = None
+    notes: str = ""
+
+    @model_validator(mode="after")
+    def _reject_absolute_paths(self) -> "OptionalParquetSpec":
+        p = Path(self.path)
+        if p.is_absolute() or (len(self.path) >= 2 and self.path[1] == ":"):
+            raise ValueError(f"optional_parquets path must be relative to config directory, got absolute path: {self.path!r}")
+        return self
+
+
+class GeneUniverseConfig(BaseModel):
+    """HGNC symbol resolution and protein-coding filter policy."""
+    model_config = ConfigDict(extra="forbid")
+    protein_coding_only_for_targets: bool = True
+    keep_full_universe_for_audit: bool = True
+    hgnc_release: str = "latest_cached"
+    allow_previous_symbols: bool = True
+    allow_alias_symbols: bool = False  # strict by default; aliases never silently override approved symbols
+
+
+class SensitivityConfig(BaseModel):
+    """Reproducible Dirichlet weight-sensitivity analysis settings (90% central rank interval)."""
+    model_config = ConfigDict(extra="forbid")
+    method: Literal["dirichlet"] = "dirichlet"
+    n_replicates: int = Field(default=1000, ge=50, le=5000)
+    seed: int = 42
+    concentration: float = Field(default=20.0, gt=0.0, le=500.0)
+    tie_policy: Literal["average", "min", "max"] = "average"
+    top_k: int = Field(default=25, ge=5, le=100)
+    rationale: str = (
+        "Dirichlet(concentration * reference_weights) preserves the unit simplex centered on pre-specified "
+        "profile weights while testing rank sensitivity across 1,000 reproducible weight draws."
+    )
+
+
 class RankingProfileSpec(BaseModel):
     """Declarative weighted ranking profile and candidate eligibility criteria."""
     model_config = ConfigDict(extra="forbid")
@@ -107,6 +199,7 @@ class RankingProfileSpec(BaseModel):
     weights: dict[str, float]
     require_undrugged: bool = False
     require_clinical_drug: bool = False
+    require_other_disease_drug: bool = False
     require_genetic_support: bool = False
     min_score: float = Field(default=0.40, ge=0.0, le=1.0)
     min_abs_log2fc: float = Field(default=0.5, ge=0.0)
@@ -126,8 +219,8 @@ class RankingProfileSpec(BaseModel):
             raise ValueError(f"Profile {self.key!r}: all weights must be >= 0")
         if sum(self.weights.values()) <= 0:
             raise ValueError(f"Profile {self.key!r}: sum of weights must be > 0")
-        if self.require_undrugged and self.require_clinical_drug:
-            raise ValueError(f"Profile {self.key!r}: cannot set both require_undrugged and require_clinical_drug")
+        if self.require_undrugged and (self.require_clinical_drug or self.require_other_disease_drug):
+            raise ValueError(f"Profile {self.key!r}: cannot combine require_undrugged with drug requirement")
         return self
 
     def normalized_weights(self) -> dict[str, float]:
@@ -149,8 +242,8 @@ def default_ranking_profiles() -> list[RankingProfileSpec]:
         ),
         RankingProfileSpec(
             key="novel",
-            title="First-in-class candidates (no disease drug)",
-            description="Strong, replicated transcriptional changes without a recorded clinical drug for this disease in Open Targets.",
+            title="First-in-class candidates (no clinical drug in Open Targets)",
+            description="Strong, replicated transcriptional changes without a recorded clinical drug in Open Targets (disease or other indications).",
             weights={"expression": 0.45, "replication": 0.30, "genetics": 0.15, "novelty": 0.10},
             require_undrugged=True,
             min_score=0.50,
@@ -160,10 +253,10 @@ def default_ranking_profiles() -> list[RankingProfileSpec]:
         ),
         RankingProfileSpec(
             key="repurposing",
-            title="Clinical precedence and drugged targets",
-            description="Disease-dysregulated genes that already have clinical drug precedence recorded in Open Targets.",
+            title="Repurposing leads (clinical drug in other indications)",
+            description="Disease-dysregulated genes with clinical compounds recorded outside the index disease in Open Targets (documentary context only).",
             weights={"expression": 0.35, "replication": 0.20, "open_targets": 0.25, "clinical_precedence": 0.20},
-            require_clinical_drug=True,
+            require_other_disease_drug=True,
             min_score=0.45,
             min_abs_log2fc=0.5,
             max_padj=0.05,
@@ -183,7 +276,7 @@ def default_ranking_profiles() -> list[RankingProfileSpec]:
 
 
 class RankingConfig(BaseModel):
-    """Multi-profile ranking configuration (mirrors the modular multi-list design of the colitis atlas)."""
+    """Multi-profile ranking configuration."""
     model_config = ConfigDict(extra="forbid")
     default_profile: str = "target"
     profiles: list[RankingProfileSpec] = Field(default_factory=default_ranking_profiles, min_length=1)
@@ -205,7 +298,7 @@ class RankingConfig(BaseModel):
 
 
 class SelectionConfig(BaseModel):
-    """Calibrated target-selection policy (0..max_per_list with explicit insufficient_evidence abstentions)."""
+    """Target-selection policy (0..max_per_list with explicit insufficient_evidence abstentions)."""
     model_config = ConfigDict(extra="forbid")
     min_per_list: int = Field(default=0, ge=0, le=10)
     max_per_list: int = Field(default=4, ge=1, le=12)
@@ -221,18 +314,22 @@ class SelectionConfig(BaseModel):
 
 
 class AtlasFactoryConfig(BaseModel):
-    """Declarative, human-approved recipe for building a verified documentary multi-omics atlas."""
+    """Declarative, content-hashed recipe for building a verified documentary multi-omics atlas."""
     model_config = ConfigDict(extra="forbid")
+    schema_version: Literal["1.0", "2.0"] = "1.0"
     atlas_id: str = Field(pattern=r"^[a-z0-9][a-z0-9_-]{0,63}$")
     version: str = Field(default="0.1.0", min_length=1)
     disease: str = Field(min_length=2)
     mondo_id: str = Field(pattern=r"^(MONDO|EFO)[:_]\d+$")
     open_targets_id: str | None = None
-    template_type: Literal["inflammatory", "oncology"] = "inflammatory"
+    template_type: Literal["inflammatory", "oncology", "general"] = "inflammatory"
     contrast_label: str = Field(default="in disease vs control", min_length=3)
     cohorts: list[CohortSpec] = Field(min_length=1)
+    gene_universe: GeneUniverseConfig = Field(default_factory=GeneUniverseConfig)
     layers: AtlasLayersConfig = Field(default_factory=AtlasLayersConfig)
+    optional_parquets: dict[str, OptionalParquetSpec] = Field(default_factory=dict)
     ranking: RankingConfig = Field(default_factory=RankingConfig)
+    sensitivity: SensitivityConfig = Field(default_factory=SensitivityConfig)
     selection: SelectionConfig = Field(default_factory=SelectionConfig)
     license: str = "CC BY 4.0 (original structured outputs; third-party datasets retain provider terms)"
     redistributable: bool = True
@@ -244,6 +341,7 @@ class AtlasFactoryConfig(BaseModel):
     approved: bool = False
     approved_by: str | None = None
     approved_utc: str | None = None
+    approved_config_sha256: str | None = None
 
     @model_validator(mode="after")
     def _validate_cross_fields(self) -> "AtlasFactoryConfig":
@@ -252,7 +350,24 @@ class AtlasFactoryConfig(BaseModel):
             unknown = [k for k in self.selection.decision_lists if k not in profile_keys]
             if unknown:
                 raise ValueError(f"selection.decision_lists contains unknown profiles {unknown}; defined={sorted(profile_keys)}")
+        bad_connectors = sorted(set(self.optional_parquets) - set(OPTIONAL_CONNECTOR_KEYS))
+        if bad_connectors:
+            raise ValueError(
+                f"optional_parquets contains unsupported keys {bad_connectors}; allowed={list(OPTIONAL_CONNECTOR_KEYS)}"
+            )
         return self
+
+
+_APPROVAL_FIELDS = frozenset({"approved", "approved_by", "approved_utc", "approved_config_sha256"})
+
+
+def compute_config_content_sha256(cfg: AtlasFactoryConfig) -> str:
+    """Deterministic SHA-256 over all scientific/configuration fields, excluding approval signature metadata."""
+    data = cfg.model_dump(mode="json")
+    for k in _APPROVAL_FIELDS:
+        data.pop(k, None)
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
 
 
 def draft_atlas_config(
@@ -262,12 +377,16 @@ def draft_atlas_config(
     disease: str,
     mondo_id: str,
     cohorts: list[dict[str, Any]],
-    template_type: Literal["inflammatory", "oncology"] = "inflammatory",
+    template_type: Literal["inflammatory", "oncology", "general"] = "inflammatory",
     contrast_label: str = "in disease vs control",
     version: str = "0.1.0",
+    schema_version: Literal["1.0", "2.0"] = CURRENT_CONFIG_SCHEMA_VERSION,
     open_targets_id: str | None = None,
+    gene_universe: dict[str, Any] | None = None,
     layers: dict[str, Any] | None = None,
+    optional_parquets: dict[str, Any] | None = None,
     ranking: dict[str, Any] | None = None,
+    sensitivity: dict[str, Any] | None = None,
     selection: dict[str, Any] | None = None,
     license_str: str = "CC BY 4.0 (original structured outputs; third-party datasets retain provider terms)",
     redistributable: bool = True,
@@ -276,9 +395,10 @@ def draft_atlas_config(
     approved: bool = False,
     approved_by: str | None = None,
 ) -> dict[str, Any]:
-    """Create or iteratively update `config.yaml` during a guided conversation, validating schema strictly."""
+    """Create or iteratively update `config.yaml` during a guided conversation, binding approval to content SHA-256."""
     approved_utc = datetime.now(timezone.utc).isoformat() if (approved and approved_by) else None
     payload: dict[str, Any] = {
+        "schema_version": schema_version,
         "atlas_id": atlas_id,
         "version": version,
         "disease": disease,
@@ -294,16 +414,26 @@ def draft_atlas_config(
         "approved_by": approved_by,
         "approved_utc": approved_utc,
     }
+    if gene_universe is not None:
+        payload["gene_universe"] = gene_universe
     if layers is not None:
         payload["layers"] = layers
+    if optional_parquets is not None:
+        payload["optional_parquets"] = optional_parquets
     if ranking is not None:
         payload["ranking"] = ranking
+    if sensitivity is not None:
+        payload["sensitivity"] = sensitivity
     if selection is not None:
         payload["selection"] = selection
     if exclusions is not None:
         payload["exclusions"] = exclusions
 
     cfg = AtlasFactoryConfig.model_validate(payload)
+    content_hash = compute_config_content_sha256(cfg)
+    if cfg.approved and cfg.approved_by:
+        cfg = cfg.model_copy(update={"approved_config_sha256": content_hash})
+
     out_dir = Path(dest_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     cfg_path = out_dir / "config.yaml"
@@ -315,6 +445,8 @@ def draft_atlas_config(
     return {
         "config_path": str(cfg_path),
         "atlas_id": cfg.atlas_id,
+        "schema_version": cfg.schema_version,
+        "config_content_sha256": content_hash,
         "approved": cfg.approved,
         "ready_to_build": validation["ready_to_build"],
         "validation": validation,
@@ -322,23 +454,31 @@ def draft_atlas_config(
 
 
 def validate_atlas_config(config_path: Path | str) -> dict[str, Any]:
-    """Validate an Atlas Factory `config.yaml` and enforce the explicit human-approval build gate."""
+    """Validate an Atlas Factory `config.yaml` and enforce the content-bound human-approval build gate."""
     p = Path(config_path).resolve()
     issues: list[dict[str, str]] = []
+    migrations: list[str] = []
 
     def add(severity: str, code: str, message: str) -> None:
         issues.append({"severity": severity, "code": code, "message": message})
 
     if not p.exists():
         add("error", "missing_config", f"Config file not found: {p}")
-        return {"valid_schema": False, "ready_to_build": False, "issues": issues}
+        return {"valid_schema": False, "ready_to_build": False, "issues": issues, "migrations": migrations}
 
     try:
         raw = yaml.safe_load(p.read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and "schema_version" not in raw:
+            migrations.append(
+                "Legacy config without schema_version loaded under v1.0 compatibility; add `schema_version: '2.0'` "
+                "and `approved_config_sha256` when migrating."
+            )
         cfg = AtlasFactoryConfig.model_validate(raw)
     except Exception as exc:
         add("error", "invalid_schema", f"Config schema error: {exc}")
-        return {"valid_schema": False, "ready_to_build": False, "issues": issues}
+        return {"valid_schema": False, "ready_to_build": False, "issues": issues, "migrations": migrations}
+
+    content_hash = compute_config_content_sha256(cfg)
 
     # Duplicate GSE check
     gse_ids = [c.gse_id for c in cfg.cohorts]
@@ -348,21 +488,53 @@ def validate_atlas_config(config_path: Path | str) -> dict[str, Any]:
     if not cfg.layers.bulk_expression.enabled:
         add("error", "bulk_expression_disabled", "layers.bulk_expression.enabled must be true for GEO cohort builds")
 
+    # Flag requested layers that lack an implemented adapter
+    for layer_name in cfg.layers.active_names():
+        spec = getattr(cfg.layers, layer_name)
+        if layer_name not in IMPLEMENTED_CORE_LAYERS:
+            sev = "error" if spec.required else "warning"
+            add(
+                sev,
+                "layer_not_implemented",
+                f"Requested layer {layer_name!r} has no implemented offline/core adapter; it will NOT be marked active.",
+            )
+
     if cfg.redistributable and "UNLICENSED" in cfg.license.upper():
         add("error", "unlicensed_redistributable", "redistributable=true is invalid when license is UNLICENSED")
 
+    # Human approval + content hash binding
+    approval_ok = False
     if not cfg.approved or not (cfg.approved_by and cfg.approved_by.strip()):
         add(
             "warning",
             "awaiting_human_approval",
-            "Human approval gate not yet signed (set approved=true and approved_by='<name>' after reviewing cohorts, layers, ranking weights, and selection policy).",
+            "Human approval gate not yet signed (set approved=true, approved_by='<name>', and approved_config_sha256). "
+            "Use --draft-preview for an explicitly watermarked technical preview.",
         )
+    elif cfg.approved_config_sha256 and cfg.approved_config_sha256 != content_hash:
+        add(
+            "error",
+            "stale_human_approval",
+            f"Config content changed after approval (recorded sha256={cfg.approved_config_sha256[:12]}..., "
+            f"current={content_hash[:12]}...). Re-review and re-sign approval for the updated content.",
+        )
+    elif cfg.schema_version == "2.0" and not cfg.approved_config_sha256:
+        add(
+            "error",
+            "unbound_approval_hash",
+            f"schema_version 2.0 requires approved_config_sha256 matching current content ({content_hash}).",
+        )
+    else:
+        approval_ok = True
 
     errors = [i for i in issues if i["severity"] == "error"]
-    ready = len(errors) == 0 and cfg.approved and bool(cfg.approved_by and cfg.approved_by.strip())
+    ready = len(errors) == 0 and approval_ok
     return {
         "valid_schema": len(errors) == 0,
         "ready_to_build": ready,
+        "draft_preview_allowed": len([i for i in errors if i["code"] not in ("stale_human_approval", "unbound_approval_hash")]) == 0,
+        "schema_version": cfg.schema_version,
+        "config_content_sha256": content_hash,
         "atlas_id": cfg.atlas_id,
         "disease": cfg.disease,
         "mondo_id": cfg.mondo_id,
@@ -378,5 +550,7 @@ def validate_atlas_config(config_path: Path | str) -> dict[str, Any]:
         },
         "approved": cfg.approved,
         "approved_by": cfg.approved_by,
+        "approval_verified": approval_ok,
+        "migrations": migrations,
         "issues": issues,
     }
