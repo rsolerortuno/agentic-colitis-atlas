@@ -31,24 +31,54 @@ def _script(*args) -> str:
     return p.stdout.strip().splitlines()[-1] if p.stdout.strip() else ""
 
 
-def run_all(clean: bool = True, run_name: str | None = None) -> None:
+KEEP_PROCESSED = ("sc_pseudobulk", "sc_cells", "sc3_pseudobulk", "sc3_celltype_share", "sc4_")
+
+
+def plan_clean() -> dict[str, list[Path]]:
+    """Inspect which processed files and graph DB would be removed by a clean rebuild without touching disk."""
+    to_remove = []
+    to_keep = []
+    if PROCESSED.exists():
+        for f in sorted(PROCESSED.glob("*")):
+            (to_keep if f.name.startswith(KEEP_PROCESSED) else to_remove).append(f)
+    return {
+        "graph": [GRAPH_DB] if GRAPH_DB.exists() else [],
+        "processed_remove": to_remove,
+        "processed_keep": to_keep,
+    }
+
+
+def run_all(clean: bool = True, run_name: str | None = None, dry_run: bool = False, force: bool = False) -> dict | None:
+    plan = plan_clean()
+    if dry_run:
+        mode = "clean rebuild (destructive)" if clean else "incremental rebuild (--keep)"
+        print(f"[dry-run] ucatlas run-all mode: {mode}", flush=True)
+        if clean:
+            print(f"[dry-run] would remove graph DB: {[str(p) for p in plan['graph']]}", flush=True)
+            print(f"[dry-run] would remove {len(plan['processed_remove'])} item(s) under {PROCESSED}", flush=True)
+            print(f"[dry-run] would keep {len(plan['processed_keep'])} cached single-cell item(s)", flush=True)
+        else:
+            print("[dry-run] --keep set: no existing graph or processed files would be deleted", flush=True)
+        return {"dry_run": True, "clean": clean, "run_name": run_name,
+                "would_remove_graph": [str(p) for p in plan["graph"]],
+                "would_remove_processed": [p.name for p in plan["processed_remove"]],
+                "would_keep_processed": [p.name for p in plan["processed_keep"]]}
+
+    if clean and not force and (plan["graph"] or plan["processed_remove"]):
+        raise SystemExit(
+            f"Refusing to delete existing graph ({len(plan['graph'])}) and processed items "
+            f"({len(plan['processed_remove'])}) under {PROCESSED} without --force/--yes. "
+            f"Pass --dry-run to preview, --keep to preserve existing outputs, or --force to confirm deletion."
+        )
+
     from . import cohorts, download, enrich, expression, kg_build, literature
     from .runs import current_run
     if clean:
         # The graph is cleared first: on Windows an open handle (e.g. an MCP server of a running session) blocks
         # deleting the file, and failing after the processed data were deleted left a half-cleaned tree (2026-11-11).
         _clear_graph()
-        # the single-cell pseudobulk files (sc_*, sc3_*) come from long streaming steps and are kept; everything
-        # else is rebuilt. They are rebuilt here only when missing.
-        # sc_celltype_de is not kept (2026-11-13): it holds only the genes of the list it was first built for, and it
-        # predated the symbol mapping of the pseudobulk, so 2,695 listed genes (CXCL8 among them) had no test.
-        # sc_celltype_share is not kept either (2026-11-14): it predated the symbol mapping too, so 47 genes with an
-        # older symbol (S1PR3, AREG, MRC1) had two rows per cluster and shares that added up to 2. It is rebuilt
-        # from the kept pseudobulk in about a minute.
-        keep = ("sc_pseudobulk", "sc_cells", "sc3_pseudobulk", "sc3_celltype_share", "sc4_")
-        for f in PROCESSED.glob("*"):
-            if not f.name.startswith(keep):
-                f.unlink() if f.is_file() else shutil.rmtree(f)
+        for f in plan["processed_remove"]:
+            f.unlink() if f.is_file() else shutil.rmtree(f)
     from .runs import RUNS
     run = RUNS / run_name if run_name else current_run()
     from . import reproducibility
@@ -232,15 +262,18 @@ def _rebuild_convergence(run) -> str:
     return f"top10 {out['top10']}; basis kept: {load_basis(run) is not None}"
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="ucatlas")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run-all", help="rebuild everything from the raw downloads to the report")
     r.add_argument("--keep", action="store_true", help="do not delete processed data and the graph first")
+    r.add_argument("--dry-run", action="store_true", help="preview what would be removed/rebuilt without modifying disk")
+    r.add_argument("--force", "--yes", "-y", action="store_true", dest="force",
+                   help="confirm deleting existing processed tables and knowledge graph before a clean rebuild")
     r.add_argument("--run", help="agent run folder under runs/ to re-verify and render (default: runs/.current)")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     if a.cmd == "run-all":
-        run_all(clean=not a.keep, run_name=a.run)
+        run_all(clean=not a.keep, run_name=a.run, dry_run=a.dry_run, force=a.force)
 
 
 if __name__ == "__main__":
