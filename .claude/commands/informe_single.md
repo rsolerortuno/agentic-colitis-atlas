@@ -19,6 +19,11 @@ Follow these steps exactly. All numbers come from tools and scripts; you never c
    findings in total as the six specialists together (70-90), each with the gene, role, evidence ids, numeric claims
    and `"key": true` on the decisive ones.
 
+2a. For a first-pass evaluation, archive each specialist output (or agent_single.json) before any
+   validation, repair or retry. Use the actual model ID, saved task prompt and frozen evidence bundle as
+   described in docs/first-pass.md. Record failures and empty outputs too. Stop the evaluation if the
+   initial capture cannot be demonstrated. Never backfill from a corrected file.
+
 3. Run `uv run python scripts/verify.py agents`. It removes evidence ids that do not exist or are not linked to the
    gene and drops unsupported findings, writing `*.verified.json`.
 
@@ -74,6 +79,9 @@ Follow these steps exactly. All numbers come from tools and scripts; you never c
    - Every summary/section paragraph and every target MUST cite evidence ids copied from the verified findings file or
      from `convergence.json`. A paragraph that discusses one specific gene should carry `"gene": "<symbol>"` and cite
      only that gene's evidence. Limitations need no ids.
+
+4a. In a first-pass evaluation, archive the complete first narrative.json (stage narrative) before
+   coverage, reading, review or repair. Preserve earlier failures and every subsequent attempt separately.
 
 4b. Run `uv run python scripts/coverage.py <RUN date>`. It lists the specialists' key findings (marked `"key": true`)
    whose evidence the narrative does not cite, and the evidence types the agents cited but the narrative never uses.
