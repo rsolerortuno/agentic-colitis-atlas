@@ -32,7 +32,18 @@ jobs:
           uv run --frozen atlas preview "$BUILDER_DIR"
           uv run --frozen python -c "from pathlib import Path; import os; from fastapi.testclient import TestClient; from ucatlas.atlas_app.api import create_app; c = TestClient(create_app(home=Path(os.environ['ATLAS_HOME']))); assert c.get('/ready').status_code == 200; assert c.post('/v1/ask', json={'question':'Which cohorts appear in the report?','atlas_id':'demo'}).json()['status'] == 'answered'"
           uv run --frozen python evals/eval_ask_atlas.py --check
-      - run: uv run pytest -q -m "not network"
+      - name: Universal Atlas Core offline & fixture regression suite
+        run: |
+          uv run --frozen pytest -q -m "not network" \
+            tests/test_universal_core_contract.py \
+            tests/test_hgnc_and_stability.py \
+            tests/test_pathways_and_ot_core.py \
+            tests/test_network_and_proteins3d.py \
+            tests/test_optional_connectors.py \
+            tests/test_universal_core_integration.py \
+            tests/test_atlas_factory.py
+      - name: Full offline unit & integration suite (data-dependent colitis/ccRCC tests skip cleanly when data/processed is absent)
+        run: uv run --frozen pytest -q -m "not network"
 
   docker-smoke:
     runs-on: ubuntu-latest

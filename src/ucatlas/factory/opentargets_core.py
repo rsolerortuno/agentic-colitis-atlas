@@ -54,7 +54,6 @@ query($ids: [String!]!) {
           id
           name
           maximumClinicalStage
-          isApproved
           mechanismsOfAction {
             rows {
               actionType

@@ -195,15 +195,20 @@ def _drug_pattern() -> re.Pattern | None:
         import json as _json
         names: set[str] = set()
         try:
-            from .graph import GraphStore
-            conn = GraphStore().conn
-            for (p,) in conn.execute("select props from evidence where type in ('open_targets_drug', 'clinical_indications')"):
-                d = _json.loads(p)
-                vals = [d.get("drug")] + [x for k, v in d.items() if k.endswith("_drugs") and isinstance(v, list) for x in v]
-                names |= {str(v).strip().lower() for v in vals if v}
-            for (p,) in conn.execute("select props from evidence where type = 'drug_literature'"):
-                d = _json.loads(p)
-                names |= {str(v).strip().lower() for v in [d.get("drug")] + list(d.get("names") or []) if v}
+            import sqlite3
+            from .paths import GRAPH_DB
+            if GRAPH_DB.exists() and GRAPH_DB.stat().st_size > 0:
+                conn = sqlite3.connect(f"file:{GRAPH_DB}?mode=ro", uri=True)
+                try:
+                    for (p,) in conn.execute("select props from evidence where type in ('open_targets_drug', 'clinical_indications')"):
+                        d = _json.loads(p)
+                        vals = [d.get("drug")] + [x for k, v in d.items() if k.endswith("_drugs") and isinstance(v, list) for x in v]
+                        names |= {str(v).strip().lower() for v in vals if v}
+                    for (p,) in conn.execute("select props from evidence where type = 'drug_literature'"):
+                        d = _json.loads(p)
+                        names |= {str(v).strip().lower() for v in [d.get("drug")] + list(d.get("names") or []) if v}
+                finally:
+                    conn.close()
         except Exception:   # no graph (CI without data): nothing to check against
             names = set()
         names = {n for n in names if re.fullmatch(r"[a-z][a-z0-9-]{4,}", n)}

@@ -215,3 +215,222 @@ def test_full_five_connectors_draft_preview_zero_cdn_split_site_and_reproducibil
     html3 = Path(b3["report_html"]).read_text(encoding="utf-8")
     assert 'id="tab-opt_sc"' not in html3
     assert 'id="tab-opt_mr"' in html3
+
+
+def test_minimal_package_bulk_only(tmp_path: Path):
+    proj = tmp_path / "minimal_proj"
+    proj.mkdir()
+    draft = draft_atlas_config(
+        proj,
+        atlas_id="ra_minimal",
+        version="1.0.0-draft",
+        disease="rheumatoid arthritis",
+        mondo_id="MONDO:0008383",
+        cohorts=[
+            {"gse_id": "GSE91001", "case_pattern": "RA", "control_pattern": "healthy"},
+            {"gse_id": "GSE91002", "case_pattern": "RA", "control_pattern": "healthy"},
+        ],
+        layers={
+            "bulk_expression": {"enabled": True, "required": True},
+            "open_targets": {"enabled": False},
+            "pathways": {"enabled": False},
+            "safety": {"enabled": False},
+            "uniprot": {"enabled": False},
+            "string_network": {"enabled": False},
+            "alphafold_structures": {"enabled": False},
+            "literature": {"enabled": False},
+        },
+        sensitivity={"n_replicates": 50, "seed": 42, "concentration": 20.0},
+        approved=False,
+    )
+    res = build_atlas_from_config(
+        draft["config_path"],
+        output_dir=tmp_path / "out_min",
+        offline_inputs={"cohorts": _rich_offline_inputs()["cohorts"]},
+        allow_draft_preview=True,
+    )
+    cov = json.loads(Path(res["coverage_json"]).read_text(encoding="utf-8"))
+    by_layer = {l["key"]: l for l in cov["layers"]}
+    assert by_layer["bulk_expression"]["processed"] is True
+    assert by_layer["open_targets"]["processed"] is False
+    assert by_layer["pathways"]["processed"] is False
+    assert by_layer["literature"]["implemented"] is False
+    html_txt = Path(res["report_html"]).read_text(encoding="utf-8")
+    assert "https://cdn.plot.ly/plotly-2.35.2.min.js" not in html_txt
+    assert '<script src="https://cdn.' not in html_txt
+    assert 'id="tab-expression"' in html_txt
+    assert 'id="tab-coverage"' in html_txt
+    assert 'id="tab-pathways"' not in html_txt
+    assert 'id="tab-proteins"' not in html_txt
+
+
+def test_partial_package_and_visual_module_invariance(tmp_path: Path):
+    """Adding visual/presentation modules (STRING network, 3D proteins) must not alter ranking scores or Dirichlet intervals."""
+    proj = tmp_path / "partial_proj"
+    proj.mkdir()
+    base_layers = {
+        "bulk_expression": {"enabled": True, "required": True},
+        "open_targets": {"enabled": True},
+        "pathways": {"enabled": False},
+        "safety": {"enabled": False},
+        "uniprot": {"enabled": False},
+        "string_network": {"enabled": False},
+        "alphafold_structures": {"enabled": False},
+    }
+    visual_layers = {
+        **base_layers,
+        "uniprot": {"enabled": True},
+        "string_network": {"enabled": True},
+        "alphafold_structures": {"enabled": True},
+    }
+    d_base = draft_atlas_config(
+        proj / "base",
+        atlas_id="ra_partial",
+        version="1.0.0-draft",
+        disease="rheumatoid arthritis",
+        mondo_id="MONDO:0008383",
+        cohorts=[
+            {"gse_id": "GSE91001", "case_pattern": "RA", "control_pattern": "healthy"},
+            {"gse_id": "GSE91002", "case_pattern": "RA", "control_pattern": "healthy"},
+        ],
+        layers=base_layers,
+        sensitivity={"n_replicates": 100, "seed": 42, "concentration": 20.0},
+        approved=False,
+    )
+    d_vis = draft_atlas_config(
+        proj / "vis",
+        atlas_id="ra_partial",
+        version="1.0.0-draft",
+        disease="rheumatoid arthritis",
+        mondo_id="MONDO:0008383",
+        cohorts=[
+            {"gse_id": "GSE91001", "case_pattern": "RA", "control_pattern": "healthy"},
+            {"gse_id": "GSE91002", "case_pattern": "RA", "control_pattern": "healthy"},
+        ],
+        layers=visual_layers,
+        sensitivity={"n_replicates": 100, "seed": 42, "concentration": 20.0},
+        approved=False,
+    )
+    r_base = build_atlas_from_config(
+        d_base["config_path"],
+        output_dir=tmp_path / "out_base",
+        offline_inputs=_rich_offline_inputs(),
+        allow_draft_preview=True,
+    )
+    r_vis = build_atlas_from_config(
+        d_vis["config_path"],
+        output_dir=tmp_path / "out_vis",
+        offline_inputs=_rich_offline_inputs(),
+        allow_draft_preview=True,
+    )
+    dec_base = json.loads(Path(r_base["decisions_json"]).read_text(encoding="utf-8"))
+    dec_vis = json.loads(Path(r_vis["decisions_json"]).read_text(encoding="utf-8"))
+    assert dec_base["summary"] == dec_vis["summary"]
+    def _calc_signature(dec_obj: dict) -> list:
+        sig = []
+        for blk in dec_obj["blocks"]:
+            sig.append((
+                blk["key"],
+                blk["eligible_count"],
+                [
+                    (c["gene"], c["score"], c["sensitivity"], c["components"], c.get("meta_log2fc"), c.get("meta_padj"))
+                    for c in blk.get("cards", [])
+                ],
+                blk.get("abstentions", []),
+            ))
+        return sig
+    assert _calc_signature(dec_base) == _calc_signature(dec_vis)
+    assert 'id="tab-proteins"' not in Path(r_base["report_html"]).read_text(encoding="utf-8")
+    assert 'id="tab-proteins"' in Path(r_vis["report_html"]).read_text(encoding="utf-8")
+
+
+def test_total_abstention_and_incompatible_connector_rejection(tmp_path: Path):
+    proj = tmp_path / "abst_proj"
+    proj.mkdir()
+    # 1. Total abstention (threshold requires min_cohorts_sig=5 when only 2 cohorts exist -> 0/16 filled)
+    strict_profiles = {
+        "profiles": [
+            {
+                "key": k,
+                "title": f"Strict {k}",
+                "weights": {"expression": 0.6, "replication": 0.4},
+                "min_score": 0.4,
+                "min_abs_log2fc": 0.5,
+                "max_padj": 0.05,
+                "min_cohorts_sig": 5,
+            }
+            for k in ("target", "novel", "repurposing", "biomarker")
+        ]
+    }
+    d_abst = draft_atlas_config(
+        proj,
+        atlas_id="ra_total_abst",
+        version="1.0.0-draft",
+        disease="rheumatoid arthritis",
+        mondo_id="MONDO:0008383",
+        cohorts=[
+            {"gse_id": "GSE91001", "case_pattern": "RA", "control_pattern": "healthy"},
+            {"gse_id": "GSE91002", "case_pattern": "RA", "control_pattern": "healthy"},
+        ],
+        layers={"bulk_expression": {"enabled": True, "required": True}, "open_targets": {"enabled": True}},
+        ranking=strict_profiles,
+        selection={"min_per_list": 0, "max_per_list": 4},
+        sensitivity={"n_replicates": 50, "seed": 42, "concentration": 20.0},
+        approved=False,
+    )
+    r_abst = build_atlas_from_config(
+        d_abst["config_path"],
+        output_dir=tmp_path / "out_abst",
+        offline_inputs=_rich_offline_inputs(),
+        allow_draft_preview=True,
+    )
+    dec = json.loads(Path(r_abst["decisions_json"]).read_text(encoding="utf-8"))
+    assert dec["summary"]["chosen"] == 0
+    assert dec["summary"]["abstained_slots"] == 16
+    assert dec["summary"]["abstention_rate"] == pytest.approx(1.0)
+    assert dec["summary"]["problems"] == []
+    assert "Explicit abstention" in Path(r_abst["report_html"]).read_text(encoding="utf-8")
+
+    # 2. Incompatible connector format (missing required columns + wrong disease) must be cleanly rejected
+    bad_dir = tmp_path / "bad_conn"
+    bad_dir.mkdir()
+    bad_pq = bad_dir / "connectors" / "mr_results.parquet"
+    bad_pq.parent.mkdir(parents=True)
+    pd.DataFrame({"wrong_col": ["IL6"], "val": [1.0]}).to_parquet(bad_pq, index=False)
+    d_bad = draft_atlas_config(
+        bad_dir,
+        atlas_id="ra_bad_conn",
+        version="1.0.0-draft",
+        disease="rheumatoid arthritis",
+        mondo_id="MONDO:0008383",
+        cohorts=[
+            {"gse_id": "GSE91001", "case_pattern": "RA", "control_pattern": "healthy"},
+            {"gse_id": "GSE91002", "case_pattern": "RA", "control_pattern": "healthy"},
+        ],
+        layers={"bulk_expression": {"enabled": True, "required": True}, "genetics_mr": {"enabled": True, "required": True}},
+        optional_parquets={
+            "mr_results": {
+                "path": "connectors/mr_results.parquet",
+                "enabled": True,
+                "species": "Homo sapiens",
+                "disease": "ulcerative colitis",
+                "organ": "colon",
+                "license": "CC0 1.0",
+                "redistributable": True,
+                "reviewed": True,
+                "reviewed_by": "Tester",
+            }
+        },
+        sensitivity={"n_replicates": 50, "seed": 42, "concentration": 20.0},
+        approved=False,
+    )
+    r_bad = build_atlas_from_config(
+        d_bad["config_path"],
+        output_dir=tmp_path / "out_bad",
+        offline_inputs=_rich_offline_inputs(),
+        allow_draft_preview=True,
+    )
+    cov_bad = json.loads(Path(r_bad["coverage_json"]).read_text(encoding="utf-8"))
+    mr_layer = {l["key"]: l for l in cov_bad["layers"]}["genetics_mr"]
+    assert mr_layer["processed"] is False
+    assert cov_bad["warnings"] or cov_bad["errors"]

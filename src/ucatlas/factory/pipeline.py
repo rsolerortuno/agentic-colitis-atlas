@@ -1910,7 +1910,15 @@ def build_atlas_from_config(
             referenced_eids.update(r.get("evidence_ids") or [])
             if r.get("evidence_id"):
                 referenced_eids.add(str(r["evidence_id"]))
-    for dr in all_drugs_display[:120]:
+    for rows in category_views.values():
+        for r in rows:
+            referenced_eids.update(r.get("evidence_ids") or [])
+            if r.get("evidence_id"):
+                referenced_eids.add(str(r["evidence_id"]))
+    for dr in [d for d in all_drugs_display if d.get("indication_scope") == "index_disease"][:80]:
+        if dr.get("evidence_id"):
+            referenced_eids.add(str(dr["evidence_id"]))
+    for dr in [d for d in all_drugs_display if d.get("indication_scope") == "other_indications"][:60]:
         if dr.get("evidence_id"):
             referenced_eids.add(str(dr["evidence_id"]))
     for u in uniprot_rows:
