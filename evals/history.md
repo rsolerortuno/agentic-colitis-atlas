@@ -424,3 +424,24 @@ Designs fixed before running. Nothing below changes the convergence score or the
 - Metrics: tie-aware step-function AP (95% stratified paired bootstrap CI, `B=2000`, `seed=42`), midrank AUROC (95% CI),
   tie-aware Recall@100, median rank, positive count, and random AP baseline (`prevalence`). Results are published
   verbatim even if weaker than retrospective `evals/results.md`. No weight is changed after measuring.
+
+## 2026-12-22, M22 epistemic blinding protocol (fixed BEFORE running)
+- Purpose: separate data-driven prioritization from model prior knowledge by giving the agents identical numeric records
+  and `EV:...` IDs with all gene symbols, HGNC previous/alias symbols, and UniProt protein names deterministically
+  replaced by opaque identifiers (`GENE_0001`, ..., seeded with `--seed 42`).
+- Map storage: `data/blinding/seed_<seed>/map.json`, strictly outside `RUN_DIR` and inaccessible to any MCP tool.
+- Scope: the five numerical specialists (`agente-expresion`, `agente-celular`, `agente-vias`, `agente-externo`,
+  `agente-aplicado`) run with `ATLAS_BLINDING_MAP` set on the MCP servers. `agente-literatura` is explicitly excluded
+  because verbatim PubMed/PubTator sentences name the gene and removing symbols breaks literal quote verification.
+- Alias scrubbing: full HGNC approved + previous + alias table plus UniProt protein names/synonyms (`IL8`/`CXCL8`,
+  `NDUFA4L2`/`COXFA4L2`, `p40`/`IL12B`, `maspin`/`maspina`/`SERPINB5` must yield 0 leaks in automated tests).
+- Context-leakage measurement: `lector-afirmaciones` receives the blinded statements and is asked to guess the real
+  gene symbol; the guess accuracy (`%`) is reported as a quantified experimental metric, not hidden.
+- Pre-specified interpretation rule:
+  - `Jaccard >= 0.70` (blinded target list vs archived normal team runs) -> ranking/selection is driven primarily by data.
+  - `Jaccard < 0.70` -> system relies on gene-name prior knowledge more than claimed (published honestly as a finding).
+- Three-point scale compared against `evals/baselines.json`: closed-book (`70%` UC clinical targets) vs blinded vs
+  archived normal runs (`21%` UC clinical targets).
+- Work split: Gemini implements `src/ucatlas/blinding.py`, hooks `mcp_servers/common.py`, verifies zero leakage and
+  unblinded byte-for-byte invariance, and prepares the exact Claude Code launch commands; the user executes the live
+  Claude Code (`claude -p`) specialist passes on their Claude subscription (never launched concurrently).
