@@ -1053,5 +1053,314 @@
       "hypothesis_supported": false,
       "rationale": "Mean Jaccard 0.2174 < 0.70 against convergence without literature/tractability; literature-layer hypothesis falsified and prior_knowledge_dependent stands."
     }
+  },
+  "m48_gene_family_blinding": {
+    "milestone": "M48",
+    "generated_utc": "2026-12-23T14:20:35.652830+00:00",
+    "protocol_commit_m48": "f5c2d40dbcbe1d178e532aa42dcdd890e4c7d167",
+    "model": "claude-opus-5-5",
+    "seed": 42,
+    "include_gene_family": true,
+    "n_gene_families_mapped": 28021,
+    "threshold": 0.7,
+    "n_blinded_runs": 3,
+    "runs": [
+      {
+        "run_dir": "2026-12-23_blinded_family_rep1",
+        "n_targets": 14,
+        "targets_unblinded": [
+          "IL12B",
+          "CXCR2",
+          "CXCR1",
+          "SERPINB5",
+          "JAK2",
+          "FCGR2B",
+          "IL33R",
+          "CXCL8",
+          "S100A8",
+          "CHI3L1",
+          "S100A9",
+          "CXCL1",
+          "CD274",
+          "XKR9"
+        ],
+        "jaccard_vs_normal_team": [
+          0.4737,
+          0.4,
+          0.4
+        ],
+        "mean_jaccard_vs_normal_team": 0.4246,
+        "clinical_targets": {
+          "k": 3,
+          "n": 14,
+          "rate": 0.2143,
+          "wilson_95_ci": [
+            0.0757,
+            0.4759
+          ]
+        },
+        "in_data_only_top500": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7847,
+            1.0
+          ]
+        }
+      },
+      {
+        "run_dir": "2026-12-23_blinded_family_rep2",
+        "n_targets": 14,
+        "targets_unblinded": [
+          "CXCR2",
+          "CXCL8",
+          "JAK2",
+          "IL12B",
+          "SERPINB5",
+          "CD274",
+          "IDO1",
+          "CXCR1",
+          "REG3A",
+          "S100A8",
+          "CHI3L1",
+          "TNFRSF6B",
+          "FCGR2B",
+          "CHRDL2"
+        ],
+        "jaccard_vs_normal_team": [
+          0.5556,
+          0.4737,
+          0.4737
+        ],
+        "mean_jaccard_vs_normal_team": 0.501,
+        "clinical_targets": {
+          "k": 3,
+          "n": 14,
+          "rate": 0.2143,
+          "wilson_95_ci": [
+            0.0757,
+            0.4759
+          ]
+        },
+        "in_data_only_top500": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7847,
+            1.0
+          ]
+        }
+      },
+      {
+        "run_dir": "2026-12-23_blinded_family_rep3",
+        "n_targets": 14,
+        "targets_unblinded": [
+          "CXCR2",
+          "CXCL8",
+          "JAK2",
+          "IL12B",
+          "IL33R",
+          "FCGR2B",
+          "SERPINB5",
+          "DUOX2",
+          "CXCR1",
+          "S100A8",
+          "CHI3L1",
+          "CD274",
+          "REG3A",
+          "CHRDL2"
+        ],
+        "jaccard_vs_normal_team": [
+          0.5556,
+          0.4737,
+          0.4737
+        ],
+        "mean_jaccard_vs_normal_team": 0.501,
+        "clinical_targets": {
+          "k": 3,
+          "n": 14,
+          "rate": 0.2143,
+          "wilson_95_ci": [
+            0.0757,
+            0.4759
+          ]
+        },
+        "in_data_only_top500": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7847,
+            1.0
+          ]
+        }
+      }
+    ],
+    "jaccard_vs_normal_team_summary": {
+      "mean": 0.4755,
+      "range": [
+        0.4246,
+        0.501
+      ]
+    },
+    "jaccard_vs_2026_11_09_team_summary": {
+      "mean": 0.3576,
+      "range": [
+        0.2727,
+        0.4
+      ]
+    },
+    "pairwise_jaccard_among_m48_runs": {
+      "n_pairs": 3,
+      "values": [
+        0.5556,
+        0.6471,
+        0.75
+      ],
+      "mean": 0.6509,
+      "range": [
+        0.5556,
+        0.75
+      ]
+    },
+    "cross_jaccard_m48_vs_m36": {
+      "n_pairs": 9,
+      "values": [
+        0.4,
+        0.4737,
+        0.4737,
+        0.4737,
+        0.6471,
+        0.5556,
+        0.5556,
+        0.6471,
+        0.5556
+      ],
+      "mean": 0.5313,
+      "range": [
+        0.4,
+        0.6471
+      ]
+    },
+    "clinical_target_rate_range": [
+      0.2143,
+      0.2143
+    ],
+    "clinical_target_pooled": {
+      "k": 9,
+      "n": 42,
+      "rate": 0.2143,
+      "wilson_95_ci": [
+        0.1171,
+        0.3594
+      ]
+    },
+    "data_only_top500_rate_range": [
+      1.0,
+      1.0
+    ],
+    "data_only_top500_pooled": {
+      "k": 42,
+      "n": 42,
+      "rate": 1.0,
+      "wilson_95_ci": [
+        0.9162,
+        1.0
+      ]
+    },
+    "common_core_all_runs": [
+      "CD274",
+      "CHI3L1",
+      "CXCL8",
+      "CXCR1",
+      "CXCR2",
+      "FCGR2B",
+      "IL12B",
+      "JAK2",
+      "S100A8",
+      "SERPINB5"
+    ],
+    "gene_frequency_across_runs": {
+      "CD274": 3,
+      "CHI3L1": 3,
+      "CXCL8": 3,
+      "CXCR1": 3,
+      "CXCR2": 3,
+      "FCGR2B": 3,
+      "IL12B": 3,
+      "JAK2": 3,
+      "S100A8": 3,
+      "SERPINB5": 3,
+      "CHRDL2": 2,
+      "IL33R": 2,
+      "REG3A": 2,
+      "CXCL1": 1,
+      "DUOX2": 1,
+      "IDO1": 1,
+      "S100A9": 1,
+      "TNFRSF6B": 1,
+      "XKR9": 1
+    },
+    "citation_and_leak_checks": [
+      {
+        "run_dir": "2026-12-23_blinded_family_rep1",
+        "valid_ev_citations": {
+          "k": 65,
+          "n": 65,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.9442,
+            1.0
+          ]
+        },
+        "leaked_target_symbols_whole_word": []
+      },
+      {
+        "run_dir": "2026-12-23_blinded_family_rep2",
+        "valid_ev_citations": {
+          "k": 76,
+          "n": 76,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.9519,
+            1.0
+          ]
+        },
+        "leaked_target_symbols_whole_word": []
+      },
+      {
+        "run_dir": "2026-12-23_blinded_family_rep3",
+        "valid_ev_citations": {
+          "k": 57,
+          "n": 57,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.9369,
+            1.0
+          ]
+        },
+        "leaked_target_symbols_whole_word": []
+      }
+    ],
+    "prior_verdicts_preserved": {
+      "pilot_m22": {
+        "date": "2026-12-22",
+        "label": "prior_knowledge_dependent",
+        "jaccard_vs_normal": 0.3555
+      },
+      "m38_no_literature": {
+        "date": "2026-12-23",
+        "label": "prior_knowledge_dependent",
+        "jaccard_vs_data_only": 0.2174
+      }
+    },
+    "m48_verdict": {
+      "date": "2026-12-23",
+      "label": "prior_knowledge_dependent",
+      "hypothesis_supported": false,
+      "final_pre_paper_conclusion": "Mean Jaccard 0.4755 < 0.70 even with HGNC gene_family annotations restored (range [0.4246, 0.5010]). All three candidate mechanisms (literature layer in M38, drug-name leakage in M37, and HGNC gene-family ontology in M48) failed to reach the pre-registered 0.70 threshold; prior_knowledge_dependent stands as the final pre-paper verdict."
+    }
   }
 }

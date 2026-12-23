@@ -674,3 +674,21 @@ Designs fixed before running. Nothing below changes the convergence score or the
   - If `mean Jaccard < 0.70` → **conclude honestly that all three candidate mechanisms (literature layer, drug-name
     leakage, and HGNC family ontology) failed to reach the `0.70` threshold, and `prior_knowledge_dependent` stands as
     the final pre-paper verdict.**
+- **Protocol fixation commit:** `f5c2d40dbcbe1d178e532aa42dcdd890e4c7d167` (committed BEFORE running any live M48 pass).
+- **M48 live results (`n = 3` sequential Claude Opus 5.5 team runs, `2026-12-23_blinded_family_rep1`..`rep3`,
+  `evals/epistemic_blinding.json::m48_gene_family_blinding`, `docs/epistemic-blinding.md §7`):**
+  - Jaccard vs normal `2026-11-10` team: **`0.4246`, `0.5010`, `0.5010` → mean `0.4755`, range `[0.4246, 0.5010]`**
+    (`+0.1200` above `M36`'s `0.3555`, pulling `S100A8` `3/3`, `CHRDL2` `2/3`, `IDO1` `1/3`, and `XKR9` `1/3` back into
+    the selection, yet `< 0.70` in `3/3` runs; vs `2026-11-09`: mean `0.3576` `[0.2727, 0.4000]`).
+  - Pairwise Jaccard among the 3 `M48` runs: mean `0.6509`, range `[0.5556, 0.7500]` (`n = 3` pairs). Cross-Jaccard
+    `M48` vs `M36`: mean `0.5313`, range `[0.4000, 0.6471]` (`n = 9` pairs).
+  - UC clinical targets: `3/14` (`21.4%` `[7.6–47.6%]`) in all 3 runs (pooled `9/42 = 21.4%` `[11.7–35.9%]`).
+  - Data-only top-500 grounding: `14/14` (`100.0%` `[78.5–100%]`) in all 3 runs (pooled `42/42 = 100.0%` `[91.6–100%]`).
+  - Valid `EV:` citations: `65/65`, `76/76`, `57/57` = **`198/198` (`100.0%` `[98.1–100%]`)**; **`0` whole-word target
+    symbol leaks** across all 3 runs.
+  - 3-of-3 common core (`10` genes): `CD274`, `CHI3L1`, `CXCL8`, `CXCR1`, `CXCR2`, `FCGR2B`, `IL12B`, `JAK2`, `S100A8`,
+    `SERPINB5`.
+  - **Final pre-paper verdict:** **`prior_knowledge_dependent` stands.** Restoring HGNC family ontology closed part of
+    the gap (`0.3555 → 0.4755`) but still fell below `0.70` in `3/3` runs; all three candidate explanations (`M38`
+    literature layer, `M37` drug-name leakage, and `M48` HGNC family ontology) failed to reach the pre-registered `0.70`
+    threshold. Pilot (`2026-12-22`), `M38` (`2026-12-23`), and `M48` (`2026-12-23`) verdicts remain preserved side by side.

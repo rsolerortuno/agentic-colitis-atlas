@@ -868,6 +868,7 @@ Only `magnitude` and `stale` received powered follow-up; the four saturated pilo
 | **M37** Automated drug zero-leak test (`k/n` `[95% CI]`) | — | **`0/36` leaks (`0.0%` `[0.0–9.6%]`)** | All `14` pilot drugs + `data/drug_literature.json` + ChEMBL URLs |
 | **M37** Blinded team Jaccard vs normal `2026-11-10` | `0.3555` | **`0.3555`** (`3/14` clin `[7.6–47.6%]`, `14/14` top-500 `[78.5–100%]`, `10/10` core) | Drug leakage did **not** drive blinded target selection |
 | **M38** Jaccard vs `convergence without literature/tractability` (`n = 3` M36 runs; threshold `>= 0.70`) | `prior_knowledge_dependent` (`2026-12-22`, `n = 1`) | **Mean `0.2174`, range `[0.2174, 0.2174]`** (`5/14` overlap in all 3 runs) | **Literature-layer hypothesis falsified (`0.2174 < 0.70`) → `prior_knowledge_dependent` stands** |
+| **M48** HGNC gene-family blinding (`n = 3` runs, `28,021` scrubbed families, protocol `f5c2d40`; threshold `>= 0.70`) | `M36` plain blinding `0.3555` `[0.3555, 0.3555]` | **Mean `0.4755`, range `[0.4246, 0.5010]`** (pairwise `0.6509` `[0.556–0.750]`; clin `9/42 = 21.4%` `[11.7–35.9%]`; top-500 `42/42 = 100.0%` `[91.6–100%]`; `198/198` valid `EV:`, `0` symbol leaks) | **Partial shift (`+0.1200`), still `< 0.70` → all 3 mechanisms failed; `prior_knowledge_dependent` stands (final pre-paper experiment)** |
 
 ### Table B — Two-Atlas Coverage Standard Summary (`M40`–`M42`, `colitis` vs `ccrcc`, Zero Arthritis Columns)
 

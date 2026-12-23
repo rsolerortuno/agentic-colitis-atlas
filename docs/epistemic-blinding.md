@@ -97,3 +97,22 @@ Fixed in `M33` (commit `4631733`) prior to running `M36`: compare all `n = 3` bl
 
 - **Preserved pilot verdict (`2026-12-22`):** `prior_knowledge_dependent` (`n = 1`, Jaccard `0.333`/`0.355` vs normal team).
 - **Powered `M38` verdict (`2026-12-23`):** **`prior_knowledge_dependent` (literature-layer hypothesis falsified)**. Removing the literature/tractability streams from `convergence v1` (`score_data_only`) did **not** raise overlap with the blinded runs (`0.2174 < 0.70` in `3/3` runs). Both verdicts are preserved side by side with their dates and rationale.
+
+---
+
+## 7. Final Pre-Paper Experiment: HGNC Gene-Family Blinding (`M48`, `n = 3` Independent Runs, Claude Opus 5.5)
+
+Pre-registered in `evals/history.md` at commit **`f5c2d40dbcbe1d178e532aa42dcdd890e4c7d167`** **before** running any `M48` pass (`M48` is the final experiment before writing the paper). Using the identical `seed = 42` opaque `GENE_XXXXX` mapping as `M36`, `include_gene_family = True` (`src/ucatlas/blinding.py`) attached scrubbed HGNC `gene_group` labels (`28,021` genes annotated; `0` exact symbol leaks verified by `tests/test_blinding_family.py`) across `n = 3` sequential Claude Opus 5.5 team runs (`2026-12-23_blinded_family_rep1`..`rep3`, `evals/epistemic_blinding.json::m48_gene_family_blinding`).
+
+| Metric | Plain gene blinding (`M36`, `n = 3`) | **HGNC gene-family blinding (`M48`, `n = 3`)** | Normal team (`2026-11-10`, `n = 3`) |
+|---|---|---|---|
+| **Jaccard vs normal `2026-11-10` team** | Mean `0.3555`, range `[0.3555, 0.3555]` | **Mean `0.4755`, range `[0.4246, 0.5010]`** (`+0.1200` shift, still `< 0.70` in `3/3` runs) | `0.76` (internal mean, `0.65–0.87`) |
+| **Jaccard vs normal `2026-11-09` team** | Mean `0.2929`, range `[0.2727, 0.3333]` | **Mean `0.3576`, range `[0.2727, 0.4000]`** | — |
+| **Pairwise Jaccard within condition** | Mean `0.6898`, range `[0.5556, 0.8667]` | **Mean `0.6509`, range `[0.5556, 0.7500]`** (`n = 3` pairs) | `0.76` (`n = 3` pairs) |
+| **Cross-condition Jaccard (`M48` vs `M36`, `n = 9` pairs)** | — | **Mean `0.5313`, range `[0.4000, 0.6471]`** | — |
+| **UC clinical targets (`k/n` [95% Wilson CI])** | `3/14` (`21.4%` `[7.6–47.6%]`) × 3 (pooled `9/42`) | **`3/14` (`21.4%` `[7.6–47.6%]`) × 3** (pooled `9/42 = 21.4%` `[11.7–35.9%]`) | `3/14` (`21.4%` `[7.6–47.6%]`) × 3 |
+| **In data-only top 500 (`k/n` [95% Wilson CI])** | `40/42` (`95.2%` `[84.2–98.7%]`) | **`14/14` (`100.0%` `[78.5–100%]`) × 3** (pooled **`42/42 = 100.0%`** `[91.6–100.0%]`) | `14/14` (`100.0%`) × 3 |
+| **Valid `EV:` citations / Whole-word symbol leaks** | `199/200` (`99.5%`) / `0` leaks | **`198/198` (`100.0%` `[98.1–100.0%]`: `65/65`, `76/76`, `57/57`) / `0` leaks** | `0` unsupported after revision loop |
+
+- **Exact 3-of-3 `M48` common core (`10` genes):** `CD274`, `CHI3L1`, `CXCL8`, `CXCR1`, `CXCR2`, `FCGR2B`, `IL12B`, `JAK2`, `S100A8`, `SERPINB5`. Restoring family ontology pulled `S100A8` (`3/3`), `CHRDL2` (`2/3`), `IDO1` (`1/3`), and `XKR9` (`1/3`) back toward the normal team (`+0.1200` Jaccard gain), but did **not** close the gap to `>= 0.70`.
+- **Final pre-paper verdict (`2026-12-23`):** **`prior_knowledge_dependent` stands.** All three pre-registered candidate mechanisms — literature layer (`M38`: `0.2174`), drug-name leakage (`M37`: `0.3555`), and HGNC gene-family ontology (`M48`: `0.4755`, partial shift `< 0.70`) — failed to reach the pre-registered `0.70` threshold. Pilot (`2026-12-22`), `M38` (`2026-12-23`), and `M48` (`2026-12-23`) verdicts are preserved side by side; no further blinding experiments will be executed before writing the paper.
