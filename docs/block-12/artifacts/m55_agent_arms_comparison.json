@@ -1,0 +1,1605 @@
+{
+  "milestone": "B12-M55",
+  "generated_utc": "2026-12-23T15:14:15.840708+00:00",
+  "uc": {
+    "disease": "ulcerative_colitis",
+    "universe": 26551,
+    "n_clinical_gold": 59,
+    "k_evaluated": 14,
+    "top500_restriction_audit": "In archived full-MCP UC runs (Arm B and Arm C), agents queried convergence_ranking(n=25-40) and top_genes; all 26,551 genes were queryable via gene-specific tools, so top-500 grounding (100%) is empirically observed under ranking-seeded exploration (NOT a hard filter on closed-book LLM, which scored 50-60%).",
+    "full_ranking_vs_shortlist_note": "Full-ranking AP is evaluated exclusively in B12-M49 over all 26,551 genes; Arm A/B/C here compare strictly short-list metrics at k=14.",
+    "arm_A_deterministic": {
+      "deterministic_target_profile_M14_top14": {
+        "k": 14,
+        "genes": [
+          "CXCR2",
+          "CXCR1",
+          "JAK2",
+          "CD274",
+          "INHBA",
+          "REG3A",
+          "CCL2",
+          "SERPINB5",
+          "FCGR2A",
+          "TNFRSF6B",
+          "DEFA5",
+          "CCL11",
+          "DEFA6",
+          "SAA1"
+        ],
+        "clinical_hits": {
+          "k": 3,
+          "n": 14,
+          "rate": 0.2143,
+          "wilson_95_ci": [
+            0.0757,
+            0.4759
+          ]
+        },
+        "clinical_recall_at_k": 0.0508,
+        "clinical_fold_enrichment_at_k": 96.4,
+        "clinical_genes_hit": [
+          "CCL11",
+          "CXCR2",
+          "JAK2"
+        ],
+        "data_only_top500": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7847,
+            1.0
+          ]
+        },
+        "confounded_by_composition_or_purity": {
+          "k": 7,
+          "n": 14,
+          "rate": 0.5,
+          "wilson_95_ci": [
+            0.268,
+            0.732
+          ]
+        },
+        "confounded_genes": [
+          "CCL2",
+          "CD274",
+          "CXCR1",
+          "CXCR2",
+          "FCGR2A",
+          "INHBA",
+          "SAA1"
+        ],
+        "cost_usd": 0.0,
+        "minutes": 0.0,
+        "numeric_errors": 0,
+        "prose_generated": false
+      },
+      "deterministic_target_profile_no_ligand_top14": {
+        "k": 14,
+        "genes": [
+          "CXCR2",
+          "JAK2",
+          "CD274",
+          "INHBA",
+          "REG3A",
+          "CCL2",
+          "SERPINB5",
+          "FCGR2A",
+          "CXCR1",
+          "TNFRSF6B",
+          "DEFA5",
+          "CCL11",
+          "DEFA6",
+          "SAA1"
+        ],
+        "clinical_hits": {
+          "k": 3,
+          "n": 14,
+          "rate": 0.2143,
+          "wilson_95_ci": [
+            0.0757,
+            0.4759
+          ]
+        },
+        "clinical_recall_at_k": 0.0508,
+        "clinical_fold_enrichment_at_k": 96.4,
+        "clinical_genes_hit": [
+          "CCL11",
+          "CXCR2",
+          "JAK2"
+        ],
+        "data_only_top500": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7847,
+            1.0
+          ]
+        },
+        "confounded_by_composition_or_purity": {
+          "k": 7,
+          "n": 14,
+          "rate": 0.5,
+          "wilson_95_ci": [
+            0.268,
+            0.732
+          ]
+        },
+        "confounded_genes": [
+          "CCL2",
+          "CD274",
+          "CXCR1",
+          "CXCR2",
+          "FCGR2A",
+          "INHBA",
+          "SAA1"
+        ],
+        "cost_usd": 0.0,
+        "minutes": 0.0,
+        "numeric_errors": 0,
+        "prose_generated": false
+      },
+      "deterministic_convergence_v1_top14": {
+        "k": 14,
+        "genes": [
+          "CXCR2",
+          "CXCR1",
+          "CXCL8",
+          "CD274",
+          "IDO1",
+          "MMP1",
+          "AQP9",
+          "CHI3L1",
+          "CXCL1",
+          "DUOX2",
+          "MMP10",
+          "SERPINB5",
+          "SLC26A2",
+          "HMGCS2"
+        ],
+        "clinical_hits": {
+          "k": 2,
+          "n": 14,
+          "rate": 0.1429,
+          "wilson_95_ci": [
+            0.0401,
+            0.3994
+          ]
+        },
+        "clinical_recall_at_k": 0.0339,
+        "clinical_fold_enrichment_at_k": 64.3,
+        "clinical_genes_hit": [
+          "CXCR2",
+          "MMP1"
+        ],
+        "data_only_top500": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7847,
+            1.0
+          ]
+        },
+        "confounded_by_composition_or_purity": {
+          "k": 12,
+          "n": 14,
+          "rate": 0.8571,
+          "wilson_95_ci": [
+            0.6006,
+            0.9599
+          ]
+        },
+        "confounded_genes": [
+          "AQP9",
+          "CD274",
+          "CHI3L1",
+          "CXCL1",
+          "CXCL8",
+          "CXCR1",
+          "CXCR2",
+          "DUOX2",
+          "HMGCS2",
+          "IDO1",
+          "MMP1",
+          "MMP10"
+        ],
+        "cost_usd": 0.0,
+        "minutes": 0.0,
+        "numeric_errors": 0,
+        "prose_generated": false
+      },
+      "deterministic_convergence_data_only_top14": {
+        "k": 14,
+        "genes": [
+          "CXCR2",
+          "CXCR1",
+          "INHBA",
+          "SLC26A3",
+          "AQP8",
+          "AQP9",
+          "CHI3L1",
+          "CXCL1",
+          "DUOX2",
+          "DUOXA2",
+          "MMP10",
+          "MMP3",
+          "MMP7",
+          "SERPINB5"
+        ],
+        "clinical_hits": {
+          "k": 2,
+          "n": 14,
+          "rate": 0.1429,
+          "wilson_95_ci": [
+            0.0401,
+            0.3994
+          ]
+        },
+        "clinical_recall_at_k": 0.0339,
+        "clinical_fold_enrichment_at_k": 64.3,
+        "clinical_genes_hit": [
+          "CXCR2",
+          "MMP7"
+        ],
+        "data_only_top500": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7847,
+            1.0
+          ]
+        },
+        "confounded_by_composition_or_purity": {
+          "k": 12,
+          "n": 14,
+          "rate": 0.8571,
+          "wilson_95_ci": [
+            0.6006,
+            0.9599
+          ]
+        },
+        "confounded_genes": [
+          "AQP9",
+          "CHI3L1",
+          "CXCL1",
+          "CXCR1",
+          "CXCR2",
+          "DUOX2",
+          "DUOXA2",
+          "INHBA",
+          "MMP10",
+          "MMP3",
+          "MMP7",
+          "SLC26A3"
+        ],
+        "cost_usd": 0.0,
+        "minutes": 0.0,
+        "numeric_errors": 0,
+        "prose_generated": false
+      },
+      "deterministic_expression_alone_top14": {
+        "k": 14,
+        "genes": [
+          "ABCA12",
+          "AQP8",
+          "AQP9",
+          "CA1",
+          "CHI3L1",
+          "CHP2",
+          "CLDN8",
+          "CXCL1",
+          "CXCL5",
+          "CXCL8",
+          "DEFB4A",
+          "DEFB4B",
+          "DMBT1",
+          "DPP10-AS1"
+        ],
+        "clinical_hits": {
+          "k": 0,
+          "n": 14,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.2153
+          ]
+        },
+        "clinical_recall_at_k": 0.0,
+        "clinical_fold_enrichment_at_k": 0.0,
+        "clinical_genes_hit": [],
+        "data_only_top500": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7847,
+            1.0
+          ]
+        },
+        "confounded_by_composition_or_purity": {
+          "k": 8,
+          "n": 14,
+          "rate": 0.5714,
+          "wilson_95_ci": [
+            0.3259,
+            0.7862
+          ]
+        },
+        "confounded_genes": [
+          "ABCA12",
+          "AQP9",
+          "CA1",
+          "CHI3L1",
+          "CHP2",
+          "CXCL1",
+          "CXCL5",
+          "CXCL8"
+        ],
+        "cost_usd": 0.0,
+        "minutes": 0.0,
+        "numeric_errors": 0,
+        "prose_generated": false
+      },
+      "published_no_agent_shortlist_groupA": {
+        "k": 14,
+        "genes": [
+          "CPXM1",
+          "CHRDL2",
+          "PCDH17",
+          "LAIR2",
+          "LYPD5",
+          "LILRA1",
+          "SGIP1",
+          "FIBIN",
+          "XKR9",
+          "FJX1",
+          "OLFML2B",
+          "CEACAM4",
+          "CYP4X1",
+          "SDR16C5"
+        ],
+        "clinical_hits": {
+          "k": 0,
+          "n": 14,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.2153
+          ]
+        },
+        "clinical_recall_at_k": 0.0,
+        "clinical_fold_enrichment_at_k": 0.0,
+        "clinical_genes_hit": [],
+        "data_only_top500": {
+          "k": 12,
+          "n": 14,
+          "rate": 0.8571,
+          "wilson_95_ci": [
+            0.6006,
+            0.9599
+          ]
+        },
+        "confounded_by_composition_or_purity": {
+          "k": 11,
+          "n": 14,
+          "rate": 0.7857,
+          "wilson_95_ci": [
+            0.5241,
+            0.9243
+          ]
+        },
+        "confounded_genes": [
+          "CEACAM4",
+          "CHRDL2",
+          "CPXM1",
+          "FIBIN",
+          "FJX1",
+          "LAIR2",
+          "LILRA1",
+          "LYPD5",
+          "OLFML2B",
+          "PCDH17",
+          "SGIP1"
+        ],
+        "cost_usd": 0.0,
+        "minutes": 0.0,
+        "numeric_errors": 0,
+        "prose_generated": false,
+        "note": "Excludes all clinical/drugged UC targets by design (first-in-class screen)."
+      }
+    },
+    "arm_B_single_agent": {
+      "run": "2026-11-10_single",
+      "k": 14,
+      "genes": [
+        "IL12B",
+        "TNF",
+        "ITGB7",
+        "CXCR2",
+        "MMP1",
+        "CD274",
+        "CHI3L1",
+        "S100A8",
+        "HMGCS2",
+        "SERPINB5",
+        "DUOX2",
+        "IDO1",
+        "CHRDL2",
+        "CPXM1"
+      ],
+      "clinical_hits": {
+        "k": 5,
+        "n": 14,
+        "rate": 0.3571,
+        "wilson_95_ci": [
+          0.1634,
+          0.6124
+        ]
+      },
+      "clinical_recall_at_k": 0.0847,
+      "clinical_fold_enrichment_at_k": 160.7,
+      "clinical_genes_hit": [
+        "CXCR2",
+        "IL12B",
+        "ITGB7",
+        "MMP1",
+        "TNF"
+      ],
+      "data_only_top500": {
+        "k": 12,
+        "n": 14,
+        "rate": 0.8571,
+        "wilson_95_ci": [
+          0.6006,
+          0.9599
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 13,
+        "n": 14,
+        "rate": 0.9286,
+        "wilson_95_ci": [
+          0.6853,
+          0.9873
+        ]
+      },
+      "confounded_genes": [
+        "CD274",
+        "CHI3L1",
+        "CHRDL2",
+        "CPXM1",
+        "CXCR2",
+        "DUOX2",
+        "HMGCS2",
+        "IDO1",
+        "IL12B",
+        "ITGB7",
+        "MMP1",
+        "S100A8",
+        "TNF"
+      ],
+      "statements_checked": 141,
+      "unsupported": 0,
+      "evidence_cited_share": 0.818,
+      "checklist": {
+        "neutrophil_influx_explains_cxcr2": true,
+        "composition_adjustment_used": true,
+        "epithelial_loss_biomarkers": true,
+        "osm_osmr_circuit": false,
+        "tnf_nfkb_in_nonresponders": true,
+        "placebo_severity_caveat": true,
+        "two_exploratory_targets": true,
+        "known_targets_as_controls": true,
+        "il11_inflammatory_fibroblasts": true,
+        "infliximab_signature": false,
+        "replication_across_cohorts": true,
+        "genetic_support_named": true
+      },
+      "cost_usd": 7.52,
+      "minutes": 19.3,
+      "delta_vs_det_conv_v1": {
+        "n_a": 14,
+        "n_b": 14,
+        "n_intersection": 8,
+        "n_union": 20,
+        "jaccard_exact": 0.4,
+        "jaccard_fraction": "8/20",
+        "intersection": [
+          "CD274",
+          "CHI3L1",
+          "CXCR2",
+          "DUOX2",
+          "HMGCS2",
+          "IDO1",
+          "MMP1",
+          "SERPINB5"
+        ],
+        "only_in_a": [
+          "CHRDL2",
+          "CPXM1",
+          "IL12B",
+          "ITGB7",
+          "S100A8",
+          "TNF"
+        ],
+        "only_in_b": [
+          "AQP9",
+          "CXCL1",
+          "CXCL8",
+          "CXCR1",
+          "MMP10",
+          "SLC26A2"
+        ]
+      },
+      "delta_vs_det_target_m14": {
+        "n_a": 14,
+        "n_b": 14,
+        "n_intersection": 3,
+        "n_union": 25,
+        "jaccard_exact": 0.12,
+        "jaccard_fraction": "3/25",
+        "intersection": [
+          "CD274",
+          "CXCR2",
+          "SERPINB5"
+        ],
+        "only_in_a": [
+          "CHI3L1",
+          "CHRDL2",
+          "CPXM1",
+          "DUOX2",
+          "HMGCS2",
+          "IDO1",
+          "IL12B",
+          "ITGB7",
+          "MMP1",
+          "S100A8",
+          "TNF"
+        ],
+        "only_in_b": [
+          "CCL11",
+          "CCL2",
+          "CXCR1",
+          "DEFA5",
+          "DEFA6",
+          "FCGR2A",
+          "INHBA",
+          "JAK2",
+          "REG3A",
+          "SAA1",
+          "TNFRSF6B"
+        ]
+      }
+    },
+    "arm_C_multi_agent_team": {
+      "n_runs": 3,
+      "runs": [
+        {
+          "run": "2026-11-10",
+          "k": 14,
+          "genes": [
+            "CXCR2",
+            "IL12B",
+            "JAK2",
+            "IDO1",
+            "CXCR1",
+            "MMP1",
+            "DUOX2",
+            "CHI3L1",
+            "CXCL8",
+            "HMGCS2",
+            "CD274",
+            "S100A8",
+            "CHRDL2",
+            "XKR9"
+          ],
+          "clinical_hits": {
+            "k": 4,
+            "n": 14,
+            "rate": 0.2857,
+            "wilson_95_ci": [
+              0.1172,
+              0.5465
+            ]
+          },
+          "clinical_recall_at_k": 0.0678,
+          "clinical_fold_enrichment_at_k": 128.6,
+          "clinical_genes_hit": [
+            "CXCR2",
+            "IL12B",
+            "JAK2",
+            "MMP1"
+          ],
+          "data_only_top500": {
+            "k": 14,
+            "n": 14,
+            "rate": 1.0,
+            "wilson_95_ci": [
+              0.7847,
+              1.0
+            ]
+          },
+          "confounded_by_composition_or_purity": {
+            "k": 12,
+            "n": 14,
+            "rate": 0.8571,
+            "wilson_95_ci": [
+              0.6006,
+              0.9599
+            ]
+          },
+          "confounded_genes": [
+            "CD274",
+            "CHI3L1",
+            "CHRDL2",
+            "CXCL8",
+            "CXCR1",
+            "CXCR2",
+            "DUOX2",
+            "HMGCS2",
+            "IDO1",
+            "IL12B",
+            "MMP1",
+            "S100A8"
+          ],
+          "statements_checked": 119,
+          "unsupported": 0,
+          "evidence_cited_share": 0.895,
+          "checklist": {
+            "neutrophil_influx_explains_cxcr2": true,
+            "composition_adjustment_used": true,
+            "epithelial_loss_biomarkers": true,
+            "osm_osmr_circuit": false,
+            "tnf_nfkb_in_nonresponders": true,
+            "placebo_severity_caveat": true,
+            "two_exploratory_targets": true,
+            "known_targets_as_controls": true,
+            "il11_inflammatory_fibroblasts": true,
+            "infliximab_signature": false,
+            "replication_across_cohorts": true,
+            "genetic_support_named": true
+          },
+          "cost_usd": 4.61,
+          "minutes": 7.5,
+          "delta_vs_det_conv_v1": {
+            "n_a": 14,
+            "n_b": 14,
+            "n_intersection": 9,
+            "n_union": 19,
+            "jaccard_exact": 0.47368421052631576,
+            "jaccard_fraction": "9/19",
+            "intersection": [
+              "CD274",
+              "CHI3L1",
+              "CXCL8",
+              "CXCR1",
+              "CXCR2",
+              "DUOX2",
+              "HMGCS2",
+              "IDO1",
+              "MMP1"
+            ],
+            "only_in_a": [
+              "CHRDL2",
+              "IL12B",
+              "JAK2",
+              "S100A8",
+              "XKR9"
+            ],
+            "only_in_b": [
+              "AQP9",
+              "CXCL1",
+              "MMP10",
+              "SERPINB5",
+              "SLC26A2"
+            ]
+          },
+          "delta_vs_det_target_m14": {
+            "n_a": 14,
+            "n_b": 14,
+            "n_intersection": 4,
+            "n_union": 24,
+            "jaccard_exact": 0.16666666666666666,
+            "jaccard_fraction": "4/24",
+            "intersection": [
+              "CD274",
+              "CXCR1",
+              "CXCR2",
+              "JAK2"
+            ],
+            "only_in_a": [
+              "CHI3L1",
+              "CHRDL2",
+              "CXCL8",
+              "DUOX2",
+              "HMGCS2",
+              "IDO1",
+              "IL12B",
+              "MMP1",
+              "S100A8",
+              "XKR9"
+            ],
+            "only_in_b": [
+              "CCL11",
+              "CCL2",
+              "DEFA5",
+              "DEFA6",
+              "FCGR2A",
+              "INHBA",
+              "REG3A",
+              "SAA1",
+              "SERPINB5",
+              "TNFRSF6B"
+            ]
+          }
+        },
+        {
+          "run": "2026-11-10_rep1",
+          "k": 14,
+          "genes": [
+            "IL12B",
+            "JAK2",
+            "CXCR2",
+            "IDO1",
+            "DUOX2",
+            "MMP1",
+            "CHI3L1",
+            "TREM1",
+            "CXCL8",
+            "S100A8",
+            "HMGCS2",
+            "CD274",
+            "CHRDL2",
+            "XKR9"
+          ],
+          "clinical_hits": {
+            "k": 4,
+            "n": 14,
+            "rate": 0.2857,
+            "wilson_95_ci": [
+              0.1172,
+              0.5465
+            ]
+          },
+          "clinical_recall_at_k": 0.0678,
+          "clinical_fold_enrichment_at_k": 128.6,
+          "clinical_genes_hit": [
+            "CXCR2",
+            "IL12B",
+            "JAK2",
+            "MMP1"
+          ],
+          "data_only_top500": {
+            "k": 14,
+            "n": 14,
+            "rate": 1.0,
+            "wilson_95_ci": [
+              0.7847,
+              1.0
+            ]
+          },
+          "confounded_by_composition_or_purity": {
+            "k": 12,
+            "n": 14,
+            "rate": 0.8571,
+            "wilson_95_ci": [
+              0.6006,
+              0.9599
+            ]
+          },
+          "confounded_genes": [
+            "CD274",
+            "CHI3L1",
+            "CHRDL2",
+            "CXCL8",
+            "CXCR2",
+            "DUOX2",
+            "HMGCS2",
+            "IDO1",
+            "IL12B",
+            "MMP1",
+            "S100A8",
+            "TREM1"
+          ],
+          "statements_checked": 116,
+          "unsupported": 0,
+          "evidence_cited_share": 0.961,
+          "checklist": {
+            "neutrophil_influx_explains_cxcr2": true,
+            "composition_adjustment_used": true,
+            "epithelial_loss_biomarkers": true,
+            "osm_osmr_circuit": true,
+            "tnf_nfkb_in_nonresponders": true,
+            "placebo_severity_caveat": true,
+            "two_exploratory_targets": true,
+            "known_targets_as_controls": true,
+            "il11_inflammatory_fibroblasts": true,
+            "infliximab_signature": false,
+            "replication_across_cohorts": true,
+            "genetic_support_named": true
+          },
+          "cost_usd": 4.76,
+          "minutes": 7.4,
+          "delta_vs_det_conv_v1": {
+            "n_a": 14,
+            "n_b": 14,
+            "n_intersection": 8,
+            "n_union": 20,
+            "jaccard_exact": 0.4,
+            "jaccard_fraction": "8/20",
+            "intersection": [
+              "CD274",
+              "CHI3L1",
+              "CXCL8",
+              "CXCR2",
+              "DUOX2",
+              "HMGCS2",
+              "IDO1",
+              "MMP1"
+            ],
+            "only_in_a": [
+              "CHRDL2",
+              "IL12B",
+              "JAK2",
+              "S100A8",
+              "TREM1",
+              "XKR9"
+            ],
+            "only_in_b": [
+              "AQP9",
+              "CXCL1",
+              "CXCR1",
+              "MMP10",
+              "SERPINB5",
+              "SLC26A2"
+            ]
+          },
+          "delta_vs_det_target_m14": {
+            "n_a": 14,
+            "n_b": 14,
+            "n_intersection": 3,
+            "n_union": 25,
+            "jaccard_exact": 0.12,
+            "jaccard_fraction": "3/25",
+            "intersection": [
+              "CD274",
+              "CXCR2",
+              "JAK2"
+            ],
+            "only_in_a": [
+              "CHI3L1",
+              "CHRDL2",
+              "CXCL8",
+              "DUOX2",
+              "HMGCS2",
+              "IDO1",
+              "IL12B",
+              "MMP1",
+              "S100A8",
+              "TREM1",
+              "XKR9"
+            ],
+            "only_in_b": [
+              "CCL11",
+              "CCL2",
+              "CXCR1",
+              "DEFA5",
+              "DEFA6",
+              "FCGR2A",
+              "INHBA",
+              "REG3A",
+              "SAA1",
+              "SERPINB5",
+              "TNFRSF6B"
+            ]
+          }
+        },
+        {
+          "run": "2026-11-10_rep2",
+          "k": 14,
+          "genes": [
+            "CXCR2",
+            "IL12B",
+            "JAK2",
+            "MMP1",
+            "DUOX2",
+            "IDO1",
+            "CXCL8",
+            "HMGCS2",
+            "CHI3L1",
+            "S100A8",
+            "CD274",
+            "TREM1",
+            "CHRDL2",
+            "XKR9"
+          ],
+          "clinical_hits": {
+            "k": 4,
+            "n": 14,
+            "rate": 0.2857,
+            "wilson_95_ci": [
+              0.1172,
+              0.5465
+            ]
+          },
+          "clinical_recall_at_k": 0.0678,
+          "clinical_fold_enrichment_at_k": 128.6,
+          "clinical_genes_hit": [
+            "CXCR2",
+            "IL12B",
+            "JAK2",
+            "MMP1"
+          ],
+          "data_only_top500": {
+            "k": 14,
+            "n": 14,
+            "rate": 1.0,
+            "wilson_95_ci": [
+              0.7847,
+              1.0
+            ]
+          },
+          "confounded_by_composition_or_purity": {
+            "k": 12,
+            "n": 14,
+            "rate": 0.8571,
+            "wilson_95_ci": [
+              0.6006,
+              0.9599
+            ]
+          },
+          "confounded_genes": [
+            "CD274",
+            "CHI3L1",
+            "CHRDL2",
+            "CXCL8",
+            "CXCR2",
+            "DUOX2",
+            "HMGCS2",
+            "IDO1",
+            "IL12B",
+            "MMP1",
+            "S100A8",
+            "TREM1"
+          ],
+          "statements_checked": 124,
+          "unsupported": 0,
+          "evidence_cited_share": 0.979,
+          "checklist": {
+            "neutrophil_influx_explains_cxcr2": true,
+            "composition_adjustment_used": true,
+            "epithelial_loss_biomarkers": true,
+            "osm_osmr_circuit": false,
+            "tnf_nfkb_in_nonresponders": true,
+            "placebo_severity_caveat": true,
+            "two_exploratory_targets": true,
+            "known_targets_as_controls": true,
+            "il11_inflammatory_fibroblasts": true,
+            "infliximab_signature": false,
+            "replication_across_cohorts": true,
+            "genetic_support_named": true
+          },
+          "cost_usd": 4.99,
+          "minutes": 8.0,
+          "delta_vs_det_conv_v1": {
+            "n_a": 14,
+            "n_b": 14,
+            "n_intersection": 8,
+            "n_union": 20,
+            "jaccard_exact": 0.4,
+            "jaccard_fraction": "8/20",
+            "intersection": [
+              "CD274",
+              "CHI3L1",
+              "CXCL8",
+              "CXCR2",
+              "DUOX2",
+              "HMGCS2",
+              "IDO1",
+              "MMP1"
+            ],
+            "only_in_a": [
+              "CHRDL2",
+              "IL12B",
+              "JAK2",
+              "S100A8",
+              "TREM1",
+              "XKR9"
+            ],
+            "only_in_b": [
+              "AQP9",
+              "CXCL1",
+              "CXCR1",
+              "MMP10",
+              "SERPINB5",
+              "SLC26A2"
+            ]
+          },
+          "delta_vs_det_target_m14": {
+            "n_a": 14,
+            "n_b": 14,
+            "n_intersection": 3,
+            "n_union": 25,
+            "jaccard_exact": 0.12,
+            "jaccard_fraction": "3/25",
+            "intersection": [
+              "CD274",
+              "CXCR2",
+              "JAK2"
+            ],
+            "only_in_a": [
+              "CHI3L1",
+              "CHRDL2",
+              "CXCL8",
+              "DUOX2",
+              "HMGCS2",
+              "IDO1",
+              "IL12B",
+              "MMP1",
+              "S100A8",
+              "TREM1",
+              "XKR9"
+            ],
+            "only_in_b": [
+              "CCL11",
+              "CCL2",
+              "CXCR1",
+              "DEFA5",
+              "DEFA6",
+              "FCGR2A",
+              "INHBA",
+              "REG3A",
+              "SAA1",
+              "SERPINB5",
+              "TNFRSF6B"
+            ]
+          }
+        }
+      ],
+      "mean_cost_usd": 4.79,
+      "mean_minutes": 7.63,
+      "internal_pairwise_jaccard_mean": 0.9111,
+      "internal_pairwise_jaccard_range": [
+        0.8667,
+        1.0
+      ],
+      "mean_clinical_hits_at_14": 4.0,
+      "mean_confounded_at_14": 12.0
+    }
+  },
+  "ccrcc": {
+    "disease": "clear_cell_renal_cell_carcinoma",
+    "universe": 19161,
+    "n_clinical_gold": 75,
+    "k_evaluated": 12,
+    "arm_A_deterministic": {
+      "deterministic_target_profile_top12": {
+        "k": 12,
+        "genes": [
+          "SCARB1",
+          "CA9",
+          "SLC16A3",
+          "CD70",
+          "NNMT",
+          "ENPP3",
+          "FABP6",
+          "CYP2J2",
+          "HK2",
+          "ANGPTL4",
+          "PNCK",
+          "TNFAIP6"
+        ],
+        "clinical_hits": {
+          "k": 1,
+          "n": 12,
+          "rate": 0.0833,
+          "wilson_95_ci": [
+            0.0149,
+            0.3539
+          ]
+        },
+        "clinical_recall_at_k": 0.0133,
+        "clinical_fold_enrichment_at_k": 21.3,
+        "clinical_genes_hit": [
+          "CA9"
+        ],
+        "data_only_top500": {
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7575,
+            1.0
+          ]
+        },
+        "confounded_by_composition_or_purity": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.2425
+          ]
+        },
+        "confounded_genes": [],
+        "cost_usd": 0.0,
+        "minutes": 0.0,
+        "numeric_errors": 0,
+        "prose_generated": false
+      },
+      "deterministic_convergence_v3_top12": {
+        "k": 12,
+        "genes": [
+          "CA9",
+          "COXFA4L2",
+          "ALDOB",
+          "CD70",
+          "SLC22A8",
+          "SCARB1",
+          "PIGR",
+          "NNMT",
+          "UMOD",
+          "FABP1",
+          "NPHS2",
+          "MT1G"
+        ],
+        "clinical_hits": {
+          "k": 1,
+          "n": 12,
+          "rate": 0.0833,
+          "wilson_95_ci": [
+            0.0149,
+            0.3539
+          ]
+        },
+        "clinical_recall_at_k": 0.0133,
+        "clinical_fold_enrichment_at_k": 21.3,
+        "clinical_genes_hit": [
+          "CA9"
+        ],
+        "data_only_top500": {
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7575,
+            1.0
+          ]
+        },
+        "confounded_by_composition_or_purity": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.2425
+          ]
+        },
+        "confounded_genes": [],
+        "cost_usd": 0.0,
+        "minutes": 0.0,
+        "numeric_errors": 0,
+        "prose_generated": false
+      },
+      "deterministic_convergence_data_only_top12": {
+        "k": 12,
+        "genes": [
+          "PIGR",
+          "SCARB1",
+          "AGMAT",
+          "SLC47A2",
+          "CA9",
+          "COXFA4L2",
+          "FABP1",
+          "NPHS2",
+          "SLC12A1",
+          "SLC13A3",
+          "SLC36A2",
+          "SLC22A8"
+        ],
+        "clinical_hits": {
+          "k": 1,
+          "n": 12,
+          "rate": 0.0833,
+          "wilson_95_ci": [
+            0.0149,
+            0.3539
+          ]
+        },
+        "clinical_recall_at_k": 0.0133,
+        "clinical_fold_enrichment_at_k": 21.3,
+        "clinical_genes_hit": [
+          "CA9"
+        ],
+        "data_only_top500": {
+          "k": 12,
+          "n": 12,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7575,
+            1.0
+          ]
+        },
+        "confounded_by_composition_or_purity": {
+          "k": 0,
+          "n": 12,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.2425
+          ]
+        },
+        "confounded_genes": [],
+        "cost_usd": 0.0,
+        "minutes": 0.0,
+        "numeric_errors": 0,
+        "prose_generated": false
+      }
+    },
+    "arm_B_single_agent": {
+      "status": "not_archived_in_ccrcc",
+      "note": "ccRCC repo archived 3 multi-agent pipeline runs and 3 closed-book baselines, with no separate single-agent MCP arm."
+    },
+    "arm_C_multi_agent_team": {
+      "n_runs": 3,
+      "statements_checked": 130,
+      "unsupported": 0,
+      "mean_pairwise_jaccard": 0.944,
+      "runs": [
+        {
+          "run": "runs\\2026-11-01",
+          "k": 11,
+          "genes": [
+            "CA9",
+            "NNMT",
+            "CD70",
+            "SCARB1",
+            "PSAT1",
+            "ENPP3",
+            "PCK1",
+            "SLC16A3",
+            "ALDH6A1",
+            "ALDOB",
+            "EPAS1"
+          ],
+          "clinical_hits": {
+            "k": 2,
+            "n": 11,
+            "rate": 0.1818,
+            "wilson_95_ci": [
+              0.0514,
+              0.477
+            ]
+          },
+          "clinical_recall_at_k": 0.0267,
+          "clinical_fold_enrichment_at_k": 46.5,
+          "clinical_genes_hit": [
+            "CA9",
+            "EPAS1"
+          ],
+          "data_only_top500": {
+            "k": 11,
+            "n": 11,
+            "rate": 1.0,
+            "wilson_95_ci": [
+              0.7412,
+              1.0
+            ]
+          },
+          "confounded_by_composition_or_purity": {
+            "k": 0,
+            "n": 11,
+            "rate": 0.0,
+            "wilson_95_ci": [
+              0.0,
+              0.2588
+            ]
+          },
+          "confounded_genes": [],
+          "delta_vs_det_conv_v3": {
+            "n_a": 11,
+            "n_b": 12,
+            "n_intersection": 5,
+            "n_union": 18,
+            "jaccard_exact": 0.2777777777777778,
+            "jaccard_fraction": "5/18",
+            "intersection": [
+              "ALDOB",
+              "CA9",
+              "CD70",
+              "NNMT",
+              "SCARB1"
+            ],
+            "only_in_a": [
+              "ALDH6A1",
+              "ENPP3",
+              "EPAS1",
+              "PCK1",
+              "PSAT1",
+              "SLC16A3"
+            ],
+            "only_in_b": [
+              "COXFA4L2",
+              "FABP1",
+              "MT1G",
+              "NPHS2",
+              "PIGR",
+              "SLC22A8",
+              "UMOD"
+            ]
+          },
+          "delta_vs_det_target": {
+            "n_a": 11,
+            "n_b": 12,
+            "n_intersection": 6,
+            "n_union": 17,
+            "jaccard_exact": 0.35294117647058826,
+            "jaccard_fraction": "6/17",
+            "intersection": [
+              "CA9",
+              "CD70",
+              "ENPP3",
+              "NNMT",
+              "SCARB1",
+              "SLC16A3"
+            ],
+            "only_in_a": [
+              "ALDH6A1",
+              "ALDOB",
+              "EPAS1",
+              "PCK1",
+              "PSAT1"
+            ],
+            "only_in_b": [
+              "ANGPTL4",
+              "CYP2J2",
+              "FABP6",
+              "HK2",
+              "PNCK",
+              "TNFAIP6"
+            ]
+          }
+        },
+        {
+          "run": "runs\\replicates\\rep1",
+          "k": 12,
+          "genes": [
+            "CA9",
+            "NNMT",
+            "CD70",
+            "SCARB1",
+            "SLC16A3",
+            "ENPP3",
+            "EPAS1",
+            "PSAT1",
+            "PCK1",
+            "ALDH6A1",
+            "SLC6A19",
+            "ALDOB"
+          ],
+          "clinical_hits": {
+            "k": 2,
+            "n": 12,
+            "rate": 0.1667,
+            "wilson_95_ci": [
+              0.047,
+              0.448
+            ]
+          },
+          "clinical_recall_at_k": 0.0267,
+          "clinical_fold_enrichment_at_k": 42.6,
+          "clinical_genes_hit": [
+            "CA9",
+            "EPAS1"
+          ],
+          "data_only_top500": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95_ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "confounded_by_composition_or_purity": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson_95_ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "confounded_genes": [],
+          "delta_vs_det_conv_v3": {
+            "n_a": 12,
+            "n_b": 12,
+            "n_intersection": 5,
+            "n_union": 19,
+            "jaccard_exact": 0.2631578947368421,
+            "jaccard_fraction": "5/19",
+            "intersection": [
+              "ALDOB",
+              "CA9",
+              "CD70",
+              "NNMT",
+              "SCARB1"
+            ],
+            "only_in_a": [
+              "ALDH6A1",
+              "ENPP3",
+              "EPAS1",
+              "PCK1",
+              "PSAT1",
+              "SLC16A3",
+              "SLC6A19"
+            ],
+            "only_in_b": [
+              "COXFA4L2",
+              "FABP1",
+              "MT1G",
+              "NPHS2",
+              "PIGR",
+              "SLC22A8",
+              "UMOD"
+            ]
+          },
+          "delta_vs_det_target": {
+            "n_a": 12,
+            "n_b": 12,
+            "n_intersection": 6,
+            "n_union": 18,
+            "jaccard_exact": 0.3333333333333333,
+            "jaccard_fraction": "6/18",
+            "intersection": [
+              "CA9",
+              "CD70",
+              "ENPP3",
+              "NNMT",
+              "SCARB1",
+              "SLC16A3"
+            ],
+            "only_in_a": [
+              "ALDH6A1",
+              "ALDOB",
+              "EPAS1",
+              "PCK1",
+              "PSAT1",
+              "SLC6A19"
+            ],
+            "only_in_b": [
+              "ANGPTL4",
+              "CYP2J2",
+              "FABP6",
+              "HK2",
+              "PNCK",
+              "TNFAIP6"
+            ]
+          }
+        },
+        {
+          "run": "runs\\replicates\\rep2",
+          "k": 12,
+          "genes": [
+            "CA9",
+            "NNMT",
+            "CD70",
+            "SCARB1",
+            "SLC16A3",
+            "ENPP3",
+            "EPAS1",
+            "PSAT1",
+            "PCK1",
+            "ALDH6A1",
+            "ALDOB",
+            "SLC6A19"
+          ],
+          "clinical_hits": {
+            "k": 2,
+            "n": 12,
+            "rate": 0.1667,
+            "wilson_95_ci": [
+              0.047,
+              0.448
+            ]
+          },
+          "clinical_recall_at_k": 0.0267,
+          "clinical_fold_enrichment_at_k": 42.6,
+          "clinical_genes_hit": [
+            "CA9",
+            "EPAS1"
+          ],
+          "data_only_top500": {
+            "k": 12,
+            "n": 12,
+            "rate": 1.0,
+            "wilson_95_ci": [
+              0.7575,
+              1.0
+            ]
+          },
+          "confounded_by_composition_or_purity": {
+            "k": 0,
+            "n": 12,
+            "rate": 0.0,
+            "wilson_95_ci": [
+              0.0,
+              0.2425
+            ]
+          },
+          "confounded_genes": [],
+          "delta_vs_det_conv_v3": {
+            "n_a": 12,
+            "n_b": 12,
+            "n_intersection": 5,
+            "n_union": 19,
+            "jaccard_exact": 0.2631578947368421,
+            "jaccard_fraction": "5/19",
+            "intersection": [
+              "ALDOB",
+              "CA9",
+              "CD70",
+              "NNMT",
+              "SCARB1"
+            ],
+            "only_in_a": [
+              "ALDH6A1",
+              "ENPP3",
+              "EPAS1",
+              "PCK1",
+              "PSAT1",
+              "SLC16A3",
+              "SLC6A19"
+            ],
+            "only_in_b": [
+              "COXFA4L2",
+              "FABP1",
+              "MT1G",
+              "NPHS2",
+              "PIGR",
+              "SLC22A8",
+              "UMOD"
+            ]
+          },
+          "delta_vs_det_target": {
+            "n_a": 12,
+            "n_b": 12,
+            "n_intersection": 6,
+            "n_union": 18,
+            "jaccard_exact": 0.3333333333333333,
+            "jaccard_fraction": "6/18",
+            "intersection": [
+              "CA9",
+              "CD70",
+              "ENPP3",
+              "NNMT",
+              "SCARB1",
+              "SLC16A3"
+            ],
+            "only_in_a": [
+              "ALDH6A1",
+              "ALDOB",
+              "EPAS1",
+              "PCK1",
+              "PSAT1",
+              "SLC6A19"
+            ],
+            "only_in_b": [
+              "ANGPTL4",
+              "CYP2J2",
+              "FABP6",
+              "HK2",
+              "PNCK",
+              "TNFAIP6"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "synthesis_note": "Separates predictive value (short-list Recall@k & enrichment vs deterministic target/convergence profiles), interpretive value (synthesized multi-layer explanations + composition/safety filtering with 0 unsupported verified claims), and operational value (multi-agent team cheaper/faster than single agent in UC, while deterministic Arm A costs $0 and 0 min). Lower operational cost of multi-agent over single-agent is NOT equated to scientific superiority."
+}

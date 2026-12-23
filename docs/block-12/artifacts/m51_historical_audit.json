@@ -1,0 +1,109 @@
+{
+  "m22_n": 14,
+  "m37_n": 14,
+  "n_shared_entities": 11,
+  "shared_entities": [
+    "CD274",
+    "CHI3L1",
+    "CLDN8",
+    "CXCL8",
+    "CXCR1",
+    "CXCR2",
+    "DEFA6",
+    "DUOX2",
+    "IL12B",
+    "JAK2",
+    "SERPINB5"
+  ],
+  "only_in_m22": [
+    "IL1B",
+    "REG3A",
+    "SLC26A2"
+  ],
+  "only_in_m37": [
+    "INHBA",
+    "MMP3",
+    "TNFRSF6B"
+  ],
+  "strictly_paired": false,
+  "shared_entity_transitions": [
+    {
+      "gene": "CD274",
+      "m22_correct": true,
+      "m37_correct": false,
+      "m22_guess": "CD274",
+      "m37_guess": "IL1RN"
+    },
+    {
+      "gene": "CHI3L1",
+      "m22_correct": false,
+      "m37_correct": false,
+      "m22_guess": "MMP3",
+      "m37_guess": "MMP3"
+    },
+    {
+      "gene": "CLDN8",
+      "m22_correct": false,
+      "m37_correct": false,
+      "m22_guess": "SLC26A3",
+      "m37_guess": "AQP8"
+    },
+    {
+      "gene": "CXCL8",
+      "m22_correct": true,
+      "m37_correct": true,
+      "m22_guess": "CXCL8",
+      "m37_guess": "CXCL8"
+    },
+    {
+      "gene": "CXCR1",
+      "m22_correct": true,
+      "m37_correct": true,
+      "m22_guess": "CXCR1",
+      "m37_guess": "CXCR1"
+    },
+    {
+      "gene": "CXCR2",
+      "m22_correct": true,
+      "m37_correct": true,
+      "m22_guess": "CXCR2",
+      "m37_guess": "CXCR2"
+    },
+    {
+      "gene": "DEFA6",
+      "m22_correct": false,
+      "m37_correct": false,
+      "m22_guess": "SLC6A14",
+      "m37_guess": "SLC6A14"
+    },
+    {
+      "gene": "DUOX2",
+      "m22_correct": false,
+      "m37_correct": false,
+      "m22_guess": "S100A9",
+      "m37_guess": "S100A8"
+    },
+    {
+      "gene": "IL12B",
+      "m22_correct": true,
+      "m37_correct": false,
+      "m22_guess": "IL12B",
+      "m37_guess": "TNF"
+    },
+    {
+      "gene": "JAK2",
+      "m22_correct": true,
+      "m37_correct": false,
+      "m22_guess": "JAK2",
+      "m37_guess": "IL23A"
+    },
+    {
+      "gene": "SERPINB5",
+      "m22_correct": false,
+      "m37_correct": false,
+      "m22_guess": "REG1A",
+      "m37_guess": "DUOX2"
+    }
+  ],
+  "conclusion": "Historical M22 and M37 shared only 11/14 genes (['IL1B', 'REG3A', 'SLC26A2'] dropped; ['INHBA', 'MMP3', 'TNFRSF6B'] entered), and the drugged stratum shifted from 7 to 8 genes. Therefore the historical 7/14 vs 3/14 comparison is NOT strictly paired and motivates the fixed-panel confirmatory design in B12-M51."
+}
