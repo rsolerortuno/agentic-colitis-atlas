@@ -436,15 +436,39 @@ The online report is published automatically from `reports/uc_report.html` by
   `unknown` dates, and non-freezable Open Targets `26.09` snapshots; [docs/temporal-holdout.md](docs/temporal-holdout.md))
   show lower AUROC (`0.590–0.681` dated vs `0.674–0.731` retrospective `>= 2016`), while AP remains `6×–10×` random
   prevalence.
-- **Tool-level failure modes and gene-name priors (live Opus 5.5 measurements).** Under MCP tool fault injection
-  (`10` genes × `6` modes × `3` replicas + clean recovery = `100%` exact recovery; [docs/fault-injection.md](docs/fault-injection.md)),
-  `verify.py` catches `30/30` (`100%`) of `sign`, `magnitude`, `significance`, and `swap_gene` faults, while `drop` triggers
-  `30/30` clean abstentions (`top5 = []`) and `stale` (substituting real `GSE16879` records) shifts `top5` in `3/3` replicas
-  with `9/30` statements passing both `verify.py` and cited-only reading. Under epistemic blinding (`45,326` genes / `101,568`
-  aliases, `0` direct symbol leaks; [docs/epistemic-blinding.md](docs/epistemic-blinding.md)), blinded Opus 5.5 matches normal
-  clinical-target share (`21.4%` vs `21%`; closed-book `70%`) and `100%` data-only top-500 grounding, recovers `8/14` core
-  targets (Jaccard `0.333–0.355 < 0.70` pre-specified threshold), and exposes drug names as a `7/7` identity side-channel
-  (`0/7` undrugged targets guessed from context).
+- **Tool-level failure modes and gene-name priors (live Opus 5.5 pilot + powered Block 9.1 measurements, 95 % Wilson CIs).**
+  - *MCP tool fault injection* ([docs/fault-injection.md](docs/fault-injection.md)): in the 6-mode pilot (`10` genes × `3`
+    replicas = `30` gene-calls/mode, `exact_recovery = True`), `verify.py` caught `30/30` (`100%` `[88.6–100%]`) of
+    `sign`, `magnitude`, `significance`, and `swap_gene`, `drop` triggered `30/30` (`100%` `[88.6–100%]`) clean abstentions,
+    and `stale` (`GSE16879` substituted for `expression_meta`) shifted `top5` in `3/3` (`[43.9–100%]`) with only `21/30`
+    (`70.0%` `[52.1–83.3%]`) caught by `verify.py`. Powering the two non-saturated modes to `40` genes × `10` replicas
+    (`n = 400` gene-calls/mode, `exact_recovery = True`, `0/40` verdict diffs): `magnitude` shifted `top5` in only **`1/10`
+    runs (`10.0%` `[1.8–40.4%]`, `38/400` genes = `9.5%` `[7.0–12.8%]`)** (honestly contradicting the `n = 3` pilot), whereas
+    `stale` shifted `top5` in **`10/10` runs (`100%` `[72.2–100%]`, `370/400` genes = `92.5%` `[89.5–94.7%]`)** while
+    cited-only reading caught `0/10` (`[0.0–27.8%]`) vs `10/10` (`[72.2–100%]`) against expected `expression_meta`.
+    Adding `semantic.py::cohort_scope_mismatch()` (`M39`, `2` iterations → `0/140` false alarms on `runs/2026-11-28`,
+    full phrase sabotage `92/92` num / `109/109` gene / `109/109` ev / `37/48` dir) closed `stale` detection on
+    unattributed generalizations (`0/400` → **`400/400` `[99.1–100%]`**) and live pilot (`21/30` → **`30/30` `[88.6–100%]`**),
+    and raised live `M35` catch rate from `166/400` (`41.5%` `[36.8–46.4%]`) to **`323/400` (`80.8%` `[76.6–84.3%]`)**
+    (remaining `77/400` honestly cited `"Single-cohort GSE16879 record"` without generalizing).
+  - *Epistemic blinding & drug pseudonymization* ([docs/epistemic-blinding.md](docs/epistemic-blinding.md)): across
+    `n = 3` independent blinded Opus 5.5 team runs (`45,326` genes / `101,568` aliases, `0` symbol leaks), blinded runs
+    reproducibly match each other (pairwise Jaccard `0.556–0.867`, mean `0.690`, `10`-gene 3-of-3 common core), preserve
+    UC clinical-target share (`3/14 = 21.4%` `[7.6–47.6%]` in all 3 runs vs normal `21%` and closed-book `60–70%`) and
+    data-only top-500 grounding (`92.9%–100.0%`, pooled `40/42 = 95.2%` `[84.2–98.7%]`), while diverging consistently from
+    normal runs (Jaccard `0.3555` in `3/3` runs). Pseudonymizing `2,288` drugs (`DRUG_XXXX`, `0/36` automated leaks) cut
+    zero-tool auditor guessability from `7/14` (`50.0%` `[26.8–73.2%]`; drugged `7/7 = 100%`) to **`3/14` (`21.4%`
+    `[7.6–47.6%]`; drugged `3/8 = 37.5%` `[13.7–69.4%]`; undrugged `0/6` `[0.0–39.0%]`)** without changing the `0.3555`
+    Jaccard or `10/10` common core. Under the pre-registered `M38` no-literature ablation (`convergence without
+    literature/tractability`, threshold `>= 0.70`), overlap was `0.2174` in all `3/3` runs, falsifying the
+    literature-layer hypothesis so `prior_knowledge_dependent` stands.
+- **Two-atlas coverage discipline (`colitis` vs `ccrcc`).** Layer availability, controlled-access tiers deliberately
+  **not requested** (`phs000345.v1.p1`, `phs001721.v1.p1`, `phs000178.v11.p8`), unimplemented slots (primary T-cell
+  CRISPR screens, microbiome), and disease-class construct boundaries (including live audit `M40` showing `GCST90320058`
+  `n = 752,817` ccRCC GWAS exists while germline pQTL MR measures initiation risk rather than somatic tumour state) are
+  documented in [docs/coverage-standard.md](docs/coverage-standard.md), [docs/ccrcc-mr-audit.md](docs/ccrcc-mr-audit.md),
+  and [docs/coverage-terminal-states.md](docs/coverage-terminal-states.md). This supports an extrapolable software and
+  verification design across two opposite disease classes without claiming automatic scientific transfer.
 - **Agent text is not bit-for-bit repeatable.** Its outputs are saved and checked, and the checks have the limits
   described in [docs/numeric-claims.md](docs/numeric-claims.md).
 - **Licence.** Code under MIT; original report text and documentation under CC BY 4.0, excluding third-party images, verbatim article extracts, AlphaGenome Atlas scores and direct AlphaGenome API outputs ([LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); third-party data keep their providers' terms.

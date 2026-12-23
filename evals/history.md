@@ -643,3 +643,11 @@ Designs fixed before running. Nothing below changes the convergence score or the
   (`80.8%` `[76.6–84.3%]`)** post-M39 (remaining `77/400` honestly reported `"Single-cohort GSE16879 record: ..."`
   without generalizing); reader caught **`0/10` (`0.0%` `[0.0–27.8%]`)** cited-only vs **`10/10` (`100%` `[72.2–100%]`)**
   against expected `expression_meta`. Pilot numbers remain untouched alongside powered results.
+
+## 2026-12-23, M43 Block 9.1 closure (`eval/block9-1-closure`)
+- Consolidated all four Part A dual pilot-vs-powered tables (with `n` and 95 % Wilson CIs on every proportion) and the
+  Part B two-atlas coverage matrix (`colitis` vs `ccrcc`, zero arthritis columns) into `evals/results.md` `(z3)`,
+  `README.md §8`, and `PROGRESS.md`.
+- Confirmed zero data layers added, zero ranking/weight/decision-rule changes, untouched `runs/`, `reports/uc_report.html`,
+  `data/graph/kg.sqlite`, and `main` (`af36c9c`), with full `uv run pytest`, `scripts/verify.py final 2026-11-28`,
+  `scripts/validate_report.py`, and `ucatlas.publication` (`PUB_OK`) all passing.

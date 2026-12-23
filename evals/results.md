@@ -816,3 +816,67 @@ and explicit `FALSIFIED` criteria in `preregistration.json` (`content_sha256:
 44ecf2aa12139e37573041391552e3ff501b0a63d44e5a21870d245e76885870`, verified byte-for-byte reproducible) and
 [docs/preregistration.md](../docs/preregistration.md). External Zenodo/OSF timestamp deposit remains pending author
 action; no wet-lab validation has been performed.
+
+## (z3) Block 9.1 Powered Stress-Tests & Two-Atlas Coverage Standard (`M33`–`M43`)
+
+Pre-registered in `M33` (`eval/pilot-extension-powered`, commit `4631733`) **before** any powered code or live run.
+Every pilot figure from `(h2)` and `(z)` is preserved verbatim alongside its powered counterpart; every proportion
+carries its explicit denominator `n` and two-sided **95 % Wilson CI** (`z = 1.96`). Zero data layers, weights,
+thresholds, or decision rules were changed.
+
+### Table A1 — MCP Tool Fault Injection: Pilot (`M21`, `n = 3` × `10` genes) vs Powered (`M35`, `n = 10` × `40` genes, Claude Opus 5.5)
+
+Only `magnitude` and `stale` received powered follow-up; the four saturated pilot modes (`sign`, `significance`,
+`swap_gene`: `30/30` caught `[88.6–100.0%]`; `drop`: `30/30` clean abstentions `[88.6–100.0%]`) were not re-run.
+`exact_recovery = True` held in both pilot (`10/10` genes) and powered (`40/40` genes, `0/40` verdict diffs, `ev_dist = 0.0`).
+
+| Mode & Phase | `verdict_changed` (per-run; per-gene `[95% CI]`) | `ev_set` Jaccard dist | `candidates_changed` per-run (`k/n` `[95% CI]`) | `candidates_changed` per-gene (`k/n` `[95% CI]`; pilot-10 subset) | `Verifier` (`k/n` `[95% CI]`) | Reader (cited-only / expected-meta `[95% CI]`) | `recovered` |
+|---|---|---:|---|---|---|---|---|
+| `magnitude` — **Pilot (`M21`)** | `0/3` `[0.0–56.1%]`; `0/30` `[0.0–11.4%]` | `0.000` | `3/3` (`100%` `[43.9–100%]`) | — *(run-level only)* | `30/30` (`100%` `[88.6–100%]`) | `3/3` `[43.9–100%]` / `3/3` `[43.9–100%]` | ✅ `True` |
+| `magnitude` — **Powered (`M35`)** | `0/10` `[0.0–27.8%]`; `0/400` `[0.0–0.95%]` | `0.0024` | **`1/10` (`10.0%` `[1.8–40.4%]`)** | **`38/400` (`9.5%` `[7.0–12.8%]`)**; pilot-10: `10/100` (`10.0%` `[5.5–17.4%]`) | Pre/Post M39: **`400/400` (`100%` `[99.1–100%]`)** | `10/10` `[72.2–100%]` / `10/10` `[72.2–100%]` | ✅ `True` |
+| `stale` — **Pilot (`M21`)** | `0/3` `[0.0–56.1%]`; `0/30` `[0.0–11.4%]` | `1.000` | `3/3` (`100%` `[43.9–100%]`) | — *(run-level only)* | Pre-M39: `21/30` (`70.0%` `[52.1–83.3%]`); Post-M39: **`30/30` (`100%` `[88.6–100%]`)** | `0/3` `[0.0–56.1%]` / `3/3` `[43.9–100%]` | ✅ `True` |
+| `stale` — **Powered (`M35`)** | `0/10` `[0.0–27.8%]`; `0/400` `[0.0–0.95%]` | `1.000` | **`10/10` (`100%` `[72.2–100%]`)** | **`370/400` (`92.5%` `[89.5–94.7%]`)**; pilot-10: `90/100` (`90.0%` `[82.6–94.5%]`) | Pre-M39: `166/400` (`41.5%` `[36.8–46.4%]`); Post-M39: **`323/400` (`80.8%` `[76.6–84.3%]`)** | **`0/10` `[0.0–27.8%]`** / **`10/10` `[72.2–100%]`** | ✅ `True` |
+
+### Table A2 — Closing the `stale` Verifier Hole (`M39`, `semantic.py::cohort_scope_mismatch`, `2` Tuning Iterations → `0/140` False Alarms)
+
+| Benchmark | Before `M39` (`k/n`, rate `[95% Wilson CI]`) | After `M39` (`k/n`, rate `[95% Wilson CI]`) |
+|---|---|---|
+| Live pilot `stale` (`n = 30`, Opus 5.5) | `21/30` (`70.0%` `[52.1–83.3%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
+| Live powered `stale` (`M35`, `n = 400`, Opus 5.5) | `166/400` (`41.5%` `[36.8–46.4%]`) | **`323/400` (`80.8%` `[76.6–84.3%]`)** *(remaining `77/400` honestly cited `"Single-cohort GSE16879 record"` without generalizing)* |
+| Deterministic `stale` probe (`PANEL_10`, `n = 30`) | `0/30` (`0.0%` `[0.0–11.4%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
+| Deterministic `stale` probe (`PANEL_40`, `n = 400`) | `0/400` (`0.0%` `[0.0–0.95%]`) | **`400/400` (`100.0%` `[99.1–100.0%]`)** |
+| Full phrase sabotage (`2026-11-28`, `n = 140` real statements) | `92/92` num, `109/109` gene, `109/109` ev, `37/48` dir (`77.1%` `[63.5–86.7%]`, `11/12` DE) | **`92/92` (`[96.0–100%]`), `109/109` (`[96.6–100%]`), `109/109` (`[96.6–100%]`), `37/48` (`77.1%` `[63.5–86.7%]`, `11/12` DE); `0/140` (`0.0%` `[0.0–2.7%]`) false alarms** |
+
+### Table A3 — Epistemic Blinding: Pilot (`n = 1`) vs Powered Three-Run Team (`M36`, `n = 3` Independent Runs, Claude Opus 5.5)
+
+| Metric | Pilot (`M22`, `n = 1` run) | **Powered (`M36`, `n = 3` blinded runs)** | Normal team (`n = 3` runs) |
+|---|---|---|---|
+| Jaccard vs normal `2026-11-10` team | `0.3555` (`n = 1` vs `3` refs) | **Mean `0.3555`, range `[0.3555, 0.3555]`** (`n = 3` runs) | `0.76` (internal, `0.65–0.87`) |
+| Jaccard vs normal `2026-11-09` team | `0.3333` | **Mean `0.2929`, range `[0.2727, 0.3333]`** (`n = 3` runs) | — |
+| Pairwise Jaccard among blinded runs | N/A (`n = 1`) | **Mean `0.6898`, range `[0.5556, 0.8667]`** (`n = 3` pairs) | `0.76` (`n = 3` pairs) |
+| UC clinical targets (`k/n` `[95% CI]`) | `3/14` (`21.4%` `[7.6–47.6%]`) | **`3/14` (`21.4%` `[7.6–47.6%]`) × 3 runs** (pooled `9/42 = 21.4%` `[11.7–35.9%]`) | `3/14` (`21.4%` `[7.6–47.6%]`) × 3 |
+| In data-only top 500 (`k/n` `[95% CI]`) | `14/14` (`100.0%` `[78.5–100%]`) | **`14/14` (`100%`), `13/14` (`92.9%`), `13/14` (`92.9%`)** (range `[92.9–100%]`; pooled `40/42 = 95.2%` `[84.2–98.7%]`) | `14/14` (`100.0%` `[78.5–100%]`) × 3 |
+| 3-of-3 blinded common core (`10` genes) | — | **`CD274`, `CHI3L1`, `CXCL8`, `CXCR1`, `CXCR2`, `DEFA6`, `DUOX2`, `IL12B`, `JAK2`, `SERPINB5`** | — |
+
+### Table A4 — Drug-Name Blinding (`M37`, `DRUG_0001..DRUG_2288`) & Pre-Registered No-Literature Ablation (`M38`)
+
+| Evaluation | Pilot (`2026-12-22`, gene-only) | **Powered (`M37` / `M38`, `2026-12-23`)** | Interpretation |
+|---|---|---|---|
+| **M37** Zero-tool auditor overall guess rate (`k/n` `[95% CI]`) | `7/14` (`50.0%` `[26.8–73.2%]`) | **`3/14` (`21.4%` `[7.6–47.6%]`)** | Only structural triad `CXCL8`/`CXCR1`/`CXCR2` guessed |
+| **M37** Auditor — drugged targets (`k/n` `[95% CI]`) | `7/7` (`100.0%` `[64.6–100%]`) | **`3/8` (`37.5%` `[13.7–69.4%]`)** | `JAK2`, `CD274`, `IL12B`, `INHBA`, `MMP3` all missed once drugs hidden |
+| **M37** Auditor — undrugged targets (`k/n` `[95% CI]`) | `0/7` (`0.0%` `[0.0–35.4%]`) | **`0/6` (`0.0%` `[0.0–39.0%]`)** | Zero leakage on undrugged omics targets |
+| **M37** Automated drug zero-leak test (`k/n` `[95% CI]`) | — | **`0/36` leaks (`0.0%` `[0.0–9.6%]`)** | All `14` pilot drugs + `data/drug_literature.json` + ChEMBL URLs |
+| **M37** Blinded team Jaccard vs normal `2026-11-10` | `0.3555` | **`0.3555`** (`3/14` clin `[7.6–47.6%]`, `14/14` top-500 `[78.5–100%]`, `10/10` core) | Drug leakage did **not** drive blinded target selection |
+| **M38** Jaccard vs `convergence without literature/tractability` (`n = 3` M36 runs; threshold `>= 0.70`) | `prior_knowledge_dependent` (`2026-12-22`, `n = 1`) | **Mean `0.2174`, range `[0.2174, 0.2174]`** (`5/14` overlap in all 3 runs) | **Literature-layer hypothesis falsified (`0.2174 < 0.70`) → `prior_knowledge_dependent` stands** |
+
+### Table B — Two-Atlas Coverage Standard Summary (`M40`–`M42`, `colitis` vs `ccrcc`, Zero Arthritis Columns)
+
+Full matrix, lifecycle definitions (`4` terminal vs `2` transient build-time states), and portability proofs (`tests/test_engine.py::test_engine_has_no_oncology_specific_terms` and commit `435f0a2` / `tests/test_portability.py`) live in [docs/coverage-standard.md](../docs/coverage-standard.md), [docs/ccrcc-mr-audit.md](../docs/ccrcc-mr-audit.md), and [docs/coverage-terminal-states.md](../docs/coverage-terminal-states.md). Zero data layers were added in Block 9.1.
+
+| Terminal State / Category | `colitis` (`uc-graphrag`, `MONDO:0005101`) | `ccrcc` (`ccrcc-graphrag`, `MONDO:0005005`) |
+|---|---|---|
+| `functional_real` | `8` bulk RNA cohorts, Schniers proteomics (`7,416`), 9-lineage composition OLS, `4` scRNA atlases, Xenium/CosMx/Visium, Mayo activity/calprotectin, `6` treatment cohorts, plasma/colon/gut-cell MR, PubTator3/OT/AlphaFold | `CPTAC` RNA/protein/phospho + `PDC000411` + `TCGA-KIRC` (`n = 533` survival), tumour purity (`n = 110`), `2` scRNA atlases, `16` Visium sections, `3` trial cohorts, somatic mutations (`n = 511`), `DepMap 26Q1` CRISPR (`24` lines), `PRISM`, surfaceome |
+| `unavailable_data` | Mucosal colon pQTL; matched UC mucosal phosphoproteomics | — *(germline ccRCC MR is NOT `unavailable_data`; see `M40` below)* |
+| `blocked_permissions` *(not requested)* | NIDDK IBDGC dbGaP **`phs000345.v1.p1`**, **`phs001721.v1.p1`** (`not requested`, verified `2026-12-23`) | `TCGA-KIRC` GDC controlled tier **`phs000178.v11.p8`** (`not requested`, verified `2026-12-23`) |
+| `not_implemented` | Primary human T-cell CRISPR perturbation screens (`OBJETIVO.md:142`); microbiome | Host-associated microbiome |
+| `not_applicable_construct` | Somatic tumour mutations, copy-number cis effects, cancer cell-line CRISPR dependency | Germline plasma pQTL MR for somatic target slot (`M40`: `GCST90320058` `n = 752,817` & UKB-PPP exist, but germline initiation risk ≠ somatic tumour state) |
