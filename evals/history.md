@@ -651,3 +651,26 @@ Designs fixed before running. Nothing below changes the convergence score or the
 - Confirmed zero data layers added, zero ranking/weight/decision-rule changes, untouched `runs/`, `reports/uc_report.html`,
   `data/graph/kg.sqlite`, and `main` (`af36c9c`), with full `uv run pytest`, `scripts/verify.py final 2026-11-28`,
   `scripts/validate_report.py`, and `ucatlas.publication` (`PUB_OK`) all passing.
+
+## 2026-12-23, M48 Pre-Registration — HGNC Gene-Family Blinding (FINAL Experiment Before Paper)
+- **Explicit scope & stopping rule:** `M48` is the **final experiment** before writing the paper. No further blinding
+  or fault-injection ablations will be executed after `M48`, regardless of outcome.
+- **Hypothesis tested:** In `M36`–`M38`, blinded team runs (`n = 3`, Claude Opus 5.5) were internally reproducible
+  (pairwise Jaccard `0.556–0.867`, `10`-gene 3-of-3 core) yet diverged consistently from normal team runs (Jaccard
+  `0.3555`), and neither drug-name leakage (`M37`: `7/14 → 3/14` guess rate, Jaccard unchanged `0.3555`) nor the
+  literature layer (`M38`: Jaccard `0.2174 < 0.70` vs `score_data_only`) explained the gap. `M48` tests the third and
+  final candidate mechanism: **HGNC gene nomenclature acts as a free family ontology** (e.g., chemokine ligands/receptors,
+  JAK family kinases, M10 matrix metallopeptidases, serpin inhibitors, interleukins).
+- **Pre-registered design (fixed BEFORE running any M48 pass):**
+  - Identical `seed = 42` opaque `GENE_XXXXX` identifiers as `M22`/`M36`, extended with `include_gene_family = True`
+    (`src/ucatlas/blinding.py`) attaching scrubbed HGNC `gene_group` annotations (`gene_family`) to gene-bearing MCP
+    tool responses while enforcing `0` real HGNC symbol leaks (`tests/test_blinding_family.py`).
+  - `n = 3` independent sequential Claude Opus 5.5 team runs (`2026-12-23_blinded_family_rep1`..`rep3`, 5 blinded
+    specialists + blinded orchestrator, zero filesystem tools, zero literature tools, strictly one `claude -p` at a time).
+  - Zero ranking weights, thresholds, or decision rules modified.
+- **Pre-registered decision threshold (fixed BEFORE inspecting any M48 output):**
+  - If `mean Jaccard vs normal 2026-11-10 team >= 0.70` → classify as `nomenclature_ontology_dependent` (preserving the
+    pilot `2026-12-22` and `M38` `2026-12-23` `prior_knowledge_dependent` records side by side with dates and rationale).
+  - If `mean Jaccard < 0.70` → **conclude honestly that all three candidate mechanisms (literature layer, drug-name
+    leakage, and HGNC family ontology) failed to reach the `0.70` threshold, and `prior_knowledge_dependent` stands as
+    the final pre-paper verdict.**
