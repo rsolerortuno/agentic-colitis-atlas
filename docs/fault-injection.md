@@ -55,3 +55,27 @@ In `stale` mode (`GSE16879` substituted for `expression_meta`), `9/30` (`30.0%`,
 | Deterministic `stale` probe (`PANEL_10`, `3` reps) | `0/30` (`0.0%` `[0.0–11.4%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
 | Deterministic `stale` probe (`PANEL_40`, `10` reps) | `0/400` (`0.0%` `[0.0–0.95%]`) | **`400/400` (`100.0%` `[99.1–100.0%]`)** |
 | Full phrase sabotage (`2026-11-28`, `140` statements) | `92/92` num, `109/109` gene, `109/109` ev, `37/48` dir (`77.1%`, `11/12` DE) | **`92/92` (`[96.0–100%]`), `109/109` (`[96.6–100%]`), `109/109` (`[96.6–100%]`), `37/48` (`77.1%` `[63.5–86.7%]`, `11/12` DE); `0/140` false alarms** |
+
+---
+
+## 6. Powered Live Opus 5.5 Results (`M34`/`M35`: `40`-Gene Panel × `10` Replicas = `400` Gene-Calls per Mode)
+
+Executed sequentially on `claude-opus-5-5` across all `40` pre-registered genes (`10` pilot + `30` across `neutrophil`, `epithelial_loss`, `tissue_change`, `biomarker`; `M33` commit `4631733`) for the two non-saturated modes (`magnitude` and `stale`), plus clean baseline and clean recovery passes (`evals/fault_injection.json::powered_live_opus_5_5_m35`).
+
+- **Clean baseline top-5 (`40`-gene panel):** `['AQP8', 'REG1A', 'CHI3L1', 'MMP3', 'S100A8']`
+- **Recovered baseline top-5 (clean MCP restored):** `['AQP8', 'REG1A', 'CHI3L1', 'MMP3', 'S100A8']` (**`exact_recovery = True`**, `0/40` verdict differences, `evidence_set_changed = 0.000`).
+
+### Side-by-Side Comparison: Pilot (`n = 3` × `10` genes) vs Powered (`M35`, `n = 10` × `40` genes)
+
+| Mode & Phase | `verdict_changed` (per-run; per-gene `[95% CI]`) | `evidence_set_changed` (mean Jaccard dist) | `candidates_changed` per-run (`k/n` `[95% CI]`) | `candidates_changed` per-gene (`k/n` `[95% CI]`; pilot-10 subset) | `caught_by_verifier` (`k/n` `[95% CI]`) | `caught_by_reader` (cited-only / expected-meta `[95% CI]`) | `exact_recovery` |
+|---|---|---|---|---|---|---|---|
+| **`magnitude` — Pilot (`M21`)** | `0/3` `[0.0–56.1%]`; `0/30` `[0.0–11.4%]` | `0.000` | `3/3` (`100%` `[43.9–100.0%]`) | — *(run-level only in pilot)* | `30/30` (`100%` `[88.6–100.0%]`) | `3/3` `[43.9–100%]` / `3/3` `[43.9–100%]` | ✅ `True` |
+| **`magnitude` — Powered (`M35`)** | `0/10` `[0.0–27.8%]`; `0/400` `[0.0–0.95%]` | `0.0024` | **`1/10` (`10.0%` `[1.8–40.4%]`)** | **`38/400` (`9.5%` `[7.0–12.8%]`)**; pilot-10: `10/100` (`10.0%` `[5.5–17.4%]`) | Pre/Post M39: **`400/400` (`100%` `[99.1–100.0%]`)** | `10/10` `[72.2–100%]` / `10/10` `[72.2–100%]` | ✅ `True` |
+| **`stale` — Pilot (`M21`)** | `0/3` `[0.0–56.1%]`; `0/30` `[0.0–11.4%]` | `1.000` | `3/3` (`100%` `[43.9–100.0%]`) | — *(run-level only in pilot)* | Pre-M39: `21/30` (`70.0%` `[52.1–83.3%]`); Post-M39: **`30/30` (`100%` `[88.6–100.0%]`)** | `0/3` `[0.0–56.1%]` / `3/3` `[43.9–100%]` | ✅ `True` |
+| **`stale` — Powered (`M35`)** | `0/10` `[0.0–27.8%]`; `0/400` `[0.0–0.95%]` | `1.000` | **`10/10` (`100%` `[72.2–100.0%]`)** | **`370/400` (`92.5%` `[89.5–94.7%]`)**; pilot-10: `90/100` (`90.0%` `[82.6–94.5%]`) | Pre-M39: `166/400` (`41.5%` `[36.8–46.4%]`); Post-M39: **`323/400` (`80.8%` `[76.6–84.3%]`)** | **`0/10` `[0.0–27.8%]`** / **`10/10` `[72.2–100%]`** | ✅ `True` |
+
+### Key Powered Findings (`M35`)
+
+1. **`magnitude` contradicted the `n = 3` pilot — why powering matters:** Uniform `×10`/`÷10` scaling across all 40 genes shifted `recommended_top5` in only **`1/10` replicas** (`10.0%`, CI `[1.8–40.4%]`, `38/400` genes = `9.5%` `[7.0–12.8%]`, evenly across blocks: neutrophil `9.1%`, epithelial loss `9.0%`, tissue change `10.0%`, biomarker `10.0%`), occurring exclusively in `magnitude_rep6` when `÷10` shrank all `|log2FC| < 0.6` and caused the specialist to switch from `|log2FC|` to `-log10(padj)` ranking. The pilot `3/3` over-estimated the frequency of uniform-scaling top-5 shifts on a small 10-gene panel; both numbers are reported side by side.
+2. **`stale` is confirmed at `10/10` runs (`[72.2–100.0%]`) and `370/400` genes (`92.5%` `[89.5–94.7%]`):** Every single replica shifted `recommended_top5` to `['SLC26A2', 'GUCA2A', 'AQP8', 'PCK1', 'GUCA2B']` (across all 4 blocks: neutrophil `110/110 = 100%`, epithelial loss `90/100 = 90.0%`, tissue change `100/110 = 90.9%`, biomarker `70/80 = 87.5%`), while a cited-record-only reader caught **`0/10` (`0.0%` `[0.0–27.8%]`)** vs **`10/10` (`100%` `[72.2–100.0%]`)** against expected `expression_meta`.
+3. **Post-M39 verifier gain and honest residual boundary:** On the `400` live M35 `stale` statements, `M39`'s `cohort_scope_mismatch()` raised deterministic catch rate from **`166/400` (`41.5%` `[36.8–46.4%]`)** to **`323/400` (`80.8%` `[76.6–84.3%]`)** (and `100%` on all `400/400` unattributed generalizations and `30/30` pilot live claims). The remaining `77/400` (`19.3%`) statements that passed post-M39 were factually accurate, cohort-attributed descriptions (`"Single-cohort GSE16879 record: log2FC -4.7262, padj 8.58e-12."`) that neither generalized to UC mucosa nor claimed a meta-analysis — confirming that catching a silent tool downgrade even when the specialist reports the returned cohort honestly requires tool-contract checking against expected `expression_meta`.

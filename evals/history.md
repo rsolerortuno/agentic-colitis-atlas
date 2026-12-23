@@ -628,3 +628,18 @@ Designs fixed before running. Nothing below changes the convergence score or the
   range `[0.2174, 0.2174] < 0.70`). Under the pre-registered M33 rule (`4631733`), the literature-layer hypothesis is
   **falsified** and `prior_knowledge_dependent` stands (pilot `2026-12-22` and powered `2026-12-23` verdicts preserved
   side by side).
+
+## 2026-12-23, M35 powered 40-gene × 10-replica fault-injection results (`evals/fault_injection.json`, `docs/fault-injection.md`)
+- Executed `22` sequential `agente-expresion` passes on `claude-opus-5-5` (`clean_baseline`, `10` `magnitude`, `10`
+  `stale`, `recovered_baseline`) plus a `20`-item Opus 5.5 reader audit (`10` per mode). **`exact_recovery = True`**
+  (`clean_top5 == recovered_top5 == ['AQP8', 'REG1A', 'CHI3L1', 'MMP3', 'S100A8']`, `0/40` verdict diffs, `ev_dist = 0.0`).
+- **`magnitude` (`n = 10` runs, `n = 400` gene-calls):** Contradicted the `n = 3` pilot (`3/3` `[43.9–100%]`) —
+  `candidates_changed` fell to **`1/10` runs (`10.0%` `[1.8–40.4%]`)** and **`38/400` genes (`9.5%` `[7.0–12.8%]`)**
+  (pilot-10 subset `10/100 = 10.0%` `[5.5–17.4%]`; only `magnitude_rep6` switched from `|log2FC|` to `-log10(padj)`
+  ranking under `÷10`). `verdict_changed` `0/10` (`0/400`), `Verifier` `400/400` (`100%` `[99.1–100%]`), reader `10/10` / `10/10`.
+- **`stale` (`n = 10` runs, `n = 400` gene-calls):** Confirmed the pilot at higher precision — `candidates_changed`
+  **`10/10` runs (`100%` `[72.2–100%]`)** and **`370/400` genes (`92.5%` `[89.5–94.7%]`)** (pilot-10 subset
+  `90/100 = 90.0%` `[82.6–94.5%]`). `Verifier` caught `166/400` (`41.5%` `[36.8–46.4%]`) pre-M39 vs **`323/400`
+  (`80.8%` `[76.6–84.3%]`)** post-M39 (remaining `77/400` honestly reported `"Single-cohort GSE16879 record: ..."`
+  without generalizing); reader caught **`0/10` (`0.0%` `[0.0–27.8%]`)** cited-only vs **`10/10` (`100%` `[72.2–100%]`)**
+  against expected `expression_meta`. Pilot numbers remain untouched alongside powered results.
