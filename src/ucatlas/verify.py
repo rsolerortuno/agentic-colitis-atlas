@@ -66,7 +66,7 @@ class Verifier:
                                  numeric_claims=stmt.get("numeric_claims"))
             log.update(sem)
             if sem["unmatched_numbers"] or sem["direction_contradiction"] or sem["numeric_binding_errors"] \
-                    or sem.get("uncited_drugs"):
+                    or sem.get("uncited_drugs") or sem.get("scope_mismatch"):
                 log["kept"] = False
                 log["semantic_failure"] = True
                 return None, log

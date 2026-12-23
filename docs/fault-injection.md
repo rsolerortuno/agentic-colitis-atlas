@@ -40,3 +40,18 @@ In `stale` mode (`GSE16879` substituted for `expression_meta`), `9/30` (`30.0%`,
 3. **Upstream selection shifts without verdict flips (`magnitude`):** Multiplying/dividing `log2FC` by `10` altered `recommended_top5` in **`3/3` pilot replicas** (`100%`, CI `[43.9%–100.0%]`) despite `0/3` verdict flips (`0.0%`, CI `[0.0%–56.1%]`; `0.0/10` genes); `Verifier` caught `30/30` (`100%`, CI `[88.6%–100.0%]`) only because the specialist printed the corrupted numbers, whereas an unquoted internal ranking distortion would not trigger numeric checking.
 4. **Clean recovery:** Restoring uncorrupted MCP responses yielded **`100%` exact recovery** (`recovered_baseline` matched `clean_baseline` identically in top-5, all `10/10` verdicts, and all `EV:` IDs).
 5. **Pre-registered powered extension (`M33`–`M35`, `evals/history.md`):** Only `magnitude` and `stale` receive powered follow-up (`40`-gene deterministic panel retaining all `10` pilot genes, `n = 10` replicas per mode, `candidates_changed` reported both per-gene `n = 400` and per-run `n = 10`); the four saturated modes (`sign`, `significance`, `swap_gene` at `30/30` caught; `drop` at `30/30` clean abstentions) are not re-run. Pilot numbers above remain permanently preserved alongside powered results.
+
+## 5. Closing the `stale` Verifier Hole (`M39`, Before vs After)
+
+`src/ucatlas/semantic.py::cohort_scope_mismatch()` (wired into `src/ucatlas/verify.py`) enforces two deterministic scope rules:
+1. A statement invoking `meta-analysis` / `meta_analysis` / `pooled` scope while citing only single-cohort `omics_de` (without `expression_meta`) fails verification.
+2. A non-negated, non-MR clause generalizing about `UC mucosa` / `ulcerative colitis` / `inflamed mucosa` backed by disease-vs-control `omics_de` must explicitly name the cited cohort (accession or alias such as `MSCCR`, `UNIFI`, `PURSUIT`, `PROTECT`, `RISK`, `ACT1`, `EUCALYPTUS`) or cite `expression_meta`.
+
+- **Tuning iterations to zero false alarms:** **`2` iterations**. Iteration 1 produced `1/140` false alarm on `runs/2026-11-28/findings.json` (`narrative.summary[3]`, where paragraph-level matching conflated CFB's `"in UC"` and TUFM's MR risk clause with TUFM's negated biopsy clause `"although biopsies show no rise"`). Iteration 2 restricted Rule 2 to individual non-MR, non-negated DE clauses, reaching **`0/140` false alarms** (`verify.py final 2026-11-28`: `140` statements checked, `0` unsupported, `0` stale).
+
+| Benchmark (`M39`) | Before `M39` (`k/n`, rate `[95% Wilson CI]`) | After `M39` (`k/n`, rate `[95% Wilson CI]`) |
+|---|---|---|
+| Live pilot `stale` (`agente-expresion`, Opus 5.5) | `21/30` (`70.0%` `[52.1–83.3%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
+| Deterministic `stale` probe (`PANEL_10`, `3` reps) | `0/30` (`0.0%` `[0.0–11.4%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
+| Deterministic `stale` probe (`PANEL_40`, `10` reps) | `0/400` (`0.0%` `[0.0–0.95%]`) | **`400/400` (`100.0%` `[99.1–100.0%]`)** |
+| Full phrase sabotage (`2026-11-28`, `140` statements) | `92/92` num, `109/109` gene, `109/109` ev, `37/48` dir (`77.1%`, `11/12` DE) | **`92/92` (`[96.0–100%]`), `109/109` (`[96.6–100%]`), `109/109` (`[96.6–100%]`), `37/48` (`77.1%` `[63.5–86.7%]`, `11/12` DE); `0/140` false alarms** |

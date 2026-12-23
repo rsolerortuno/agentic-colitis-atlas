@@ -564,3 +564,22 @@ Designs fixed before running. Nothing below changes the convergence score or the
   for this disease class*: germline pQTL MR measures inherited susceptibility to tumour initiation, not somatic tumour
   state or vulnerability in established `VHL`-deficient ccRCC; somatic genetic causality is served by somatic mutations,
   copy-number cis effects, and DepMap CRISPR dependency). No data layer was added to either atlas.
+
+## 2026-12-23, M39 stale-cohort verifier fix (`semantic.py::cohort_scope_mismatch`, `verify.py`)
+- Closed the deterministic verification hole exposed in the `M21` pilot (`stale` mode: `9/30` live statements and
+  `30/30` literal probe statements bypassed `Verifier` when a real `GSE16879` `omics_de` record replaced `expression_meta`).
+- Rule added in `src/ucatlas/semantic.py::cohort_scope_mismatch()` and enforced in `src/ucatlas/verify.py`:
+  1. Invoking `meta-analysis` / `meta_analysis` / `pooled` scope while citing only `omics_de` (no `expression_meta`) fails.
+  2. Any non-negated, non-MR clause generalizing about `UC mucosa` / `ulcerative colitis` / `inflamed mucosa` backed by
+     disease-vs-control `omics_de` must name the cited cohort (accession or alias) or cite `expression_meta`.
+- **Iterations to zero false alarms: `2`.** Iteration 1 flagged `1/140` real statement (`narrative.summary[3]` in
+  `runs/2026-11-28/findings.json`, paragraph-level match conflating CFB's `"in UC"` and TUFM's MR risk clause with
+  TUFM's negated biopsy clause `"biopsies show no rise"`). Iteration 2 scoped Rule 2 to individual non-MR, non-negated
+  DE clauses → **`0/140` false alarms** (`verify.py final 2026-11-28`: `140` statements, `0` unsupported, `0` stale).
+- **Before vs after catch rates (with 95% Wilson CIs):**
+  - Live pilot `stale` (`n = 30`): `21/30` (`70.0%` `[52.1–83.3%]`) → **`30/30` (`100.0%` `[88.6–100.0%]`)**.
+  - Deterministic `stale` probe (`PANEL_10`, `n = 30`): `0/30` (`0.0%` `[0.0–11.4%]`) → **`30/30` (`100.0%` `[88.6–100.0%]`)**.
+  - Deterministic `stale` probe (`PANEL_40`, `n = 400`): `0/400` (`0.0%` `[0.0–0.95%]`) → **`400/400` (`100.0%` `[99.1–100.0%]`)**.
+  - Full phrase sabotage re-run (`uv run python -m ucatlas.sabotage 2026-11-28`, `evals/verifier_sabotage.json`):
+    `92/92` numbers (`100%`), `109/109` gene (`100%`), `109/109` evidence (`100%`), `37/48` direction (`77.1%`,
+    `11/12 = 91.7%` with DE evidence); `0/140` real statements newly flagged.

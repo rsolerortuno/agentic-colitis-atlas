@@ -173,7 +173,99 @@ def check(text: str, gene: str | None, evidence: list[dict], extra_values: set[f
         if context_mismatch or len(candidates) != 1 or (n["percent"] and field not in FRACTION_FIELDS) or not _matches(n, candidates):
             unmatched.append(n["text"])
     return {"unmatched_numbers": unmatched, "direction_contradiction": _direction(text, gene, evidence),
-            "numeric_binding_errors": binding_errors, "uncited_drugs": uncited_drugs(text, evidence)}
+            "numeric_binding_errors": binding_errors, "uncited_drugs": uncited_drugs(text, evidence),
+            "scope_mismatch": cohort_scope_mismatch(text, gene, evidence)}
+
+
+# ------------------------------------------------------------------ single-cohort scope check (M39, 2026-12-23)
+# A statement generalizing about UC / inflamed mucosa (or invoking a pooled meta-analysis) cannot rely silently on a
+# single-cohort omics_de record (stale-cohort substitution): it must cite expression_meta, or explicitly name the
+# cited cohort (e.g., GSE16879, GSE193677, MSCCR, UNIFI, PURSUIT, PROTECT, RISK, ACT1, EUCALYPTUS).
+COHORT_ALIASES: dict[str, tuple[str, ...]] = {
+    "GSE193677": ("MSCCR",),
+    "GSE206285": ("UNIFI",),
+    "GSE92415": ("PURSUIT",),
+    "GSE109142": ("PROTECT",),
+    "GSE117993": ("RISK",),
+    "GSE23597": ("ACT1",),
+    "GSE72819": ("EUCALYPTUS",),
+}
+GENERAL_MUCOSA_CLAIM = re.compile(
+    r"\b(UC\s+mucosa|ulcerative\s+colitis|in\s+UC\b|inflamed\s+UC|inflamed\s+mucosa|colitis\s+mucosa|colon\s+mucosa)\b",
+    re.I,
+)
+META_SCOPE_CLAIM = re.compile(
+    r"\b(meta[-_ ]?analys(?:is|es)|pooled(?:\s+\d+-cohort)?\s+estimate|pooled\s+(?:log2\s*FC|effect|change))\b",
+    re.I,
+)
+
+
+def cohort_scope_mismatch(text: str, gene: str | None, evidence: list[dict]) -> str | None:
+    """Flag statements that generalize from a single-cohort omics_de record without naming its cohort or citing expression_meta."""
+    if not text or not evidence:
+        return None
+    target_gene = gene.upper() if gene else None
+    meta_genes = {
+        str(e.get("gene") or "").upper()
+        for e in evidence
+        if e.get("type") == "expression_meta"
+    }
+    omics_with_cohort = [
+        e for e in evidence
+        if e.get("type") == "omics_de"
+        and e.get("cohort")
+        and (not target_gene or not e.get("gene") or str(e.get("gene")).upper() == target_gene)
+    ]
+    if not omics_with_cohort:
+        return None
+
+    has_meta = (target_gene in meta_genes) if target_gene else bool(meta_genes)
+    if has_meta:
+        return None
+
+    # Rule 1: invoking meta-analysis / pooled estimate while citing only single-cohort omics_de (no expression_meta)
+    if META_SCOPE_CLAIM.search(text):
+        cohorts = sorted({str(e["cohort"]) for e in omics_with_cohort})
+        return f"meta-analysis/pooled scope claimed while citing only single-cohort omics_de ({', '.join(cohorts)}) without expression_meta"
+
+    # Rule 2: general disease-mucosa expression claim backed by disease-vs-control omics_de must name its cohort.
+    # Evaluated per sentence/clause (skipping MR risk clauses and negated clauses like "biopsies show no rise")
+    # so multi-topic summary paragraphs do not conflate an unrelated clause with a single-cohort DE citation.
+    dvc = [e for e in omics_with_cohort if e.get("contrast") in (None, "uc_vs_control", "inflamed_vs_control")]
+    if not dvc:
+        return None
+    has_de_mucosa_claim = False
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        if not GENERAL_MUCOSA_CLAIM.search(sentence):
+            continue
+        flat = re.sub(r"\[[^\]]*\]", lambda m: re.sub(r"[;,:]", " ", m.group(0)), sentence)
+        for clause in CLAUSE.split(flat):
+            if RISK.search(clause) or RESPONDER.search(clause) or _negated(clause) or DIRECTION_EXEMPT.search(clause):
+                continue
+            if _said(clause) is not None or PRINTED_LFC.search(clause):
+                has_de_mucosa_claim = True
+                break
+        if has_de_mucosa_claim:
+            break
+    if not has_de_mucosa_claim:
+        return None
+
+    missing: list[str] = []
+    for e in dvc:
+        coh = str(e["cohort"]).strip()
+        names = [coh, *COHORT_ALIASES.get(coh.upper(), ())]
+        src = str(e.get("source") or "")
+        if src.upper().startswith("DATASET:"):
+            names.append(src.split(":", 1)[1].strip())
+        if not any(n and re.search(rf"(?<![A-Za-z0-9]){re.escape(n)}(?![A-Za-z0-9])", text, re.I) for n in names):
+            if coh not in missing:
+                missing.append(coh)
+    if missing:
+        return (
+            f"general mucosal expression claim cites single-cohort omics_de ({', '.join(missing)}) "
+            f"without naming the cohort or citing expression_meta"
+        )
+    return None
 
 
 # ------------------------------------------------------------------ drug names (2026-11-23)

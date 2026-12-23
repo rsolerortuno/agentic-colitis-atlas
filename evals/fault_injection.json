@@ -772,5 +772,132 @@
         }
       }
     }
+  },
+  "m39_stale_verifier_fix": {
+    "milestone": "M39",
+    "generated_utc": "2026-12-23T08:11:13.082459+00:00",
+    "rule": "semantic.cohort_scope_mismatch(): statements invoking meta-analysis/pooled scope without citing expression_meta, or making a non-negated/non-MR general UC/inflamed mucosa DE claim from single-cohort omics_de without naming the cohort (or alias), fail verification.",
+    "tuning_iterations_to_zero_false_alarms": 2,
+    "iteration_log": [
+      {
+        "iteration": 1,
+        "false_alarms_on_2026_11_28": "1/140 (narrative.summary[3]: paragraph-level match conflated CFB 'in UC' + TUFM MR risk clause with negated TUFM biopsy clause 'biopsies show no rise')"
+      },
+      {
+        "iteration": 2,
+        "false_alarms_on_2026_11_28": "0/140 (scoped Rule 2 to individual non-MR, non-negated DE clauses; 140/140 pass, 0 unsupported, 0 stale)"
+      }
+    ],
+    "before_vs_after": {
+      "live_pilot_stale_opus_5_5": {
+        "before": {
+          "k": 21,
+          "n": 30,
+          "rate": 0.7,
+          "wilson_95_ci": [
+            0.5212,
+            0.8334
+          ]
+        },
+        "after": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.8865,
+            1.0
+          ]
+        }
+      },
+      "deterministic_stale_probe_panel10": {
+        "before": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.1135
+          ]
+        },
+        "after": {
+          "k": 30,
+          "n": 30,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.8865,
+            1.0
+          ]
+        }
+      },
+      "deterministic_stale_probe_panel40": {
+        "before": {
+          "k": 0,
+          "n": 400,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.0095
+          ]
+        },
+        "after": {
+          "k": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.9905,
+            1.0
+          ]
+        }
+      }
+    },
+    "phrase_sabotage_2026_11_28_after_m39": {
+      "statements_passing": 140,
+      "false_alarms": 0,
+      "number": {
+        "k": 92,
+        "n": 92,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.9599,
+          1.0
+        ]
+      },
+      "gene": {
+        "k": 109,
+        "n": 109,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.966,
+          1.0
+        ]
+      },
+      "evidence": {
+        "k": 109,
+        "n": 109,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.966,
+          1.0
+        ]
+      },
+      "direction": {
+        "k": 37,
+        "n": 48,
+        "rate": 0.7708,
+        "wilson_95_ci": [
+          0.6346,
+          0.8669
+        ]
+      },
+      "direction_with_de_evidence": {
+        "k": 11,
+        "n": 12,
+        "rate": 0.9167,
+        "wilson_95_ci": [
+          0.6461,
+          0.9851
+        ]
+      }
+    }
   }
 }
