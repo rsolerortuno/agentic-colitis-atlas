@@ -120,3 +120,12 @@ def test_zero_false_alarms_on_archived_2026_11_28_findings():
     assert rep["statements"] == 140
     assert rep["unsupported"] == 0, rep["detail"]
     assert rep["stale"] == 0
+
+
+def test_drug_pattern_does_not_create_missing_kg_db(tmp_path: Path, monkeypatch):
+    missing_db = tmp_path / "nonexistent" / "kg.sqlite"
+    monkeypatch.setattr("ucatlas.paths.GRAPH_DB", missing_db)
+    monkeypatch.setattr(semantic, "_DRUGS", None)
+    pat = semantic._drug_pattern()
+    assert pat is not None
+    assert not missing_db.exists()
