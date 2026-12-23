@@ -487,7 +487,12 @@ An experimental multi-disease Factory scaffolding layer (`archive/factory`, comm
     `[7.6–47.6%]`; drugged `3/8 = 37.5%` `[13.7–69.4%]`; undrugged `0/6` `[0.0–39.0%]`)** without changing the `0.3555`
     Jaccard or `10/10` common core. Under the pre-registered `M38` no-literature ablation (`convergence without
     literature/tractability`, threshold `>= 0.70`), overlap was `0.2174` in all `3/3` runs, falsifying the
-    literature-layer hypothesis so `prior_knowledge_dependent` stands.
+    literature-layer hypothesis. In the final pre-paper experiment (`M48`, protocol `f5c2d40`, `n = 3` sequential Opus 5.5
+    runs with `28,021` scrubbed HGNC `gene_family` annotations, `0` symbol leaks, `198/198` valid `EV:` citations,
+    `42/42` top-500, `9/42 = 21.4%` clinical), restoring family ontology raised Jaccard vs normal from `0.3555` to
+    **`0.4755` (`[0.4246, 0.5010]`, `+0.1200`)**, still below `0.70` in `3/3` runs — so all three candidate mechanisms
+    (`M38` literature, `M37` drug names, `M48` HGNC family ontology) failed to reach `0.70` and
+    `prior_knowledge_dependent` stands.
 - **Two-atlas coverage discipline (`colitis` vs `ccrcc`).** Layer availability, controlled-access tiers deliberately
   **not requested** (`phs000345.v1.p1`, `phs001721.v1.p1`, `phs000178.v11.p8`), unimplemented slots (primary T-cell
   CRISPR screens, microbiome), and disease-class construct boundaries (including live audit `M40` showing `GCST90320058`

@@ -692,3 +692,15 @@ Designs fixed before running. Nothing below changes the convergence score or the
     the gap (`0.3555 → 0.4755`) but still fell below `0.70` in `3/3` runs; all three candidate explanations (`M38`
     literature layer, `M37` drug-name leakage, and `M48` HGNC family ontology) failed to reach the pre-registered `0.70`
     threshold. Pilot (`2026-12-22`), `M38` (`2026-12-23`), and `M48` (`2026-12-23`) verdicts remain preserved side by side.
+
+## 2026-12-23, M50 Block 11 closure & remote branch pruning (`main`)
+- Consolidated the complete Block 11 ledger (`M44` `03143a7`, `M46` `6a5acb3`/`1222844`, `M45` `ce7fbc2`/`f3713c2`, `M47`
+  `616b633`/`e87fece` + `ccrcc` `011297c`, `M49` `5006123`/`cc352b3`, `M48` `f5c2d40` + `7724e0e`/`443a652`) across
+  `PROGRESS.md`, `README.md`, `evals/history.md`, and `reports/uc_report.html`.
+- Verified all three archival tags exist and resolve on `origin` (`archive/factory` `a0e0f1d`, `archive/ra-v2` `76a6b2b`,
+  `archive/ra-v2-block10` `b52235e`) and confirmed every non-`main` remote branch is an ancestor of `main` or one of
+  those tags prior to pruning all 34 merged/archived remote branches (leaving only `origin/main`).
+- Final verification on `main`: full `uv run pytest -q -m "not network"`, `scripts/verify.py final 2026-11-28` (`0`
+  unsupported, `0` stale), `scripts/validate_report.py` (`823` claims, `1,768` IDs, `2,081` links, `0` external, valid),
+  `publication.regenerate(check=True)` (`PUB_OK`), and `data/graph/kg.sqlite` SHA-256 unchanged (`CA780631...`).
+  Pending author action: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo/OSF and add the DOI to `README.md`.
