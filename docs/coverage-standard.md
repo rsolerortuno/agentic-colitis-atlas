@@ -1,23 +1,23 @@
-# Two-Atlas Coverage Standard (`M42`): `colitis` and `ccrcc`
+# Two-Atlas Coverage Standard (`M42` / `M46`): `colitis` and `ccrcc`
 
 **Standard date:** `2026-12-23`  
 **Released atlases covered:** `colitis` (`uc-graphrag`, ulcerative colitis, `MONDO:0005101`, chronic immune-mediated inflammatory disease) and `ccrcc` (`ccrcc-graphrag`, clear cell renal cell carcinoma, `MONDO:0005005`, sporadic somatic oncology).  
-**Out of scope:** Rheumatoid arthritis (`examples/rheumatoid_arthritis_v2/`) is work in progress and is intentionally excluded from this standard and from the manuscript. No data layer was added to either `colitis` or `ccrcc` to populate this table.
+**Scope & code independence (`M46`):** This document is the **canonical, self-contained definition** of the six-state coverage reporting standard. It does **not** depend on any Python enum, schema class, or retired `factory/` module (`factory/contracts.py` is absent from `main` by design). Rheumatoid arthritis prototypes are retired from `main` and archived under git tags (`archive/ra-v2`, `archive/factory`), and are intentionally excluded from this standard and from the manuscript. No data layer was added to either `colitis` or `ccrcc` to populate this table.
 
 ---
 
-## 1. Layer Lifecycle: Terminal vs Transient States
+## 1. Layer Lifecycle: Self-Contained Six-State Reporting Vocabulary (Terminal vs Transient)
 
-A coverage taxonomy describes what was actually built and verified; it never directs adding layers merely to decorate a matrix. The six lifecycle states partition cleanly into **four terminal states** exercised by released atlases and **two transient build-time states**:
+A coverage taxonomy describes what was actually built and verified; it never directs adding layers merely to decorate a matrix. The six lifecycle states partition cleanly into **four terminal states** exercised by released atlases and **two transient build-time states** exited before release:
 
-| Class | State | Definition | Expected in a Released Atlas? |
-|---|---|---|---|
-| **Terminal** | `functional_real` | Real public dataset ingested with SHA-256 manifest, computed by deterministic Python, loaded into `kg.sqlite` with `EV:` provenance, and verified (`0` unsupported claims). | **Yes** |
-| **Terminal** | `unavailable_data` | Biologically meaningful for this disease class, audited live against public repositories with date and query logged, and confirmed absent from public data. | **Yes** (only with documented search) |
-| **Terminal** | `blocked_permissions` | Dataset exists under controlled access (e.g. NIH dbGaP / GDC controlled tier) and **access was deliberately not requested** to preserve open-access reproducibility. | **Yes** (must state *"not requested"*) |
-| **Terminal** | `not_implemented` | Slot is biologically valid and public data exist, yet the atlas has not implemented it. | **Yes** (honest *"did not build"*) |
-| **Transient** | `fixture_only` | Synthetic/stub fixture used exclusively during unit testing or early scaffolding prior to ingesting real data. | **No** — exited prior to release |
-| **Transient** | `pending_review` | Candidate layer or configuration awaiting author scientific sign-off before release activation. | **No** — exited prior to release |
+| Class | State | Standalone Definition | Concrete Example | Expected in a Released Atlas? |
+|---|---|---|---|---|
+| **Terminal** | `functional_real` | Real public dataset ingested with SHA-256 manifest, computed by deterministic Python, loaded into `kg.sqlite` with `EV:` provenance, and verified (`0` unsupported claims). | `colitis`: 8 GEO bulk cohorts (`MSCCR`–`GSE165512`); `ccrcc`: `CPTAC` discovery + `PDC000411` confirmatory proteomics. | **Yes** |
+| **Terminal** | `unavailable_data` | Biologically meaningful for this disease class, audited live against public repositories with date and query logged, and confirmed absent from public data. | `colitis`: human colon-mucosa protein QTL dataset (confirmed absent; colon genetics uses mRNA eQTL instead). | **Yes** (only with documented search) |
+| **Terminal** | `blocked_permissions` | Dataset exists under controlled access (e.g. NIH dbGaP / GDC controlled tier) and **access was deliberately not requested** to preserve open-access reproducibility. | `ccrcc`: `TCGA-KIRC` controlled tier (`phs000178.v11.p8`, **not requested**); `colitis`: NIDDK IBDGC (`phs000345.v1.p1`, `phs001721.v1.p1`, **not requested**). | **Yes** (must state *"not requested"*) |
+| **Terminal** | `not_implemented` | Slot is biologically valid and public data exist, yet the atlas has not implemented it. | `colitis`: primary human T-cell CRISPR perturbation screens (`OBJETIVO.md:142`) and microbiome; `ccrcc`: host-associated microbiome. | **Yes** (honest *"did not build"*) |
+| **Transient** | `fixture_only` | Synthetic/stub fixture used exclusively during unit testing or early scaffolding prior to ingesting real public data. | Toy two-gene graph (`LCN2`/`AQP8`) built inside `tests/test_engine.py` for offline verifier unit testing. | **No** — exited prior to release |
+| **Transient** | `pending_review` | Candidate layer, configuration, or draft narrative awaiting author scientific sign-off before release activation. | A newly processed omics layer prior to human inspection of positive controls and verification pass. | **No** — exited prior to release |
 
 By definition, a released atlas has already passed through and exited `fixture_only` and `pending_review`. Their absence from `colitis` and `ccrcc` is not missing evidence — it is what *"released"* means.
 
@@ -80,6 +80,6 @@ Every cell below cites its verified repository proof, sample size `n`, or live-a
 
 This standard supports **an extrapolable software and verification design demonstrated across two opposite disease classes** — it does **not** claim automatic scientific transfer without disease-specific data curation and specialist review:
 
-1. **Zero oncology-specific terms in the shared engine:** Automated test `tests/test_engine.py::test_engine_has_no_oncology_specific_terms` scans all `15` engine modules (`graph.py`, `verify.py`, `semantic.py`, `claim_display.py`, `coverage.py`, `provenance.py`, `reproducibility.py`, `search.py`, `literature_entities.py`, `runs.py`, `paths.py`, `config.py`, `ranking_evidence.py`, `assemble.py`, and `mcp_servers/common.py`) and enforces **`0` hits** for `ccrcc|renal|kidney|cptac|tcga|depmap|\bvhl\b`.
+1. **Zero oncology-specific terms in the shared engine (present on `main` since `M0`, commit `3cf1aa0`):** Automated test `tests/test_engine.py::test_engine_has_no_oncology_specific_terms` scans all `15` engine modules (`graph.py`, `verify.py`, `semantic.py`, `claim_display.py`, `coverage.py`, `provenance.py`, `reproducibility.py`, `search.py`, `literature_entities.py`, `runs.py`, `paths.py`, `config.py`, `ranking_evidence.py`, `assemble.py`, and `mcp_servers/common.py`) and enforces **`0` hits** for `ccrcc|renal|kidney|cptac|tcga|depmap|\bvhl\b`. This proof predates and is entirely independent of the retired `factory/` layer.
 2. **Cross-atlas isolation and hot-switching suite (commit `435f0a2`):** `tests/test_portability.py` and `docs/portability-report.md` verify live read-only interoperability across both real `kg.sqlite` graphs (`colitis`: `32,813` nodes / `377,670` evidence / `582,283` claims clean; `ccrcc`: `26,574` nodes / `192,544` evidence / `230,247` claims clean; `19,925` overlapping gene symbols), empirically handle real cross-atlas `evidence_id` collisions (`EV:literature:1f4e8bd4d272`), enforce zero cache/citation bleed across hot switches (`colitis ↔ ccrcc`), and preserve `redistributable = False` when a source atlas lacks a licence file.
 3. **Zero data layers added in Block 9.1:** Verifiable directly via `git diff --stat 4d80ff2..HEAD` — Block 9.1 touches exclusively evaluation/power instrumentation, `stale` scope verification, tests, and documentation.
