@@ -142,7 +142,7 @@ def test_mcp_server_registration_and_client_configs(tmp_path: Path, capsys):
     pm.install("demo", version="1.0.0")
 
     server = build_mcp_server(home=tmp_path)
-    # Verify FastMCP registered all 7 tools and the verified_atlas_answer prompt
+    # Verify FastMCP registered the 8 read-only + verification tools and 2 prompts (Factory tools retired in M45)
     tool_names = set(server._tool_manager._tools.keys())
     assert {
         "list_atlases",
@@ -153,12 +153,9 @@ def test_mcp_server_registration_and_client_configs(tmp_path: Path, capsys):
         "plot_data_gene",
         "numeric_annotation",
         "verify_claims",
-        "discover_disease_datasets",
-        "draft_atlas_config",
-        "validate_atlas_config",
-    }.issubset(tool_names)
+    } == tool_names
     prompt_names = set(server._prompt_manager._prompts.keys())
-    assert {"verified_atlas_answer", "atlas_with_literature", "design_new_atlas"}.issubset(prompt_names)
+    assert {"verified_atlas_answer", "atlas_with_literature"} == prompt_names
 
     # Verify two-block separation between frozen atlas evidence and external live literature
     p_verified = server._prompt_manager._prompts["verified_atlas_answer"].fn(

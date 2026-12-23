@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 import sys
 
-from .builder import init_atlas_project, preview_atlas_dir, validate_atlas_dir
 from .contracts import AnswerResponse, QuestionRequest
 from .graph_flow import ask_atlas
 from .mcp_server import render_mcp_config, run_stdio_server
@@ -128,49 +127,6 @@ def main(argv: list[str] | None = None) -> int:
         choices=["claude-desktop", "claude-code", "antigravity", "codex", "generic"],
         default="generic",
     )
-
-    p_init = sub.add_parser("init", help="Scaffold a new documentary atlas workspace (Atlas Builder)")
-    p_init.add_argument("dest_dir", type=Path)
-    p_init.add_argument("--atlas-id", required=True)
-    p_init.add_argument("--disease", required=True)
-    p_init.add_argument("--title", default=None)
-    p_init.add_argument("--version", default="0.1.0")
-    p_init.add_argument("--language", default="en")
-    p_init.add_argument("--maintainer", action="append", default=None)
-    p_init.add_argument("--license", dest="license_str", default="UNLICENSED (author must confirm licence before redistribution)")
-    p_init.add_argument("--provenance", default=None)
-    p_init.add_argument("--contrast-label", default="in disease vs control")
-    p_init.add_argument("--report-url", default=None)
-    p_init.add_argument("--json", action="store_true", dest="as_json")
-
-    p_val = sub.add_parser("validate", help="Validate manifest, checksums, IDs, citations, duplicates, and source ambiguity")
-    p_val.add_argument("pkg_dir", type=Path)
-    p_val.add_argument("--json", action="store_true", dest="as_json")
-
-    p_prev = sub.add_parser("preview", help="Generate a safe read-only preview and issue log for a candidate atlas")
-    p_prev.add_argument("pkg_dir", type=Path)
-    p_prev.add_argument("--limit", type=int, default=5)
-    p_prev.add_argument("--json", action="store_true", dest="as_json")
-
-    p_srv = sub.add_parser("serve", help="Run the local FastAPI web UI and OpenAPI service over installed read-only packages")
-    p_srv.add_argument("--host", default="127.0.0.1")
-    p_srv.add_argument("--port", type=int, default=8000)
-    p_srv.add_argument("--public-only", action="store_true", help="Expose only packages marked redistributable=True")
-
-    p_fac = sub.add_parser("factory", help="Atlas Factory: discover datasets, validate config.yaml, and build new disease atlases")
-    fac_sub = p_fac.add_subparsers(dest="fac_cmd", required=True)
-    p_fdisc = fac_sub.add_parser("discover", help="Discover Open Targets disease metadata and candidate human GEO cohorts")
-    p_fdisc.add_argument("--disease", required=True)
-    p_fdisc.add_argument("--mondo", default=None)
-    p_fdisc.add_argument("--max-cohorts", type=int, default=8)
-    p_fval = fac_sub.add_parser("validate-config", help="Validate an Atlas Factory config.yaml and human approval gate")
-    p_fval.add_argument("config_path", type=Path)
-    p_fval.add_argument("--json", action="store_true", dest="as_json")
-    p_fbld = fac_sub.add_parser("build", help="Deterministically build kg.sqlite, modular report.html, and package from an approved config.yaml")
-    p_fbld.add_argument("config_path", type=Path)
-    p_fbld.add_argument("--output-dir", type=Path, default=None)
-    p_fbld.add_argument("--install", action="store_true", help="Install the validated package into ATLAS_HOME after building")
-    p_fbld.add_argument("--json", action="store_true", dest="as_json")
 
     args = ap.parse_args(argv)
     pm = PackageManager(home=args.home)
@@ -308,73 +264,6 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
             run_stdio_server(home=args.home)
             return 0
-        if args.cmd == "init":
-            res = init_atlas_project(
-                args.dest_dir,
-                atlas_id=args.atlas_id,
-                disease=args.disease,
-                title=args.title,
-                version=args.version,
-                language=args.language,
-                maintainers=args.maintainer,
-                license_str=args.license_str,
-                provenance=args.provenance,
-                contrast_label=args.contrast_label,
-                report_url=args.report_url,
-            )
-            print(json.dumps(res, indent=2) if args.as_json else f"Initialized atlas workspace {res['atlas_id']}@{res['version']} -> {res['path']}")
-            return 0
-        if args.cmd == "validate":
-            rep = validate_atlas_dir(args.pkg_dir)
-            if args.as_json:
-                print(json.dumps(rep, indent=2))
-            else:
-                state = "VALID (activation allowed)" if rep["valid"] else "INVALID (activation blocked)"
-                print(f"atlas validate: {state} | atlas={rep['atlas_id']}@{rep['version']} | errors={rep['error_count']} warnings={rep['warning_count']}")
-                for iss in rep["issues"]:
-                    print(f"  - [{iss['severity'].upper()}] {iss['code']}: {iss['message']}")
-            return 0 if rep["valid"] else 1
-        if args.cmd == "preview":
-            rep = preview_atlas_dir(args.pkg_dir, sample_limit=args.limit)
-            if args.as_json:
-                print(json.dumps(rep, indent=2))
-            else:
-                val = rep["validation"]
-                print(f"atlas preview: {val['atlas_id']}@{val['version']} | valid={val['valid']} | errors={val['error_count']} warnings={val['warning_count']}")
-                print(f"  counts: {val.get('summary', {})}")
-                print(f"  cohorts: {len(rep['cohorts'])} | evidence_types: {len(rep['evidence_by_type'])}")
-                for rec in rep["sample_records"]:
-                    print(f"  - [{rec['evidence_id']}] {rec['excerpt']}")
-                print("  rollback:")
-                for g in rep["rollback_guidance"]:
-                    print(f"    * {g}")
-            return 0 if rep["validation"]["valid"] else 1
-        if args.cmd == "serve":
-            import uvicorn
-            from .api import create_app
-
-            app = create_app(home=args.home, public_only=args.public_only)
-            uvicorn.run(app, host=args.host, port=args.port)
-            return 0
-        if args.cmd == "factory":
-            from ..factory import build_atlas_from_config, discover_disease_datasets, validate_atlas_config
-
-            if args.fac_cmd == "discover":
-                res = discover_disease_datasets(args.disease, mondo_id=args.mondo, max_cohorts=args.max_cohorts)
-                print(json.dumps(res, indent=2))
-                return 0
-            if args.fac_cmd == "validate-config":
-                rep = validate_atlas_config(args.config_path)
-                print(json.dumps(rep, indent=2) if args.as_json else f"factory validate-config: valid={rep['valid_schema']} ready_to_build={rep['ready_to_build']} issues={len(rep['issues'])}")
-                return 0 if rep["ready_to_build"] else 1
-            if args.fac_cmd == "build":
-                res = build_atlas_from_config(
-                    args.config_path,
-                    output_dir=args.output_dir,
-                    install_home=args.home if args.install else None,
-                )
-                print(json.dumps(res, indent=2) if args.as_json else f"Built {res['atlas_id']}@{res['version']} -> report={res['report_html']} package={res['package_dir']}")
-                return 0
     except (PackageError, ValueError, PermissionError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
