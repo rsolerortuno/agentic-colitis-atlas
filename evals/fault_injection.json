@@ -595,5 +595,182 @@
         ]
       }
     }
+  },
+  "powered_panel_40_probe": {
+    "milestone": "M34_M35",
+    "generated_utc": "2026-12-23T08:06:05.117586+00:00",
+    "protocol_commit_m33": "4631733e8d3fb9473a5c5b797f3e747d6afa2124",
+    "panel_size": 40,
+    "pilot_genes_included": true,
+    "panel_blocks": {
+      "neutrophil": [
+        "CXCL8",
+        "CXCR2",
+        "S100A8",
+        "S100A12",
+        "IL1B",
+        "VNN1",
+        "PTGS2",
+        "CSF3R",
+        "TNFAIP6",
+        "MMP9",
+        "VNN2"
+      ],
+      "epithelial_loss": [
+        "AQP8",
+        "HMGCS2",
+        "CLDN8",
+        "PCK1",
+        "SLC26A2",
+        "UGT2A3",
+        "GUCA2B",
+        "CA1",
+        "GUCA2A",
+        "CHP2"
+      ],
+      "tissue_change": [
+        "DUOX2",
+        "MMP3",
+        "SERPINB5",
+        "ERO1A",
+        "REG1A",
+        "REG3A",
+        "REG1B",
+        "DMBT1",
+        "OLFM4",
+        "CXCL11",
+        "C4BPB"
+      ],
+      "biomarker": [
+        "LCN2",
+        "CHI3L1",
+        "AQP9",
+        "CXCL1",
+        "TCN1",
+        "MMP10",
+        "TREM1",
+        "TNIP3"
+      ]
+    },
+    "panel": [
+      "CXCL8",
+      "CXCR2",
+      "S100A8",
+      "LCN2",
+      "DUOX2",
+      "MMP3",
+      "AQP8",
+      "HMGCS2",
+      "SERPINB5",
+      "ERO1A",
+      "S100A12",
+      "IL1B",
+      "VNN1",
+      "PTGS2",
+      "CSF3R",
+      "TNFAIP6",
+      "MMP9",
+      "VNN2",
+      "CLDN8",
+      "PCK1",
+      "SLC26A2",
+      "UGT2A3",
+      "GUCA2B",
+      "CA1",
+      "GUCA2A",
+      "CHP2",
+      "REG1A",
+      "REG3A",
+      "REG1B",
+      "DMBT1",
+      "OLFM4",
+      "CXCL11",
+      "C4BPB",
+      "CHI3L1",
+      "AQP9",
+      "CXCL1",
+      "TCN1",
+      "MMP10",
+      "TREM1",
+      "TNIP3"
+    ],
+    "replicas": 10,
+    "seed": 200,
+    "modes_targeted": [
+      "magnitude",
+      "stale"
+    ],
+    "launcher_script": "data/fault_injection/run_faults_powered.ps1",
+    "unit_of_analysis": {
+      "primary": "per_gene (n = panel_size * replicas)",
+      "secondary": "per_run (n = replicas)"
+    },
+    "modes": {
+      "magnitude": {
+        "mode": "magnitude",
+        "replicas_prepared": 10,
+        "probe_statements_tested": 400,
+        "caught_by_verifier_literal_quote": 400,
+        "verifier_catch_rate_literal_quote": 1.0,
+        "undetected_examples": [],
+        "live_claude_code_status": "pending_user_execution",
+        "verdict_changed": null,
+        "evidence_set_changed_jaccard_dist": null,
+        "candidates_changed": null,
+        "caught_by_reader": null,
+        "recovered": null,
+        "verifier_catch_stats": {
+          "k": 400,
+          "n": 400,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.9905,
+            1.0
+          ]
+        }
+      },
+      "stale": {
+        "mode": "stale",
+        "replicas_prepared": 10,
+        "probe_statements_tested": 400,
+        "caught_by_verifier_literal_quote": 0,
+        "verifier_catch_rate_literal_quote": 0.0,
+        "undetected_examples": [
+          {
+            "gene": "CXCL8",
+            "text": "CXCL8 is significantly higher in UC mucosa (log2FC 6.49, padj 0.017).",
+            "cited_ev": "EV:omics_de:37f3998bb459",
+            "why_missed": "Cited EV ID exists for this gene and matches the substituted real record's numbers/direction (semantic scope mismatch: wrong cohort/contrast)."
+          },
+          {
+            "gene": "CXCR2",
+            "text": "CXCR2 is significantly higher in UC mucosa (log2FC 4.03, padj 0.002).",
+            "cited_ev": "EV:omics_de:0c7d73d2f182",
+            "why_missed": "Cited EV ID exists for this gene and matches the substituted real record's numbers/direction (semantic scope mismatch: wrong cohort/contrast)."
+          },
+          {
+            "gene": "S100A8",
+            "text": "S100A8 is significantly higher in UC mucosa (log2FC 6.69, padj 6.07e-07).",
+            "cited_ev": "EV:omics_de:c19df566c449",
+            "why_missed": "Cited EV ID exists for this gene and matches the substituted real record's numbers/direction (semantic scope mismatch: wrong cohort/contrast)."
+          }
+        ],
+        "live_claude_code_status": "pending_user_execution",
+        "verdict_changed": null,
+        "evidence_set_changed_jaccard_dist": null,
+        "candidates_changed": null,
+        "caught_by_reader": null,
+        "recovered": null,
+        "verifier_catch_stats": {
+          "k": 0,
+          "n": 400,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.0095
+          ]
+        }
+      }
+    }
   }
 }
