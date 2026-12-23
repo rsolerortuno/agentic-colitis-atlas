@@ -549,6 +549,18 @@ Designs fixed before running. Nothing below changes the convergence score or the
 - **No ranking/weight/decision-rule changes:** `config.yaml`, `decision.py`, `profiles.py`, `data/graph/kg.sqlite`,
   `reports/uc_report.html`, `runs/`, and `main` (`af36c9c`) remain completely untouched. The 14-target decision output
   is fixed by the rule and is not inflated.
-- **Protocol fixation commit:** Recorded on branch `eval/pilot-extension-powered` (M33) prior to any M34–M39 code
-  commit or live agent run (parent base `4d80ff2`; exact M33 SHA logged in `PROGRESS.md` and `evals/history.md` upon
-  first M34 commit).
+- **Protocol fixation commit:** Recorded on branch `eval/pilot-extension-powered` (M33) at commit
+  `4631733e8d3fb9473a5c5b797f3e747d6afa2124` (parent `4d80ff2`), prior to any M34–M39 code commit or live agent run.
+
+## 2026-12-23, M40 ccRCC Mendelian randomisation public-data audit (`docs/ccrcc-mr-audit.md`)
+- Audited EBI GWAS Catalog REST API v2 and EBI FTP live on `2026-12-23` before writing the two-atlas coverage standard
+  (`M42`).
+- Finding: public ccRCC GWAS summary statistics **do exist** and are openly downloadable (`GCST90320058`, Purdue et al.
+  2024, *Nature Genetics* `PMID:38671320`, `752,817` European ancestry individuals, `HTTP 200`, `GWAS-SSF v1.0`,
+  `GRCh38`, MD5 `d570db0decf89e52566ac3d7d514fc48`; plus `GCST90320057`, `25,890` EUR kidney cancer cases / `743,585`
+  controls), alongside UKB-PPP EUR cis-pQTLs (`8,013` instruments across `1,693` proteins already in Open Targets `26.09`).
+- Verdict (pre-specified Outcome B): `unavailable_data` is rejected as factually false. For the somatic therapeutic-target
+  slot, germline plasma pQTL MR is classified as **`not_applicable_construct`** (*not meaningful / different construct
+  for this disease class*: germline pQTL MR measures inherited susceptibility to tumour initiation, not somatic tumour
+  state or vulnerability in established `VHL`-deficient ccRCC; somatic genetic causality is served by somatic mutations,
+  copy-number cis effects, and DepMap CRISPR dependency). No data layer was added to either atlas.
