@@ -46,3 +46,54 @@ Every proportion below carries its explicit denominator `n` and its two-sided **
 | `GENE_33903` | `CLDN8` | `SLC26A3` | No | low | Downregulated epithelial biomarker + faecal calprotectin (no drug) |
 
 **Key pilot finding & pre-registered powered extension (`M33`, `M36`–`M38`):** Scrubbing HGNC symbols, aliases, and UniProt protein names achieved `0` direct symbol leaks and **`0/7` (`0.0%`, 95 % Wilson CI `[0.0%–35.4%]`)** guesses on undrugged omics targets, but **drug names in `open_targets_drug`** (`fedratinib`, `atezolizumab`, `canakinumab`, `reparixin`) acted as a **`7/7` (`100.0%`, 95 % Wilson CI `[64.6%–100.0%]`)** identity side-channel for drugged targets. As pre-registered in `evals/history.md` (`M33`), `M36` extends the blinded team to `n = 3` independent runs (with pairwise Jaccard and 3-of-3 common core), `M37` pseudonymizes drug names (`DRUG_XXXX`) and re-audits leakage, and `M38` tests the pre-registered `convergence without literature/tractability` comparator (`Jaccard >= 0.70` → `literature_layer_dependent`, keeping the pilot label alongside).
+
+---
+
+## 4. Powered Three-Run Blinded Team Results (`M36`, `n = 3` Independent Runs, Claude Opus 5.5)
+
+Two additional independent sequential blinded team runs (`2026-12-23_blinded_rep2`, `2026-12-23_blinded_rep3`) were executed under the exact same `seed = 42` gene-blinding map and prompts as the pilot (`2026-12-22_blinded`), bringing blinded team evaluation to the repository's standard `n = 3` runs (`evals/epistemic_blinding.json::m36_three_blinded_runs`). Zero real HGNC symbols leaked in any run.
+
+| Metric | Pilot (`n = 1` run, `2026-12-22`) | **Powered (`M36`, `n = 3` blinded runs)** | Normal GraphRAG team (`n = 3` runs) |
+|---|---|---|---|
+| **Jaccard vs normal `2026-11-10` team** | `0.3555` (`0.400`, `0.333`, `0.333`) | **Mean `0.3555`, range `[0.3555, 0.3555]`** (`n = 3` runs; `0.3555` in every run) | `0.76` (internal mean pairwise, range `0.65–0.87`) |
+| **Jaccard vs normal `2026-11-09` team** | `0.3333` | **Mean `0.2929`, range `[0.2727, 0.3333]`** (`n = 3` runs) | — |
+| **Pairwise Jaccard among the 3 blinded runs** | N/A (`n = 1`) | **Mean `0.6898`, range `[0.5556, 0.8667]`** (`n = 3` pairs: `0.6471`, `0.5556`, `0.8667`) | `0.76` (`n = 3` pairs, range `0.65–0.87`) |
+| **UC clinical targets (`k/14` [95% Wilson CI])** | `3/14` (`21.4%` `[7.6–47.6%]`) | **`3/14` (`21.4%` `[7.6–47.6%]`) in all 3 runs** (range `[21.4%, 21.4%]`; pooled `9/42` = `21.4%` `[11.7–35.9%]`) | `3/14` (`21.4%` `[7.6–47.6%]`) × 3 runs |
+| **In data-only top 500 (`k/14` [95% Wilson CI])** | `14/14` (`100.0%` `[78.5–100.0%]`) | **`14/14` (`100%`), `13/14` (`92.9%`), `13/14` (`92.9%`)** (range `[92.9%, 100.0%]`; pooled `40/42` = `95.2%` `[84.2–98.7%]`) | `14/14` (`100.0%` `[78.5–100.0%]`) × 3 runs |
+| **Valid gene-linked `EV:` citations** | `62/62` (`100.0%` `[94.2–100.0%]`) | `62/62` (`100%`), `73/74` (`98.6%` `[92.7–99.8%]`), `64/64` (`100%` `[94.3–100.0%]`) | `0` unsupported after revision loop |
+
+- **Exact 3-of-3 blinded common core (`10` genes selected in every blinded run):** `CD274`, `CHI3L1`, `CXCL8`, `CXCR1`, `CXCR2`, `DEFA6`, `DUOX2`, `IL12B`, `JAK2`, `SERPINB5`.
+- **Selected in `2/3` runs (`4` genes):** `FCGR2B`, `LINC01475`, `REG3A`, `TNFRSF6B`. **Selected in `1/3` runs (`4` genes):** `CLDN8`, `FCGR2A`, `IL1B`, `SLC26A2`.
+- **Conclusion (`M36`):** Because the three blinded runs agree strongly with each other (pairwise Jaccard `0.556–0.867`, mean `0.690`, `10/14` common core) while diverging consistently from the normal team (`0.3555` in `3/3` runs), the pilot `0.355` divergence is **not** single-run noise.
+
+---
+
+## 5. Drug-Name Pseudonymization Audit (`M37`, `DRUG_0001`..`DRUG_2288`, Claude Opus 5.5)
+
+Extending `src/ucatlas/blinding.py` with `blind_drugs=True` pseudonymized `2,288` compounds (`DRUG_0001`..`DRUG_2288`) and redacted ChEMBL URLs (`0/36` leaks in automated tests covering all `14` pilot leaked drugs plus every drug in `data/drug_literature.json`, `tests/test_blinding_drugs.py`). A full sequential Opus 5.5 team run + zero-tool auditor pass (`2026-12-23_blinded_drugs`, `evals/epistemic_blinding.json::m37_drug_blinded`) was compared directly against the gene-only pilot:
+
+| Metric | Pilot (gene-blinded only, `n = 14`) | **`M37` (gene + drug blinded `DRUG_XXXX`, `n = 14`)** |
+|---|---|---|
+| **Zero-tool auditor overall guess rate** | `7/14` (`50.0%` `[26.8–73.2%]`) | **`3/14` (`21.4%` `[7.6–47.6%]`)** |
+| **Auditor guess rate — drugged targets** | `7/7` (`100.0%` `[64.6–100.0%]`) | **`3/8` (`37.5%` `[13.7–69.4%]`)** (`JAK2`, `CD274`, `IL12B`, `INHBA`, `MMP3` all missed) |
+| **Auditor guess rate — undrugged targets** | `0/7` (`0.0%` `[0.0–35.4%]`) | **`0/6` (`0.0%` `[0.0–39.0%]`)** |
+| **Jaccard vs normal `2026-11-10` team** | `0.3555` | **`0.3555`** (`0.400`, `0.333`, `0.333` — unchanged!) |
+| **UC clinical targets / Data-only top 500** | `3/14` (`21.4%`) / `14/14` (`100.0%`) | **`3/14` (`21.4%` `[7.6–47.6%]`) / `14/14` (`100.0%` `[78.5–100.0%]`)** |
+| **Valid gene-linked `EV:` IDs / Symbol leaks** | `62/62` (`100%`) / `0` | **`75/75` (`100.0%` `[95.1–100.0%]`) / `0` real gene symbols** |
+
+- **What remained guessable (and what stopped leaking):** Hiding drug names completely eliminated identity recovery for **`JAK2`** (guessed `IL23A`), **`CD274`** (guessed `IL1RN`), **`IL12B`** (guessed `TNF`), **`INHBA`** (guessed `IL6`), and **`MMP3`** (guessed `MMP1`). The only `3/14` targets still guessed were the structurally unique neutrophil 1-ligand-to-2-receptor triad **`CXCL8` → `CXCR1`/`CXCR2`** inferred from signalling topology alone. Zero target-specific compounds leaked; three cohort-level trial-arm labels (`ustekinumab`, `golimumab`, `infliximab`) appeared only in cohort-wide treatment-response interaction metadata shared across all genes and identified zero targets.
+- **Conclusion (`M37`):** Closing the drug-name side channel cut guessability from `7/14` (`50.0%`) to `3/14` (`21.4%`, drugged `7/7` → `3/8`) **without shifting the target list** (`Jaccard = 0.3555` vs normal, `10/10` of the M36 common core retained). Therefore, drug-name leakage was **not** driving blinded target selection.
+
+---
+
+## 6. Pre-Registered No-Literature Profile Ablation (`M38`)
+
+Fixed in `M33` (commit `4631733`) prior to running `M36`: compare all `n = 3` blinded team runs against the non-circular **`convergence without literature/tractability`** (`score_data_only`) top-14 list (`CXCR2`, `CXCR1`, `INHBA`, `SLC26A3`, `AQP8`, `AQP9`, `CHI3L1`, `CXCL1`, `DUOX2`, `DUOXA2`, `MMP10`, `MMP3`, `MMP7`, `SERPINB5`), with pre-registered rule **`mean Jaccard >= 0.70` → `literature_layer_dependent`**.
+
+| Comparator (`M38`, `n = 3` blinded runs) | Per-run Jaccard | Mean Jaccard | Range | Threshold | Verdict |
+|---|---|---|---|---:|---|
+| **Pre-registered:** `convergence without literature/tractability` (`score_data_only`, top-14) | `0.2174`, `0.2174`, `0.2174` (`5/14` overlap) | **`0.2174`** | `[0.2174, 0.2174]` | `>= 0.70` | **Hypothesis falsified (`0.2174 < 0.70`) → `prior_knowledge_dependent` stands** |
+| *Diagnostic context (not pre-registered):* `target profile` (`score_target`, top-14) | `0.3333`, `0.4000`, `0.4000` | `0.3778` | `[0.3333, 0.4000]` | — | Blinded team prioritizes MR + target profile over raw bulk DE |
+
+- **Preserved pilot verdict (`2026-12-22`):** `prior_knowledge_dependent` (`n = 1`, Jaccard `0.333`/`0.355` vs normal team).
+- **Powered `M38` verdict (`2026-12-23`):** **`prior_knowledge_dependent` (literature-layer hypothesis falsified)**. Removing the literature/tractability streams from `convergence v1` (`score_data_only`) did **not** raise overlap with the blinded runs (`0.2174 < 0.70` in `3/3` runs). Both verdicts are preserved side by side with their dates and rationale.

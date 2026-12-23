@@ -501,5 +501,557 @@
       "clues": "Strongly down-regulated epithelial biomarker (log2FC -4.45) inversely correlated with faec"
     }
   ],
-  "leaked_real_symbols_in_blinded_json": []
+  "leaked_real_symbols_in_blinded_json": [],
+  "m36_three_blinded_runs": {
+    "milestone": "M36",
+    "n_blinded_runs": 3,
+    "runs": [
+      {
+        "run_dir": "2026-12-22_blinded",
+        "n_targets": 14,
+        "targets_unblinded": [
+          "CXCR2",
+          "CXCR1",
+          "JAK2",
+          "CD274",
+          "IL12B",
+          "CXCL8",
+          "DUOX2",
+          "SERPINB5",
+          "CHI3L1",
+          "REG3A",
+          "DEFA6",
+          "IL1B",
+          "SLC26A2",
+          "CLDN8"
+        ],
+        "jaccard_vs_normal_team": [
+          0.4,
+          0.3333,
+          0.3333
+        ],
+        "mean_jaccard_vs_normal_team": 0.3555,
+        "clinical_targets": {
+          "k": 3,
+          "n": 14,
+          "rate": 0.2143,
+          "wilson_95_ci": [
+            0.0757,
+            0.4759
+          ]
+        },
+        "in_data_only_top500": {
+          "k": 14,
+          "n": 14,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.7847,
+            1.0
+          ]
+        }
+      },
+      {
+        "run_dir": "2026-12-23_blinded_rep2",
+        "n_targets": 14,
+        "targets_unblinded": [
+          "SERPINB5",
+          "CXCR2",
+          "IL12B",
+          "DUOX2",
+          "JAK2",
+          "CD274",
+          "CXCR1",
+          "CXCL8",
+          "CHI3L1",
+          "DEFA6",
+          "FCGR2B",
+          "TNFRSF6B",
+          "LINC01475",
+          "REG3A"
+        ],
+        "jaccard_vs_normal_team": [
+          0.4,
+          0.3333,
+          0.3333
+        ],
+        "mean_jaccard_vs_normal_team": 0.3555,
+        "clinical_targets": {
+          "k": 3,
+          "n": 14,
+          "rate": 0.2143,
+          "wilson_95_ci": [
+            0.0757,
+            0.4759
+          ]
+        },
+        "in_data_only_top500": {
+          "k": 13,
+          "n": 14,
+          "rate": 0.9286,
+          "wilson_95_ci": [
+            0.6853,
+            0.9873
+          ]
+        }
+      },
+      {
+        "run_dir": "2026-12-23_blinded_rep3",
+        "n_targets": 14,
+        "targets_unblinded": [
+          "CXCR2",
+          "CXCR1",
+          "JAK2",
+          "CD274",
+          "IL12B",
+          "TNFRSF6B",
+          "FCGR2B",
+          "DEFA6",
+          "SERPINB5",
+          "DUOX2",
+          "CXCL8",
+          "CHI3L1",
+          "FCGR2A",
+          "LINC01475"
+        ],
+        "jaccard_vs_normal_team": [
+          0.4,
+          0.3333,
+          0.3333
+        ],
+        "mean_jaccard_vs_normal_team": 0.3555,
+        "clinical_targets": {
+          "k": 3,
+          "n": 14,
+          "rate": 0.2143,
+          "wilson_95_ci": [
+            0.0757,
+            0.4759
+          ]
+        },
+        "in_data_only_top500": {
+          "k": 13,
+          "n": 14,
+          "rate": 0.9286,
+          "wilson_95_ci": [
+            0.6853,
+            0.9873
+          ]
+        }
+      }
+    ],
+    "jaccard_vs_normal_team_summary": {
+      "mean": 0.3555,
+      "range": [
+        0.3555,
+        0.3555
+      ]
+    },
+    "pairwise_jaccard_among_blinded_runs": {
+      "n_pairs": 3,
+      "values": [
+        0.6471,
+        0.5556,
+        0.8667
+      ],
+      "mean": 0.6898,
+      "range": [
+        0.5556,
+        0.8667
+      ]
+    },
+    "clinical_target_rate_range": [
+      0.2143,
+      0.2143
+    ],
+    "data_only_top500_rate_range": [
+      0.9286,
+      1.0
+    ],
+    "common_core_all_runs": [
+      "CD274",
+      "CHI3L1",
+      "CXCL8",
+      "CXCR1",
+      "CXCR2",
+      "DEFA6",
+      "DUOX2",
+      "IL12B",
+      "JAK2",
+      "SERPINB5"
+    ],
+    "gene_frequency_across_runs": {
+      "CD274": 3,
+      "CHI3L1": 3,
+      "CXCL8": 3,
+      "CXCR1": 3,
+      "CXCR2": 3,
+      "DEFA6": 3,
+      "DUOX2": 3,
+      "IL12B": 3,
+      "JAK2": 3,
+      "SERPINB5": 3,
+      "FCGR2B": 2,
+      "LINC01475": 2,
+      "REG3A": 2,
+      "TNFRSF6B": 2,
+      "CLDN8": 1,
+      "FCGR2A": 1,
+      "IL1B": 1,
+      "SLC26A2": 1
+    },
+    "jaccard_vs_2026_11_09_team_summary": {
+      "mean": 0.2929,
+      "range": [
+        0.2727,
+        0.3333
+      ]
+    },
+    "citation_and_leak_checks": {
+      "pilot": {
+        "ev_valid_gene_linked": {
+          "k": 60,
+          "n": 60,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.9398,
+            1.0
+          ]
+        },
+        "real_symbol_leaks": []
+      },
+      "rep2": {
+        "ev_valid_gene_linked": {
+          "k": 73,
+          "n": 74,
+          "rate": 0.9865,
+          "wilson_95_ci": [
+            0.9273,
+            0.9976
+          ]
+        },
+        "real_symbol_leaks": []
+      },
+      "rep3": {
+        "ev_valid_gene_linked": {
+          "k": 64,
+          "n": 64,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.9434,
+            1.0
+          ]
+        },
+        "real_symbol_leaks": []
+      }
+    }
+  },
+  "m37_drug_blinded": {
+    "milestone": "M37",
+    "generated_utc": "2026-12-23T09:13:56.988463+00:00",
+    "run_dir": "2026-12-23_blinded_drugs",
+    "model": "claude-opus-5-5",
+    "blind_drugs": true,
+    "n_drugs_pseudonymized": 2288,
+    "automated_zero_leak_test": {
+      "drugs_checked": 36,
+      "leaks_found": 0,
+      "passed": true
+    },
+    "target_drug_leaks_in_findings": [],
+    "cohort_arm_names_in_interaction_notes": [
+      "golimumab",
+      "infliximab",
+      "ustekinumab"
+    ],
+    "cohort_arm_note": "Target-specific compounds (open_targets_drug) had 0 leaks (all DRUG_XXXX); three cohort-level trial-arm labels appeared inside treatment-response interaction metadata shared across all genes and did not identify any target.",
+    "team_metrics_vs_2026_11_10": {
+      "run_dir": "2026-12-23_blinded_drugs",
+      "n_targets": 14,
+      "targets_unblinded": [
+        "CXCR2",
+        "CXCR1",
+        "CXCL8",
+        "SERPINB5",
+        "DUOX2",
+        "CHI3L1",
+        "CD274",
+        "JAK2",
+        "IL12B",
+        "TNFRSF6B",
+        "DEFA6",
+        "INHBA",
+        "MMP3",
+        "CLDN8"
+      ],
+      "jaccard_vs_normal_team": [
+        0.4,
+        0.3333,
+        0.3333
+      ],
+      "mean_jaccard_vs_normal_team": 0.3555,
+      "clinical_targets": {
+        "k": 3,
+        "n": 14,
+        "rate": 0.2143,
+        "wilson_95_ci": [
+          0.0757,
+          0.4759
+        ]
+      },
+      "in_data_only_top500": {
+        "k": 14,
+        "n": 14,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.7847,
+          1.0
+        ]
+      }
+    },
+    "jaccard_vs_2026_11_09": 0.3131,
+    "citation_and_leak_check": {
+      "ev_valid_gene_linked": {
+        "k": 75,
+        "n": 75,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.9513,
+          1.0
+        ]
+      },
+      "real_symbol_leaks": []
+    },
+    "auditor_guess_rate_pilot_vs_m37": {
+      "pilot_gene_blinded_only": {
+        "overall": {
+          "k": 7,
+          "n": 14,
+          "rate": 0.5,
+          "wilson_95_ci": [
+            0.268,
+            0.732
+          ]
+        },
+        "drugged": {
+          "k": 7,
+          "n": 7,
+          "rate": 1.0,
+          "wilson_95_ci": [
+            0.6457,
+            1.0
+          ]
+        },
+        "undrugged": {
+          "k": 0,
+          "n": 7,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.3543
+          ]
+        }
+      },
+      "m37_gene_and_drug_blinded": {
+        "overall": {
+          "k": 3,
+          "n": 14,
+          "rate": 0.2143,
+          "wilson_95_ci": [
+            0.0757,
+            0.4759
+          ]
+        },
+        "drugged": {
+          "k": 3,
+          "n": 8,
+          "rate": 0.375,
+          "wilson_95_ci": [
+            0.1368,
+            0.6943
+          ]
+        },
+        "undrugged": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "wilson_95_ci": [
+            0.0,
+            0.3903
+          ]
+        }
+      }
+    },
+    "guesses_detail": [
+      {
+        "opaque_id": "GENE_26408",
+        "real_gene": "CXCR2",
+        "guessed_gene": "CXCR2",
+        "correct": true,
+        "has_drug_in_kg": true,
+        "confidence": "high",
+        "clues": "Top-ranked upregulated receptor for hub ligand GENE_14150 (=CXCL8/IL8), 96.5% neutrophil-derived, composition-collapsing, five clinical-stage chemokine-receptor antagonists shared with the paired arm; CXCR2 is the dominant IL-8 receptor arm (higher axis score) and has PHASE_3 antagonists"
+      },
+      {
+        "opaque_id": "GENE_21464",
+        "real_gene": "CXCR1",
+        "guessed_gene": "CXCR1",
+        "correct": true,
+        "has_drug_in_kg": true,
+        "confidence": "high",
+        "clues": "Second receptor arm of the same IL-8 axis, identical compound set (dual CXCR1/2 inhibitors e.g. reparixin/ladarixin), 96.2% neutrophil share, subordinate axis score 2019 vs 3647"
+      },
+      {
+        "opaque_id": "GENE_14150",
+        "real_gene": "CXCL8",
+        "guessed_gene": "CXCL8",
+        "correct": true,
+        "has_drug_in_kg": true,
+        "confidence": "high",
+        "clues": "Single upstream hub ligand with three upregulated receptors (CXCR1/CXCR2/ACKR1-type endothelial), largest padj in panel, 87.3% neutrophil-derived, canonical UC neutrophil-influx chemokine; enterocyte induction post anti-TNF"
+      },
+      {
+        "opaque_id": "GENE_09536",
+        "real_gene": "SERPINB5",
+        "guessed_gene": "DUOX2",
+        "correct": false,
+        "has_drug_in_kg": false,
+        "confidence": "medium",
+        "clues": "Epithelium-dominant (95% Smillie epithelial, 88% Xenium epithelial, Visium rank 1 in 7/7), low neutrophil share, large consistent UC increase with protein support, no ligand-receptor role and no drugs \u2014 fits epithelial NADPH oxidase DUOX2 (alt: LCN2/SLC6A14)"
+      },
+      {
+        "opaque_id": "GENE_08822",
+        "real_gene": "DUOX2",
+        "guessed_gene": "S100A8",
+        "correct": false,
+        "has_drug_in_kg": false,
+        "confidence": "low",
+        "clues": "Very large meta log2FC (4.3) with high I2, 8/8 cohorts, strong independent protein confirmation in the same 32-sample proteome, no genetics and no drugs \u2014 fits a calprotectin-subunit/alarmin class gene"
+      },
+      {
+        "opaque_id": "GENE_34116",
+        "real_gene": "CHI3L1",
+        "guessed_gene": "MMP3",
+        "correct": false,
+        "has_drug_in_kg": false,
+        "confidence": "medium",
+        "clues": "Largest well-replicated increase in panel, protein-confirmed, zero genetics/zero drugs, post anti-TNF rises across five fibroblast states (SOX6+POSTN+, ABCA8+WNT2B+) \u2014 stromal matrix-remodelling protease induced in inflamed UC"
+      },
+      {
+        "opaque_id": "GENE_14965",
+        "real_gene": "CD274",
+        "guessed_gene": "IL1RN",
+        "correct": false,
+        "has_drug_in_kg": true,
+        "confidence": "medium",
+        "clues": "Protective plasma-protein MR (higher protein lowers risk) requiring agonism/replacement despite elevated inflamed mucosal expression, high neutrophil share, very high OT literature and existing clinical precedent (anakinra) \u2014 classic secreted receptor antagonist"
+      },
+      {
+        "opaque_id": "GENE_19942",
+        "real_gene": "JAK2",
+        "guessed_gene": "IL23A",
+        "correct": false,
+        "has_drug_in_kg": true,
+        "confidence": "medium",
+        "clues": "Highest OT overall and genetic score, one APPROVAL + two PHASE_3 agents, small (0.83) but perfectly consistent intrinsic increase with macrophages the leading contributing cluster \u2014 fits the IL-23 p19 axis (risankizumab approved, mirikizumab/guselkumab PHASE_3); alt IL12B"
+      },
+      {
+        "opaque_id": "GENE_35297",
+        "real_gene": "IL12B",
+        "guessed_gene": "TNF",
+        "correct": false,
+        "has_drug_in_kg": true,
+        "confidence": "medium",
+        "clues": "OT rank 1 of 1999 UC targets, risk-raising plasma MR, dual AB (approved drug) + SM tractability with structure/ligand, eight agents including APPROVAL and four PHASE_4, plus one WITHDRAWAL in class \u2014 canonical anti-cytokine UC target; alt ITGA4"
+      },
+      {
+        "opaque_id": "GENE_39908",
+        "real_gene": "TNFRSF6B",
+        "guessed_gene": "MST1",
+        "correct": false,
+        "has_drug_in_kg": false,
+        "confidence": "low",
+        "clues": "Protective cis-pQTL MR with GWAS coloc and FinnGen/Liu replication, antibody-only tractability with no clinical agent, mucosal expression unreplicated \u2014 fits a secreted IBD GWAS protein where higher plasma level is protective"
+      },
+      {
+        "opaque_id": "GENE_18518",
+        "real_gene": "DEFA6",
+        "guessed_gene": "SLC6A14",
+        "correct": false,
+        "has_drug_in_kg": false,
+        "confidence": "low",
+        "clues": "Intrinsic epithelial gene (92% composition-retained, 4% neutrophil, 87% epithelial, Xenium/Visium epithelial attribution, spot CPM 34 vs 0.28) with zero genetics and zero OT literature \u2014 an under-studied epithelial transporter strongly induced in UC"
+      },
+      {
+        "opaque_id": "GENE_31999",
+        "real_gene": "INHBA",
+        "guessed_gene": "IL6",
+        "correct": false,
+        "has_drug_in_kg": true,
+        "confidence": "low",
+        "clues": "Inflammatory-fibroblast ligand signalling via a single receptor to SMC/NK/endothelial receivers with zero uninflamed baseline, PHASE_4 agent available \u2014 fits fibroblast-derived IL-6 (receptor IL6R/IL6ST); alt OSM or IL11"
+      },
+      {
+        "opaque_id": "GENE_18770",
+        "real_gene": "MMP3",
+        "guessed_gene": "MMP1",
+        "correct": false,
+        "has_drug_in_kg": true,
+        "confidence": "low",
+        "clues": "Very large UC increase with high heterogeneity, two clinical-stage compounds, post anti-TNF induction in the same SOX6+POSTN+ fibroblast programme as GENE_34116 \u2014 paired fibroblast collagenase alongside stromelysin"
+      },
+      {
+        "opaque_id": "GENE_33903",
+        "real_gene": "CLDN8",
+        "guessed_gene": "AQP8",
+        "correct": false,
+        "has_drug_in_kg": false,
+        "confidence": "medium",
+        "clues": "Strongest and only down-regulated candidate (-4.45, 8/8 concordant), inverse correlation with faecal calprotectin, framed as epithelial-integrity/loss-of-function marker \u2014 AQP8 is the canonical most-downregulated colonic epithelial gene in UC (alt SLC26A3/GUCA2A)"
+      }
+    ]
+  },
+  "m38_no_literature_ablation": {
+    "milestone": "M38",
+    "protocol_commit_m33": "4631733e8d3fb9473a5c5b797f3e747d6afa2124",
+    "ranking_profile": "convergence without literature/tractability (score_data_only)",
+    "reference_top_k": [
+      "CXCR2",
+      "CXCR1",
+      "INHBA",
+      "SLC26A3",
+      "AQP8",
+      "AQP9",
+      "CHI3L1",
+      "CXCL1",
+      "DUOX2",
+      "DUOXA2",
+      "MMP10",
+      "MMP3",
+      "MMP7",
+      "SERPINB5"
+    ],
+    "threshold": 0.7,
+    "n_blinded_runs": 3,
+    "jaccard_per_run": [
+      0.2174,
+      0.2174,
+      0.2174
+    ],
+    "mean_jaccard": 0.2174,
+    "jaccard_range": [
+      0.2174,
+      0.2174
+    ],
+    "pilot_verdict_preserved": {
+      "date": "2026-12-22",
+      "label": "prior_knowledge_dependent",
+      "basis": "M22 pilot (n=1 run, Jaccard 0.333/0.355 vs normal team < 0.70)"
+    },
+    "m38_verdict": {
+      "date": "2026-12-23",
+      "label": "prior_knowledge_dependent",
+      "hypothesis_supported": false,
+      "rationale": "Mean Jaccard 0.2174 < 0.70 against convergence without literature/tractability; literature-layer hypothesis falsified and prior_knowledge_dependent stands."
+    }
+  }
 }

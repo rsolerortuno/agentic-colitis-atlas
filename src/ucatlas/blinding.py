@@ -591,7 +591,7 @@ def evaluate_no_literature_ablation(
         import yaml
         cp = config_path or (ROOT / "config.yaml")
         cfg = yaml.safe_load(cp.read_text(encoding="utf-8"))
-        sw = cfg["scoring"]["weights"]
+        sw = cfg["convergence"]["stream_weights"]
         tp = conv_table_path or (PROCESSED / "convergence_table.parquet")
         t = pd.read_parquet(tp)
         t = t.copy()

@@ -600,3 +600,31 @@ Designs fixed before running. Nothing below changes the convergence score or the
 - Documented the 3 worked slot comparisons (outcome, confounder, causal genetics including the M40 ccRCC MR verdict)
   and cited the existing automated portability proofs (`tests/test_engine.py::test_engine_has_no_oncology_specific_terms`
   and commit `435f0a2` / `tests/test_portability.py`). Confirmed zero data layers added across Block 9.1.
+
+## 2026-12-23, M36–M38 powered epistemic blinding results (`evals/epistemic_blinding.json`, `docs/epistemic-blinding.md`)
+- **M36 (3 independent blinded team runs, Claude Opus 5.5):** Added `2026-12-23_blinded_rep2` and `2026-12-23_blinded_rep3`
+  alongside pilot `2026-12-22_blinded` (`seed = 42`, zero symbol leaks).
+  - Jaccard vs normal `2026-11-10` team: mean `0.3555`, range `[0.3555, 0.3555]` (`n = 3` runs; `0.2929` [`0.2727–0.3333`]
+    vs `2026-11-09`).
+  - Pairwise Jaccard among the 3 blinded runs: mean `0.6898`, range `[0.5556, 0.8667]` (`n = 3` pairs) — confirms the
+    blinded team is internally reproducible and the `0.355` divergence is not single-run noise.
+  - UC clinical targets: `3/14` (`21.4%`, CI `[7.6–47.6%]`) in all 3 runs (`9/42 = 21.4%` `[11.7–35.9%]`). Data-only
+    top-500 grounding: `14/14` (`100%`), `13/14` (`92.9%`), `13/14` (`92.9%`) (range `[92.9%, 100.0%]`, pooled
+    `40/42 = 95.2%` `[84.2–98.7%]`).
+  - Exact 3-of-3 common core (`10` genes): `CD274`, `CHI3L1`, `CXCL8`, `CXCR1`, `CXCR2`, `DEFA6`, `DUOX2`, `IL12B`,
+    `JAK2`, `SERPINB5`.
+- **M37 (gene + drug blinding `DRUG_0001..DRUG_2288`, Claude Opus 5.5):** Automated test `0/36` leaks on all 14 pilot
+  drugs + `data/drug_literature.json`. Live drug-blinded team run (`2026-12-23_blinded_drugs`): `75/75` (`100%`) valid
+  gene-linked `EV:` IDs, `0` real gene symbols leaked, `0` target-specific `open_targets_drug` names leaked (three
+  cohort-wide trial-arm labels appeared in shared interaction metadata without identifying targets).
+  - Zero-tool auditor guess rate dropped from pilot `7/14` (`50.0%` `[26.8–73.2%]`; drugged `7/7 = 100%` `[64.6–100%]`)
+    to **`3/14` (`21.4%` `[7.6–47.6%]`; drugged `3/8 = 37.5%` `[13.7–69.4%]`; undrugged `0/6 = 0.0%` `[0.0–39.0%]`)** —
+    only the `CXCL8`/`CXCR1`/`CXCR2` signalling triad remained guessable from topology alone, while `JAK2`, `CD274`,
+    `IL12B`, `INHBA`, and `MMP3` all became unguessable.
+  - Target selection remained invariant: Jaccard `0.3555` vs normal team, `3/14` (`21.4%`) clinical targets, `14/14`
+    (`100%`) top-500, and `10/10` of the M36 common core retained.
+- **M38 (pre-registered no-literature profile ablation on M36's 3 runs):** Comparing all 3 blinded runs against top-14
+  `convergence without literature/tractability` (`score_data_only`) yielded **`0.2174` in all 3 runs** (mean `0.2174`,
+  range `[0.2174, 0.2174] < 0.70`). Under the pre-registered M33 rule (`4631733`), the literature-layer hypothesis is
+  **falsified** and `prior_knowledge_dependent` stands (pilot `2026-12-22` and powered `2026-12-23` verdicts preserved
+  side by side).
