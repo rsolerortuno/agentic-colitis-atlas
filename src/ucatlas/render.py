@@ -19,7 +19,7 @@ from plotly.offline import get_plotlyjs
 
 from . import report_figures as F
 from .claim_display import statement_html
-from .graph import GraphStore, evidence_id
+from .graph import GraphStore, evidence_id, load_coverage_declarations
 from .paths import PROCESSED, RAW, REPORTS, ROOT
 from .report_help import HELP
 from .report_text import NAV, NAV_TEXT, PLAIN, QUESTIONS
@@ -116,6 +116,9 @@ def evidence_view(e: dict) -> dict:
                   f"publications; with UC/IBD/colitis: {uc}")
     elif t == "literature_relation":
         detail = f"“{e['sentence']}” ({e['subject_text']} → {e['object_text']})"
+    elif t == "coverage_declaration":
+        detail = (f"{e.get('slot_label') or e.get('slot')} [{e.get('classification')}]: {e.get('statement')} "
+                  f"(audit {e.get('audit_date') or e.get('date')}; {e.get('reference')})")
     else:
         detail = "; ".join(f"{k} {v}" for k, v in e.items() if k not in SKIP and v not in (None, "", []))[:400]
     return {"id": e["evidence_id"], "anchor": anchor(e["evidence_id"]), "type": t, "label": label, "link": link,
@@ -912,7 +915,8 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
                                     "unaltered": ex["unaltered"]["items"],
                                     "objections_unaltered": ex["unaltered"]["objections"]}
     # table evidence must be numbered too
-    extra_ids = []
+    coverage_decls = list(load_coverage_declarations().values())
+    extra_ids = [d["evidence_id"] for d in coverage_decls]
     top25_drug = [{"gene": r["gene"], "evidence_ids": [drugind[r["gene"]]["evidence_id"]]} for r in ranking[:25]
                   if r["gene"] in drugind]
     blocks = [cell["cell_rows"], cell["spatial_rows"], S["rows"],
@@ -949,8 +953,20 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     arch_p = ROOT / "assets" / "uc-architecture.svg"   # the architecture figure of the README, on the overview
     architecture_svg = base64.b64encode(arch_p.read_bytes()).decode() if arch_p.exists() else None
     from .publication import editorial_view, html_table
+    block9_evals: dict = {}
+    for key, rel in (
+        ("temporal", "evals/temporal_holdout.json"),
+        ("fault", "evals/fault_injection.json"),
+        ("blinding", "evals/epistemic_blinding.json"),
+        ("prereg", "preregistration.json"),
+    ):
+        p_ev = ROOT / rel
+        if p_ev.is_file():
+            block9_evals[key] = json.loads(p_ev.read_text(encoding="utf-8"))
     html_out = env.get_template("report.html.j2").render(
         benchmark_table=html_table(evals),
+        coverage_decls=coverage_decls,
+        block9_evals=block9_evals,
         f=f, top25=ranking[:25], drugind=drugind, top_reading=top_reading, sw=sw, evidence=ev_views, figs=figs, nav=NAV, nav_text=NAV_TEXT, kpis=kpis,
         badges=badges(f, cell), DEC=DEC, previous_run=PREVIOUS_RUN, expert=expert, architecture_svg=architecture_svg, CL=CL, cell=cell, third=third, SL=SL, GT=GT,
         score_sens=layers.get("score_sensitivity", {}), negctl=layers.get("negative_control", {}), G=G, S=S, D=D, T=T, layers=layers, extra=extra, replication=rep,
