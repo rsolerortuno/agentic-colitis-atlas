@@ -591,3 +591,12 @@ Designs fixed before running. Nothing below changes the convergence score or the
     and NIDDK IBD Genetics Consortium UC GWAS / Immunochip under `phs000345.v1.p1` and `phs001721.v1.p1` (colitis).
   - `not_implemented`: primary human T-cell CRISPR perturbation screens (`OBJETIVO.md:142`, M14 optional slot) and
     host-associated microbiome (16S / shotgun metagenomics).
+
+## 2026-12-23, M42 two-atlas coverage standard (`docs/coverage-standard.md`, docs-only)
+- Formalized the six-state lifecycle (4 terminal: `functional_real`, `unavailable_data`, `blocked_permissions`,
+  `not_implemented`; 2 transient build-time: `fixture_only`, `pending_review`) and 3 biological/data categories per
+  slot (present / absent for lack of data, access, or build / `not_applicable_construct`) strictly for the two released
+  atlases (`colitis` and `ccrcc`; zero rheumatoid arthritis columns).
+- Documented the 3 worked slot comparisons (outcome, confounder, causal genetics including the M40 ccRCC MR verdict)
+  and cited the existing automated portability proofs (`tests/test_engine.py::test_engine_has_no_oncology_specific_terms`
+  and commit `435f0a2` / `tests/test_portability.py`). Confirmed zero data layers added across Block 9.1.
