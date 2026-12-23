@@ -47,7 +47,6 @@ jobs:
           chmod 0777 "$TMP_HOME" "$TMP_HOME/packages" "$TMP_HOME/traces"
           docker run --rm -v "$TMP_HOME:/mnt/atlas" agentic-atlas:ci \
             uv run --frozen atlas --home /mnt/atlas install demo
-          chmod -R a+rX "$TMP_HOME/packages"
           docker run -d --name atlas-smoke -p 18000:8000 \
             -v "$TMP_HOME/packages:/data/atlas/packages:ro" \
             -v "$TMP_HOME/traces:/data/atlas/traces" \
