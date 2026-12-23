@@ -546,6 +546,41 @@ These checks do not constitute complete scientific validation.{% endif %}
 <li>No blood proteomics of patients: the report cannot say which tissue biomarkers can be measured in blood.</li>
 <li>"Undrugged" uses Open Targets, not company pipelines, trial registries or patents.</li>
 </ul>
+{% if coverage_decls %}
+<h2>Coverage declarations (two-atlas standard)</h2>
+<p class="small">Formal coverage-standard provenance records (<code>reproducibility/coverage_declarations.json</code>; full matrix in <code>docs/coverage-standard.md</code>) separating unimplemented slots from unavailable data and controlled-access exclusions.</p>
+<ul class="roadmap">
+{% for d in coverage_decls %}
+<li class="claim" data-evidence="{{ d.evidence_id }}"><strong>{{ d.slot_label }}</strong> <span class="tag">{{ d.classification }}</span> — {{ d.statement }} {{ [d.evidence_id] | cite | safe }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if block9_evals %}
+<h2>Methodological evaluation (Blocks 9 &amp; 9.1)</h2>
+<p class="small">Post-publication methodological checks measured on frozen artifacts without altering rankings, weights, or archived runs (full protocols and Wilson 95 % confidence intervals in <code>evals/results.md</code> and <code>docs/</code>).</p>
+<div class="tw"><table><thead><tr><th>Evaluation</th><th>Scope / sample</th><th>Result</th><th>Reference</th></tr></thead><tbody>
+{% if block9_evals.temporal %}
+{% set t16 = block9_evals.temporal.cutoffs["2016"].profiles["expression alone"] %}
+{% set t20 = block9_evals.temporal.cutoffs["2020"].profiles["expression alone"] %}
+<tr><td>Strictly dated temporal holdout</td><td><code>&lt; 2016</code> ({{ block9_evals.temporal.cutoffs["2016"].meta.n_included_cohorts }} cohorts, n={{ t16.n_gold }}) &amp; <code>&lt; 2020</code> ({{ block9_evals.temporal.cutoffs["2020"].meta.n_included_cohorts }} cohorts, n={{ t20.n_gold }})</td><td>Expression AUROC {{ "%.3f"|format(t16.auroc) }} (<code>&lt;2016</code>, AP {{ "%.4f"|format(t16.ap) }}, {{ "%.1f"|format(t16.ap_fold_over_prevalence) }}× prev) &amp; {{ "%.3f"|format(t20.auroc) }} (<code>&lt;2020</code>, AP {{ "%.4f"|format(t20.ap) }}, {{ "%.1f"|format(t20.ap_fold_over_prevalence) }}× prev)</td><td><code>docs/temporal-holdout.md</code></td></tr>
+{% endif %}
+{% if block9_evals.fault and block9_evals.fault.powered_live_opus_5_5_m35 %}
+{% set fm = block9_evals.fault.powered_live_opus_5_5_m35.modes %}
+<tr><td>MCP tool fault injection (pilot + powered)</td><td>6 modes pilot (10×3) + powered <code>magnitude</code> &amp; <code>stale</code> (40×10 = 400 gene-calls/mode, Opus 5.5)</td><td><code>magnitude</code> shifted top-5 in {{ fm.magnitude.candidates_changed_per_run.k }}/{{ fm.magnitude.candidates_changed_per_run.n }} runs; <code>stale</code> shifted top-5 in {{ fm.stale.candidates_changed_per_run.k }}/{{ fm.stale.candidates_changed_per_run.n }} runs ({{ fm.stale.caught_by_reader_cited_only.k }}/{{ fm.stale.caught_by_reader_cited_only.n }} caught by cited-only reader); M39 <code>cohort_scope_mismatch()</code> raised live stale catch from {{ fm.stale.caught_by_verifier_pre_m39_per_gene.k }}/{{ fm.stale.caught_by_verifier_pre_m39_per_gene.n }} to {{ fm.stale.caught_by_verifier_post_m39_per_gene.k }}/{{ fm.stale.caught_by_verifier_post_m39_per_gene.n }} with 0/140 false alarms</td><td><code>docs/fault-injection.md</code></td></tr>
+{% endif %}
+{% if block9_evals.blinding and block9_evals.blinding.m36_three_blinded_runs %}
+{% set m36 = block9_evals.blinding.m36_three_blinded_runs %}
+{% set m37 = block9_evals.blinding.m37_drug_blinded %}
+{% set m38 = block9_evals.blinding.m38_no_literature_ablation %}
+{% set gp = m37.auditor_guess_rate_pilot_vs_m37.pilot_gene_blinded_only.overall %}
+{% set gm = m37.auditor_guess_rate_pilot_vs_m37.m37_gene_and_drug_blinded.overall %}
+<tr><td>Epistemic blinding &amp; drug pseudonymisation</td><td>n={{ m36.n_blinded_runs }} blinded Opus 5.5 team runs (45,326 genes, 0 symbol leaks) + M37 ({{ m37.n_drugs_pseudonymized }} drugs blinded)</td><td>Pairwise blinded Jaccard {{ "%.3f"|format(m36.pairwise_jaccard_among_blinded_runs.range[0]) }}–{{ "%.3f"|format(m36.pairwise_jaccard_among_blinded_runs.range[1]) }}; vs normal {{ "%.4f"|format(m36.jaccard_vs_normal_team_summary.mean) }}; drug blinding cut zero-tool guessability from {{ gp.k }}/{{ gp.n }} to {{ gm.k }}/{{ gm.n }}; M38 no-literature ablation mean Jaccard {{ "%.4f"|format(m38.mean_jaccard) }} (<code>{{ m38.m38_verdict }}</code>)</td><td><code>docs/epistemic-blinding.md</code></td></tr>
+{% endif %}
+{% if block9_evals.prereg %}
+<tr><td>Prospective validation pre-registration</td><td>{{ block9_evals.prereg.n_targets }} decision targets frozen ({{ block9_evals.prereg.frozen_date }})</td><td>SHA-256 <code>{{ block9_evals.prereg.content_sha256[:16] }}…</code>; wet-lab validation remains absent (external DOI deposit pending author)</td><td><code>docs/preregistration.md</code></td></tr>
+{% endif %}
+</tbody></table></div>
+{% endif %}
 <h2>Evidence ({{ evidence | length }} records cited)</h2>
 <div class="filters"><input class="search" id="esearch" type="search" placeholder="Filter evidence (gene, type, id)" aria-label="Filter evidence records"><span class="small" id="ecount"></span></div>
 <div id="evlist">
