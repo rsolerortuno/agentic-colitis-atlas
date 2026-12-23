@@ -104,8 +104,20 @@ def run_m50_m54_decisions(registry: ExecutionRegistry, providers: set[str]) -> d
                 k_select=10,
             )
             runs.append(r)
-            if idx % 10 == 0 or idx == total:
+            if idx % 5 == 0 or idx == total:
                 print(f"[M50-M54 DECISION] {idx}/{total} done ({dis}/{cond}/{model}/{map_id}/rep{rep} -> k={r['k_returned']})", flush=True)
+                out_art.write_text(json.dumps({
+                    "milestone": "B12-M50/M53/M54",
+                    "generated_utc": datetime.now(timezone.utc).isoformat(),
+                    "planned_runs_this_invocation": total,
+                    "planned_runs_full_two_model_protocol": 104,
+                    "completed_runs": len(runs),
+                    "failed_runs": len(errors),
+                    "blocked_providers": sorted(blocked_providers),
+                    "summary": summarize_decision_matrix(runs),
+                    "runs": runs,
+                    "errors": errors,
+                }, indent=2) + "\n", encoding="utf-8")
         except Exception as exc:
             err_msg = str(exc)
             errors.append({"disease": dis, "condition": cond, "provider": prov, "model": model, "map_id": map_id, "rep": rep, "error": err_msg[:300]})
@@ -117,7 +129,9 @@ def run_m50_m54_decisions(registry: ExecutionRegistry, providers: set[str]) -> d
     payload = {
         "milestone": "B12-M50/M53/M54",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "planned_runs": total,
+        "providers_requested": sorted(providers),
+        "planned_runs_this_invocation": total,
+        "planned_runs_full_two_model_protocol": 104,
         "completed_runs": len(runs),
         "failed_runs": len(errors),
         "blocked_providers": sorted(blocked_providers),

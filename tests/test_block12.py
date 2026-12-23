@@ -125,3 +125,62 @@ def test_m49_reconciliation_artifact_matches_uc_historical_values():
     assert all(r["matches_4dp_delta"] for r in d["uc"]["historical_5_contrast_checks"])
     assert d["ccrcc"]["n_clinical_positives"] == 75
     assert d["ccrcc"]["n_temporal_2016"] == 6
+
+
+def test_block12_live_and_audit_artifacts_integrity():
+    art = UC_ROOT / "docs" / "block-12" / "artifacts"
+    figs = UC_ROOT / "docs" / "block-12" / "figures"
+    required = [
+        "m49_benchmark_reconciliation.json",
+        "m50_historical_m36_audit.json",
+        "m50_five_maps_manifest.json",
+        "m51_historical_audit.json",
+        "m51_panel_manifest.json",
+        "m51_m52_reid_results.json",
+        "m50_m54_decision_results.json",
+        "m52_ccrcc_fault_audit.json",
+        "m55_agent_arms_comparison.json",
+        "m57_rights_and_bundle_audit.json",
+        "zenodo_osf_metadata.json",
+    ]
+    for fn in required:
+        assert (art / fn).exists(), f"Missing Block 12 artifact: {fn}"
+
+    reid = json.loads((art / "m51_m52_reid_results.json").read_text(encoding="utf-8"))
+    for cell in ("uc__claude-sonnet-5-5", "uc__gpt-6.3-astra", "ccrcc__claude-sonnet-5-5"):
+        assert reid["status_by_cell"][cell] == "executed_real"
+        c = reid["cells"][cell]
+        assert c["overall"]["n_pairs"] == 40
+        assert c["by_stratum"]["no_clinical_drug_all"]["visible_correct"] == 0
+        assert c["by_stratum"]["no_clinical_drug_all"]["blinded_correct"] == 0
+        assert c["by_stratum"]["documented_clinical_drug"]["mcnemar_exact_p_two_sided"] < 0.05
+
+    dec = json.loads((art / "m50_m54_decision_results.json").read_text(encoding="utf-8"))
+    assert dec["completed_runs"] >= 52
+    assert dec["failed_runs"] == 0
+    for key in ("uc__claude-sonnet-5-5", "ccrcc__claude-sonnet-5-5"):
+        s = dec["summary"]["per_disease_model"][key]
+        assert s["counts"] == {"normal": 3, "blinded_genes_and_drugs": 15, "blinded_genes_only": 5, "blinded_genes_with_family": 3}
+        assert s["map_independence_decomposition"]["within_same_map_n_pairs"] == 15
+        assert s["map_independence_decomposition"]["between_different_maps_n_pairs"] == 90
+
+    m52 = json.loads((art / "m52_ccrcc_fault_audit.json").read_text(encoding="utf-8"))
+    assert m52["modes"]["sign"]["caught_by_ccrcc_verifier"]["k"] == 19
+    assert m52["modes"]["stale_undue_generalization"]["caught_by_ccrcc_verifier"]["k"] == 0
+
+    m57 = json.loads((art / "m57_rights_and_bundle_audit.json").read_text(encoding="utf-8"))
+    assert len(m57["minimal_bundle"]["secret_scan_hits"]) == 0
+
+    pack = json.loads((UC_ROOT / "docs" / "block-12" / "human_validation_pack" / "blinded_cases.json").read_text(encoding="utf-8"))
+    assert len(pack) == 45
+    assert "blinded_key" not in json.dumps(pack).lower()
+
+    for fn in (
+        "fig1_m49_ap_comparators.html",
+        "fig2_m51_reidentification.html",
+        "fig3_m50_map_independence.html",
+        "fig4_m54_decision_shift.html",
+        "fig5_m55_arms_comparison.html",
+        "fig6_m52_fault_transfer.html",
+    ):
+        assert (figs / fn).exists(), f"Missing Block 12 figure: {fn}"

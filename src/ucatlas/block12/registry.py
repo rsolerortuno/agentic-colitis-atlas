@@ -100,13 +100,13 @@ def call_llm_no_tools(
         if not exe:
             raise RuntimeError("Codex CLI not available")
         cmd = [
-            exe, "exec", prompt,
+            exe, "exec", "-",
             "--skip-git-repo-check",
             "--sandbox", "read-only",
         ]
         if model and model != "default":
             cmd += ["--model", model]
-        stdin_mode = "devnull"
+        stdin_mode = "pipe"
     else:
         raise ValueError(f"Unsupported provider: {provider!r}")
 
@@ -127,9 +127,9 @@ def call_llm_no_tools(
             dt = round(time.time() - t0, 2)
             # Detect reported token count in Codex stderr if present
             tokens_used = None
-            m_tok = re.search(r"tokens used\s+(\d+)", p.stderr or "")
+            m_tok = re.search(r"tokens used\s+([\d,]+)", p.stderr or "")
             if m_tok:
-                tokens_used = int(m_tok.group(1))
+                tokens_used = int(m_tok.group(1).replace(",", ""))
             resolved_model = model
             m_mod = re.search(r"model:\s*(\S+)", p.stderr or "")
             if m_mod:
@@ -147,7 +147,7 @@ def call_llm_no_tools(
                     "stderr_tail": (p.stderr or "")[-400:],
                     "error": None,
                 }
-            last_err = f"rc={p.returncode}: {(p.stdout or '')[:240]} | {(p.stderr or '')[:240]}"
+            last_err = f"rc={p.returncode}: {(p.stdout or '')[-240:]} | {(p.stderr or '')[-500:]}"
         except subprocess.TimeoutExpired:
             dt = round(time.time() - t0, 2)
             last_err = f"timeout after {dt}s"

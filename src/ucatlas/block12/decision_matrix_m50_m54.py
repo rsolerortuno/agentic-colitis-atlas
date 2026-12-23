@@ -156,27 +156,35 @@ def build_frozen_candidate_pool(
     }
 
 
-def _transform_pool(candidates: list[dict[str, Any]], condition: str, map_data: dict[str, Any] | None, order_seed: int) -> tuple[list[dict[str, Any]], Blinder | None]:
+_BLINDER_CACHE: dict[tuple[str, str], Blinder] = {}
+
+
+def _get_blinder(map_path: Path | None, map_data: dict[str, Any] | None, condition: str) -> Blinder | None:
+    if condition == "normal":
+        return None
+    assert map_data is not None
+    key = (str(map_path) if map_path else str(map_data.get("seed")), condition)
+    if key in _BLINDER_CACHE:
+        return _BLINDER_CACHE[key]
+    if condition == "blinded_genes_only":
+        b = Blinder({**map_data, "blind_drugs": False, "drug_to_opaque": {}, "opaque_to_drug": {}, "include_gene_family": False})
+    elif condition == "blinded_genes_and_drugs":
+        b = Blinder({**map_data, "blind_drugs": True, "include_gene_family": False})
+    elif condition == "blinded_genes_with_family":
+        b = Blinder({**map_data, "blind_drugs": True, "include_gene_family": True})
+    else:
+        raise ValueError(f"Unknown condition: {condition}")
+    _BLINDER_CACHE[key] = b
+    return b
+
+
+def _transform_pool(candidates: list[dict[str, Any]], condition: str, map_data: dict[str, Any] | None, order_seed: int, map_path: Path | None = None) -> tuple[list[dict[str, Any]], Blinder | None]:
     """Apply exact condition transformation and deterministic shuffle of candidate presentation order."""
     rng = random.Random(order_seed)
     items = [json.loads(json.dumps(c)) for c in candidates]
-    blinder: Blinder | None = None
-    if condition == "normal":
-        pass
-    elif condition == "blinded_genes_only":
-        assert map_data is not None
-        blinder = Blinder({**map_data, "blind_drugs": False, "drug_to_opaque": {}, "opaque_to_drug": {}, "include_gene_family": False})
+    blinder = _get_blinder(map_path, map_data, condition)
+    if blinder is not None:
         items = [blinder.blind_obj(x) for x in items]
-    elif condition == "blinded_genes_and_drugs":
-        assert map_data is not None
-        blinder = Blinder({**map_data, "blind_drugs": True, "include_gene_family": False})
-        items = [blinder.blind_obj(x) for x in items]
-    elif condition == "blinded_genes_with_family":
-        assert map_data is not None
-        blinder = Blinder({**map_data, "blind_drugs": True, "include_gene_family": True})
-        items = [blinder.blind_obj(x) for x in items]
-    else:
-        raise ValueError(f"Unknown condition: {condition}")
     rng.shuffle(items)
     return items, blinder
 
@@ -200,7 +208,7 @@ def run_single_selection(
     cached = registry.load_cached_ok(cpath)
     map_data = json.loads(map_path.read_text(encoding="utf-8")) if map_path else None
     gen_seed = (map_seed or 0) * 100 + rep * 17 + (0 if disease == "uc" else 13)
-    transformed, blinder = _transform_pool(pool["candidates"], condition, map_data, order_seed=gen_seed)
+    transformed, blinder = _transform_pool(pool["candidates"], condition, map_data, order_seed=gen_seed, map_path=map_path)
 
     valid_ids = {x["gene"] for x in transformed}
     if cached is not None:
