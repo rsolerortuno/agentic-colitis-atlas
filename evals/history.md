@@ -651,3 +651,44 @@ Designs fixed before running. Nothing below changes the convergence score or the
 - Confirmed zero data layers added, zero ranking/weight/decision-rule changes, untouched `runs/`, `reports/uc_report.html`,
   `data/graph/kg.sqlite`, and `main` (`af36c9c`), with full `uv run pytest`, `scripts/verify.py final 2026-11-28`,
   `scripts/validate_report.py`, and `ucatlas.publication` (`PUB_OK`) all passing.
+
+## 2026-12-23, M48 Pre-Registration — HGNC Gene-Family Blinding (FINAL Experiment Before Paper)
+- **Explicit scope & stopping rule:** `M48` is the **final experiment** before writing the paper. No further blinding
+  or fault-injection ablations will be executed after `M48`, regardless of outcome.
+- **Hypothesis tested:** In `M36`–`M38`, blinded team runs (`n = 3`, Claude Opus 5.5) were internally reproducible
+  (pairwise Jaccard `0.556–0.867`, `10`-gene 3-of-3 core) yet diverged consistently from normal team runs (Jaccard
+  `0.3555`), and neither drug-name leakage (`M37`: `7/14 → 3/14` guess rate, Jaccard unchanged `0.3555`) nor the
+  literature layer (`M38`: Jaccard `0.2174 < 0.70` vs `score_data_only`) explained the gap. `M48` tests the third and
+  final candidate mechanism: **HGNC gene nomenclature acts as a free family ontology** (e.g., chemokine ligands/receptors,
+  JAK family kinases, M10 matrix metallopeptidases, serpin inhibitors, interleukins).
+- **Pre-registered design (fixed BEFORE running any M48 pass):**
+  - Identical `seed = 42` opaque `GENE_XXXXX` identifiers as `M22`/`M36`, extended with `include_gene_family = True`
+    (`src/ucatlas/blinding.py`) attaching scrubbed HGNC `gene_group` annotations (`gene_family`) to gene-bearing MCP
+    tool responses while enforcing `0` real HGNC symbol leaks (`tests/test_blinding_family.py`).
+  - `n = 3` independent sequential Claude Opus 5.5 team runs (`2026-12-23_blinded_family_rep1`..`rep3`, 5 blinded
+    specialists + blinded orchestrator, zero filesystem tools, zero literature tools, strictly one `claude -p` at a time).
+  - Zero ranking weights, thresholds, or decision rules modified.
+- **Pre-registered decision threshold (fixed BEFORE inspecting any M48 output):**
+  - If `mean Jaccard vs normal 2026-11-10 team >= 0.70` → classify as `nomenclature_ontology_dependent` (preserving the
+    pilot `2026-12-22` and `M38` `2026-12-23` `prior_knowledge_dependent` records side by side with dates and rationale).
+  - If `mean Jaccard < 0.70` → **conclude honestly that all three candidate mechanisms (literature layer, drug-name
+    leakage, and HGNC family ontology) failed to reach the `0.70` threshold, and `prior_knowledge_dependent` stands as
+    the final pre-paper verdict.**
+- **Protocol fixation commit:** `f5c2d40dbcbe1d178e532aa42dcdd890e4c7d167` (committed BEFORE running any live M48 pass).
+- **M48 live results (`n = 3` sequential Claude Opus 5.5 team runs, `2026-12-23_blinded_family_rep1`..`rep3`,
+  `evals/epistemic_blinding.json::m48_gene_family_blinding`, `docs/epistemic-blinding.md §7`):**
+  - Jaccard vs normal `2026-11-10` team: **`0.4246`, `0.5010`, `0.5010` → mean `0.4755`, range `[0.4246, 0.5010]`**
+    (`+0.1200` above `M36`'s `0.3555`, pulling `S100A8` `3/3`, `CHRDL2` `2/3`, `IDO1` `1/3`, and `XKR9` `1/3` back into
+    the selection, yet `< 0.70` in `3/3` runs; vs `2026-11-09`: mean `0.3576` `[0.2727, 0.4000]`).
+  - Pairwise Jaccard among the 3 `M48` runs: mean `0.6509`, range `[0.5556, 0.7500]` (`n = 3` pairs). Cross-Jaccard
+    `M48` vs `M36`: mean `0.5313`, range `[0.4000, 0.6471]` (`n = 9` pairs).
+  - UC clinical targets: `3/14` (`21.4%` `[7.6–47.6%]`) in all 3 runs (pooled `9/42 = 21.4%` `[11.7–35.9%]`).
+  - Data-only top-500 grounding: `14/14` (`100.0%` `[78.5–100%]`) in all 3 runs (pooled `42/42 = 100.0%` `[91.6–100%]`).
+  - Valid `EV:` citations: `65/65`, `76/76`, `57/57` = **`198/198` (`100.0%` `[98.1–100%]`)**; **`0` whole-word target
+    symbol leaks** across all 3 runs.
+  - 3-of-3 common core (`10` genes): `CD274`, `CHI3L1`, `CXCL8`, `CXCR1`, `CXCR2`, `FCGR2B`, `IL12B`, `JAK2`, `S100A8`,
+    `SERPINB5`.
+  - **Final pre-paper verdict:** **`prior_knowledge_dependent` stands.** Restoring HGNC family ontology closed part of
+    the gap (`0.3555 → 0.4755`) but still fell below `0.70` in `3/3` runs; all three candidate explanations (`M38`
+    literature layer, `M37` drug-name leakage, and `M48` HGNC family ontology) failed to reach the pre-registered `0.70`
+    threshold. Pilot (`2026-12-22`), `M38` (`2026-12-23`), and `M48` (`2026-12-23`) verdicts remain preserved side by side.

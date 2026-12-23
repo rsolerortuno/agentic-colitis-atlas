@@ -99,6 +99,34 @@ def _load_drug_literature_names(path: Path | None = None) -> set[str]:
     return names
 
 
+FAMILY_SAFE_ACRONYMS = {
+    "RNA", "DNA", "ATP", "GTP", "NAD", "NADH", "MHC", "TNF", "FERM", "SH2", "IGG", "IGA", "HLA",
+}
+
+
+def _scrub_gene_family(symbol: str, raw_group: str | None, approved_genes: set[str]) -> str | None:
+    """Return a clean HGNC gene_group family label guaranteed not to leak the gene's own or exact member symbols."""
+    if not isinstance(raw_group, str) or not raw_group.strip():
+        return None
+    kept: list[str] = []
+    sym_pat = re.compile(rf"(?<![A-Za-z0-9]){re.escape(symbol)}(?![A-Za-z0-9])", re.I)
+    for part in raw_group.split("|"):
+        p = part.strip()
+        if not p:
+            continue
+        if sym_pat.search(p):
+            continue
+        # Drop any group naming an exact uppercase >= 3-char approved HGNC symbol (e.g., "CSF1R, KIT, FLT3 ...")
+        caps = [
+            t for t in re.findall(r"\b[A-Z][A-Z0-9]{2,}\b", p)
+            if t in approved_genes and t not in FAMILY_SAFE_ACRONYMS
+        ]
+        if caps:
+            continue
+        kept.append(p)
+    return " | ".join(kept) if kept else None
+
+
 def build_blinding_map(
     *,
     seed: int = 42,
@@ -108,22 +136,30 @@ def build_blinding_map(
     blind_drugs: bool = False,
     extra_drugs: list[str] | None = None,
     drug_lit_path: Path | None = None,
+    include_gene_family: bool = False,
 ) -> dict[str, Any]:
-    """Build deterministic seeded opaque gene ID map (+ optional M37 drug ID map DRUG_XXXX) outside RUN_DIR."""
+    """Build deterministic seeded opaque gene ID map (+ optional M37 drug ID map / M48 HGNC gene_family) outside RUN_DIR."""
     hg_file = hgnc_path or (RAW / "hgnc_complete_set.txt")
     approved_genes: set[str] = set()
     alias_to_gene: dict[str, str] = {}
     ambiguous: set[str] = set()
     protein_terms: dict[str, str] = {}
+    raw_gene_groups: dict[str, str] = {}
 
     if hg_file.exists():
         cols = ["symbol", "prev_symbol", "alias_symbol", "name"]
+        if include_gene_family:
+            cols.append("gene_group")
         hg = pd.read_csv(hg_file, sep="\t", usecols=cols, dtype=str)
         for row in hg.itertuples(index=False):
             sym = str(row.symbol or "").strip().upper()
             if not sym:
                 continue
             approved_genes.add(sym)
+            if include_gene_family:
+                gg = getattr(row, "gene_group", None)
+                if isinstance(gg, str) and gg.strip():
+                    raw_gene_groups[sym] = gg.strip()
             for col_val in (row.prev_symbol, row.alias_symbol):
                 if isinstance(col_val, str) and col_val:
                     for tok in col_val.split("|"):
@@ -243,11 +279,22 @@ def build_blinding_map(
         drug_to_opaque = {k: f"DRUG_{i:04d}" for i, k in enumerate(shuffled_drugs, start=1)}
         opaque_to_drug = {op: norm_drugs[k] for k, op in drug_to_opaque.items()}
 
+    opaque_to_family: dict[str, str] = {}
+    if include_gene_family:
+        for sym, raw_grp in raw_gene_groups.items():
+            op = gene_to_opaque.get(sym)
+            if not op:
+                continue
+            clean_fam = _scrub_gene_family(sym, raw_grp, approved_genes)
+            if clean_fam:
+                opaque_to_family[op] = clean_fam
+
     payload = {
-        "schema_version": "1.1" if blind_drugs else "1.0",
-        "milestone": "M37" if blind_drugs else "M22",
+        "schema_version": "1.2" if include_gene_family else ("1.1" if blind_drugs else "1.0"),
+        "milestone": "M48" if include_gene_family else ("M37" if blind_drugs else "M22"),
         "seed": seed,
         "blind_drugs": bool(blind_drugs),
+        "include_gene_family": bool(include_gene_family),
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "blinded_specialists": list(BLINDED_SPECIALISTS),
         "excluded_specialists": ["agente-literatura (verbatim abstract quotes cannot be scrubbed without breaking literal check)"],
@@ -255,12 +302,14 @@ def build_blinding_map(
         "n_aliases": len(alias_to_opaque),
         "n_protein_terms": len(protein_name_to_opaque),
         "n_drugs": len(drug_to_opaque),
+        "n_gene_families": len(opaque_to_family),
         "gene_to_opaque": gene_to_opaque,
         "opaque_to_gene": opaque_to_gene,
         "alias_to_opaque": alias_to_opaque,
         "protein_name_to_opaque": protein_name_to_opaque,
         "drug_to_opaque": drug_to_opaque,
         "opaque_to_drug": opaque_to_drug,
+        "opaque_to_family": opaque_to_family,
     }
     if out_path is not None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -274,12 +323,14 @@ class Blinder:
     def __init__(self, map_data: dict[str, Any]):
         self.seed = map_data.get("seed")
         self.blind_drugs: bool = bool(map_data.get("blind_drugs") or map_data.get("drug_to_opaque"))
+        self.include_gene_family: bool = bool(map_data.get("include_gene_family"))
         self.gene_to_opaque: dict[str, str] = map_data["gene_to_opaque"]
         self.opaque_to_gene: dict[str, str] = map_data["opaque_to_gene"]
         self.alias_to_opaque: dict[str, str] = {k.upper(): v for k, v in map_data.get("alias_to_opaque", {}).items()}
         self.protein_to_opaque: dict[str, str] = {k.lower(): v for k, v in map_data.get("protein_name_to_opaque", {}).items()}
         self.drug_to_opaque: dict[str, str] = {k.lower(): v for k, v in map_data.get("drug_to_opaque", {}).items()}
         self.opaque_to_drug: dict[str, str] = dict(map_data.get("opaque_to_drug", {}))
+        self.opaque_to_family: dict[str, str] = dict(map_data.get("opaque_to_family", {}))
 
         # Build fast prose regexes: (1) explicit multi-word & UniProt protein names, (2) drug phrases, (3) token-level
         self._explicit_lower: dict[str, str] = {}
@@ -382,6 +433,12 @@ class Blinder:
             for k, v in obj.items():
                 new_k = self.blind_text(k) if (self.blind_drugs and key_hint == "arms" and isinstance(k, str)) else k
                 out[new_k] = self.blind_obj(v, key_hint=k)
+            if self.include_gene_family and "gene_family" not in out:
+                for gk in ("gene", "symbol", "target"):
+                    gv = out.get(gk)
+                    if isinstance(gv, str) and gv in self.opaque_to_family:
+                        out["gene_family"] = self.opaque_to_family[gv]
+                        break
             return out
         if isinstance(obj, list):
             return [self.blind_obj(v, key_hint=key_hint) for v in obj]
@@ -563,6 +620,35 @@ def audit_drug_leaks(blinder: Blinder, *, drug_lit_path: Path | None = None) -> 
         "leaks_found": len(leaks),
         "leaks": leaks,
         "passed": len(leaks) == 0,
+    }
+
+
+def audit_family_leaks(blinder: Blinder) -> dict[str, Any]:
+    """M48 zero-leak check on HGNC gene_family annotations: confirms zero exact symbols leak and family labels attach."""
+    probe_genes = [
+        "CXCR2", "CXCL8", "JAK2", "SERPINB5", "MMP1", "IL12B", "CD274",
+        "DUOX2", "CHI3L1", "AQP8", "LCN2", "SELP", "FLT3", "AGK", "JUN",
+    ]
+    leaks: list[dict[str, Any]] = []
+    annotated = 0
+    for g in probe_genes:
+        if g not in blinder.gene_to_opaque:
+            continue
+        blinded = blinder.blind_obj({"gene": g, "log2fc": 2.5, "evidence_id": "EV:expression_meta:abc123def456"})
+        fam = blinded.get("gene_family")
+        if fam:
+            annotated += 1
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(g)}(?![A-Za-z0-9])", fam, re.I):
+                leaks.append({"gene": g, "gene_family": fam, "error": "self symbol leaked"})
+        blob = json.dumps(blinded)
+        if re.search(rf"(?<![A-Za-z0-9]){re.escape(g)}(?![A-Za-z0-9])", blob, re.I):
+            leaks.append({"gene": g, "blinded": blinded, "error": "gene symbol leaked in blinded payload"})
+    return {
+        "genes_checked": len(probe_genes),
+        "genes_annotated_with_family": annotated,
+        "leaks_found": len(leaks),
+        "leaks": leaks,
+        "passed": len(leaks) == 0 and annotated > 0,
     }
 
 
@@ -783,6 +869,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--blind-drugs", action="store_true", help="M37: also pseudonymize drug names (DRUG_XXXX) and redact ChEMBL URLs")
+    ap.add_argument("--include-gene-family", action="store_true", help="M48: attach scrubbed HGNC gene_family annotations while keeping symbols opaque")
     ap.add_argument("--prepare", action="store_true", help="Generate seeded map outside RUN_DIR, run zero-leak check, and write launch script")
     ap.add_argument("--prepare-m36", action="store_true", help="M36: write sequential launcher for blinded rep2 and rep3 using seed_42 map")
     ap.add_argument("--score", action="store_true", help="Unblind and score a completed blinded run directory")
@@ -791,7 +878,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args(argv)
 
-    suffix = "_drugs" if args.blind_drugs else ""
+    suffix = "_family" if args.include_gene_family else ("_drugs" if args.blind_drugs else "")
     seed_dir = BLINDING_DIR / f"seed_{args.seed}{suffix}"
     map_path = args.map_path or (seed_dir / "map.json")
 
@@ -812,29 +899,42 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.prepare:
-        payload = build_blinding_map(seed=args.seed, out_path=map_path, blind_drugs=args.blind_drugs)
+        payload = build_blinding_map(
+            seed=args.seed,
+            out_path=map_path,
+            blind_drugs=args.blind_drugs,
+            include_gene_family=args.include_gene_family,
+        )
         blinder = Blinder(payload)
         leak_audit = audit_known_leaks(blinder)
         drug_audit = audit_drug_leaks(blinder) if args.blind_drugs else None
+        family_audit = audit_family_leaks(blinder) if args.include_gene_family else None
         default_run = Path("runs/2026-12-23_blinded_drugs") if args.blind_drugs else args.run_dir
         script = write_claude_launch_script(
             seed_dir,
             default_run,
             map_path,
-            script_name="run_blinded_drugs.ps1" if args.blind_drugs else "run_blinded.ps1",
+            script_name="run_blinded_family.ps1" if args.include_gene_family else ("run_blinded_drugs.ps1" if args.blind_drugs else "run_blinded.ps1"),
             blind_drugs=args.blind_drugs,
         )
-        ok = leak_audit["passed"] and (drug_audit["passed"] if drug_audit is not None else True)
+        ok = (
+            leak_audit["passed"]
+            and (drug_audit["passed"] if drug_audit is not None else True)
+            and (family_audit["passed"] if family_audit is not None else True)
+        )
         print(json.dumps({
             "map_path": str(map_path),
             "launch_script": str(script),
             "blind_drugs": args.blind_drugs,
+            "include_gene_family": args.include_gene_family,
             "n_genes": payload["n_genes"],
             "n_aliases": payload["n_aliases"],
             "n_protein_terms": payload["n_protein_terms"],
             "n_drugs": payload["n_drugs"],
+            "n_gene_families": payload["n_gene_families"],
             "leak_audit": leak_audit,
             "drug_leak_audit": drug_audit,
+            "family_leak_audit": family_audit,
         }, indent=2))
         return 0 if ok else 1
 
