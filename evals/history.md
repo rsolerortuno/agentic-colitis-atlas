@@ -583,3 +583,11 @@ Designs fixed before running. Nothing below changes the convergence score or the
   - Full phrase sabotage re-run (`uv run python -m ucatlas.sabotage 2026-11-28`, `evals/verifier_sabotage.json`):
     `92/92` numbers (`100%`), `109/109` gene (`100%`), `109/109` evidence (`100%`), `37/48` direction (`77.1%`,
     `11/12 = 91.7%` with DE evidence); `0/140` real statements newly flagged.
+
+## 2026-12-23, M41 terminal coverage states declaration (`docs/coverage-terminal-states.md`, docs-only)
+- Verified controlled-access dbGaP study accessions live on NCBI dbGaP (`2026-12-23`) and declared both remaining
+  terminal lifecycle states without adding any code or data layer:
+  - `blocked_permissions` (explicitly **not requested**): `TCGA-KIRC` controlled tier under `phs000178.v11.p8` (ccRCC)
+    and NIDDK IBD Genetics Consortium UC GWAS / Immunochip under `phs000345.v1.p1` and `phs001721.v1.p1` (colitis).
+  - `not_implemented`: primary human T-cell CRISPR perturbation screens (`OBJETIVO.md:142`, M14 optional slot) and
+    host-associated microbiome (16S / shotgun metagenomics).
