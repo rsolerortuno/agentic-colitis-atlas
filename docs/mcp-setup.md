@@ -51,7 +51,8 @@ All tools are **stateless per call** and strictly scoped to the requested `(atla
 | `verify_claims(atlas_id, claims, version?)` | Runs the deterministic `Verifier` + `semantic.check` engine over drafted `{statement, gene, evidence_ids, numeric_claims?}` claims, reporting `citations_verified`, `numbers_checked`, `direction_checked`, `errors`, and `interpretation_pending_review=True`. |
 | Prompt `verified_atlas_answer(atlas_id, question)` | Guides the client LLM to retrieve evidence, verify atlas claims via `numeric_annotation` + `verify_claims`, abstain when support is missing, and keep any optional external literature strictly separated from verified atlas blocks. |
 | Prompt `atlas_with_literature(atlas_id, question)` | Two-stage hybrid workflow: Stage 1 produces deterministically verified frozen-atlas evidence (`EV:...`), and Stage 2 adds live external context from PubMed, bioRxiv, ClinicalTrials, or web search labeled explicitly as outside the frozen atlas. |
-| `discover_disease_datasets`, `draft_atlas_config`, `validate_atlas_config` + Prompt `design_new_atlas` | Conversational Atlas Factory tools to discover public GEO/Open Targets cohorts and draft/validate human-approved `config.yaml` files (including `layers`, `ranking` weights, and `0..4` calibrated selection rules). |
+
+*(Note: experimental Atlas Factory tools and local web/Docker wrappers were retired in Block 11 / `M45` and archived under tag `archive/factory`; `atlas mcp` focuses strictly on read-only querying and verification of released packages such as `colitis` and `ccrcc`.)*
 
 ## 4. Hybrid mode: Frozen Atlas + Live External Literature (PubMed / bioRxiv / Web)
 
