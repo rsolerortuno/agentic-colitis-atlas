@@ -2,7 +2,7 @@
 
 **A reproducible, evidence-based screen for drug targets and biomarkers in ulcerative colitis (UC), ending in which new targets, not yet treated by any drug in UC, to test first.**
 
-[Publication audit](docs/phase-1.md) · [Ranking audit (AP)](docs/ranking-audit.md) · [Publication status](docs/publication-status.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [First-pass protocol](docs/first-pass.md) · [Objective guide](docs/OBJECTIVE.md)
+[Publication audit](docs/phase-1.md) · [Ranking audit (AP)](docs/ranking-audit.md) · [Two-atlas coverage standard](docs/coverage-standard.md) · [Read-only MCP setup](docs/mcp-setup.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [First-pass protocol](docs/first-pass.md) · [Objective guide](docs/OBJECTIVE.md)
 
 The archived November 28 report is newer than the November 11 input manifest. Full reproduction of
 that later snapshot remains unconfirmed. The review labels and excerpts in the current HTML are editorial changes.
@@ -20,8 +20,8 @@ buttons next to every chart and the "How to read this chart" boxes to explore ea
 
 ---
 
-This is the same system as the [kidney cancer atlas](https://github.com/rsolerortuno/agentic-kidney-atlas)
-([live report](https://rsolerortuno.github.io/agentic-kidney-atlas/)), applied to an immune-mediated disease.
+This repository shares a disease-agnostic core engine (`tests/test_engine.py`, zero renal/oncology terms since `M0` `3cf1aa0`) with the [kidney cancer atlas](https://github.com/rsolerortuno/agentic-kidney-atlas)
+([live report](https://rsolerortuno.github.io/agentic-kidney-atlas/)), instantiated across two opposite disease classes — chronic mucosal inflammation and a sporadic solid tumour — under the same verification guarantees and two-atlas coverage standard ([docs/coverage-standard.md](docs/coverage-standard.md)). It does **not** claim automatic scientific transfer to arbitrary new diseases.
 
 [Reproduction guide](docs/reproduction.md) ·
 [Limits of the automatic checks](docs/numeric-claims.md) ·
@@ -109,6 +109,18 @@ evidence point to it. There are four stages.
 
 The checker reports "no failures detected by the automatic checks". That is not proof that every interpretation is
 correct; see [docs/numeric-claims.md](docs/numeric-claims.md).
+
+### Why the model never writes the artifact (the 350:1 separation)
+
+This separation is a core design mechanism, not a concession to model limits. Measured on the archived published run (`runs/2026-11-28`):
+
+| Layer | Size (bytes) | What produces it |
+|---|---:|---|
+| Six specialist agent outputs (`agent_*.json`, raw) | `65,944` (~11 KB each) | Language models (selecting queries and writing bounded interpretive statements) |
+| Integrated `runs/2026-11-28/findings.json` | `623,565` (~9.5× agent output) | Deterministic Python (embeds every cited evidence record and table) |
+| Rendered `reports/uc_report.html` (`2026-11-28`; `23,370,269` after `M47`) | `23,365,064` (**~354×** agent output) | Deterministic Jinja2 templates (`52` Plotly charts, `32` 3Dmol viewer hooks, gzip+base64 AlphaFold models, tissue viewer arrays) |
+
+No language model emits a calculated number or writes the HTML artifact. If a model generated the report directly, every number would be model-produced and there would be no independent deterministic record against which to verify it. Deterministic claim verification (`verify.py`), phrase sabotage (`sabotage.py`), and MCP tool fault injection (`fault_injection.py`) work precisely because deterministic code computes every statistic and renders the final document.
 
 ## 3. Data sources
 
@@ -354,7 +366,7 @@ The automatic checks cover evidence links, numeric bindings, precision and limit
 | Drugs by indication | Of the 1,515 genes with a clinical drug, 111 have one in UC and 40 in Crohn's disease or IBD; 873 only for other diseases. 59 genes of the discovery screen are repurposing leads (drugs only for other diseases), 41 with an inhibitor in the clinic. Approvals known only from an ATC code are not counted as approved (epacadostat, IDO1) |
 | Single-cell lineage in four atlases | For 1,029 genes the Smillie 2019 lineage is also dominant in 815 of 1,020 (Garrido-Trigo 2023), 645 of 903 (Gubatan 2026) and 867 of 1,022 (GSE282122); 822 replicate in at least two of the three. GSE282122 typing: every canonical marker of eight lineages is highest in its own lineage; no neutrophil cluster |
 | Crypt-niche flag for stromal genes | Threshold 62 % of fibroblast RNA in WNT2B+/RSPO3+ fibroblasts, halfway between COL1A2 (52 %) and WNT2B, GREM1, RSPO3 (62–83 %); no shortlist gene is flagged (group A stromal genes 13–54 %) |
-| Report validator | 821 claims, 1,766 evidence records, 2,079 citation links, all resolvable, no external resources (2026-11-28 report verified against `kg.sqlite`) |
+| Report validator | 823 claims, 1,768 evidence records, 2,081 citation links, all resolvable, no external resources (2026-11-28 report + M47 coverage declarations verified against `kg.sqlite` and `reproducibility/coverage_declarations.json`) |
 | Knowledge graph | 592,208 claims, 0 without a resolvable evidence record |
 | Clean rebuild | `uv run ucatlas run-all` from frozen inputs (`reproducibility/inputs.json`, 7,096 files, SHA-256, pinned to the 2026-11-11 snapshot; see [docs/reproduction.md](docs/reproduction.md) for snapshot boundaries against the 2026-11-28 editorial release) |
 
@@ -389,6 +401,20 @@ The online report is published automatically from `reports/uc_report.html` by
 [.github/workflows/pages.yml](.github/workflows/pages.yml) whenever it changes on `main`.
 
 ## 8. Limits and open issues
+
+### Five structural limitations
+
+1. **Public data per disease is the ceiling.** Controlled-access individual-level genomics cohorts are deliberately **not requested** to keep open-access reproducibility (`NIDDK IBDGC` `phs000345.v1.p1` / `phs001721.v1.p1` in colitis; `TCGA-KIRC` controlled tier `phs000178.v11.p8` in ccRCC; [docs/coverage-terminal-states.md](docs/coverage-terminal-states.md)). In our archived rheumatoid arthritis prototype (`archive/ra-v2`), AMP-RA required a Synapse DUA and no open synovial spatial dataset existed until `GSE347797`. In ccRCC, germline plasma pQTL Mendelian randomisation is `not_applicable_construct` for the somatic therapeutic-target slot even though public GWAS summary statistics exist and are downloadable ([docs/ccrcc-mr-audit.md](docs/ccrcc-mr-audit.md): `GCST90320058`, `n = 752,817`, `HTTP 200` on `2026-12-23`).
+2. **The disease-specific exception stack cannot be deduced from a configuration file.** Colitis required roughly twenty documented rounds of reading outputs and encoding domain-specific biological exceptions: `CCNO` in regenerating crypt zones, `ADGRE3` misattributed to macrophages because Smillie 2019 lacks neutrophils, `CTLA4` excluded because ipilimumab induces colitis, `GUCY1A1` flagged for methylene blue (a dye rather than an IBD therapy), `PCSK9` gain-of-function genetics misread as loss-of-function, `IL1R1` / anakinra missing from Open Targets, and `DUOX2` rewarded despite being a protective mucosal defence response — all documented in [evals/results.md](evals/results.md) (`(g1)`–`(g9)`, `(r)`–`(z)`).
+3. **Cost, latency, and strict sequentiality per iteration.** Each iteration of that biological refinement loop costs compute and wall-clock time and does not parallelise: one `claude -p` instance runs at a time, averaging ~\$4.6–\$4.8 and ~7.5 minutes per team run ([evals/results.md](evals/results.md) `(q)`).
+4. **Model safety guardrails.** During `runs/2026-11-28`, the `revisor-experto` subagent on Opus 5.5 was blocked twice by model safeguards for resembling biological research and had to be run on Sonnet instead ([evals/results.md](evals/results.md) `(g9)`).
+5. **Partial, scoped review surface.** Neither automated LLM check audits the entire report exhaustively: the claim-by-claim reader (`lector-afirmaciones`) inspects only the evidence records cited by each statement, which is why it caught `0/3` pilot and `0/10` powered `stale` cohort substitutions ([docs/fault-injection.md](docs/fault-injection.md)); the expert reviewer (`revisor-experto`) reads the `18` front-page summary and decision items rather than all `823` claims in `reports/uc_report.html`; and the seeded-error benchmark (`10/12` caught by Sonnet with `24` objections — `1` factual, `23` framing — across `28` unaltered items; `evals/expert_review.json`) applies strictly to that front-page surface.
+
+### Retired experimental layers
+
+An experimental multi-disease Factory scaffolding layer (`archive/factory`, commit `a0e0f1d`) and a third-disease rheumatoid arthritis prototype (`archive/ra-v2`, `76a6b2b`; `archive/ra-v2-block10`, `b52235e`) were built, empirically exposed the public-data ceiling that produced the two-atlas coverage standard ([docs/coverage-standard.md](docs/coverage-standard.md)), and were retired from `main` so that the repository reflects only what it verifies and defends. The read-only `agentic-atlas` MCP server and CLI (`src/ucatlas/atlas_app/`, [docs/mcp-setup.md](docs/mcp-setup.md)) remain in `main` for querying frozen `colitis` and `ccrcc` packages locally.
+
+### Domain- and assay-specific caveats
 
 - **Public data, pre-registered but no laboratory validation.** Nothing here has been tested in the laboratory or in
   patients. The 16 decision targets of `runs/2026-11-28` are frozen with predicted directions, primary human cell
@@ -518,7 +544,8 @@ tests/               automated tests
 | `graph.py`, `kg_build.py`, `kg_cells.py` | The knowledge graph and its loaders |
 | `integrate.py`, `profiles.py` | Convergence score, target and biomarker profiles, weight sensitivity |
 | `verify.py`, `semantic.py`, `provenance.py`, `coverage.py`, `assemble.py` | Sentence checks, the stale-evidence guard, key-finding coverage |
-| `mcp_servers/` | The tools the agents use |
+| `mcp_servers/` | The tools the agents use during atlas generation |
+| `atlas_app/` | Read-only local `agentic-atlas` MCP server (`atlas mcp`) and CLI (`atlas explore`/`ask`/`doctor`) for querying frozen `colitis` and `ccrcc` packages ([docs/mcp-setup.md](docs/mcp-setup.md)) |
 | `evaluate.py`, `qa.py`, `baselines.py`, `sabotage.py`, `agent_benchmark.py` | Tests against clinical targets, known-answer questions, a memory-only model, corrupted statements, one agent vs the team |
 | `source_dates.py`, `temporal_holdout.py`, `fault_injection.py`, `blinding.py`, `preregistration.py` | Block 9 methodological suite: scientific `source_date` schema v2 & backfill (`M19`), strictly dated 2016/2020 temporal holdout (`M20`), 6-mode MCP tool fault injection (`M21`), epistemic blinding scrubber (`M22`), and reproducible SHA-256 16-target pre-registration (`M23`) |
 | `drug_literature.py` | What a drug binds and how it did in its trials: verbatim sentences from twelve peer-reviewed papers (trials of ustekinumab, mirikizumab, risankizumab, guselkumab, tofacitinib, upadacitinib, filgotinib, deucravacitinib, brepocitinib and two CXCR2 antagonists, and a JAK-selectivity study), checked against PubMed, plus the NLM MeSH names of navarixin; the drug tags of the candidates use them |
