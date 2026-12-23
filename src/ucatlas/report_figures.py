@@ -687,17 +687,30 @@ def rank_intervals(name: str, n: int = 25) -> str | None:
 
 
 def outcome_auroc(ev: dict) -> str:
-    sets = [("clinical_targets", "UC clinical targets"), ("temporal_wide", "First UC trial ≥ 2016")]
+    sets = [("clinical_targets", "UC clinical targets (n = 59)"),
+            ("temporal_wide", "First UC trial ≥ 2016 (exploratory, n = 20)")]
     labels = ["convergence v1 (incl. literature + drugs)", "convergence without literature/tractability",
-              "target profile (M14)", "predicted tractability alone", "expression alone", "biomarker profile (M14)"]
+              "target profile (M14)", "target profile, tractability without ligand history",
+              "predicted tractability alone", "expression alone", "biomarker profile (M14)"]
     labels = [l for l in labels if all(l in ev.get(s, {}) for s, _ in sets)]
+    use_ap = bool(labels) and all(ev[s][labels[0]].get("ap") is not None for s, _ in sets)
     fig = go.Figure()
     for i, lab in enumerate(labels):
-        y = [ev[s][lab]["auroc"] for s, _ in sets]
-        lo = [ev[s][lab]["auroc"] - ev[s][lab]["auroc_ci95"][0] for s, _ in sets]
-        hi = [ev[s][lab]["auroc_ci95"][1] - ev[s][lab]["auroc"] for s, _ in sets]
+        if use_ap:
+            y = [ev[s][lab]["ap"] for s, _ in sets]
+            lo = [ev[s][lab]["ap"] - ev[s][lab]["ap_ci95"][0] for s, _ in sets]
+            hi = [ev[s][lab]["ap_ci95"][1] - ev[s][lab]["ap"] for s, _ in sets]
+        else:
+            y = [ev[s][lab]["auroc"] for s, _ in sets]
+            lo = [ev[s][lab]["auroc"] - ev[s][lab]["auroc_ci95"][0] for s, _ in sets]
+            hi = [ev[s][lab]["auroc_ci95"][1] - ev[s][lab]["auroc"] for s, _ in sets]
         fig.add_trace(go.Bar(x=[x for _, x in sets], y=y, name=lab.replace(" (M14)", ""), marker_color=CAT[i % len(CAT)],
                              error_y=dict(type="data", symmetric=False, array=hi, arrayminus=lo, color="#555")))
+    if use_ap:
+        prev = ev["clinical_targets"][labels[0]].get("prevalence", 0.0022)
+        fig.add_hline(y=prev, line=dict(color=GRAY, dash="dot"))
+        fig.update_yaxes(title="Tie-aware Average Precision (95 % paired bootstrap CI)", rangemode="tozero")
+        return _html(fig, 440, "Retrospective target recovery: Average Precision (dotted line = UC prevalence)", barmode="group")
     fig.add_hline(y=0.5, line=dict(color=GRAY, dash="dot"))
     fig.update_yaxes(title="AUROC over the gene universe (95 % CI)", range=[0.3, 1])
     return _html(fig, 430, "Do the scores rank genes the clinic used? (0.5 = random)", barmode="group")

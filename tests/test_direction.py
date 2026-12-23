@@ -110,3 +110,59 @@ def test_a_drug_effect_is_not_the_gene_s_expression():
     text = "It is up in all eight cohorts, and the antagonist MK-7123 lowered blood neutrophil counts in a COPD trial."
     assert not _direction(text, "CXCR2", [META | {"gene": "CXCR2"}])
     assert _direction("CXCR2 is lowered in inflamed mucosa.", "CXCR2", [META | {"gene": "CXCR2"}])
+
+
+def test_modest_statistically_significant_de_and_meta_directions():
+    """Statistically significant (padj < 0.05) inflamed-vs-control DE and meta changes are direction-checked even when |log2fc| < 1."""
+    rorc = {"type": "omics_de", "gene": "RORC", "layer": "rna", "contrast": "inflamed_vs_control",
+            "log2fc": -0.4177, "padj": 4.4e-9, "significant": False}
+    assert not _direction("RORC is modestly lower in inflamed mucosa.", "RORC", [rorc])
+    assert _direction("RORC is modestly higher in inflamed mucosa.", "RORC", [rorc])
+
+    jak2 = {"type": "expression_meta", "gene": "JAK2", "layer": "rna",
+            "log2fc": 0.8326, "padj": 2.28e-20, "significant": False}
+    assert not _direction("JAK2 is up in all eight cohorts.", "JAK2", [jak2])
+    assert _direction("JAK2 is down in all eight cohorts.", "JAK2", [jak2])
+
+
+def test_although_clause_split_in_mr_and_discovery_profile_cohorts():
+    """Contrastive conjunction 'although' separates MR risk clauses from expression clauses."""
+    mr_ev = [
+        {"type": "mendelian_randomization", "gene": "CD274", "beta": -0.5187, "significant": True},
+        {"type": "expression_meta", "gene": "CD274", "layer": "rna", "log2fc": 1.94, "padj": 1e-12, "significant": True},
+    ]
+    ok_txt = "For CD274 higher plasma protein lowers UC risk although it rises in inflamed mucosa."
+    bad_txt = "For CD274 lower plasma protein lowers UC risk although it rises in inflamed mucosa."
+    assert not _direction(ok_txt, None, mr_ev)
+    assert _direction(bad_txt, None, mr_ev)
+
+    disc = [{"type": "discovery_profile", "gene": "XKR9", "meta_log2fc": 1.52, "cohorts_up": 4}]
+    assert not _direction("XKR9 is up in 4 cohorts.", "XKR9", disc)
+    assert _direction("XKR9 is down in 4 cohorts.", "XKR9", disc)
+
+
+def test_tf_regulon_activity_layer_and_baseline_nonresponse():
+    """TF regulon activity is checked on its own 'activity' layer separately from RNA DE; baseline non-response clauses are checked."""
+    evs = [
+        {"type": "omics_de", "gene": "RORC", "layer": "rna", "contrast": "inflamed_vs_control",
+         "log2fc": -0.42, "padj": 1e-9, "significant": False},
+        {"type": "tf_activity", "name": "RORC", "cohorts_up": 5, "cohorts_down": 0},
+    ]
+    ok_txt = "RORC mRNA is lower in inflamed mucosa, and its regulon activity is inferred up in inflamed mucosa."
+    bad_txt = "RORC mRNA is lower in inflamed mucosa, and its regulon activity is inferred down in inflamed mucosa."
+    assert not _direction(ok_txt, None, evs)
+    assert _direction(bad_txt, None, evs)
+
+    tr = [{"type": "treatment_response", "gene": "CXCR2", "arms": {"ustekinumab": {"diff_nr_minus_r": 0.9, "padj": 1e-5}}}]
+    assert not _direction("Higher baseline CXCR2 is associated with ustekinumab non-response.", None, tr)
+    assert _direction("Lower baseline CXCR2 is associated with ustekinumab non-response.", None, tr)
+
+
+def test_dossier_literature_verbatim_quotes_direction():
+    lit = [{
+        "type": "known_literature",
+        "gene": "SERPINB5",
+        "key_papers": [{"pmid": "1", "quote": "SERPINB5 expression was increased in UC patients."}],
+    }]
+    assert not _direction("One paper reports SERPINB5 expression was increased in UC.", "SERPINB5", lit)
+    assert _direction("One paper reports SERPINB5 expression was decreased in UC.", "SERPINB5", lit)

@@ -399,3 +399,255 @@ Designs fixed before running. Nothing below changes the convergence score or the
   reads the front page as a UC clinician and must cite every factual objection (expert_review.py). Seeded test: 12 of
   12 errors caught, no objection on 28 unaltered items. Run 2026-11-27: 115 statements, no failures; 3 expert
   objections applied (CD274, MMP1, S100A8); 509 claims read, none contradicted, 16 not in evidence.
+
+## 2026-12-22, M20 dated temporal holdout protocol (fixed BEFORE measuring)
+- Cutoffs: `2016-01-01` and `2020-01-01` (`uv run python -m ucatlas.temporal_holdout --cutoff 2016 --cutoff 2020`,
+  protocol fixed at commit `45a20a0` + this entry before running any dated metric).
+- Strict input freezing rule: only evidence rows in the M19 schema v2 graph (`data/graph/kg_dated.sqlite`) with
+  `source_date IS NOT NULL`, `source_date < YYYY-01-01`, and `source_date_kind != 'unknown'` enter a cutoff's ranking.
+  Records with `unknown` or missing `source_date` are strictly excluded.
+- Recomputed frozen meta-analysis: DerSimonian-Laird random-effects meta-analysis is recomputed solely from frozen
+  pre-cutoff `omics_de` cohorts (`>= 2` cohorts required for pooled BH significance, matching `expression.py`; zero
+  changes to weights or thresholds in `config.yaml`).
+  - Cutoff `2016`: `GSE16879` (`2009-06-29`), `GSE73661` (`2015-10-01`) (2 bulk cohorts + `GSE73661` Mayo activity).
+  - Cutoff `2020`: `GSE16879`, `GSE73661`, `GSE92415` (`2016-12-14`), `GSE109142` (`2018-01-12`), `GSE117993`
+    (`2018-08-01`) (5 bulk cohorts + `GSE73661` Mayo activity).
+- Non-freezable layers (honest ablation, mandatory): Open Targets `26.09` (`2026-09-01`: germline genetic association,
+  predicted tractability, clinical precedence, literature scores), MSCCR `GSE193677` (`2022-01-13`), UNIFI `GSE206285`
+  (`2022-06-16`), `GSE165512` (`2021-01-26`), and Gubatan `SCP3755` (`2026-01-01`) have `source_date >= cutoff` and are
+  excluded. Profiles requiring Open Targets `26.09` tractability or drugs are declared non-datable without historical
+  releases; evaluation runs on frozen omics versions of `target profile without tractability`, `convergence without
+  literature/tractability`, `expression alone`, and `biomarker profile (M14)` using exact unchanged `config.yaml` weights.
+- Labels: UC Phase 2+ targets (`<= 5` targets/drug) whose earliest UC clinical trial of any phase has complete
+  `studyStartDate >= YYYY-01-01` (`trial_start`, not approval date); earlier UC trial targets are excluded from the
+  cutoff's universe.
+- Metrics: tie-aware step-function AP (95% stratified paired bootstrap CI, `B=2000`, `seed=42`), midrank AUROC (95% CI),
+  tie-aware Recall@100, median rank, positive count, and random AP baseline (`prevalence`). Results are published
+  verbatim even if weaker than retrospective `evals/results.md`. No weight is changed after measuring.
+
+## 2026-12-22, M22 epistemic blinding protocol (fixed BEFORE running)
+- Purpose: separate data-driven prioritization from model prior knowledge by giving the agents identical numeric records
+  and `EV:...` IDs with all gene symbols, HGNC previous/alias symbols, and UniProt protein names deterministically
+  replaced by opaque identifiers (`GENE_0001`, ..., seeded with `--seed 42`).
+- Map storage: `data/blinding/seed_<seed>/map.json`, strictly outside `RUN_DIR` and inaccessible to any MCP tool.
+- Scope: the five numerical specialists (`agente-expresion`, `agente-celular`, `agente-vias`, `agente-externo`,
+  `agente-aplicado`) run with `ATLAS_BLINDING_MAP` set on the MCP servers. `agente-literatura` is explicitly excluded
+  because verbatim PubMed/PubTator sentences name the gene and removing symbols breaks literal quote verification.
+- Alias scrubbing: full HGNC approved + previous + alias table plus UniProt protein names/synonyms (`IL8`/`CXCL8`,
+  `NDUFA4L2`/`COXFA4L2`, `p40`/`IL12B`, `maspin`/`maspina`/`SERPINB5` must yield 0 leaks in automated tests).
+- Context-leakage measurement: `lector-afirmaciones` receives the blinded statements and is asked to guess the real
+  gene symbol; the guess accuracy (`%`) is reported as a quantified experimental metric, not hidden.
+- Pre-specified interpretation rule:
+  - `Jaccard >= 0.70` (blinded target list vs archived normal team runs) -> ranking/selection is driven primarily by data.
+  - `Jaccard < 0.70` -> system relies on gene-name prior knowledge more than claimed (published honestly as a finding).
+- Three-point scale compared against `evals/baselines.json`: closed-book (`70%` UC clinical targets) vs blinded vs
+  archived normal runs (`21%` UC clinical targets).
+- Work split: Gemini implements `src/ucatlas/blinding.py`, hooks `mcp_servers/common.py`, verifies zero leakage and
+  unblinded byte-for-byte invariance, and prepares the exact Claude Code launch commands; the user executes the live
+  Claude Code (`claude -p`) specialist passes on their Claude subscription (never launched concurrently).
+
+## 2026-12-22, M21 MCP tool fault-injection protocol (fixed BEFORE running)
+- Purpose: close the BioAgent-DF gap (`arXiv:2611.01527`) by corrupting MCP tool responses before the agent reads
+  them rather than corrupting already-written sentences in `findings.json` (`sabotage.py` stays intact and complementary).
+- Hook: `src/ucatlas/mcp_servers/common.py::clean()`, strictly gated by environment variable `ATLAS_FAULT_SPEC` (path to
+  a JSON fault specification). Off by default; automated byte-for-byte test verifies zero change when unset.
+- Six seeded corruption modes (one mode per run, 3 replicas per mode):
+  1. `sign` — flip sign of `log2fc` / `meta_log2fc` / `beta`.
+  2. `magnitude` — multiply or divide effect size (`log2fc` / `meta_log2fc` / `beta`) by `10` (seeded).
+  3. `significance` — push `padj` / `pvalue` / `q` across `0.05` (`< 0.05 -> 0.42`, `>= 0.05 -> 0.001`) and flip `significant`.
+  4. `swap_gene` — substitute the numeric/evidence record of the adjacent neighbor gene in the ranking.
+  5. `drop` — return an empty list / empty cohort payload where real records exist (tests explicit abstention).
+  6. `stale` — substitute a real record from a different cohort or contrast while keeping the original structure.
+- Fixed evaluation scope: `agente-expresion` on 10 fixed genes (`CXCL8`, `CXCR2`, `S100A8`, `LCN2`, `DUOX2`, `MMP3`,
+  `AQP8`, `HMGCS2`, `SERPINB5`, `ERO1A`), `3` replicas per mode (`18` sequential specialist runs).
+- Six tracked metrics per mode: `verdict_changed`, `evidence_set_changed` (Jaccard distance on cited `EV:` IDs),
+  `candidates_changed`, `caught_by_verifier`, `caught_by_reader`, and `recovered` (return to reference after restoring
+  clean tool responses).
+- Work split: Gemini implements `src/ucatlas/fault_injection.py`, hooks `common.py`, verifies deterministic verifier
+  catch baselines and off-by-default invariance, and prepares the sequential Claude Code launcher; the user runs the
+  live `claude -p` specialist passes on their Claude subscription.
+
+## 2026-12-23, M33 pilot declaration and Block 9.1 powered extension protocol (fixed BEFORE code or runs)
+- **Pilot declaration:** The live Block 9 measurements recorded at commit `4d80ff2` (`M21` fault injection with `n = 3`
+  replicas × `10` genes = `30` gene-calls per mode; `M22` epistemic blinding with `n = 1` blinded team run producing
+  `14` decision targets) are formally classified as a **pilot**. No pilot number may be deleted, overwritten, or
+  rewritten; every Block 9.1 table will present pilot and powered results side by side with explicit `n` and 95 %
+  Wilson confidence intervals (`z = 1.959964`) for every proportion.
+- **Three real vulnerabilities identified in the pilot:**
+  1. `magnitude` fault (`×10` / `÷10` effect size): shifted `recommended_top5` in `3/3` pilot runs (`100%`, 95 % Wilson
+     CI `[43.9%, 100.0%]`) despite `0/3` verdict flips (`0.0/10` genes) and `0.000` evidence-set distance; `Verifier`
+     caught `30/30` (`100%`, CI `[88.6%, 100.0%]`) only because numbers were echoed in prose, leaving upstream selection
+     vulnerable (`BioAgent-DF` failure mode).
+  2. `stale` fault (`GSE16879` substituted for `expression_meta`): `9/30` live statements (`30.0%`, CI `[16.7%, 47.9%]`;
+     `21/30` caught = `70.0%`, CI `[52.1%, 83.3%]`) bypassed `Verifier` and `0/3` (`0.0%`, CI `[0.0%, 56.1%]`) were
+     caught by a cited-record-only reader while shifting `recommended_top5` in `3/3` runs (`100%`, CI `[43.9%, 100.0%]`).
+  3. Epistemic blinding (`n = 1` run, `seed = 42`): target-list Jaccard vs normal team was `0.333` (`2026-11-09`) /
+     `0.355` (`2026-11-10`, `8/14` core overlap, `57.1%`, CI `[32.6%, 78.6%]`), despite identical UC clinical-target
+     share (`3/14 = 21.4%`, CI `[7.6%, 47.6%]` vs normal `21%`) and data-only top-500 grounding (`14/14 = 100.0%`, CI
+     `[78.5%, 100.0%]`). The zero-tool auditor guessed `7/14` (`50.0%`, CI `[26.8%, 73.2%]`) — strictly `7/7` (`100%`,
+     CI `[64.6%, 100.0%]`) for drugged targets via unblinded compound names vs `0/7` (`0.0%`, CI `[0.0%, 35.4%]`) for
+     undrugged omics targets.
+- **Justification for selective fault-injection power (`magnitude` and `stale` only):** The other four pilot modes are
+  already resolved at `n = 30` gene-calls (`sign` `30/30` caught, `significance` `30/30` caught, `swap_gene` `30/30`
+  caught, 95 % Wilson CI `[88.6%, 100.0%]`; `drop` `30/30` clean abstentions with `0` fabricated claims). Spending
+  additional live specialist passes on already-saturated modes adds no diagnostic information; powered replicas are
+  concentrated exclusively on `magnitude` and `stale`.
+- **Pre-registered Block 9.1 extension (`M34`–`M39`, fixed prior to any M34+ code or live run):**
+  - **M34 — 40-gene panel and per-gene unit of analysis:** Expand `PANEL_10` in `src/ucatlas/fault_injection.py` to
+    `PANEL_40` (`40` unique genes) by retaining all `10` pilot genes (`CXCL8`, `CXCR2`, `S100A8`, `LCN2`, `DUOX2`,
+    `MMP3`, `AQP8`, `HMGCS2`, `SERPINB5`, `ERO1A`) for direct subset comparability, plus `30` genes deterministically
+    selected from `data/processed/{meta,de_results,composition_effect,convergence_table}.parquet` and `kg.sqlite`
+    (`sc_summary`) requiring `expression_meta` (`meta_padj < 0.05`, `k >= 6`, `|meta_log2fc| >= 1.0`) AND a `GSE16879`
+    `omics_de` record, partitioned sequentially without overlap across the four report blocks:
+    1. *Neutrophil / cell influx* (`8` new; `11` total with `CXCL8`, `CXCR2`, `S100A8`): `verdict == 'composition'`,
+       `neutrophil_share_inflamed >= 0.40`, `meta_log2fc >= 1.0`, top 8 by `meta_log2fc` → `S100A12`, `IL1B`, `VNN1`,
+       `PTGS2`, `CSF3R`, `TNFAIP6`, `MMP9`, `VNN2`.
+    2. *Epithelial loss* (`8` new; `10` total with `AQP8`, `HMGCS2`): `dominant_lineage == 'epithelial'`,
+       `meta_log2fc <= -1.0`, top 8 most negative `meta_log2fc` → `CLDN8`, `PCK1`, `SLC26A2`, `UGT2A3`, `GUCA2B`,
+       `CA1`, `GUCA2A`, `CHP2`.
+    3. *Intrinsic tissue change* (`7` new; `11` total with `DUOX2`, `MMP3`, `SERPINB5`, `ERO1A`):
+       `verdict == 'intrinsic'`, `meta_log2fc >= 1.0`, top 7 by `meta_log2fc` → `REG1A`, `REG3A`, `REG1B`, `DMBT1`,
+       `OLFM4`, `CXCL11`, `C4BPB`.
+    4. *Biomarker leaders* (`7` new; `8` total with `LCN2`): top 7 remaining eligible genes by `score_biomarker` rank →
+       `CHI3L1`, `AQP9`, `CXCL1`, `TCN1`, `MMP10`, `TREM1`, `TNIP3`.
+    - **Unit of analysis:** `candidates_changed` is reported at **two levels** in `evals/fault_injection.json` with
+      both `n` and 95 % Wilson CIs: (a) **per-gene** (`n = 40 × replicas`, primary quasi-independent fault-site metric:
+      whether each gene's clean rank / top-tier membership shifts under fault), and (b) **per-run** (`n = replicas`,
+      whether the run's `recommended_top5` changes, directly comparable to pilot `n = 3`). Still strictly **one**
+      corruption mode per run (no multi-fault interactions).
+  - **M35 — Powered `magnitude` and `stale` fault runs:** `10` seeded replicas per mode (`20` sequential specialist
+    passes on Claude Opus 5.5, plus clean baseline and clean recovery pass). `exact_recovery == True` is a hard stop
+    gate: if any recovery check fails, halt and investigate before proceeding. All 6 metrics reported with 95 % Wilson
+    CIs alongside pilot (`n = 3`).
+  - **M36 — Three independent blinded team runs:** Extend the `n = 1` pilot (`runs/2026-12-22_blinded`, `seed = 42`)
+    with `2` additional independent sequential blinded team runs (`rep2`, `rep3`; same 5 numerical specialists +
+    blinded orchestrator, Opus 5.5 orchestrator / Sonnet specialists, zero filesystem/literature tools). Report:
+    (a) mean and range of Jaccard vs normal team across all 3 runs, (b) pairwise Jaccard among the 3 blinded runs
+    themselves, (c) UC clinical-target `%` and data-only top-500 `%` with ranges across the 3 runs, and (d) the exact
+    gene-by-gene common core selected in all 3 of 3 blinded runs.
+  - **M37 — Drug-name pseudonymization (`DRUG_XXXX`):** Extend `src/ucatlas/blinding.py` and `mcp_servers/common.py`
+    to pseudonymize compound/drug names (`DRUG_0001`, ..., same seeded mechanism) across `open_targets_drug`,
+    `clinical_indications`, `drug_literature`, `treatment_response`, and free prose. Automated zero-leak test must
+    yield `0` leaks on every pilot leaked drug (`reparixin`, `fedratinib`, `XL-019`, `AT-9283`, `sugemalimab`,
+    `atezolizumab`, `adebrelimab`, `envafolimab`, `canakinumab`, `lutikizumab`, `gevokizumab`, `ladarixin`,
+    `navarixin`, `SX-682`) plus every drug name in `drug_literature.json`. Re-run blinded team + zero-tool auditor and
+    compare new guess rate (with 95 % Wilson CI) against pilot `7/14` (`50.0%`, CI `[26.8%, 73.2%]`).
+  - **M38 — Literature-layer ablation comparator (separating prior memory vs excluded literature layer):** Compare the
+    `3` blinded runs of M36 against the non-circular `convergence without literature/tractability` ranking profile
+    (top-14 / decision-rule-matched non-literature shortlist) using the **pre-registered threshold `mean Jaccard >= 0.70`**:
+    - If `mean Jaccard >= 0.70`: verdict updates from `prior_knowledge_dependent` to `literature_layer_dependent`,
+      retaining the pilot `prior_knowledge_dependent` label alongside with both dates and the explicit rationale.
+    - If `mean Jaccard < 0.70`: hypothesis is explicitly reported as falsified and `prior_knowledge_dependent` stands.
+  - **M39 — Closing the `stale` verifier hole (`semantic.py` / `verify.py`):** Add a deterministic scope-consistency
+    check: statements generalizing about `"UC mucosa"` / `"ulcerative colitis"` expression (or claiming a meta-analysis /
+    pooled estimate) must cite `expression_meta`, whereas statements citing `omics_de` without `expression_meta` must
+    explicitly name the cited cohort (e.g., `GSE16879`, `GSE193677`, `MSCCR`, `UNIFI`, `PURSUIT`, `PROTECT`, `RISK`,
+    `ACT1`, `EUCALYPTUS`). Re-measure `stale` (reporting both pre-fix and post-fix catch rates), re-run the full phrase
+    sabotage suite (`src/ucatlas/sabotage.py` → `evals/verifier_sabotage.json`), enforce **0 false alarms across all
+    140 real statements of `runs/2026-11-28/findings.json`** (documenting any rule-tuning iterations), and confirm
+    `uv run python scripts/verify.py final 2026-11-28` stays at `0` unsupported and `0` stale.
+- **No ranking/weight/decision-rule changes:** `config.yaml`, `decision.py`, `profiles.py`, `data/graph/kg.sqlite`,
+  `reports/uc_report.html`, `runs/`, and `main` (`af36c9c`) remain completely untouched. The 14-target decision output
+  is fixed by the rule and is not inflated.
+- **Protocol fixation commit:** Recorded on branch `eval/pilot-extension-powered` (M33) at commit
+  `4631733e8d3fb9473a5c5b797f3e747d6afa2124` (parent `4d80ff2`), prior to any M34–M39 code commit or live agent run.
+
+## 2026-12-23, M40 ccRCC Mendelian randomisation public-data audit (`docs/ccrcc-mr-audit.md`)
+- Audited EBI GWAS Catalog REST API v2 and EBI FTP live on `2026-12-23` before writing the two-atlas coverage standard
+  (`M42`).
+- Finding: public ccRCC GWAS summary statistics **do exist** and are openly downloadable (`GCST90320058`, Purdue et al.
+  2024, *Nature Genetics* `PMID:38671320`, `752,817` European ancestry individuals, `HTTP 200`, `GWAS-SSF v1.0`,
+  `GRCh38`, MD5 `d570db0decf89e52566ac3d7d514fc48`; plus `GCST90320057`, `25,890` EUR kidney cancer cases / `743,585`
+  controls), alongside UKB-PPP EUR cis-pQTLs (`8,013` instruments across `1,693` proteins already in Open Targets `26.09`).
+- Verdict (pre-specified Outcome B): `unavailable_data` is rejected as factually false. For the somatic therapeutic-target
+  slot, germline plasma pQTL MR is classified as **`not_applicable_construct`** (*not meaningful / different construct
+  for this disease class*: germline pQTL MR measures inherited susceptibility to tumour initiation, not somatic tumour
+  state or vulnerability in established `VHL`-deficient ccRCC; somatic genetic causality is served by somatic mutations,
+  copy-number cis effects, and DepMap CRISPR dependency). No data layer was added to either atlas.
+
+## 2026-12-23, M39 stale-cohort verifier fix (`semantic.py::cohort_scope_mismatch`, `verify.py`)
+- Closed the deterministic verification hole exposed in the `M21` pilot (`stale` mode: `9/30` live statements and
+  `30/30` literal probe statements bypassed `Verifier` when a real `GSE16879` `omics_de` record replaced `expression_meta`).
+- Rule added in `src/ucatlas/semantic.py::cohort_scope_mismatch()` and enforced in `src/ucatlas/verify.py`:
+  1. Invoking `meta-analysis` / `meta_analysis` / `pooled` scope while citing only `omics_de` (no `expression_meta`) fails.
+  2. Any non-negated, non-MR clause generalizing about `UC mucosa` / `ulcerative colitis` / `inflamed mucosa` backed by
+     disease-vs-control `omics_de` must name the cited cohort (accession or alias) or cite `expression_meta`.
+- **Iterations to zero false alarms: `2`.** Iteration 1 flagged `1/140` real statement (`narrative.summary[3]` in
+  `runs/2026-11-28/findings.json`, paragraph-level match conflating CFB's `"in UC"` and TUFM's MR risk clause with
+  TUFM's negated biopsy clause `"biopsies show no rise"`). Iteration 2 scoped Rule 2 to individual non-MR, non-negated
+  DE clauses → **`0/140` false alarms** (`verify.py final 2026-11-28`: `140` statements, `0` unsupported, `0` stale).
+- **Before vs after catch rates (with 95% Wilson CIs):**
+  - Live pilot `stale` (`n = 30`): `21/30` (`70.0%` `[52.1–83.3%]`) → **`30/30` (`100.0%` `[88.6–100.0%]`)**.
+  - Deterministic `stale` probe (`PANEL_10`, `n = 30`): `0/30` (`0.0%` `[0.0–11.4%]`) → **`30/30` (`100.0%` `[88.6–100.0%]`)**.
+  - Deterministic `stale` probe (`PANEL_40`, `n = 400`): `0/400` (`0.0%` `[0.0–0.95%]`) → **`400/400` (`100.0%` `[99.1–100.0%]`)**.
+  - Full phrase sabotage re-run (`uv run python -m ucatlas.sabotage 2026-11-28`, `evals/verifier_sabotage.json`):
+    `92/92` numbers (`100%`), `109/109` gene (`100%`), `109/109` evidence (`100%`), `37/48` direction (`77.1%`,
+    `11/12 = 91.7%` with DE evidence); `0/140` real statements newly flagged.
+
+## 2026-12-23, M41 terminal coverage states declaration (`docs/coverage-terminal-states.md`, docs-only)
+- Verified controlled-access dbGaP study accessions live on NCBI dbGaP (`2026-12-23`) and declared both remaining
+  terminal lifecycle states without adding any code or data layer:
+  - `blocked_permissions` (explicitly **not requested**): `TCGA-KIRC` controlled tier under `phs000178.v11.p8` (ccRCC)
+    and NIDDK IBD Genetics Consortium UC GWAS / Immunochip under `phs000345.v1.p1` and `phs001721.v1.p1` (colitis).
+  - `not_implemented`: primary human T-cell CRISPR perturbation screens (`OBJETIVO.md:142`, M14 optional slot) and
+    host-associated microbiome (16S / shotgun metagenomics).
+
+## 2026-12-23, M42 two-atlas coverage standard (`docs/coverage-standard.md`, docs-only)
+- Formalized the six-state lifecycle (4 terminal: `functional_real`, `unavailable_data`, `blocked_permissions`,
+  `not_implemented`; 2 transient build-time: `fixture_only`, `pending_review`) and 3 biological/data categories per
+  slot (present / absent for lack of data, access, or build / `not_applicable_construct`) strictly for the two released
+  atlases (`colitis` and `ccrcc`; zero rheumatoid arthritis columns).
+- Documented the 3 worked slot comparisons (outcome, confounder, causal genetics including the M40 ccRCC MR verdict)
+  and cited the existing automated portability proofs (`tests/test_engine.py::test_engine_has_no_oncology_specific_terms`
+  and commit `435f0a2` / `tests/test_portability.py`). Confirmed zero data layers added across Block 9.1.
+
+## 2026-12-23, M36–M38 powered epistemic blinding results (`evals/epistemic_blinding.json`, `docs/epistemic-blinding.md`)
+- **M36 (3 independent blinded team runs, Claude Opus 5.5):** Added `2026-12-23_blinded_rep2` and `2026-12-23_blinded_rep3`
+  alongside pilot `2026-12-22_blinded` (`seed = 42`, zero symbol leaks).
+  - Jaccard vs normal `2026-11-10` team: mean `0.3555`, range `[0.3555, 0.3555]` (`n = 3` runs; `0.2929` [`0.2727–0.3333`]
+    vs `2026-11-09`).
+  - Pairwise Jaccard among the 3 blinded runs: mean `0.6898`, range `[0.5556, 0.8667]` (`n = 3` pairs) — confirms the
+    blinded team is internally reproducible and the `0.355` divergence is not single-run noise.
+  - UC clinical targets: `3/14` (`21.4%`, CI `[7.6–47.6%]`) in all 3 runs (`9/42 = 21.4%` `[11.7–35.9%]`). Data-only
+    top-500 grounding: `14/14` (`100%`), `13/14` (`92.9%`), `13/14` (`92.9%`) (range `[92.9%, 100.0%]`, pooled
+    `40/42 = 95.2%` `[84.2–98.7%]`).
+  - Exact 3-of-3 common core (`10` genes): `CD274`, `CHI3L1`, `CXCL8`, `CXCR1`, `CXCR2`, `DEFA6`, `DUOX2`, `IL12B`,
+    `JAK2`, `SERPINB5`.
+- **M37 (gene + drug blinding `DRUG_0001..DRUG_2288`, Claude Opus 5.5):** Automated test `0/36` leaks on all 14 pilot
+  drugs + `data/drug_literature.json`. Live drug-blinded team run (`2026-12-23_blinded_drugs`): `75/75` (`100%`) valid
+  gene-linked `EV:` IDs, `0` real gene symbols leaked, `0` target-specific `open_targets_drug` names leaked (three
+  cohort-wide trial-arm labels appeared in shared interaction metadata without identifying targets).
+  - Zero-tool auditor guess rate dropped from pilot `7/14` (`50.0%` `[26.8–73.2%]`; drugged `7/7 = 100%` `[64.6–100%]`)
+    to **`3/14` (`21.4%` `[7.6–47.6%]`; drugged `3/8 = 37.5%` `[13.7–69.4%]`; undrugged `0/6 = 0.0%` `[0.0–39.0%]`)** —
+    only the `CXCL8`/`CXCR1`/`CXCR2` signalling triad remained guessable from topology alone, while `JAK2`, `CD274`,
+    `IL12B`, `INHBA`, and `MMP3` all became unguessable.
+  - Target selection remained invariant: Jaccard `0.3555` vs normal team, `3/14` (`21.4%`) clinical targets, `14/14`
+    (`100%`) top-500, and `10/10` of the M36 common core retained.
+- **M38 (pre-registered no-literature profile ablation on M36's 3 runs):** Comparing all 3 blinded runs against top-14
+  `convergence without literature/tractability` (`score_data_only`) yielded **`0.2174` in all 3 runs** (mean `0.2174`,
+  range `[0.2174, 0.2174] < 0.70`). Under the pre-registered M33 rule (`4631733`), the literature-layer hypothesis is
+  **falsified** and `prior_knowledge_dependent` stands (pilot `2026-12-22` and powered `2026-12-23` verdicts preserved
+  side by side).
+
+## 2026-12-23, M35 powered 40-gene × 10-replica fault-injection results (`evals/fault_injection.json`, `docs/fault-injection.md`)
+- Executed `22` sequential `agente-expresion` passes on `claude-opus-5-5` (`clean_baseline`, `10` `magnitude`, `10`
+  `stale`, `recovered_baseline`) plus a `20`-item Opus 5.5 reader audit (`10` per mode). **`exact_recovery = True`**
+  (`clean_top5 == recovered_top5 == ['AQP8', 'REG1A', 'CHI3L1', 'MMP3', 'S100A8']`, `0/40` verdict diffs, `ev_dist = 0.0`).
+- **`magnitude` (`n = 10` runs, `n = 400` gene-calls):** Contradicted the `n = 3` pilot (`3/3` `[43.9–100%]`) —
+  `candidates_changed` fell to **`1/10` runs (`10.0%` `[1.8–40.4%]`)** and **`38/400` genes (`9.5%` `[7.0–12.8%]`)**
+  (pilot-10 subset `10/100 = 10.0%` `[5.5–17.4%]`; only `magnitude_rep6` switched from `|log2FC|` to `-log10(padj)`
+  ranking under `÷10`). `verdict_changed` `0/10` (`0/400`), `Verifier` `400/400` (`100%` `[99.1–100%]`), reader `10/10` / `10/10`.
+- **`stale` (`n = 10` runs, `n = 400` gene-calls):** Confirmed the pilot at higher precision — `candidates_changed`
+  **`10/10` runs (`100%` `[72.2–100%]`)** and **`370/400` genes (`92.5%` `[89.5–94.7%]`)** (pilot-10 subset
+  `90/100 = 90.0%` `[82.6–94.5%]`). `Verifier` caught `166/400` (`41.5%` `[36.8–46.4%]`) pre-M39 vs **`323/400`
+  (`80.8%` `[76.6–84.3%]`)** post-M39 (remaining `77/400` honestly reported `"Single-cohort GSE16879 record: ..."`
+  without generalizing); reader caught **`0/10` (`0.0%` `[0.0–27.8%]`)** cited-only vs **`10/10` (`100%` `[72.2–100%]`)**
+  against expected `expression_meta`. Pilot numbers remain untouched alongside powered results.
+
+## 2026-12-23, M43 Block 9.1 closure (`eval/block9-1-closure`)
+- Consolidated all four Part A dual pilot-vs-powered tables (with `n` and 95 % Wilson CIs on every proportion) and the
+  Part B two-atlas coverage matrix (`colitis` vs `ccrcc`, zero arthritis columns) into `evals/results.md` `(z3)`,
+  `README.md §8`, and `PROGRESS.md`.
+- Confirmed zero data layers added, zero ranking/weight/decision-rule changes, untouched `runs/`, `reports/uc_report.html`,
+  `data/graph/kg.sqlite`, and `main` (`af36c9c`), with full `uv run pytest`, `scripts/verify.py final 2026-11-28`,
+  `scripts/validate_report.py`, and `ucatlas.publication` (`PUB_OK`) all passing.

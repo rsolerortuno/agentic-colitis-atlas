@@ -94,7 +94,7 @@ def numeric_annotation(evidence_id: str, field: list, display: str, unit: str = 
         return {"error": f"evidence id {evidence_id} does not exist"}
     claim = {"evidence_id": evidence_id, "field": field, "display": display, "unit": unit}
     try:
-        return {"annotation": numeric_claim_text(claim, recs[0]), "numeric_claim": claim}
+        return clean({"annotation": numeric_claim_text(claim, recs[0]), "numeric_claim": claim})
     except (ValueError, TypeError) as exc:
         return {"error": str(exc), "record": clean(recs[0])}
 
@@ -121,11 +121,11 @@ def convergence_ranking(n: int = 25, profile: str = "convergence") -> list[dict]
     if not conv:
         return [{"message": "no convergence run yet; the orchestrator runs scripts/integrate.py"}]
     if profile == "convergence":
-        return conv["ranking"][:n]
+        return clean(conv["ranking"][:n])
     rows = (conv.get("profiles") or {}).get(profile)
     if rows is None:
         return [{"message": f"unknown profile '{profile}'; use convergence, target or biomarker"}]
-    return rows[:n]
+    return clean(rows[:n])
 
 
 @mcp.tool()

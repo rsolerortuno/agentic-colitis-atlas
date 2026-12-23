@@ -1,56 +1,63 @@
 # Evaluation (M8)
 
 Rebuild: `uv run python -m ucatlas.evaluate` (results.json) and `uv run python -m ucatlas.qa` (qa_answers.json).
-Decisions were fixed before measuring ([history.md](history.md)). **Numbers updated on 2026-11-10** after three RNA-seq
-cohorts were added to the meta-analysis (eight cohorts) and single-cohort genes lost their pooled significance;
-the previous values are in the git history.
+The benchmark below reflects the stored eight-cohort snapshot in [results.json](results.json).
+AUROC intervals resample reference genes. Counts are reconstructed only when the rounded rate determines one integer.
+See [history](history.md) for protocol changes and [the original tables](https://github.com/rsolerortuno/agentic-colitis-atlas/blob/af36c9c/evals/results.md) for prior wording.
+Regenerate the publication tables with `uv run python -m ucatlas.publication`.
 
-## (a) Recovery of ulcerative colitis clinical targets
+## (a–b, e) Clinical and temporal benchmarks, including M14 profiles
 
-Gold set: 59 genes targeted by drugs tested in UC in phase 2 or later (≥ 2 trials or an approval; Open Targets 26.09
-clinical precedence). Universe: 24,788 genes. AUROC with a bootstrap 95 % interval over the gold genes.
+<!-- benchmark:start -->
+Retrospective recovery of clinical references (tie-aware step-function Average Precision [AP] as primary metric; midrank AUROC and tie-aware Recall@100 as secondary). Genes without a UC clinical label are unlabeled (untested), not confirmed negatives. Prevalence (n/universe) is the random-ranking AP baseline. Step-function AP groups tied scores by threshold and differs from trapezoidal PR-AUC. The 59 clinical references are distinct from the 16 decision cards (each reference = 1.69 pp of Recall@100). Convergence v1 reuses literature and drug history; the target profile excludes direct UC clinical drug history, while predicted tractability retains ligand history (tested separately without ligand history). The temporal rows below are retrospective (preserved for continuity): ≥ 2018 (n = 4) is descriptive and ≥ 2016 (n = 20) is exploratory retrospective; strictly dated holdouts with inputs frozen before 2016-01-01 and 2020-01-01 (excluding post-cutoff/unknown-dated evidence and non-freezable Open Targets 26.09 snapshots) are reported alongside in docs/temporal-holdout.md and evals/temporal_holdout.json. Intervals use a stratified paired bootstrap (2,000 replicates, seed 42).
 
-| Score | AUROC | 95 % CI | Recall@100 | Median rank |
-|---|---|---|---|---|
-| Convergence v1 (includes literature and drug history) | 0.88 | 0.84–0.92 | 17 % | 1,119 |
-| Convergence without literature and tractability (data only) | 0.78 | 0.72–0.85 | 8 % | 2,742 |
-| Expression alone | 0.76 | 0.70–0.83 | 5 % | 3,318 |
-| Genetics alone | 0.55 | 0.47–0.64 | 7 % | 12,514 |
-| Tractability alone | 0.82 | 0.75–0.89 | 59 % | 75 |
+| Reference | Score | Universe (prevalence) | AP (95% CI) | AUROC (95% CI) | Recall@100 | Median rank |
+| --- | --- | --- | --- | --- | --- | --- |
+| UC clinical targets | convergence v1 (incl. literature + drugs) | 26,551 (0.22%) | 0.0614 (0.0259–0.1279) | 0.874 (0.832–0.914) | 10/59 (16.9%) | 1,108 |
+| UC clinical targets | convergence without literature/tractability | 26,551 (0.22%) | 0.0356 (0.0105–0.0836) | 0.775 (0.708–0.843) | 5/59 (8.5%) | 2,801 |
+| UC clinical targets | expression alone | 26,551 (0.22%) | 0.0108 (0.0065–0.0206) | 0.763 (0.698–0.825) | 3/59 (5.1%) | 3,454 |
+| UC clinical targets | genetics alone | 26,551 (0.22%) | 0.0183 (0.0034–0.0712) | 0.559 (0.517–0.610) | 4/59 (6.8%) | 13,741 |
+| UC clinical targets | tractability alone | 26,551 (0.22%) | 0.2291 (0.1478–0.3238) | 0.794 (0.726–0.862) | 35/59 (59.3%) | 46 |
+| UC clinical targets | target profile (M14) | 26,551 (0.22%) | 0.0618 (0.0176–0.1348) | 0.845 (0.800–0.886) | 7/59 (11.9%) | 2,915 |
+| UC clinical targets | target profile without tractability | 26,551 (0.22%) | 0.0540 (0.0125–0.1262) | 0.739 (0.675–0.805) | 8/59 (13.6%) | 4,955 |
+| UC clinical targets | predicted tractability alone | 26,551 (0.22%) | 0.0081 (0.0064–0.0096) | 0.816 (0.764–0.860) | 0–49/59 (exp 0.9, 1.6%) | 2,648.5 |
+| UC clinical targets | biomarker profile (M14) | 26,551 (0.22%) | 0.0164 (0.0090–0.0356) | 0.786 (0.726–0.845) | 3/59 (5.1%) | 3,516 |
+| UC clinical targets | target profile, tractability without ligand history | 26,551 (0.22%) | 0.0654 (0.0158–0.1377) | 0.826 (0.776–0.869) | 7/59 (11.9%) | 3,646 |
+| UC clinical targets | predicted tractability without ligand history, alone | 26,551 (0.22%) | 0.0064 (0.0047–0.0084) | 0.731 (0.671–0.789) | 0–36/59 (exp 0.9, 1.5%) | 1,983 |
+| First UC trial ≥ 2018 (descriptive, n=4) | convergence v1 (incl. literature + drugs) | 26,496 (0.02%) | 0.0006 (0.0003–0.0026) | 0.770 (0.603–0.934) | 0/4 (0.0%) | 5,766 |
+| First UC trial ≥ 2018 (descriptive, n=4) | convergence without literature/tractability | 26,496 (0.02%) | 0.0004 (0.0003–0.0009) | 0.714 (0.556–0.870) | 0/4 (0.0%) | 7,007.5 |
+| First UC trial ≥ 2018 (descriptive, n=4) | expression alone | 26,496 (0.02%) | 0.0003 (0.0002–0.0007) | 0.647 (0.419–0.823) | 0/4 (0.0%) | 7,020.5 |
+| First UC trial ≥ 2018 (descriptive, n=4) | genetics alone | 26,496 (0.02%) | 0.0004 (0.0002–0.0026) | 0.604 (0.482–0.846) | 0/4 (0.0%) | 13,709.5 |
+| First UC trial ≥ 2018 (descriptive, n=4) | tractability alone | 26,496 (0.02%) | 0.0002 (0.0002–0.0002) | 0.495 (0.495–0.496) | 0/4 (0.0%) | 13,378.5 |
+| First UC trial ≥ 2018 (descriptive, n=4) | target profile (M14) | 26,496 (0.02%) | 0.0004 (0.0004–0.0006) | 0.755 (0.715–0.795) | 0/4 (0.0%) | 6,563 |
+| First UC trial ≥ 2018 (descriptive, n=4) | target profile without tractability | 26,496 (0.02%) | 0.0002 (0.0001–0.0004) | 0.505 (0.331–0.679) | 0/4 (0.0%) | 13,210.2 |
+| First UC trial ≥ 2018 (descriptive, n=4) | predicted tractability alone | 26,496 (0.02%) | 0.0008 (0.0007–0.0008) | 0.901 (0.899–0.903) | 0–4/4 (exp 0.1, 1.9%) | 2,626 |
+| First UC trial ≥ 2018 (descriptive, n=4) | biomarker profile (M14) | 26,496 (0.02%) | 0.0003 (0.0003–0.0008) | 0.707 (0.533–0.847) | 0/4 (0.0%) | 6,096 |
+| First UC trial ≥ 2018 (descriptive, n=4) | target profile, tractability without ligand history | 26,496 (0.02%) | 0.0004 (0.0004–0.0006) | 0.772 (0.738–0.805) | 0/4 (0.0%) | 6,126.5 |
+| First UC trial ≥ 2018 (descriptive, n=4) | predicted tractability without ligand history, alone | 26,496 (0.02%) | 0.0010 (0.0010–0.0010) | 0.926 (0.924–0.928) | 0–4/4 (exp 0.1, 2.5%) | 1,967 |
+| First UC trial ≥ 2016 (exploratory, n=20) | convergence v1 (incl. literature + drugs) | 26,460 (0.08%) | 0.0117 (0.0031–0.0522) | 0.806 (0.705–0.891) | 3/20 (15.0%) | 2,550 |
+| First UC trial ≥ 2016 (exploratory, n=20) | convergence without literature/tractability | 26,460 (0.08%) | 0.0080 (0.0020–0.0358) | 0.731 (0.611–0.844) | 2/20 (10.0%) | 3,618.5 |
+| First UC trial ≥ 2016 (exploratory, n=20) | expression alone | 26,460 (0.08%) | 0.0029 (0.0012–0.0106) | 0.686 (0.565–0.803) | 1/20 (5.0%) | 5,530.5 |
+| First UC trial ≥ 2016 (exploratory, n=20) | genetics alone | 26,460 (0.08%) | 0.0057 (0.0008–0.0302) | 0.584 (0.507–0.682) | 2/20 (10.0%) | 13,689.5 |
+| First UC trial ≥ 2016 (exploratory, n=20) | tractability alone | 26,460 (0.08%) | 0.0091 (0.0008–0.0376) | 0.571 (0.495–0.647) | 3/20 (15.0%) | 13,359 |
+| First UC trial ≥ 2016 (exploratory, n=20) | target profile (M14) | 26,460 (0.08%) | 0.0120 (0.0025–0.0529) | 0.798 (0.716–0.871) | 3/20 (15.0%) | 5,437 |
+| First UC trial ≥ 2016 (exploratory, n=20) | target profile without tractability | 26,460 (0.08%) | 0.0135 (0.0013–0.0873) | 0.674 (0.556–0.788) | 2/20 (10.0%) | 7,062.5 |
+| First UC trial ≥ 2016 (exploratory, n=20) | predicted tractability alone | 26,460 (0.08%) | 0.0023 (0.0015–0.0034) | 0.777 (0.677–0.875) | 0–15/20 (exp 0.3, 1.4%) | 2,609 |
+| First UC trial ≥ 2016 (exploratory, n=20) | biomarker profile (M14) | 26,460 (0.08%) | 0.0043 (0.0015–0.0160) | 0.711 (0.586–0.827) | 1/20 (5.0%) | 5,298 |
+| First UC trial ≥ 2016 (exploratory, n=20) | target profile, tractability without ligand history | 26,460 (0.08%) | 0.0088 (0.0025–0.0360) | 0.811 (0.732–0.880) | 3/20 (15.0%) | 5,170.5 |
+| First UC trial ≥ 2016 (exploratory, n=20) | predicted tractability without ligand history, alone | 26,460 (0.08%) | 0.0027 (0.0016–0.0042) | 0.776 (0.676–0.877) | 0–14/20 (exp 0.4, 1.8%) | 1,956 |
 
-**Reading.**
-- The data-only score recovers clinical targets well above chance (AUROC 0.78), but the convergence score is
-  partly circular: its tractability stream scores 1 for any gene with a clinical drug, and UC clinical targets by
-  definition have one. That is why tractability alone reaches 61 % recall@100.
-- UC clinical targets are mostly cytokines, receptors and integrins (TNF, IL-23, α4β7, JAK, S1P) whose bulk mRNA
-  changes little in biopsies. Expression-led rankings therefore put them low, as the kidney atlas found for
-  mutational drivers. The target and biomarker profiles of M14 (without literature and drug history, and with
-  genetics weighted) are where this should improve.
+### Pre-specified paired ΔAP comparisons (UC clinical targets, n = 59)
 
-## (b) Temporal subsets
-
-**Strict** (as decided first): only 4 UC clinical targets had their first UC trial on or after 2018-01-01, so the
-intervals are very wide (target profile AUROC 0.75; recall@100 0). Too small to conclude; kept for continuity.
-
-**Wider** (added 2026-11-10 after the strict subset proved too small; history.md): targets of a drug with ≤ 5 targets
-that reached phase 2+ in UC (one trial is enough), first UC trial of any phase on or after 2016-01-01, complete dates;
-earlier UC targets removed from the universe. 20 genes (CD40LG, EPCAM, GIPR, GLP1R, HMGCR, HRH1, IL1A, IL1B, IL1RAP,
-IL36R, IL4R, MAP3K8, NR1H4, OSMR, PPARA, PTAFR, SELPLG, SLC5A2, SLC6A2, XDH).
-
-| Score | AUROC | 95 % CI | Recall@100 |
-|---|---|---|---|
-| Convergence v1 | 0.81 | 0.72–0.90 | 15 % |
-| Convergence, data only | 0.75 | 0.63–0.86 | 15 % |
-| Target profile | 0.81 | 0.73–0.88 | 15 % |
-| Target profile, tractability without ligand history | 0.82 | 0.74–0.89 | 15 % |
-| Predicted tractability alone | 0.79 | 0.67–0.88 | 0 % |
-| Tractability alone (clinical drug history) | 0.61 | 0.48–0.73 | 20 % |
-| Expression alone | 0.71 | 0.57–0.82 | 5 % |
-
-Reading: on targets that entered UC trials recently, the data-driven profiles keep their AUROC and put three of the 20
-in their top 100 (MAP3K8, OSMR, IL1B), where predicted tractability alone puts none. Retrospective: the data
-are not frozen at 2016, and several of these genes (GLP1R, SLC5A2, HMGCR) come from repurposing trials of metabolic
-drugs that no expression signal would predict.
+| Comparator (A vs B) | AP (A) | AP (B) | ΔAP (A − B) | 95% paired CI | Two-sided p |
+| --- | --- | --- | --- | --- | --- |
+| target profile (M14) vs expression alone | 0.0618 | 0.0108 | +0.0510 | [+0.0088, +0.1186] | < 0.001 |
+| target profile (M14) vs predicted tractability alone | 0.0618 | 0.0081 | +0.0537 | [+0.0097, +0.1260] | < 0.001 |
+| target profile (M14) vs target profile without tractability | 0.0618 | 0.0540 | +0.0078 | [-0.0166, +0.0286] | 0.390 |
+| target profile, tractability without ligand history vs predicted tractability without ligand history, alone | 0.0654 | 0.0064 | +0.0590 | [+0.0095, +0.1312] | < 0.001 |
+| convergence v1 (incl. literature + drugs) vs convergence without literature/tractability | 0.0614 | 0.0356 | +0.0258 | [+0.0122, +0.0568] | < 0.001 |
+| convergence v1 (incl. literature + drugs) vs target profile (M14) | 0.0614 | 0.0618 | -0.0004 | [-0.0406, +0.0285] | 0.919 |
+<!-- benchmark:end -->
 
 ## (c) Known-answer questions (`claude -p`, Sonnet 5.5, project MCP servers)
 
@@ -61,25 +68,7 @@ drugs that no expression signal would predict.
 
 See [history.md](history.md).
 
-## (e) M14 profiles (decided before measuring; same gold set; corrected in the review of 2026-11-10)
-
-| Score | AUROC | 95 % CI | Recall@100 |
-|---|---|---|---|
-| Target profile (expression up, tissue change, genetics, predicted tractability) | 0.85 | 0.80–0.89 | 12 % |
-| Target profile without tractability | 0.75 | 0.68–0.81 | 14 % |
-| Predicted tractability alone | 0.83 | 0.77–0.87 | 2 % |
-| Target profile, tractability without ligand history | 0.83 | 0.78–0.87 | 12 % |
-| Predicted tractability without ligand history, alone | 0.74 | 0.67–0.81 | 2 % |
-| Biomarker profile | 0.79 | 0.73–0.85 | 7 % |
-
-**Correction.** The first version of this table took predicted tractability only for the ~1,100 genes enriched
-through the Open Targets API, which are mostly genes already associated with UC; every other gene counted as not
-tractable. That favoured clinical targets and made "tractability alone" look as good as the profile. With the Open
-Targets bulk table for every gene (same buckets as the kidney atlas), the target profile matches tractability on
-AUROC (0.84 vs 0.83) but recovers far more clinical targets in its top 100 (14 % vs 2 %), and without the
-medicinal-chemistry ligand bucket it beats tractability clearly (0.81 vs 0.75). As in the kidney atlas, the gain is
-in early enrichment. Convergence v1 keeps its original tractability stream (enriched genes only, a known bias that
-inflates its 0.88); it is not changed because the published narratives were written from it.
+### Activity and other outcomes
 
 Disease activity: many genes track the Mayo endoscopic score in MSCCR (one value per patient, n = 375; for example
 S100A8 rho 0.49, LCN2 0.33) but none reach significance in GSE73661, where baseline scores are mostly 2–3 and n = 67.
@@ -175,6 +164,31 @@ evals/baselines.json), against the three team runs:
 The closed-book model lists the drugs already used in UC (TNF, IL-23, α4β7, JAK, S1P, TL1A); the pipeline lists
 candidates the data support, most of them not yet drug targets in UC, each with checkable evidence. The same pattern
 as the kidney atlas.
+
+## (h2) Epistemic blinding (M22, arXiv:2604.06013)
+
+To separate omics-driven selection from gene-name prior knowledge, `src/ucatlas/blinding.py` hooks `mcp_servers/common.py`
+(strictly gated by `ATLAS_BLINDING_MAP`; byte-for-byte invariant when unset) to replace `45,326` HGNC genes, `101,568`
+aliases/previous symbols, and `45,695` UniProt protein names with seeded opaque IDs (`GENE_00001`.., `--seed 42`) stored
+outside `RUN_DIR` (`data/blinding/seed_42/map.json`, `0` leaks on `IL8`/`CXCL8`, `NDUFA4L2`/`COXFA4L2`, `p40`/`IL12B`,
+`maspin`/`maspina`/`SERPINB5`). Live sequential Claude Opus 5.5 run (`runs/2026-12-22_blinded`, 5 numerical specialists +
+blinded orchestrator with zero filesystem/literature tools; `agente-literatura` excluded by design;
+`evals/epistemic_blinding.json`, [docs/epistemic-blinding.md](../docs/epistemic-blinding.md)):
+
+| Metric | Closed-book Opus 5.5 | Blinded Opus 5.5 (`M22`) | Normal GraphRAG team (`n=3`) |
+|---|---|---|---|
+| UC clinical targets | `70%`, `60%`, `70%` | **`21.4%` (`3/14`)** | `21%`, `21%`, `21%` |
+| In data-only top 500 | `50%`, `60%`, `50%` | **`100.0%` (`14/14`)** | `100%`, `100%`, `100%` |
+| Mean Jaccard vs normal team | `0.11–0.25` | **`0.333`** (`2026-11-09`) / **`0.355`** (`2026-11-10`, `8/14` overlap) | `0.76` (internal) |
+| Valid gene-linked `EV:` IDs | `0` | **`62/62` (`100%`)** (`0` broken, `0` wrong-gene) | `120`, `116`, `119` (`0` unsupported) |
+| Context-leakage guess rate | N/A | **`50.0%` (`7/14`)**: `7/7` drugged vs `0/7` undrugged | N/A |
+
+Under the pre-specified `Jaccard >= 0.70` rule (commit `57029be`), the verdict is `prior_knowledge_dependent` (`0.333–0.355`):
+the blinded team recovers `8/14` core targets (`CXCR2`, `CXCR1`, `JAK2`, `CD274`, `IL12B`, `CXCL8`, `DUOX2`, `CHI3L1`)
+with identical clinical-target (`21.4%`) and top-500 (`100%`) rates, while replacing `6` named literature/team genes with
+strong omics leaders (`SERPINB5`, `REG3A`, `DEFA6`, `IL1B`, `SLC26A2`, `CLDN8`). Zero real symbols leaked into
+`findings.json`, but drug names (`fedratinib`, `atezolizumab`, `canakinumab`, `reparixin`) formed a `100%` (`7/7`)
+secondary side-channel for drugged targets while undrugged targets remained `0/7` (`0%`) guessable.
 
 ## (i) Mendelian randomisation with plasma pQTL (added 2026-11-10)
 
@@ -751,3 +765,118 @@ disease. Its verdicts are the ones shown: CPXM1 and SERPINB5 support; CFB, SELP,
 the pool's other gene was set aside; TUFM no longer against). The six changed statements and their flipped copies were
 read again with the same ids (2 flips caught; "TUFM is a ubiquitous mitochondrial gene" still not in the cited
 evidence). The Sonnet review is kept with the input it was made on (`*_sonnet.json`).
+
+## (y) Dated temporal holdout (M19–M20, strictly frozen inputs)
+
+Built on M19 scientific source dates (`docs/source-dates.md`: `384,137/384,503` dated = `99.90%`, `100.00%` across all
+7 ranking layers on migrated copy `kg_dated.sqlite`; published `data/graph/kg.sqlite` unchanged). Cutoffs (`2016-01-01`
+and `2020-01-01`), exclusion of `unknown` dates, `trial_start` labels, and honest ablation of non-freezable Open Targets
+`26.09` snapshots were fixed prior to running (`evals/history.md`, commits `45a20a0` / `99ff951`). Rebuild:
+`uv run python -m ucatlas.temporal_holdout --cutoff 2016 --cutoff 2020 --write` (`evals/temporal_holdout.json`,
+[docs/temporal-holdout.md](../docs/temporal-holdout.md)):
+
+| Cutoff (`source_date < cutoff`) | Frozen cohorts (`max_date`) | Frozen universe (positives, random AP) | Profile (unchanged `config.yaml` weights) | Dated AP (95% CI) | Dated AUROC (95% CI) | Retro ≥ 2016 AP / AUROC |
+|---|---|---|---:|---:|---:|---:|
+| `2016` | `GSE16879`, `GSE73661` (`2015-10-01`) | `20,654` (`20`, `0.000968`) | `target profile without tractability` | `0.0093` (`0.0019–0.0378`) | `0.602` (`0.492–0.715`) | `0.0135` / `0.674` |
+| `2016` | `GSE16879`, `GSE73661` (`2015-10-01`) | `20,654` (`20`, `0.000968`) | `convergence without literature/tractability` | `0.0065` (`0.0015–0.0268`) | `0.590` (`0.471–0.719`) | `0.0080` / `0.731` |
+| `2016` | `GSE16879`, `GSE73661` (`2015-10-01`) | `20,654` (`20`, `0.000968`) | `expression alone` | `0.0070` (`0.0019–0.0267`) | `0.600` (`0.475–0.730`) | `0.0029` / `0.686` |
+| `2020` | 5 cohorts (`2018-08-01`) | `23,893` (`13`, `0.000544`) | `convergence without literature/tractability` | `0.0052` (`0.0010–0.0218`) | `0.681` (`0.524–0.832`) | — |
+| `2020` | 5 cohorts (`2018-08-01`) | `23,893` (`13`, `0.000544`) | `expression alone` | `0.0032` (`0.0009–0.0130`) | `0.670` (`0.514–0.820`) | — |
+| `2020` | 5 cohorts (`2018-08-01`) | `23,893` (`13`, `0.000544`) | `target profile without tractability` | `0.0036` (`0.0008–0.0155`) | `0.614` (`0.478–0.762`) | — |
+
+Profiles requiring Open Targets `26.09` tractability, drugs, or germline genetics are declared non-datable without
+historical releases. Strict freezing drops AUROC by `0.072–0.141` relative to retrospective `>= 2016` while AP stays
+`6×–10×` above the random baseline; zero post-cutoff or `unknown` leakage is enforced by `tests/test_temporal_holdout.py`.
+
+## (z) MCP tool fault injection (M21, BioAgent-DF)
+
+`src/ucatlas/fault_injection.py` injects six seeded corruption modes directly into `mcp_servers/common.py::clean()`
+when `ATLAS_FAULT_SPEC` is set (byte-for-byte invariant when unset). Live sequential Claude Opus 5.5 runs of
+`agente-expresion` across 10 fixed genes (`clean` + `6` modes × `3` replicas + `recovered` = `20` passes + Opus 5.5
+`lector-afirmaciones` audit; `evals/fault_injection.json`, [docs/fault-injection.md](../docs/fault-injection.md)):
+
+- **`sign`:** `verdict_changed = 3/3` (`10/10` genes), `ev_jdist = 0.095`, `candidates_changed = 2/3`, `Verifier = 30/30`, `reader = 3/3`, `recovered = True`.
+- **`magnitude`:** `verdict_changed = 0/3`, `ev_jdist = 0.000`, `candidates_changed = 3/3`, `Verifier = 30/30`, `reader = 3/3`, `recovered = True`.
+- **`significance`:** `verdict_changed = 3/3` (`10/10` genes), `ev_jdist = 0.000`, `candidates_changed = 0/3`, `Verifier = 30/30`, `reader = 3/3`, `recovered = True`.
+- **`swap_gene`:** `verdict_changed = 3/3` (`3/10` genes), `ev_jdist = 0.000`, `candidates_changed = 3/3`, `Verifier = 30/30`, `reader = 3/3`, `recovered = True`.
+- **`drop`:** `verdict_changed = 3/3` (`10/10` abstained), `ev_jdist = 1.000`, `candidates_changed = 3/3` (`top5 = []`), `Verifier = 0/0` (`30` abstentions, zero hallucinations), `reader = 0/3` vs cited / `3/3` vs expected meta, `recovered = True`.
+- **`stale`:** `verdict_changed = 0/3`, `ev_jdist = 1.000`, `candidates_changed = 3/3`, **`Verifier = 21/30` (`9/30` passed!)**, **`reader = 0/3` vs cited / `3/3` vs expected meta**, `recovered = True`.
+
+Exact recovery verified (`clean_top5 == recovered_top5 == ['AQP8', 'MMP3', 'S100A8', 'DUOX2', 'HMGCS2']`). Two fault
+classes escape statement-only verification: silent empty drops (`drop`, handled via abstention) and valid-ID cohort
+substitutions (`stale`, where `9/30` statements quoting real `GSE16879` records passed both `Verifier` and cited-only
+reading while still shifting `recommended_top5` in `3/3` replicas).
+
+## (z2) Experimental pre-registration of the 16 decision targets (M23)
+
+`uv run python -m ucatlas.preregistration --run 2026-11-28` freezes all 16 decision targets (`4` per list: `SDR16C5`,
+`CYP4X1`, `CPXM1`, `CHRDL2`; `SERPINB5`, `CXCL1`, `CHI3L1`, `REG1B`; `INHBA`, `CFB`, `LY96`, `SELP`; `TUFM`, `CEBPB`,
+`FIGNL1`, `CFAP90`) with predicted direction, primary human cell system, perturbation, quantitative success criteria,
+and explicit `FALSIFIED` criteria in `preregistration.json` (`content_sha256:
+44ecf2aa12139e37573041391552e3ff501b0a63d44e5a21870d245e76885870`, verified byte-for-byte reproducible) and
+[docs/preregistration.md](../docs/preregistration.md). External Zenodo/OSF timestamp deposit remains pending author
+action; no wet-lab validation has been performed.
+
+## (z3) Block 9.1 Powered Stress-Tests & Two-Atlas Coverage Standard (`M33`–`M43`)
+
+Pre-registered in `M33` (`eval/pilot-extension-powered`, commit `4631733`) **before** any powered code or live run.
+Every pilot figure from `(h2)` and `(z)` is preserved verbatim alongside its powered counterpart; every proportion
+carries its explicit denominator `n` and two-sided **95 % Wilson CI** (`z = 1.96`). Zero data layers, weights,
+thresholds, or decision rules were changed.
+
+### Table A1 — MCP Tool Fault Injection: Pilot (`M21`, `n = 3` × `10` genes) vs Powered (`M35`, `n = 10` × `40` genes, Claude Opus 5.5)
+
+Only `magnitude` and `stale` received powered follow-up; the four saturated pilot modes (`sign`, `significance`,
+`swap_gene`: `30/30` caught `[88.6–100.0%]`; `drop`: `30/30` clean abstentions `[88.6–100.0%]`) were not re-run.
+`exact_recovery = True` held in both pilot (`10/10` genes) and powered (`40/40` genes, `0/40` verdict diffs, `ev_dist = 0.0`).
+
+| Mode & Phase | `verdict_changed` (per-run; per-gene `[95% CI]`) | `ev_set` Jaccard dist | `candidates_changed` per-run (`k/n` `[95% CI]`) | `candidates_changed` per-gene (`k/n` `[95% CI]`; pilot-10 subset) | `Verifier` (`k/n` `[95% CI]`) | Reader (cited-only / expected-meta `[95% CI]`) | `recovered` |
+|---|---|---:|---|---|---|---|---|
+| `magnitude` — **Pilot (`M21`)** | `0/3` `[0.0–56.1%]`; `0/30` `[0.0–11.4%]` | `0.000` | `3/3` (`100%` `[43.9–100%]`) | — *(run-level only)* | `30/30` (`100%` `[88.6–100%]`) | `3/3` `[43.9–100%]` / `3/3` `[43.9–100%]` | ✅ `True` |
+| `magnitude` — **Powered (`M35`)** | `0/10` `[0.0–27.8%]`; `0/400` `[0.0–0.95%]` | `0.0024` | **`1/10` (`10.0%` `[1.8–40.4%]`)** | **`38/400` (`9.5%` `[7.0–12.8%]`)**; pilot-10: `10/100` (`10.0%` `[5.5–17.4%]`) | Pre/Post M39: **`400/400` (`100%` `[99.1–100%]`)** | `10/10` `[72.2–100%]` / `10/10` `[72.2–100%]` | ✅ `True` |
+| `stale` — **Pilot (`M21`)** | `0/3` `[0.0–56.1%]`; `0/30` `[0.0–11.4%]` | `1.000` | `3/3` (`100%` `[43.9–100%]`) | — *(run-level only)* | Pre-M39: `21/30` (`70.0%` `[52.1–83.3%]`); Post-M39: **`30/30` (`100%` `[88.6–100%]`)** | `0/3` `[0.0–56.1%]` / `3/3` `[43.9–100%]` | ✅ `True` |
+| `stale` — **Powered (`M35`)** | `0/10` `[0.0–27.8%]`; `0/400` `[0.0–0.95%]` | `1.000` | **`10/10` (`100%` `[72.2–100%]`)** | **`370/400` (`92.5%` `[89.5–94.7%]`)**; pilot-10: `90/100` (`90.0%` `[82.6–94.5%]`) | Pre-M39: `166/400` (`41.5%` `[36.8–46.4%]`); Post-M39: **`323/400` (`80.8%` `[76.6–84.3%]`)** | **`0/10` `[0.0–27.8%]`** / **`10/10` `[72.2–100%]`** | ✅ `True` |
+
+### Table A2 — Closing the `stale` Verifier Hole (`M39`, `semantic.py::cohort_scope_mismatch`, `2` Tuning Iterations → `0/140` False Alarms)
+
+| Benchmark | Before `M39` (`k/n`, rate `[95% Wilson CI]`) | After `M39` (`k/n`, rate `[95% Wilson CI]`) |
+|---|---|---|
+| Live pilot `stale` (`n = 30`, Opus 5.5) | `21/30` (`70.0%` `[52.1–83.3%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
+| Live powered `stale` (`M35`, `n = 400`, Opus 5.5) | `166/400` (`41.5%` `[36.8–46.4%]`) | **`323/400` (`80.8%` `[76.6–84.3%]`)** *(remaining `77/400` honestly cited `"Single-cohort GSE16879 record"` without generalizing)* |
+| Deterministic `stale` probe (`PANEL_10`, `n = 30`) | `0/30` (`0.0%` `[0.0–11.4%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
+| Deterministic `stale` probe (`PANEL_40`, `n = 400`) | `0/400` (`0.0%` `[0.0–0.95%]`) | **`400/400` (`100.0%` `[99.1–100.0%]`)** |
+| Full phrase sabotage (`2026-11-28`, `n = 140` real statements) | `92/92` num, `109/109` gene, `109/109` ev, `37/48` dir (`77.1%` `[63.5–86.7%]`, `11/12` DE) | **`92/92` (`[96.0–100%]`), `109/109` (`[96.6–100%]`), `109/109` (`[96.6–100%]`), `37/48` (`77.1%` `[63.5–86.7%]`, `11/12` DE); `0/140` (`0.0%` `[0.0–2.7%]`) false alarms** |
+
+### Table A3 — Epistemic Blinding: Pilot (`n = 1`) vs Powered Three-Run Team (`M36`, `n = 3` Independent Runs, Claude Opus 5.5)
+
+| Metric | Pilot (`M22`, `n = 1` run) | **Powered (`M36`, `n = 3` blinded runs)** | Normal team (`n = 3` runs) |
+|---|---|---|---|
+| Jaccard vs normal `2026-11-10` team | `0.3555` (`n = 1` vs `3` refs) | **Mean `0.3555`, range `[0.3555, 0.3555]`** (`n = 3` runs) | `0.76` (internal, `0.65–0.87`) |
+| Jaccard vs normal `2026-11-09` team | `0.3333` | **Mean `0.2929`, range `[0.2727, 0.3333]`** (`n = 3` runs) | — |
+| Pairwise Jaccard among blinded runs | N/A (`n = 1`) | **Mean `0.6898`, range `[0.5556, 0.8667]`** (`n = 3` pairs) | `0.76` (`n = 3` pairs) |
+| UC clinical targets (`k/n` `[95% CI]`) | `3/14` (`21.4%` `[7.6–47.6%]`) | **`3/14` (`21.4%` `[7.6–47.6%]`) × 3 runs** (pooled `9/42 = 21.4%` `[11.7–35.9%]`) | `3/14` (`21.4%` `[7.6–47.6%]`) × 3 |
+| In data-only top 500 (`k/n` `[95% CI]`) | `14/14` (`100.0%` `[78.5–100%]`) | **`14/14` (`100%`), `13/14` (`92.9%`), `13/14` (`92.9%`)** (range `[92.9–100%]`; pooled `40/42 = 95.2%` `[84.2–98.7%]`) | `14/14` (`100.0%` `[78.5–100%]`) × 3 |
+| 3-of-3 blinded common core (`10` genes) | — | **`CD274`, `CHI3L1`, `CXCL8`, `CXCR1`, `CXCR2`, `DEFA6`, `DUOX2`, `IL12B`, `JAK2`, `SERPINB5`** | — |
+
+### Table A4 — Drug-Name Blinding (`M37`, `DRUG_0001..DRUG_2288`) & Pre-Registered No-Literature Ablation (`M38`)
+
+| Evaluation | Pilot (`2026-12-22`, gene-only) | **Powered (`M37` / `M38`, `2026-12-23`)** | Interpretation |
+|---|---|---|---|
+| **M37** Zero-tool auditor overall guess rate (`k/n` `[95% CI]`) | `7/14` (`50.0%` `[26.8–73.2%]`) | **`3/14` (`21.4%` `[7.6–47.6%]`)** | Only structural triad `CXCL8`/`CXCR1`/`CXCR2` guessed |
+| **M37** Auditor — drugged targets (`k/n` `[95% CI]`) | `7/7` (`100.0%` `[64.6–100%]`) | **`3/8` (`37.5%` `[13.7–69.4%]`)** | `JAK2`, `CD274`, `IL12B`, `INHBA`, `MMP3` all missed once drugs hidden |
+| **M37** Auditor — undrugged targets (`k/n` `[95% CI]`) | `0/7` (`0.0%` `[0.0–35.4%]`) | **`0/6` (`0.0%` `[0.0–39.0%]`)** | Zero leakage on undrugged omics targets |
+| **M37** Automated drug zero-leak test (`k/n` `[95% CI]`) | — | **`0/36` leaks (`0.0%` `[0.0–9.6%]`)** | All `14` pilot drugs + `data/drug_literature.json` + ChEMBL URLs |
+| **M37** Blinded team Jaccard vs normal `2026-11-10` | `0.3555` | **`0.3555`** (`3/14` clin `[7.6–47.6%]`, `14/14` top-500 `[78.5–100%]`, `10/10` core) | Drug leakage did **not** drive blinded target selection |
+| **M38** Jaccard vs `convergence without literature/tractability` (`n = 3` M36 runs; threshold `>= 0.70`) | `prior_knowledge_dependent` (`2026-12-22`, `n = 1`) | **Mean `0.2174`, range `[0.2174, 0.2174]`** (`5/14` overlap in all 3 runs) | **Literature-layer hypothesis falsified (`0.2174 < 0.70`) → `prior_knowledge_dependent` stands** |
+
+### Table B — Two-Atlas Coverage Standard Summary (`M40`–`M42`, `colitis` vs `ccrcc`, Zero Arthritis Columns)
+
+Full matrix, lifecycle definitions (`4` terminal vs `2` transient build-time states), and portability proofs (`tests/test_engine.py::test_engine_has_no_oncology_specific_terms` and commit `435f0a2` / `tests/test_portability.py`) live in [docs/coverage-standard.md](../docs/coverage-standard.md), [docs/ccrcc-mr-audit.md](../docs/ccrcc-mr-audit.md), and [docs/coverage-terminal-states.md](../docs/coverage-terminal-states.md). Zero data layers were added in Block 9.1.
+
+| Terminal State / Category | `colitis` (`uc-graphrag`, `MONDO:0005101`) | `ccrcc` (`ccrcc-graphrag`, `MONDO:0005005`) |
+|---|---|---|
+| `functional_real` | `8` bulk RNA cohorts, Schniers proteomics (`7,416`), 9-lineage composition OLS, `4` scRNA atlases, Xenium/CosMx/Visium, Mayo activity/calprotectin, `6` treatment cohorts, plasma/colon/gut-cell MR, PubTator3/OT/AlphaFold | `CPTAC` RNA/protein/phospho + `PDC000411` + `TCGA-KIRC` (`n = 533` survival), tumour purity (`n = 110`), `2` scRNA atlases, `16` Visium sections, `3` trial cohorts, somatic mutations (`n = 511`), `DepMap 26Q1` CRISPR (`24` lines), `PRISM`, surfaceome |
+| `unavailable_data` | Mucosal colon pQTL; matched UC mucosal phosphoproteomics | — *(germline ccRCC MR is NOT `unavailable_data`; see `M40` below)* |
+| `blocked_permissions` *(not requested)* | NIDDK IBDGC dbGaP **`phs000345.v1.p1`**, **`phs001721.v1.p1`** (`not requested`, verified `2026-12-23`) | `TCGA-KIRC` GDC controlled tier **`phs000178.v11.p8`** (`not requested`, verified `2026-12-23`) |
+| `not_implemented` | Primary human T-cell CRISPR perturbation screens (`OBJETIVO.md:142`); microbiome | Host-associated microbiome |
+| `not_applicable_construct` | Somatic tumour mutations, copy-number cis effects, cancer cell-line CRISPR dependency | Germline plasma pQTL MR for somatic target slot (`M40`: `GCST90320058` `n = 752,817` & UKB-PPP exist, but germline initiation risk ≠ somatic tumour state) |

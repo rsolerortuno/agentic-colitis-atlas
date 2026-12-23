@@ -1,0 +1,130 @@
+{
+ "agent": "agente-externo",
+ "findings": [
+  {
+   "gene": "GENE_35297",
+   "role": "target",
+   "statement": "Strongest genetic target in the panel: plasma-protein MR gives OR 1.539 per SD (p=6.6e-25, q=1.1e-21, 7 instruments) with colocalisation against the IBD/UC GWAS, and it ranks 1 of 1999 associated targets in Open Targets (score 0.742). Direction is risk-raising, so inhibition is the protective direction; MR sensitivity supports it (weighted median 0.411 p~0, Steiger direction correct, Egger intercept p=0.47) although between-instrument heterogeneity is significant. Tractable by antibody and small molecule, with multiple clinical/approved antibodies already in hand, i.e. a de-risked modality. Safety: LOEUF 0.999 (unconstrained, tolerant of loss of function), no curated safety liabilities, but the instrument colocalises with psoriasis, vasculitis/Takayasu arteritis, hypothyroidism and mouth ulcers — on-target pleiotropy across immune-mediated disease, which in this direction mostly predicts added benefit rather than harm.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:9dfc6633064a",
+    "EV:open_targets_assoc:93c96b29b09a",
+    "EV:target_safety:9dfc6633064a",
+    "EV:mr_sensitivity:b5d3be36ead2",
+    "EV:open_targets_tract:9dfc6633064a",
+    "EV:open_targets_drug:852e179db967",
+    "EV:open_targets_drug:0c7cfcd21a93"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_42248",
+   "role": "target",
+   "statement": "Very large protective MR estimate (OR 0.071 per SD, p=8.1e-24, q=6.9e-21) with GWAS colocalisation, and rank 16 of 1999 in Open Targets (score 0.587). It sits in the same signalling axis as GENE_35297 (it names a Reactome pathway that GENE_35297 participates in), so the two are likely one mechanism rather than two independent targets. The estimate rests on a single instrument, so the effect size is not interpretable as a dose-response and no sensitivity analyses (Egger, weighted median) are available.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:dddeb2e6c55d",
+    "EV:open_targets_assoc:d5129675eae7",
+    "EV:open_targets_tract:9dfc6633064a"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_14965",
+   "role": "target",
+   "statement": "A direction-of-effect conflict that should change how this target is read. Expression meta-analysis puts it strongly UP in UC mucosa (log2FC 1.94, padj 5.2e-15, 8/8 cohorts concordant, rank 4 on the target convergence profile), yet MR says genetically HIGHER protein LOWERS UC risk (OR 0.595 per SD, p=3.5e-10, q=8.6e-8, colocalising). The two are compatible with the protein being a compensatory brake induced by inflammation, so the therapeutic direction is agonism, not blockade — and the clinical drugs listed against this target are blocking agents, i.e. the wrong direction for UC and a plausible colitis-risk signal. Sensitivity: weighted median -0.487 (p~0), Steiger correct, Egger intercept p=0.51, but only 3 instruments and significant heterogeneity (p=0.026). LOEUF 0.476 (not strongly constrained), no curated safety events, no PheWAS pleiotropy.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:822a01cbf7e8",
+    "EV:expression_meta:822a01cbf7e8",
+    "EV:target_safety:822a01cbf7e8",
+    "EV:mr_sensitivity:27fd0fb9cfeb"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_39908",
+   "role": "target",
+   "statement": "Second instance of the same up-in-tissue / protective-when-higher conflict: MR OR 0.581 per SD (p=8.1e-11, q=2.3e-8, 8 instruments, colocalising) against a meta-analysis log2FC of +3.20, but the expression side is weak (padj 0.0046, only 3 cohorts, no paired inflamed/non-inflamed value) and the convergence profile gives it tractability_predicted 0 — no modality. Sensitivity is reassuring on direction (weighted median -0.505 p~0, Steiger correct, Egger intercept p=0.28) with significant heterogeneity (p=0.019). Treat as a genetically credible mechanism with no obvious drug handle, not as a near-term target.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:ff22b91be3bc",
+    "EV:expression_meta:ff22b91be3bc",
+    "EV:mr_sensitivity:dbcb55b623df"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_13477",
+   "role": "target",
+   "statement": "Risk-raising plasma MR (OR 1.565 per SD, p=1.3e-19, q=7.4e-17) with GWAS colocalisation and Open Targets rank 55 of 1999 (score 0.411), so inhibition is the protective direction. Only 2 instruments: heterogeneity is non-significant (p=0.554) and Steiger direction is correct, but Egger and weighted median cannot be computed, so horizontal pleiotropy is untested. Note it is a close paralogue of GENE_39793 and the two carry opposite MR directions — any instrument in that locus needs careful assignment before either is prosecuted.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:68277f7b69bc",
+    "EV:open_targets_assoc:6bfc94ca85f5",
+    "EV:mr_sensitivity:b480ee4831d8"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_39793",
+   "role": "mechanism",
+   "statement": "Ranked 9 on the target convergence profile on the strength of a high Open Targets genetic-association score (0.870), but the primary MR is null in the discovery cohort (OR 0.986, p=0.68, q=0.92, 12 instruments) and the gut single-cell eQTL arm is also null (OR 0.969, p=0.31, one cell type, one instrument). It becomes significant only on meta-analysis with the replication cohorts (combined OR 0.927, combined q=0.037; replicates in both external GWAS). So the convergence rank overstates the causal evidence: the genetics stream is credible but modest and protective-when-higher, and tractability is predicted only — no clinical drug.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:532320c14455",
+    "EV:mendelian_randomization_gut:6eaf776adbcb",
+    "EV:open_targets_assoc:cb2f72bdfb24",
+    "EV:open_targets_tract:532320c14455"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_39268",
+   "role": "mechanism",
+   "statement": "Statistically the best-instrumented protective MR in the panel (OR 0.507 per SD, p=1.5e-12, q=6.4e-10, 16 instruments, colocalising), but it is poorly supported as a target: Open Targets rank 428 of 1999 (score 0.194), no approved or clinical drug against it, no tractability record, and its pathway membership is extracellular-matrix and developmental rather than immune. Reads as a causal structural/barrier mechanism worth a mechanistic look, not a druggable entry point.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:5dc3e0b8d4a8",
+    "EV:open_targets_assoc:c81b63458106"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_26408",
+   "role": "target",
+   "statement": "Rank 1 on the target convergence profile and the most robust rank in the table (median rank 1, 90% interval 1-4, p(top10)=0.997): large tissue effect (meta log2FC 2.84, padj 1.8e-10, 8/8 cohorts, paired inflamed-vs-non-inflamed 1.70), a strong Open Targets genetic score (0.817) and five Phase 2/3 antagonists already in clinic. The caveat from my side is that it has NO Mendelian-randomisation support of any kind — no cis-pQTL instrument in UKB-PPP and no gut eQTL instrument in either colon tissue or single-cell layers — so its genetics component is GWAS-proximity-based and causal direction has not been tested. The expression and drug-history evidence is doing all the work.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:open_targets_assoc:7d06375723b1",
+    "EV:open_targets_tract:1fce9fb2531f",
+    "EV:open_targets_drug:d584726e0cd6"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_19942",
+   "role": "target",
+   "statement": "Highest Open Targets overall association score among the convergence top 5 (0.732, genetic association 0.846) with an approved drug and three further clinical-stage agents, and the strongest statistical evidence of tissue change in the top 5 (padj 2.3e-20) despite a modest effect size (log2FC 0.83, paired 0.40). Like GENE_26408 it is untested by MR in all three layers — no pQTL and no gut eQTL instrument — so causality is unverified. Its rank is also fragile to weight perturbation (90% rank interval 2-105, p(top10)=0.685).",
+   "evidence_ids": [
+    "EV:expression_meta:c36b80d82ff8",
+    "EV:open_targets_assoc:3c2fb97467a0"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_11479",
+   "role": "mechanism",
+   "statement": "Top gut-tissue MR signal (GTEx transverse colon, OR 1.426 per SD of expression, p=2.8e-21, q=1.7e-17, colocalising with the IBD GWAS) — i.e. the single strongest causal expression signal in the colon wall, risk-raising, so suppression would be protective. It does not appear anywhere in the top-20 target convergence ranking, which means the pipeline's target profile is not capturing it; worth promoting for an explicit look at expression and tractability. Single instrument, so no pleiotropy sensitivity available.",
+   "evidence_ids": [
+    "EV:mendelian_randomization_gut:e0a4e754da38"
+   ],
+   "key": true
+  }
+ ],
+ "caveats": [
+  "BLINDING BREACH — the external MCP tools leak identity and should be patched before any further blinded run. target_safety returns the raw UKB-PPP study name (containing the real gene symbol and UniProt accession) in the `study` field; open_targets_target returns the raw Ensembl gene ID, unblinded drug names (INN suffixes alone reveal target class), and partially unblinded Reactome pathway names ('Interleukin-12 signaling', 'Interleukin-23 signaling'). convergence_ranking also returns unblinded drug names. I have not used any de-blinded name in these findings, but the blind is no longer intact and these results cannot be presented as blinded.",
+  "Direction-of-effect is the central conflict in this panel and is not resolved by the ranking. Two of the convergence top 10 (GENE_14965 rank 4, GENE_39908 rank 10) are strongly UP in UC mucosa yet genetically protective when higher. The convergence 'target' profile scores expression_up and genetics additively without checking that their directions agree, so it will rank a compensatory brake as if it were a driver, and the clinical agents listed against GENE_14965 are antagonists — the wrong direction. Recommend the integrate.py scoring add a direction-concordance term or penalty.",
+  "The two highest-ranked convergence targets (GENE_26408, GENE_19942) have no MR instrument in any of the three layers, so their 'genetics' component reflects GWAS-locus proximity, not a causal estimate. MR coverage is the main asymmetry in this panel: the best-instrumented genes (GENE_39268, GENE_35297) are not the highest-ranked, and the highest-ranked are untested.",
+  "Many strong MR estimates rest on 1-2 instruments (GENE_42248 n=1, GENE_13477 n=2, and every gut-eQTL hit in the top 25 except three), where Egger and weighted median cannot be computed and horizontal pleiotropy is untested. For single-instrument Wald ratios the point estimate (e.g. OR 0.071) should not be read as an effect magnitude.",
+  "Significant between-instrument heterogeneity is present in all three multi-instrument plasma analyses I checked (GENE_35297 p~0, GENE_39908 p=0.019, GENE_14965 p=0.026). Egger intercepts were non-significant and Steiger direction correct in each, so directional pleiotropy is not indicated, but the IVW confidence intervals are likely too narrow.",
+  "GENE_13477 and GENE_39793 appear to be paralogues at the same locus with OPPOSITE MR directions (risk-raising vs protective). Instrument mis-assignment between neighbouring paralogues is a known failure mode for cis-pQTL MR; both estimates need locus-level fine-mapping before either is prosecuted, and a 'significant without colocalisation' result in that region should be treated as likely confounded by a neighbouring causal variant.",
+  "GENE_35297 and GENE_42248 are almost certainly one mechanism, not two independent hits — GENE_42248 names a Reactome pathway in which GENE_35297 participates. They should be counted once when tallying independent genetic support.",
+  "Convergence ranks below ~5 are weakly identified: p(top10) falls to 0.69 by rank 3 and below 0.3 by rank 14, and several 90% rank intervals extend past rank 100 (GENE_39793 2-133, GENE_39908 3-160, GENE_34116 11-170). Rank order within the top 20 should not be treated as a priority order.",
+  "GENE_18518 (rank 13) carries zero Open Targets evidence of any kind (association, genetic and literature scores all 0) and reaches rank 13 purely on expression plus predicted tractability — the profile's floor behaviour, not a finding.",
+  "All MR here is against a single UC GWAS (de Lange 2017) in European ancestry, with UKB-PPP European plasma instruments; portability to other ancestries is untested. Safety screening is limited to gnomAD LOEUF, Open Targets curated liabilities and PheWAS colocalisation — it covers neither on-target tolerability in long-term inhibition nor off-target chemistry, and two of the targets I checked (GENE_39908, GENE_13477) returned no safety block at all, which is missing data rather than a clean profile."
+ ]
+}

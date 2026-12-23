@@ -1,0 +1,23 @@
+# Example local Docker Compose for Ask the Atlas (no secrets stored; packages mounted read-only).
+services:
+  ask-the-atlas:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - ATLAS_HOME=/data/atlas
+      # Optional remote/Ollama overrides (pass via shell env, never hardcode keys here):
+      # - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      # - ATLAS_API_URL=${ATLAS_API_URL:-}
+    volumes:
+      # Mount local installed packages read-only (host path example):
+      - ./local_atlas_packages:/data/atlas/packages:ro
+      - atlas_traces:/data/atlas/traces
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  atlas_traces:

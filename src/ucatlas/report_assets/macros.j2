@@ -22,7 +22,7 @@
 {%- endmacro %}
 
 {% macro findings(name, title) -%}
-{% if f.agent_findings[name] %}<h3>{{ title }} (verified)</h3>
+{% if f.agent_findings[name] %}<h3>{{ title }} (passed automated checks)</h3>
 {% for x in f.agent_findings[name].findings %}
 <p class="claim" data-evidence="{{ x.evidence_ids | evattr }}"><strong>{{ x.gene }}</strong> <span class="tag">{{ (x.role or x.layer or "") | replace("_"," ") }}</span> {{ x | statement_html | safe }} {{ x.evidence_ids | cite | safe }}</p>
 {% endfor %}{% endif %}

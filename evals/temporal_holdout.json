@@ -1,0 +1,698 @@
+{
+  "generated_utc": "2026-12-22T21:03:48.447132+00:00",
+  "seed": 42,
+  "bootstrap_replicates": 2000,
+  "db_used": "kg_dated.sqlite",
+  "non_datable_profiles": [
+    "convergence v1 (incl. literature + drugs) \u2014 requires Open Targets 26.09 drugs & literature snapshot",
+    "target profile (M14) \u2014 requires Open Targets 26.09 predicted tractability & germline association snapshot",
+    "target profile, tractability without ligand history \u2014 requires Open Targets 26.09 tractability snapshot",
+    "tractability alone / predicted tractability alone \u2014 requires Open Targets 26.09 snapshot",
+    "genetics alone (Open Targets 26.09) \u2014 single 2026 snapshot without historical GWAS freeze"
+  ],
+  "cutoffs": {
+    "2016": {
+      "meta": {
+        "cutoff_year": 2016,
+        "cutoff_iso": "2016-01-01",
+        "included_cohorts": [
+          "GSE16879",
+          "GSE73661"
+        ],
+        "n_included_cohorts": 2,
+        "included_activity_cohorts": [
+          "GSE73661"
+        ],
+        "max_source_date_used": "2015-10-01",
+        "min_source_date_used": "2009-06-29",
+        "total_genes_measured_frozen": 20745,
+        "genes_with_k_ge_2_cohorts": 16841,
+        "unknown_evidence_excluded_globally": 366
+      },
+      "n_positives_total_clinical": 20,
+      "n_positives_in_frozen_universe": 20,
+      "positives_in_frozen_universe": [
+        "CD40LG",
+        "EPCAM",
+        "GIPR",
+        "GLP1R",
+        "HMGCR",
+        "HRH1",
+        "IL1A",
+        "IL1B",
+        "IL1RAP",
+        "IL36R",
+        "IL4R",
+        "MAP3K8",
+        "NR1H4",
+        "OSMR",
+        "PPARA",
+        "PTAFR",
+        "SELPLG",
+        "SLC5A2",
+        "SLC6A2",
+        "XDH"
+      ],
+      "positives_first_trial_dates": {
+        "CD40LG": "2019-03-26",
+        "EPCAM": "2025-06-26",
+        "GIPR": "2025-06-26",
+        "GLP1R": "2025-06-26",
+        "HMGCR": "2020-10-22",
+        "HRH1": "2025-07-15",
+        "IL1A": "2024-03-23",
+        "IL1B": "2024-03-23",
+        "IL1RAP": "2017-05-22",
+        "IL36R": "2017-05-22",
+        "IL4R": "2023-01-12",
+        "MAP3K8": "2019-12-20",
+        "NR1H4": "2019-08-26",
+        "OSMR": "2024-05-01",
+        "PPARA": "2023-02-28",
+        "PTAFR": "2025-07-15",
+        "SELPLG": "2018-05-04",
+        "SLC5A2": "2021-10-01",
+        "SLC6A2": "2020-12-18",
+        "XDH": "2016-12-14"
+      },
+      "universe": 20654,
+      "random_baseline_ap": 0.000968,
+      "profiles": {
+        "convergence without literature/tractability": {
+          "n_gold": 20,
+          "universe": 20654,
+          "prevalence": 0.000968,
+          "n_unique_scores": 5993,
+          "ap": 0.006498,
+          "ap_ci95": [
+            0.001523,
+            0.026759
+          ],
+          "ap_fold_over_prevalence": 6.71,
+          "pr_auc_trapezoid": 0.054609,
+          "auroc": 0.59,
+          "auroc_unrounded": 0.589781,
+          "auroc_ci95": [
+            0.471,
+            0.719
+          ],
+          "auroc_ci95_unrounded": [
+            0.470777,
+            0.719248
+          ],
+          "recall_at_100": 0.1,
+          "recall_at_100_detail": {
+            "k": 100,
+            "n_gold": 20,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 2,
+            "min_hits": 2,
+            "max_hits": 2,
+            "expected_hits": 2.0,
+            "min": 0.1,
+            "max": 0.1,
+            "expected": 0.1
+          },
+          "recall_at_500": 0.2,
+          "recall_at_500_detail": {
+            "k": 500,
+            "n_gold": 20,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 4,
+            "min_hits": 4,
+            "max_hits": 4,
+            "expected_hits": 4.0,
+            "min": 0.2,
+            "max": 0.2,
+            "expected": 0.2
+          },
+          "median_rank": 13353.5,
+          "fold_enrichment_at_100": 20.7,
+          "top_hits": [
+            "IL1A",
+            "IL1B"
+          ],
+          "strict_top100_hits_count": 2
+        },
+        "expression alone": {
+          "n_gold": 20,
+          "universe": 20654,
+          "prevalence": 0.000968,
+          "n_unique_scores": 5993,
+          "ap": 0.007,
+          "ap_ci95": [
+            0.001891,
+            0.026729
+          ],
+          "ap_fold_over_prevalence": 7.23,
+          "pr_auc_trapezoid": 0.055077,
+          "auroc": 0.6,
+          "auroc_unrounded": 0.600281,
+          "auroc_ci95": [
+            0.475,
+            0.73
+          ],
+          "auroc_ci95_unrounded": [
+            0.475381,
+            0.730171
+          ],
+          "recall_at_100": 0.1,
+          "recall_at_100_detail": {
+            "k": 100,
+            "n_gold": 20,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 2,
+            "min_hits": 2,
+            "max_hits": 2,
+            "expected_hits": 2.0,
+            "min": 0.1,
+            "max": 0.1,
+            "expected": 0.1
+          },
+          "recall_at_500": 0.15,
+          "recall_at_500_detail": {
+            "k": 500,
+            "n_gold": 20,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 3,
+            "min_hits": 3,
+            "max_hits": 3,
+            "expected_hits": 3.0,
+            "min": 0.15,
+            "max": 0.15,
+            "expected": 0.15
+          },
+          "median_rank": 13353.5,
+          "fold_enrichment_at_100": 20.7,
+          "top_hits": [
+            "IL1A",
+            "IL1B"
+          ],
+          "strict_top100_hits_count": 2
+        },
+        "target profile without tractability": {
+          "n_gold": 20,
+          "universe": 20654,
+          "prevalence": 0.000968,
+          "n_unique_scores": 2607,
+          "ap": 0.009349,
+          "ap_ci95": [
+            0.001911,
+            0.037834
+          ],
+          "ap_fold_over_prevalence": 9.66,
+          "pr_auc_trapezoid": 0.056893,
+          "auroc": 0.602,
+          "auroc_unrounded": 0.6018,
+          "auroc_ci95": [
+            0.492,
+            0.715
+          ],
+          "auroc_ci95_unrounded": [
+            0.491616,
+            0.714622
+          ],
+          "recall_at_100": 0.15,
+          "recall_at_100_detail": {
+            "k": 100,
+            "n_gold": 20,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 3,
+            "min_hits": 3,
+            "max_hits": 3,
+            "expected_hits": 3.0,
+            "min": 0.15,
+            "max": 0.15,
+            "expected": 0.15
+          },
+          "recall_at_500": 0.3,
+          "recall_at_500_detail": {
+            "k": 500,
+            "n_gold": 20,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 6,
+            "min_hits": 6,
+            "max_hits": 6,
+            "expected_hits": 6.0,
+            "min": 0.3,
+            "max": 0.3,
+            "expected": 0.3
+          },
+          "median_rank": 11651,
+          "fold_enrichment_at_100": 31.0,
+          "top_hits": [
+            "IL1A",
+            "IL1B",
+            "OSMR"
+          ],
+          "strict_top100_hits_count": 3
+        },
+        "biomarker profile (M14)": {
+          "n_gold": 20,
+          "universe": 20654,
+          "prevalence": 0.000968,
+          "n_unique_scores": 5993,
+          "ap": 0.006498,
+          "ap_ci95": [
+            0.001523,
+            0.026759
+          ],
+          "ap_fold_over_prevalence": 6.71,
+          "pr_auc_trapezoid": 0.054609,
+          "auroc": 0.59,
+          "auroc_unrounded": 0.589781,
+          "auroc_ci95": [
+            0.471,
+            0.719
+          ],
+          "auroc_ci95_unrounded": [
+            0.470777,
+            0.719248
+          ],
+          "recall_at_100": 0.1,
+          "recall_at_100_detail": {
+            "k": 100,
+            "n_gold": 20,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 2,
+            "min_hits": 2,
+            "max_hits": 2,
+            "expected_hits": 2.0,
+            "min": 0.1,
+            "max": 0.1,
+            "expected": 0.1
+          },
+          "recall_at_500": 0.2,
+          "recall_at_500_detail": {
+            "k": 500,
+            "n_gold": 20,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 4,
+            "min_hits": 4,
+            "max_hits": 4,
+            "expected_hits": 4.0,
+            "min": 0.2,
+            "max": 0.2,
+            "expected": 0.2
+          },
+          "median_rank": 13353.5,
+          "fold_enrichment_at_100": 20.7,
+          "top_hits": [
+            "IL1A",
+            "IL1B"
+          ],
+          "strict_top100_hits_count": 2
+        }
+      },
+      "paired_comparisons": [
+        {
+          "score_a": "target profile without tractability",
+          "score_b": "expression alone",
+          "description": "Frozen target profile (no tractability) vs frozen expression alone",
+          "ap_a": 0.009349,
+          "ap_b": 0.007,
+          "delta_ap": 0.002349,
+          "delta_ap_ci95": [
+            -0.000563,
+            0.01141
+          ],
+          "prob_a_gt_b": 0.935,
+          "bootstrap_p_two_sided": 0.13
+        },
+        {
+          "score_a": "convergence without literature/tractability",
+          "score_b": "expression alone",
+          "description": "Frozen convergence (no lit/tract) vs frozen expression alone",
+          "ap_a": 0.006498,
+          "ap_b": 0.007,
+          "delta_ap": -0.000502,
+          "delta_ap_ci95": [
+            -0.001892,
+            0.000222
+          ],
+          "prob_a_gt_b": 0.121,
+          "bootstrap_p_two_sided": 0.245
+        }
+      ],
+      "vs_retrospective_2016": {
+        "convergence without literature/tractability": {
+          "dated_ap": 0.006498,
+          "dated_auroc": 0.59,
+          "retrospective_ap": 0.007967,
+          "retrospective_auroc": 0.731,
+          "delta_ap_dated_minus_retro": -0.001469,
+          "delta_auroc_dated_minus_retro": -0.141
+        },
+        "expression alone": {
+          "dated_ap": 0.007,
+          "dated_auroc": 0.6,
+          "retrospective_ap": 0.002875,
+          "retrospective_auroc": 0.686,
+          "delta_ap_dated_minus_retro": 0.004125,
+          "delta_auroc_dated_minus_retro": -0.086
+        },
+        "target profile without tractability": {
+          "dated_ap": 0.009349,
+          "dated_auroc": 0.602,
+          "retrospective_ap": 0.013459,
+          "retrospective_auroc": 0.674,
+          "delta_ap_dated_minus_retro": -0.00411,
+          "delta_auroc_dated_minus_retro": -0.072
+        },
+        "biomarker profile (M14)": {
+          "dated_ap": 0.006498,
+          "dated_auroc": 0.59,
+          "retrospective_ap": 0.004294,
+          "retrospective_auroc": 0.711,
+          "delta_ap_dated_minus_retro": 0.002204,
+          "delta_auroc_dated_minus_retro": -0.121
+        }
+      }
+    },
+    "2020": {
+      "meta": {
+        "cutoff_year": 2020,
+        "cutoff_iso": "2020-01-01",
+        "included_cohorts": [
+          "GSE109142",
+          "GSE117993",
+          "GSE16879",
+          "GSE73661",
+          "GSE92415"
+        ],
+        "n_included_cohorts": 5,
+        "included_activity_cohorts": [
+          "GSE73661"
+        ],
+        "max_source_date_used": "2018-08-01",
+        "min_source_date_used": "2009-06-29",
+        "total_genes_measured_frozen": 23991,
+        "genes_with_k_ge_2_cohorts": 21817,
+        "unknown_evidence_excluded_globally": 366
+      },
+      "n_positives_total_clinical": 13,
+      "n_positives_in_frozen_universe": 13,
+      "positives_in_frozen_universe": [
+        "EPCAM",
+        "GIPR",
+        "GLP1R",
+        "HMGCR",
+        "HRH1",
+        "IL1A",
+        "IL1B",
+        "IL4R",
+        "OSMR",
+        "PPARA",
+        "PTAFR",
+        "SLC5A2",
+        "SLC6A2"
+      ],
+      "positives_first_trial_dates": {
+        "EPCAM": "2025-06-26",
+        "GIPR": "2025-06-26",
+        "GLP1R": "2025-06-26",
+        "HMGCR": "2020-10-22",
+        "HRH1": "2025-07-15",
+        "IL1A": "2024-03-23",
+        "IL1B": "2024-03-23",
+        "IL4R": "2023-01-12",
+        "OSMR": "2024-05-01",
+        "PPARA": "2023-02-28",
+        "PTAFR": "2025-07-15",
+        "SLC5A2": "2021-10-01",
+        "SLC6A2": "2020-12-18"
+      },
+      "universe": 23893,
+      "random_baseline_ap": 0.000544,
+      "profiles": {
+        "convergence without literature/tractability": {
+          "n_gold": 13,
+          "universe": 23893,
+          "prevalence": 0.000544,
+          "n_unique_scores": 9790,
+          "ap": 0.005193,
+          "ap_ci95": [
+            0.001046,
+            0.021849
+          ],
+          "ap_fold_over_prevalence": 9.55,
+          "pr_auc_trapezoid": 0.042397,
+          "auroc": 0.681,
+          "auroc_unrounded": 0.68142,
+          "auroc_ci95": [
+            0.524,
+            0.832
+          ],
+          "auroc_ci95_unrounded": [
+            0.524252,
+            0.832061
+          ],
+          "recall_at_100": 0.077,
+          "recall_at_100_detail": {
+            "k": 100,
+            "n_gold": 13,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 1,
+            "min_hits": 1,
+            "max_hits": 1,
+            "expected_hits": 1.0,
+            "min": 0.076923,
+            "max": 0.076923,
+            "expected": 0.076923
+          },
+          "recall_at_500": 0.231,
+          "recall_at_500_detail": {
+            "k": 500,
+            "n_gold": 13,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 3,
+            "min_hits": 3,
+            "max_hits": 3,
+            "expected_hits": 3.0,
+            "min": 0.230769,
+            "max": 0.230769,
+            "expected": 0.230769
+          },
+          "median_rank": 5112,
+          "fold_enrichment_at_100": 18.4,
+          "top_hits": [
+            "IL1B"
+          ],
+          "strict_top100_hits_count": 1
+        },
+        "expression alone": {
+          "n_gold": 13,
+          "universe": 23893,
+          "prevalence": 0.000544,
+          "n_unique_scores": 9787,
+          "ap": 0.003222,
+          "ap_ci95": [
+            0.000854,
+            0.012975
+          ],
+          "ap_fold_over_prevalence": 5.92,
+          "pr_auc_trapezoid": 0.040953,
+          "auroc": 0.67,
+          "auroc_unrounded": 0.669622,
+          "auroc_ci95": [
+            0.514,
+            0.82
+          ],
+          "auroc_ci95_unrounded": [
+            0.513792,
+            0.820034
+          ],
+          "recall_at_100": 0.077,
+          "recall_at_100_detail": {
+            "k": 100,
+            "n_gold": 13,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 1,
+            "min_hits": 1,
+            "max_hits": 1,
+            "expected_hits": 1.0,
+            "min": 0.076923,
+            "max": 0.076923,
+            "expected": 0.076923
+          },
+          "recall_at_500": 0.231,
+          "recall_at_500_detail": {
+            "k": 500,
+            "n_gold": 13,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 3,
+            "min_hits": 3,
+            "max_hits": 3,
+            "expected_hits": 3.0,
+            "min": 0.230769,
+            "max": 0.230769,
+            "expected": 0.230769
+          },
+          "median_rank": 6540,
+          "fold_enrichment_at_100": 18.4,
+          "top_hits": [
+            "IL1B"
+          ],
+          "strict_top100_hits_count": 1
+        },
+        "target profile without tractability": {
+          "n_gold": 13,
+          "universe": 23893,
+          "prevalence": 0.000544,
+          "n_unique_scores": 4679,
+          "ap": 0.003647,
+          "ap_ci95": [
+            0.000787,
+            0.015535
+          ],
+          "ap_fold_over_prevalence": 6.7,
+          "pr_auc_trapezoid": 0.041345,
+          "auroc": 0.614,
+          "auroc_unrounded": 0.613689,
+          "auroc_ci95": [
+            0.478,
+            0.762
+          ],
+          "auroc_ci95_unrounded": [
+            0.477857,
+            0.761914
+          ],
+          "recall_at_100": 0.077,
+          "recall_at_100_detail": {
+            "k": 100,
+            "n_gold": 13,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 1,
+            "min_hits": 1,
+            "max_hits": 1,
+            "expected_hits": 1.0,
+            "min": 0.076923,
+            "max": 0.076923,
+            "expected": 0.076923
+          },
+          "recall_at_500": 0.231,
+          "recall_at_500_detail": {
+            "k": 500,
+            "n_gold": 13,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 3,
+            "min_hits": 3,
+            "max_hits": 3,
+            "expected_hits": 3.0,
+            "min": 0.230769,
+            "max": 0.230769,
+            "expected": 0.230769
+          },
+          "median_rank": 14326.5,
+          "fold_enrichment_at_100": 18.4,
+          "top_hits": [
+            "IL1B"
+          ],
+          "strict_top100_hits_count": 1
+        },
+        "biomarker profile (M14)": {
+          "n_gold": 13,
+          "universe": 23893,
+          "prevalence": 0.000544,
+          "n_unique_scores": 9790,
+          "ap": 0.005193,
+          "ap_ci95": [
+            0.001046,
+            0.021849
+          ],
+          "ap_fold_over_prevalence": 9.55,
+          "pr_auc_trapezoid": 0.042397,
+          "auroc": 0.681,
+          "auroc_unrounded": 0.68142,
+          "auroc_ci95": [
+            0.524,
+            0.832
+          ],
+          "auroc_ci95_unrounded": [
+            0.524252,
+            0.832061
+          ],
+          "recall_at_100": 0.077,
+          "recall_at_100_detail": {
+            "k": 100,
+            "n_gold": 13,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 1,
+            "min_hits": 1,
+            "max_hits": 1,
+            "expected_hits": 1.0,
+            "min": 0.076923,
+            "max": 0.076923,
+            "expected": 0.076923
+          },
+          "recall_at_500": 0.231,
+          "recall_at_500_detail": {
+            "k": 500,
+            "n_gold": 13,
+            "tie_at_cutoff": false,
+            "tie_group_size": 0,
+            "strict_hits": 3,
+            "min_hits": 3,
+            "max_hits": 3,
+            "expected_hits": 3.0,
+            "min": 0.230769,
+            "max": 0.230769,
+            "expected": 0.230769
+          },
+          "median_rank": 5112,
+          "fold_enrichment_at_100": 18.4,
+          "top_hits": [
+            "IL1B"
+          ],
+          "strict_top100_hits_count": 1
+        }
+      },
+      "paired_comparisons": [
+        {
+          "score_a": "target profile without tractability",
+          "score_b": "expression alone",
+          "description": "Frozen target profile (no tractability) vs frozen expression alone",
+          "ap_a": 0.003647,
+          "ap_b": 0.003222,
+          "delta_ap": 0.000425,
+          "delta_ap_ci95": [
+            -0.000188,
+            0.002502
+          ],
+          "prob_a_gt_b": 0.891,
+          "bootstrap_p_two_sided": 0.218
+        },
+        {
+          "score_a": "convergence without literature/tractability",
+          "score_b": "expression alone",
+          "description": "Frozen convergence (no lit/tract) vs frozen expression alone",
+          "ap_a": 0.005193,
+          "ap_b": 0.003222,
+          "delta_ap": 0.001971,
+          "delta_ap_ci95": [
+            0.000206,
+            0.008847
+          ],
+          "prob_a_gt_b": 1.0,
+          "bootstrap_p_two_sided": 0.0
+        }
+      ],
+      "vs_retrospective_2016": null
+    }
+  }
+}

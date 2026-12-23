@@ -1,0 +1,121 @@
+{
+ "agent": "agente-aplicado",
+ "findings": [
+  {
+   "gene": "GENE_26408",
+   "role": "target_and_biomarker",
+   "statement": "Rank 1 of the target profile (score 4.196, rank_median 1, p_top10 0.997) and the strongest translational package in the set: meta log2FC +2.84 (padj 1.8e-10), up in 8/8 cohorts, paired inflamed-vs-uninflamed +1.70, genetics component 0.817, and clinical-stage small molecules plus antibody tractability already exist (5 agents, max PHASE_3). Baseline expression is higher in ustekinumab non-responders (diff +0.97, padj 9.7e-6) and in corticosteroid non-responders in PROTECT (+0.69, padj 0.030), BUT the UNIFI placebo arm is equally positive and significant (+1.01, padj 0.013) and all drug-vs-placebo interaction terms are null (ustekinumab log-OR 0.04, padj 0.98), so this reads as a severity/refractoriness marker rather than a drug-specific response mechanism. Discovery profile: neutrophil share 0.965, retained share only 0.17 ('partly_composition'), i.e. the bulk signal is largely neutrophil influx rather than per-cell induction; low vital-organ RNA (6.3 nTPM) is favourable for safety.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:treatment_response:1fce9fb2531f",
+    "EV:discovery_profile:1fce9fb2531f",
+    "EV:omics_de:8110a38ac4fd",
+    "EV:open_targets_assoc:7d06375723b1",
+    "EV:open_targets_tract:1fce9fb2531f",
+    "EV:open_targets_drug:d584726e0cd6"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_34116",
+   "role": "biomarker",
+   "statement": "Unambiguous top biomarker: rank 1 of the biomarker profile with a perfect score (5.0) and a degenerate robustness interval (rank_p05 = rank_median = rank_p95 = 1, p_top10 1.0) — the only gene whose biomarker ranking is weight-invariant. Largest replicated increase among leads (meta log2FC +4.91, padj 2.9e-29, 8/8 cohorts, paired +2.62) with concordant disease-activity and inflamed-vs-non-inflamed components. Higher at baseline in ustekinumab non-responders (+0.94, padj 0.0097) but again matched by the UNIFI placebo arm (+1.58, padj 0.020) and null interaction, so it tracks severity, not drug mechanism. Critically for treatment-response biology, in the anti-TNF single-cell atlas it shows no baseline remission/non-remission difference yet rises further AFTER adalimumab across five fibroblast states (SOX6pos_POSTNpos coef +2.05, padj 5.1e-7; ABCA8pos_WNT2Bpos_FOSlo coef +2.65, padj 1.3e-4) — a stromal compartment that anti-TNF does not normalise, which is a mechanistic rationale for combination rather than monotherapy.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:treatment_response:b3f7b3e784f8",
+    "EV:antitnf_singlecell:b3f7b3e784f8",
+    "EV:discovery_profile:b3f7b3e784f8",
+    "EV:omics_de:f4b3cf2b6b53"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_34116",
+   "role": "mechanism",
+   "statement": "Safety/modality caveat on the same gene: its highest vital-organ RNA is 423.6 nTPM (HPA) — by far the highest among the leads examined (vs 6.3 for GENE_26408, 42.6 for GENE_26020) — and the discovery screen classes it 'well studied in UC' (355 UC papers) with no clinical drug despite AB+SM tractability. Combined with a retained share of only 0.37 (partly composition-driven, stromal lineage, neutrophil share 0.47), this argues for using it as a pharmacodynamic/stratification readout or a gut-restricted modality rather than a systemic first-in-class target.",
+   "evidence_ids": [
+    "EV:discovery_profile:b3f7b3e784f8",
+    "EV:expression_meta:b3f7b3e784f8"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_14150",
+   "role": "target_and_biomarker",
+   "statement": "Rank 6 of the biomarker profile (score 4.956, rank interval tight at 6-6, p_top10 1.0) with meta log2FC +3.69 (padj 3.1e-33) in 8/8 cohorts, and it is the only lead here with a gene-directed clinical antibody programme (two PHASE_2 agents). Baseline higher in ustekinumab non-responders (+1.12, padj 1.0e-4) and corticosteroid non-responders (+0.69, padj 0.045); the UNIFI placebo arm is again significant (+1.30, padj 0.015) with null interaction, so severity confounding applies. Anti-TNF atlas adds a distinct mechanism signal: no baseline remission difference, but after adalimumab it falls in Cycling_MNP (coef -1.38, padj 0.025) while rising in undifferentiated enterocytes and transit-amplifying cells (coef +0.77, padj 0.017; +0.61, padj 0.038) — myeloid suppression with an epithelial-repair-compartment shift.",
+   "evidence_ids": [
+    "EV:expression_meta:1e78b2f07f0c",
+    "EV:treatment_response:1e78b2f07f0c",
+    "EV:antitnf_singlecell:1e78b2f07f0c"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_26020",
+   "role": "target",
+   "statement": "Strongest first-in-class opportunity of the discovery screen (meta log2FC +2.29, up in 7 cohorts, passes every filter: no clinical drug, antibody-tractable, vital-organ max 42.6 nTPM, only 14 UC papers). Stromal lineage with a low neutrophil share (0.069) — i.e. not a neutrophil-influx artefact like GENE_26408 — though composition is 'partly_composition' with a retained share of 0.28, so roughly three-quarters of the bulk increase is cell-mix. Baseline higher in ustekinumab non-responders (+0.51, padj 0.0082); the UNIFI placebo arm is also significant (+0.88, padj 0.0040) and the interaction is null (log-OR 0.40, padj 0.87), so the response association is severity-linked and this gene has no evidence of drug-specific predictive value.",
+   "evidence_ids": [
+    "EV:discovery_profile:c77baf64a62b",
+    "EV:treatment_response:c77baf64a62b"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_19942",
+   "role": "target",
+   "statement": "Rank 3 of the target profile (score 3.39) and the most tractable lead by drug maturity — an APPROVAL-stage agent plus PHASE_2/3 molecules — with the highest Open Targets score of the set (0.732) and the strongest genetics component (0.846), but the weakest expression effect (meta log2FC +0.83, padj 2.3e-20; paired only +0.40). Its target-profile rank is the least robust of the top 5 (rank_p95 105, p_top10 0.685), driven by genetics/tractability rather than magnitude. Distinctively, it shows NO association with response in any biologic arm or placebo arm (ustekinumab padj 0.33, placebo UNIFI padj 0.32) yet does separate corticosteroid non-responders in PROTECT (+0.21, padj 0.019) with 5-ASA null — the cleanest steroid-selective, placebo-unconfounded signal observed here, and the one worth following up.",
+   "evidence_ids": [
+    "EV:expression_meta:c36b80d82ff8",
+    "EV:treatment_response:c36b80d82ff8",
+    "EV:open_targets_assoc:3c2fb97467a0",
+    "EV:open_targets_tract:c36b80d82ff8"
+   ],
+   "key": true
+  },
+  {
+   "gene": "GENE_08083",
+   "role": "target_and_biomarker",
+   "statement": "Rank 11 of the biomarker profile (score 4.889; meta log2FC +2.89, padj 7.9e-12, 8/8 cohorts) with an existing PHASE_2 antagonist, making it a ready pharmacological probe. Baseline higher in ustekinumab non-responders (+0.83, padj 4.7e-5) and corticosteroid non-responders (+0.68, padj 0.032), with the same placebo-arm confound (UNIFI +0.92, padj 0.023) and null interactions. No significant cell-state difference in the anti-TNF atlas, so there is no single-cell support for it as an anti-TNF response mechanism.",
+   "evidence_ids": [
+    "EV:expression_meta:cf67e67b4e3b",
+    "EV:treatment_response:cf67e67b4e3b"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_21464",
+   "role": "target",
+   "statement": "Rank 2 of the target profile (score 3.667, robust: rank_median 3, p_top10 0.93) sharing the entire clinical-drug set with GENE_26408 (same five agents, PHASE_2/3) — the two are almost certainly the same pharmacological axis, so they should be treated as one target opportunity, not two independent hits. Meta log2FC +2.72 (padj 8.7e-5), 7 cohorts, paired +2.19, genetics 0.580. Baseline higher in ustekinumab non-responders (+0.47, padj 9.8e-6) and corticosteroid non-responders (+0.84, padj 0.019), with UNIFI placebo also significant (+0.47, padj 0.045) and null interaction.",
+   "evidence_ids": [
+    "EV:expression_meta:450a602fd6f8",
+    "EV:treatment_response:450a602fd6f8"
+   ],
+   "key": false
+  },
+  {
+   "gene": "GENE_33903",
+   "role": "biomarker",
+   "statement": "Best down-regulated biomarker candidate: rank 8 of the biomarker profile (score 4.907) with meta log2FC -4.45 (padj 1.8e-23) in 8/8 cohorts and paired -1.97. Lower at baseline in ustekinumab non-responders (-0.56, padj 0.048) and inversely correlated with faecal calprotectin (rho -0.233, padj 0.051); the UNIFI placebo arm trends identically but misses significance (-1.00, padj 0.081). Useful as a loss-of-barrier/homeostasis readout to pair with the up-regulated markers, giving a bidirectional panel; not a target (expression decreases in disease).",
+   "evidence_ids": [
+    "EV:expression_meta:88cd7649bfb6",
+    "EV:treatment_response:88cd7649bfb6"
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "BLINDING BREACH — report to the pipeline owner before this analysis is used. The antitnf_singlecell tool leaks real gene symbols on its null path: when a gene has no significant cell-state difference it returns the unblinded symbol in the 'gene' field instead of the GENE_XXXXX ID. This occurred on 2 of 4 calls (GENE_26408 and GENE_08083). I have not propagated the leaked symbols into any finding and all statements above are written from the opaque IDs only, but my context is contaminated for those two IDs. The same tool's successful path is correctly blinded except that it over-applies the mapping to prose, rendering the source journal name as 'GENE_00634 Immunol' — evidence the blinding is a naive string substitution over free text, which both leaks on unmapped paths and corrupts non-gene text.",
+  "Severity confounding is the dominant finding and it is near-universal: every gene with a significant ustekinumab non-responder association (GENE_26408, GENE_21464, GENE_34116, GENE_14150, GENE_08083, GENE_26020) shows a same-direction, similarly sized, significant association in the UNIFI PLACEBO arm. These are markers of baseline disease severity/refractoriness, not drug-specific mechanisms. No gene examined has a significant drug-vs-placebo interaction term — every interaction padj is >0.85. Nothing here supports a predictive (treatment-selection) biomarker claim; all claims are prognostic/associative at best.",
+  "The ustekinumab arm is the only arm with power to detect anything (n=302 non-responders vs 56 responders). Golimumab (27/32), infliximab (16/8), vedolizumab (32/9), etrolizumab (58/12) and infliximab-ACT1 (7/24) are all underpowered, and their padj values cluster near 0.9-1.0 regardless of effect size — several show large point estimates (e.g. GENE_21464 +3.24 in ACT1) that are uninterpretable. Apparent 'ustekinumab-specific' signals are therefore better read as 'only detectable in the one well-powered arm', not as drug selectivity.",
+  "Responder/non-responder ratios are strongly imbalanced in every arm and the direction of imbalance is inconsistent (ustekinumab 302:56 non-responder-heavy; infliximab-ACT1 7:24 responder-heavy), so effect sizes are not comparable across arms.",
+  "Composition confounding undercuts the target claims. Most leads are 'partly_composition' with low retained shares (GENE_26408 0.17, GENE_26020 0.28, GENE_34116 0.37), meaning the majority of the bulk increase reflects changed cell abundance rather than per-cell induction. GENE_26408's 0.965 neutrophil share makes it close to a neutrophil-count proxy. Only GENE_16396 among the novel set is 'intrinsic' (retained 0.80), and that gene replicates in just 4 cohorts.",
+  "GENE_26408 and GENE_21464 share an identical five-drug clinical set and both rank in the top 2 — they are almost certainly the same pharmacological axis. Counting them as two independent targets would double-count the evidence; the same applies to the shared matrix-protease drug set across GENE_41592, GENE_36227 and GENE_18770.",
+  "The anti-TNF single-cell atlas is 6 remission vs 14 non-remission patients. Per the tool's own warning these are leads, not predictors. Notably neither GENE_34116 nor GENE_14150 showed any baseline remission-vs-non-remission difference — the significant results are all after-vs-before treatment, which is a pharmacodynamic observation and cannot support baseline stratification.",
+  "Rank robustness falls off sharply below the top 2 of the target profile: by rank 17-20 the p_top10 values are 0.14, 0.14, 0.06 and 0.01 with rank_p95 reaching 170. Only GENE_26408 (p_top10 0.997) and GENE_21464 (0.93) survive weight perturbation; mid-table target orderings should not be treated as meaningful. The biomarker profile is far more stable, consistent with it resting on replication and effect size rather than on weighted heterogeneous streams.",
+  "Open Targets genetic-association and literature scores covary tightly in these rows and the genetics stream cites the same evidence id as the literature stream for several genes (e.g. GENE_26408, GENE_19942, GENE_39793 all cite one open_targets_assoc id for both). The 'genetics' component may therefore not be independent of literature support, which would inflate the target profile's apparent stream count.",
+  "Faecal calprotectin correlations are weak and none reach significance after correction (best: GENE_33903 rho -0.233 padj 0.051; GENE_34116 rho 0.198 padj 0.095), so no gene here is validated against an objective inflammation measure.",
+  "Per project policy, literature support was not used to support any claim above; findings rest on expression, replication, composition, genetics/tractability and the response datasets. Several leads carry n_literature_relations of 0, so literature-weighted profiles were deliberately avoided.",
+  "All 27 cited evidence ids were verified against the graph via check_evidence_ids and returned valid, with none invalid.",
+  "Coverage limit: 9 genes were profiled for treatment response out of 20 target-profile and 15 biomarker-profile candidates, within the ~20-call budget. GENE_29461, GENE_17425, GENE_16535 and GENE_18770 rank in the biomarker top 5 with tight intervals but were not checked for response or anti-TNF behaviour; GENE_18518 (target rank 13, zero Open Targets evidence across all streams) and the remaining 9 first-in-class opportunities are likewise uncharacterised here."
+ ]
+}

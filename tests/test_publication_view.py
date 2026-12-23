@@ -1,0 +1,24 @@
+import runpy
+from pathlib import Path
+
+from ucatlas import publication as pub
+
+
+def test_archived_review_sheet():
+    cases = runpy.run_path(str(pub.ROOT / "scripts/audit_claims.py"))["cases"]
+    records = list(cases())
+    assert len(records) == 6 and len({r["location"] for r in records}) == 5
+    assert all(r["cited"] and not r["eligible_for_blind_test"] for r in records)
+    report = (pub.ROOT / "reports/uc_report.html").read_text(encoding="utf8")
+    assert pub.SCOPE in report
+    assert "expert review" not in report.lower()
+    assert "THIRD_PARTY_NOTICES.md" in report
+    assert all(before not in report for before, _ in pub.EDITS)
+    assert pub.editorial_view("other", "other-run") == "other"
+
+
+def test_preview_is_limited():
+    preview = runpy.run_path(str(pub.ROOT / "scripts/public_summary.py"))["summary"]()
+    for forbidden in ("<script", "base64,", "<img", "AlphaGenome", "runs/", "viewer.b64"):
+        assert forbidden not in preview
+    assert preview.count("<tr>") == 34

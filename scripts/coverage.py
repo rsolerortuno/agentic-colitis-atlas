@@ -3,12 +3,14 @@
   uv run python scripts/coverage.py [YYYY-MM-DD]
 """
 import sys
+from capture_draft import require_capture
 
 from ucatlas.coverage import coverage
 from ucatlas.runs import current_run, run_dir
 
 if __name__ == "__main__":
     d = run_dir(sys.argv[1]) if len(sys.argv) > 1 else current_run()
+    require_capture(d, "narrative")
     rep = coverage(d)
     miss = rep["key_findings_not_cited"]
     print(f"key findings: {rep['key_findings']}; not cited in the narrative: {len(miss)}")

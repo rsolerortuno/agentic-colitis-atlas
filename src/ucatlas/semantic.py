@@ -24,7 +24,7 @@ NUM = re.compile(r"(?<![\w.])([-−])?(\d+(?:\.\d+)?(?:[eE][-−+]?\d+)?)(\s?%)?
 # p- and q-values and any word ending in that letter ("from 0.5"). Numbers glued to letters ("M13", "CD70", "3p") are
 # never extracted by NUM in the first place.
 EXEMPT_BEFORE = re.compile(r"(\b(phase|rank|ranked|top|grade|stage|tier|version|step|chromosome|chr|pmid:?|uniprot|chembl)"
-                           r"|#|[A-Za-z]-)\s*$", re.I)
+                           r"|#|\b[A-Za-z][A-Za-z0-9]*-)\s*$", re.I)
 THRESHOLD_BEFORE = re.compile(r"(\bat|<|≤|<=|>|≥|>=|threshold|cut-?off|alpha|α|fdr|bh)\s*$", re.I)
 THRESHOLDS = {0.001, 0.01, 0.05, 0.1, 0.25}   # significance levels written as such ("not significant at 0.05")
 DRUG_AFTER = re.compile(r"^\s+[A-Z][A-Z0-9-]{3,}")   # "IODINE I 124 GIRENTUXIMAB": part of a drug name
@@ -84,7 +84,8 @@ def _matches(n: dict, candidates) -> bool:
 # Only these source fields store fractions that can be displayed as percentages.
 # A log fold-change, p-value or score must never silently become a percentage.
 FRACTION_FIELDS = {"share_of_tumor_transcripts", "freq", "loss_freq", "gain_freq",
-                   "p_top10", "p_top25", "p_top100", "cpm_share", "source_share"}
+                   "p_top10", "p_top25", "p_top100", "cpm_share", "source_share",
+                   "retained_fraction", "dominant_lineage_share"}
 PERCENT_FIELDS = {"pct_expressing", "source_pct",
                   "tumour_cells_expressing_pct_weakest_quarter_of_donors",
                   "tumour_cells_expressing_pct_median_donor"}  # already stored on the 0–100 scale
@@ -172,7 +173,99 @@ def check(text: str, gene: str | None, evidence: list[dict], extra_values: set[f
         if context_mismatch or len(candidates) != 1 or (n["percent"] and field not in FRACTION_FIELDS) or not _matches(n, candidates):
             unmatched.append(n["text"])
     return {"unmatched_numbers": unmatched, "direction_contradiction": _direction(text, gene, evidence),
-            "numeric_binding_errors": binding_errors, "uncited_drugs": uncited_drugs(text, evidence)}
+            "numeric_binding_errors": binding_errors, "uncited_drugs": uncited_drugs(text, evidence),
+            "scope_mismatch": cohort_scope_mismatch(text, gene, evidence)}
+
+
+# ------------------------------------------------------------------ single-cohort scope check (M39, 2026-12-23)
+# A statement generalizing about UC / inflamed mucosa (or invoking a pooled meta-analysis) cannot rely silently on a
+# single-cohort omics_de record (stale-cohort substitution): it must cite expression_meta, or explicitly name the
+# cited cohort (e.g., GSE16879, GSE193677, MSCCR, UNIFI, PURSUIT, PROTECT, RISK, ACT1, EUCALYPTUS).
+COHORT_ALIASES: dict[str, tuple[str, ...]] = {
+    "GSE193677": ("MSCCR",),
+    "GSE206285": ("UNIFI",),
+    "GSE92415": ("PURSUIT",),
+    "GSE109142": ("PROTECT",),
+    "GSE117993": ("RISK",),
+    "GSE23597": ("ACT1",),
+    "GSE72819": ("EUCALYPTUS",),
+}
+GENERAL_MUCOSA_CLAIM = re.compile(
+    r"\b(UC\s+mucosa|ulcerative\s+colitis|in\s+UC\b|inflamed\s+UC|inflamed\s+mucosa|colitis\s+mucosa|colon\s+mucosa)\b",
+    re.I,
+)
+META_SCOPE_CLAIM = re.compile(
+    r"\b(meta[-_ ]?analys(?:is|es)|pooled(?:\s+\d+-cohort)?\s+estimate|pooled\s+(?:log2\s*FC|effect|change))\b",
+    re.I,
+)
+
+
+def cohort_scope_mismatch(text: str, gene: str | None, evidence: list[dict]) -> str | None:
+    """Flag statements that generalize from a single-cohort omics_de record without naming its cohort or citing expression_meta."""
+    if not text or not evidence:
+        return None
+    target_gene = gene.upper() if gene else None
+    meta_genes = {
+        str(e.get("gene") or "").upper()
+        for e in evidence
+        if e.get("type") == "expression_meta"
+    }
+    omics_with_cohort = [
+        e for e in evidence
+        if e.get("type") == "omics_de"
+        and e.get("cohort")
+        and (not target_gene or not e.get("gene") or str(e.get("gene")).upper() == target_gene)
+    ]
+    if not omics_with_cohort:
+        return None
+
+    has_meta = (target_gene in meta_genes) if target_gene else bool(meta_genes)
+    if has_meta:
+        return None
+
+    # Rule 1: invoking meta-analysis / pooled estimate while citing only single-cohort omics_de (no expression_meta)
+    if META_SCOPE_CLAIM.search(text):
+        cohorts = sorted({str(e["cohort"]) for e in omics_with_cohort})
+        return f"meta-analysis/pooled scope claimed while citing only single-cohort omics_de ({', '.join(cohorts)}) without expression_meta"
+
+    # Rule 2: general disease-mucosa expression claim backed by disease-vs-control omics_de must name its cohort.
+    # Evaluated per sentence/clause (skipping MR risk clauses and negated clauses like "biopsies show no rise")
+    # so multi-topic summary paragraphs do not conflate an unrelated clause with a single-cohort DE citation.
+    dvc = [e for e in omics_with_cohort if e.get("contrast") in (None, "uc_vs_control", "inflamed_vs_control")]
+    if not dvc:
+        return None
+    has_de_mucosa_claim = False
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        if not GENERAL_MUCOSA_CLAIM.search(sentence):
+            continue
+        flat = re.sub(r"\[[^\]]*\]", lambda m: re.sub(r"[;,:]", " ", m.group(0)), sentence)
+        for clause in CLAUSE.split(flat):
+            if RISK.search(clause) or RESPONDER.search(clause) or _negated(clause) or DIRECTION_EXEMPT.search(clause):
+                continue
+            if _said(clause) is not None or PRINTED_LFC.search(clause):
+                has_de_mucosa_claim = True
+                break
+        if has_de_mucosa_claim:
+            break
+    if not has_de_mucosa_claim:
+        return None
+
+    missing: list[str] = []
+    for e in dvc:
+        coh = str(e["cohort"]).strip()
+        names = [coh, *COHORT_ALIASES.get(coh.upper(), ())]
+        src = str(e.get("source") or "")
+        if src.upper().startswith("DATASET:"):
+            names.append(src.split(":", 1)[1].strip())
+        if not any(n and re.search(rf"(?<![A-Za-z0-9]){re.escape(n)}(?![A-Za-z0-9])", text, re.I) for n in names):
+            if coh not in missing:
+                missing.append(coh)
+    if missing:
+        return (
+            f"general mucosal expression claim cites single-cohort omics_de ({', '.join(missing)}) "
+            f"without naming the cohort or citing expression_meta"
+        )
+    return None
 
 
 # ------------------------------------------------------------------ drug names (2026-11-23)
@@ -192,17 +285,34 @@ def _drug_pattern() -> re.Pattern | None:
     global _DRUGS
     if _DRUGS is None:
         import json as _json
+        import sqlite3 as _sqlite3
         names: set[str] = set()
         try:
-            from .graph import GraphStore
-            conn = GraphStore().conn
-            for (p,) in conn.execute("select props from evidence where type in ('open_targets_drug', 'clinical_indications')"):
-                d = _json.loads(p)
-                vals = [d.get("drug")] + [x for k, v in d.items() if k.endswith("_drugs") and isinstance(v, list) for x in v]
-                names |= {str(v).strip().lower() for v in vals if v}
-            for (p,) in conn.execute("select props from evidence where type = 'drug_literature'"):
-                d = _json.loads(p)
-                names |= {str(v).strip().lower() for v in [d.get("drug")] + list(d.get("names") or []) if v}
+            from . import graph as _graph
+            from .paths import GRAPH_DB
+            if isinstance(_graph.GraphStore, type):
+                # Never create an empty data/graph/kg.sqlite on data-free clones/CI; open read-only if present.
+                if GRAPH_DB.exists() and GRAPH_DB.stat().st_size > 0:
+                    conn = _sqlite3.connect(f"file:{GRAPH_DB}?mode=ro", uri=True)
+                    close_conn = True
+                else:
+                    conn = None
+                    close_conn = False
+            else:
+                conn = _graph.GraphStore().conn
+                close_conn = False
+            if conn is not None:
+                try:
+                    for (p,) in conn.execute("select props from evidence where type in ('open_targets_drug', 'clinical_indications')"):
+                        d = _json.loads(p)
+                        vals = [d.get("drug")] + [x for k, v in d.items() if k.endswith("_drugs") and isinstance(v, list) for x in v]
+                        names |= {str(v).strip().lower() for v in vals if v}
+                    for (p,) in conn.execute("select props from evidence where type = 'drug_literature'"):
+                        d = _json.loads(p)
+                        names |= {str(v).strip().lower() for v in [d.get("drug")] + list(d.get("names") or []) if v}
+                finally:
+                    if close_conn:
+                        conn.close()
         except Exception:   # no graph (CI without data): nothing to check against
             names = set()
         names = {n for n in names if re.fullmatch(r"[a-z][a-z0-9-]{4,}", n)}
@@ -248,19 +358,34 @@ def _de_signs(evidence: list[dict]) -> dict[str, dict[str, set[int]]]:
     signs: dict[str, dict[str, set[int]]] = {}
     for e in evidence:
         t, gene = e.get("type"), e.get("gene")
-        if t in ("omics_de", "expression_meta") and e.get("significant") and gene:
-            _add(signs, gene, str(e.get("layer") or "*").lower(), _sign(e.get("log2fc")))
+        if t == "expression_meta" and gene:
+            p = e.get("padj")
+            if e.get("significant") or (isinstance(p, (int, float)) and p < SIG):
+                _add(signs, gene, str(e.get("layer") or "rna").lower(), _sign(e.get("log2fc")))
+        elif t == "omics_de" and gene:
+            p = e.get("padj")
+            contrast = e.get("contrast")
+            if e.get("significant") or (
+                isinstance(p, (int, float)) and p < SIG
+                and contrast in (None, "inflamed_vs_control", "uc_vs_control")
+            ):
+                _add(signs, gene, str(e.get("layer") or "rna").lower(), _sign(e.get("log2fc")))
+        elif ((t and t.endswith("_de") and t != "proteomics_de") or t == "sc_tumor_vs_pt") and gene:
+            p = e.get("padj")
+            if e.get("significant") or (isinstance(p, (int, float)) and p < SIG):
+                _add(signs, gene, str(e.get("layer") or "rna").lower(), _sign(e.get("log2fc")))
         elif t in ("expression_adjusted", "composition_effect") and gene:
             for pre in ("adjusted", "unadjusted"):
                 p = e.get(f"{pre}_padj")
                 if isinstance(p, (int, float)) and p < SIG:
                     _add(signs, gene, str(e.get("layer") or "*").lower(), _sign(e.get(f"{pre}_log2fc")))
-        elif t == "discovery_profile" and gene and (e.get("cohorts_up") or 0) >= 5:
+        elif t == "discovery_profile" and gene and (e.get("cohorts_up") or 0) >= 2:
             _add(signs, gene, "rna", _sign(e.get("meta_log2fc")))
         elif t in ("pathway_activity", "tf_activity") and e.get("name"):
             up, down = e.get("cohorts_up") or 0, e.get("cohorts_down") or 0
             if up != down and min(up, down) == 0:
-                _add(signs, e["name"], "*", 1 if up else -1)
+                layer = "activity" if t == "tf_activity" else "*"
+                _add(signs, e["name"], layer, 1 if up else -1)
     return signs
 
 
@@ -302,36 +427,57 @@ def _lit_signs(evidence: list[dict]) -> dict[str, set[int]]:
 
     A source clause counts only when it names the gene, speaks of expression, is not negated and does not describe
     an experimental intervention ("knockdown of X reduced ..."): what the paper measured, not what it did.
+    Reads both `literature_relation.sentence` and verbatim `quote` fields inside curated dossier literature
+    records (`known_literature`, `repurposing_literature`, `shortlist_literature`).
     """
+    import ast
     out: dict[str, set[int]] = {}
-    for e in evidence:
-        if e.get("type") != "literature_relation" or not e.get("sentence"):
-            continue
-        for name in {str(e.get(k) or "") for k in ("subject_text", "object_text", "gene")}:
+
+    def _scan(names: set[str], text: str) -> None:
+        if not text:
+            return
+        for name in names:
             if not re.fullmatch(r"[A-Z][A-Z0-9-]{1,14}", name) or name in NOT_GENES:
                 continue                       # gene symbols only, not "IBD" or "UC"
-            # source sentences list genes ("ACSF2, NPY, SLC26A3 and PKLPP2 were lower"): split at clause breaks only
-            for clause in LIT_CLAUSE.split(e["sentence"]):
-                if not re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", clause) or not EXPRESSION_CUE.search(clause):
+            for clause in LIT_CLAUSE.split(text):
+                if not re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", clause, re.I) or not EXPRESSION_CUE.search(clause):
                     continue
                 if NEGATION.search(clause) or INTERVENTION.search(clause) or DIRECTION_EXEMPT.search(clause):
                     continue
                 said = _said(clause)
                 if said is not None:
                     out.setdefault(name.upper(), set()).add(said)
+
+    for e in evidence:
+        t = e.get("type")
+        if t == "literature_relation" and e.get("sentence"):
+            names = {str(e.get(k) or "") for k in ("subject_text", "object_text", "gene")}
+            _scan(names, e["sentence"])
+        elif t in ("known_literature", "repurposing_literature", "shortlist_literature") and e.get("gene"):
+            kp = e.get("key_papers")
+            if isinstance(kp, str):
+                try:
+                    kp = ast.literal_eval(kp.replace(": nan", ": None"))
+                except Exception:
+                    kp = []
+            if isinstance(kp, list):
+                gene = str(e["gene"])
+                for paper in kp:
+                    if isinstance(paper, dict) and paper.get("quote"):
+                        _scan({gene}, str(paper["quote"]))
     return out
 
 
 # Clauses are checked one at a time, so "protein down ... but RNA up" or a survival clause next to an expression clause
 # no longer hides the whole sentence (verifier sabotage test, 2026-11-03: 16 % of flipped directions were caught).
-CLAUSE = re.compile(r"[;,:]|\bbut\b|\bwhile\b|\bwhereas\b|\band\b|\bwith\b", re.I)
-LIT_CLAUSE = re.compile(r"[;:]|\bbut\b|\bwhile\b|\bwhereas\b", re.I)
+CLAUSE = re.compile(r"[;,:]|\bbut\b|\bwhile\b|\bwhereas\b|\balthough\b|\bthough\b|\byet\b|\band\b|\bwith\b", re.I)
+LIT_CLAUSE = re.compile(r"[;:]|\bbut\b|\bwhile\b|\bwhereas\b|\balthough\b", re.I)
 NOT_GENES = {"UC", "IBD", "CD", "HC", "NC", "DSS", "TNBS", "RNA", "DNA", "AUC", "ROC"}
 # Survival or dependency words make a whole sentence prognostic; ordering words ("ranks first", "placed above",
 # "score") only exempt their own clause ("tops the ranking: log2FC is up" still states a direction).
 SENTENCE_EXEMPT = re.compile(r"\b(survival|prognos\w*|hazard|dependency)\b", re.I)
-LAYER_WORD = re.compile(r"\b(RNA|mRNA|transcripts?|protein|proteome|phospho\w*)\b", re.I)
-PRINTED_LFC = re.compile(r"log2\s*FC\s*[=:]?\s*([-−]?\d+(?:\.\d+)?)", re.I)
+LAYER_WORD = re.compile(r"\b(RNA|mRNA|transcripts?|protein|proteome|phospho\w*|regulon|activity)\b", re.I)
+PRINTED_LFC = re.compile(r"(?:meta_)?log2\s*FC\s*[=:]?\s*([-−]?\d+(?:\.\d+)?)", re.I)
 # "control" side of a disease-vs-control comparison (healthy mucosa, non-inflamed mucosa, adjacent normal tissue)
 CONTROL_WORDS = r"(normal|healthy|adjacent|controls?|non-?inflamed|uninflamed|quiescent)"
 RELATIVE_TO_NORMAL = re.compile(r"\b(higher|lower|up|down|increased|decreased|elevated|reduced)\s+in\s+(the\s+)?"
@@ -344,7 +490,7 @@ VERSUS_CONTROL = re.compile(r"\b(versus|vs\.?|compared\s+(with|to)|relative\s+to
 TUMOUR = re.compile(r"\b(tumou?rs?|(?<!non-)(?<!non)inflamed|inflammation|lesions?|lesional|diseased|active disease|"
                     r"colitis|UC)\b", re.I)
 # treatment response: the side the direction word refers to ("lower in non-responders", "higher in responders")
-RESPONDER = re.compile(r"\b(non-?responders?|responders?)\b", re.I)
+RESPONDER = re.compile(r"\b(non-?respond(?:ers?|ing)|non-?response|responders?)\b", re.I)
 # genetic risk: Mendelian randomisation sentences ("genetically lower protein raises UC risk", "... is protective")
 RISK = re.compile(r"\b(risk|protective|protects?|susceptibility)\b", re.I)
 OUT_UP = re.compile(r"\b(raises|raising|increases|increasing)\b|\b(higher|increased|greater|elevated)\s+(\w+\s+)?risk\b"
@@ -371,7 +517,13 @@ def _layer_of(clause: str) -> str | None:
     if not m:
         return None
     w = m[-1].lower()
-    return "rna" if w in ("rna", "mrna", "transcript", "transcripts") else "protein" if w.startswith("prot") else "phospho"
+    if w in ("rna", "mrna", "transcript", "transcripts"):
+        return "rna"
+    if w.startswith("prot"):
+        return "protein"
+    if w in ("regulon", "activity"):
+        return "activity"
+    return "phospho"
 
 
 # a clause about what a drug does ("the antagonist lowered blood neutrophil counts") is not a statement about the
@@ -396,14 +548,22 @@ def _negated(clause: str) -> bool:
 
 # Each clause check returns (verdict, message): verdict "contra" (the clause contradicts the evidence), "ok" (it agrees)
 # or None (nothing to compare).
-def _response_clause(clause: str, arms: dict[str, int]) -> tuple[str | None, str]:
+def _response_clause(clause: str, arms: dict[str, int], sentence: str = "") -> tuple[str | None, str]:
     m = re.search(r"\b(higher|lower|up|down|increased|decreased|elevated|reduced)\b.*?" + RESPONDER.pattern, clause, re.I)
+    if not m and sentence and RESPONDER.search(sentence) and re.search(r"\bbaseline\b", clause, re.I):
+        m_dir = re.search(r"\b(higher|lower|up|down|increased|decreased|elevated|reduced)\b", clause, re.I)
+        m_resp = RESPONDER.search(sentence)
+        if m_dir and m_resp:
+            m = (m_dir.group(1), m_resp.group(1))
+    elif m:
+        m = (m.group(1), m.group(2))
     if not m or _negated(clause) or not arms:
         return None, ""
-    said = 1 if UP.fullmatch(m.group(1)) else -1
-    if not re.match(r"non", m.group(2), re.I):
+    said = 1 if UP.fullmatch(m[0]) else -1
+    if not re.match(r"non", m[1], re.I):
         said = -said                      # "higher in responders" = lower in non-responders
-    named = [a for a in arms if re.search(rf"\b{re.escape(a.split(' (')[0])}\b", clause, re.I)]
+    scope = clause if any(re.search(rf"\b{re.escape(a.split(' (')[0])}\b", clause, re.I) for a in arms) else sentence or clause
+    named = [a for a in arms if re.search(rf"\b{re.escape(a.split(' (')[0])}\b", scope, re.I)]
     seen = {arms[a] for a in (named or arms)}
     if len(seen) != 1:
         return None, ""
@@ -481,8 +641,11 @@ def _direction(text: str, gene: str | None, evidence: list[dict]) -> str | None:
     is protective"), so a multi-gene comparison is never attributed to the wrong gene.
     """
     de, resp, mr, lit = _de_signs(evidence), _response_signs(evidence), _mr_signs(evidence), _lit_signs(evidence)
-    # pathway and transcription-factor names must be named in the clause itself ("pathways rise together" is not p53)
-    pathways = {str(e.get("name")).upper() for e in evidence if e.get("type") in ("pathway_activity", "tf_activity", "response_pathway")}
+    # pathway names must be named in the clause itself; TFs whose symbol is also a gene in the evidence stay eligible
+    gene_subjects = {str(e.get("gene")).upper() for e in evidence if e.get("gene")}
+    pathways = {str(e.get("name")).upper() for e in evidence
+                if e.get("type") in ("pathway_activity", "tf_activity", "response_pathway")
+                and str(e.get("name")).upper() not in gene_subjects}
     subjects = set(de) | set(resp) | set(mr) | set(lit)
     if not subjects:
         return None
@@ -491,8 +654,8 @@ def _direction(text: str, gene: str | None, evidence: list[dict]) -> str | None:
         return [g for g in subjects if re.search(rf"(?<![\w-]){re.escape(g)}(?![\w-])", s, re.I)]
 
     def check(clause: str, sentence: str, target: str) -> tuple[str | None, str]:
-        if RESPONDER.search(clause):
-            return _response_clause(clause, resp.get(target, {}))
+        if RESPONDER.search(clause) or (RESPONDER.search(sentence) and re.search(r"\bbaseline\b", clause, re.I) and target in resp):
+            return _response_clause(clause, resp.get(target, {}), sentence=sentence)
         if RISK.search(clause) and target in mr:
             return _risk_clause(clause, mr[target])
         return _de_clause(clause, sentence, de.get(target, {}), lit.get(target, set()))

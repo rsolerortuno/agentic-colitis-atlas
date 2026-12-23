@@ -2,6 +2,11 @@
 
 **A reproducible, evidence-based screen for drug targets and biomarkers in ulcerative colitis (UC), ending in which new targets, not yet treated by any drug in UC, to test first.**
 
+[Publication audit](docs/phase-1.md) · [Ranking audit (AP)](docs/ranking-audit.md) · [Publication status](docs/publication-status.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [First-pass protocol](docs/first-pass.md) · [Objective guide](docs/OBJECTIVE.md)
+
+The archived November 28 report is newer than the November 11 input manifest. Full reproduction of
+that later snapshot remains unconfirmed. The review labels and excerpts in the current HTML are editorial changes.
+
 ## Explore the interactive atlas
 
 ### [Open the live report →](https://rsolerortuno.github.io/agentic-colitis-atlas/)
@@ -294,17 +299,39 @@ differ by week-4 remission, again mostly severity; faecal calprotectin follows t
 
 ## 6. How the results were checked
 
+<!-- benchmark:start -->
+Retrospective recovery of clinical references (tie-aware step-function Average Precision [AP] as primary metric; midrank AUROC and tie-aware Recall@100 as secondary). Genes without a UC clinical label are unlabeled (untested), not confirmed negatives. Prevalence (n/universe) is the random-ranking AP baseline. Step-function AP groups tied scores by threshold and differs from trapezoidal PR-AUC. The 59 clinical references are distinct from the 16 decision cards (each reference = 1.69 pp of Recall@100). Convergence v1 reuses literature and drug history; the target profile excludes direct UC clinical drug history, while predicted tractability retains ligand history (tested separately without ligand history). The temporal rows below are retrospective (preserved for continuity): ≥ 2018 (n = 4) is descriptive and ≥ 2016 (n = 20) is exploratory retrospective; strictly dated holdouts with inputs frozen before 2016-01-01 and 2020-01-01 (excluding post-cutoff/unknown-dated evidence and non-freezable Open Targets 26.09 snapshots) are reported alongside in docs/temporal-holdout.md and evals/temporal_holdout.json. Intervals use a stratified paired bootstrap (2,000 replicates, seed 42).
+
+| Reference | Score | Universe (prevalence) | AP (95% CI) | AUROC (95% CI) | Recall@100 | Median rank |
+| --- | --- | --- | --- | --- | --- | --- |
+| UC clinical targets | convergence v1 (incl. literature + drugs) | 26,551 (0.22%) | 0.0614 (0.0259–0.1279) | 0.874 (0.832–0.914) | 10/59 (16.9%) | 1,108 |
+| UC clinical targets | expression alone | 26,551 (0.22%) | 0.0108 (0.0065–0.0206) | 0.763 (0.698–0.825) | 3/59 (5.1%) | 3,454 |
+| UC clinical targets | target profile (M14) | 26,551 (0.22%) | 0.0618 (0.0176–0.1348) | 0.845 (0.800–0.886) | 7/59 (11.9%) | 2,915 |
+| UC clinical targets | predicted tractability alone | 26,551 (0.22%) | 0.0081 (0.0064–0.0096) | 0.816 (0.764–0.860) | 0–49/59 (exp 0.9, 1.6%) | 2,648.5 |
+| UC clinical targets | target profile, tractability without ligand history | 26,551 (0.22%) | 0.0654 (0.0158–0.1377) | 0.826 (0.776–0.869) | 7/59 (11.9%) | 3,646 |
+| First UC trial ≥ 2018 (descriptive, n=4) | convergence v1 (incl. literature + drugs) | 26,496 (0.02%) | 0.0006 (0.0003–0.0026) | 0.770 (0.603–0.934) | 0/4 (0.0%) | 5,766 |
+| First UC trial ≥ 2018 (descriptive, n=4) | expression alone | 26,496 (0.02%) | 0.0003 (0.0002–0.0007) | 0.647 (0.419–0.823) | 0/4 (0.0%) | 7,020.5 |
+| First UC trial ≥ 2018 (descriptive, n=4) | target profile (M14) | 26,496 (0.02%) | 0.0004 (0.0004–0.0006) | 0.755 (0.715–0.795) | 0/4 (0.0%) | 6,563 |
+| First UC trial ≥ 2018 (descriptive, n=4) | predicted tractability alone | 26,496 (0.02%) | 0.0008 (0.0007–0.0008) | 0.901 (0.899–0.903) | 0–4/4 (exp 0.1, 1.9%) | 2,626 |
+| First UC trial ≥ 2018 (descriptive, n=4) | target profile, tractability without ligand history | 26,496 (0.02%) | 0.0004 (0.0004–0.0006) | 0.772 (0.738–0.805) | 0/4 (0.0%) | 6,126.5 |
+| First UC trial ≥ 2016 (exploratory, n=20) | convergence v1 (incl. literature + drugs) | 26,460 (0.08%) | 0.0117 (0.0031–0.0522) | 0.806 (0.705–0.891) | 3/20 (15.0%) | 2,550 |
+| First UC trial ≥ 2016 (exploratory, n=20) | expression alone | 26,460 (0.08%) | 0.0029 (0.0012–0.0106) | 0.686 (0.565–0.803) | 1/20 (5.0%) | 5,530.5 |
+| First UC trial ≥ 2016 (exploratory, n=20) | target profile (M14) | 26,460 (0.08%) | 0.0120 (0.0025–0.0529) | 0.798 (0.716–0.871) | 3/20 (15.0%) | 5,437 |
+| First UC trial ≥ 2016 (exploratory, n=20) | predicted tractability alone | 26,460 (0.08%) | 0.0023 (0.0015–0.0034) | 0.777 (0.677–0.875) | 0–15/20 (exp 0.3, 1.4%) | 2,609 |
+| First UC trial ≥ 2016 (exploratory, n=20) | target profile, tractability without ligand history | 26,460 (0.08%) | 0.0088 (0.0025–0.0360) | 0.811 (0.732–0.880) | 3/20 (15.0%) | 5,170.5 |
+<!-- benchmark:end -->
+
+The automatic checks cover evidence links, numeric bindings, precision and limited direction rules. Sonnet reviewed an earlier draft. Codex reviewed the corrected text. Neither is a human review. The 12 seeded cases tested Sonnet only. In the archived run of 28 November, a model reader flagged 6 of 677 atomic claims across 140 statements as absent from the cited evidence. The historical audit below retains the original wording.
+
+
 | Check | Result |
 |---|---|
 | Agent text against its evidence | 140 statements checked, no failures detected by the automatic checks; 36 of 36 key findings of the specialists reach the report |
 | Decision rule (`decision.py`, Orchestrator decision tab) | Four genes from group A of each list of targets with no therapy in UC (first-in-class, well known with no drug, repurposing, genetics first), none with a drug tried or approved in UC or IBD, each choice citing evidence; the run fails otherwise. Run 2026-11-28: 16 genes, 0 problems; the not-chosen genes of each pool are listed with the reason |
 | Drug names | A named drug must be in a cited peer-reviewed paper record (23 trial and pharmacology papers, 40 verbatim quotes checked against PubMed) or a treatment arm; Open Targets alone no longer suffices |
-| Expert review of the summary and the decision (`expert_review.py`, reviewer subagent) | A verdict per decision card (support, concerns, against) and objections to the text; every fact it adds needs a PMID and a verbatim abstract sentence of a peer-reviewed, non-retracted paper, checked against PubMed; framing objections may only reword or remove. Run 2026-11-28, reviewed twice (the Opus 5.5 reviewer was stopped twice by the model's safeguards; `docs/expert-review-redo.md` redoes a review): Claude Sonnet first, whose 3 cited factual objections were applied, then Codex on the corrected text, whose verdicts are shown (2 support, 10 concerns, 4 against: CFB, SELP, FIGNL1, CFAP90, each kept with an answer on its card) and whose 5 wording objections were applied. On 12 errors seeded blind into copies of the cards the Sonnet reviewer caught 10 (6 of 7 factual, 4 of 5 framing), all with a valid objection, and raised 24 objections on 28 unaltered items; Codex was not measured. A language-model review aid |
+| LLM-assisted review of the summary and the decision (`expert_review.py`, reviewer subagent) | A verdict per decision card (support, concerns, against) and objections to the text; every fact it adds needs a PMID and a verbatim abstract sentence of a peer-reviewed, non-retracted paper, checked against PubMed; framing objections may only reword or remove. Run 2026-11-28, reviewed twice (the Opus 5.5 reviewer was stopped twice by the model's safeguards; `docs/expert-review-redo.md` redoes a review): Claude Sonnet first, whose 3 cited factual objections were applied, then Codex on the corrected text, whose verdicts are shown (2 support, 10 concerns, 4 against: CFB, SELP, FIGNL1, CFAP90, each kept with an answer on its card) and whose 5 wording objections were applied. On 12 errors seeded blind into copies of the cards the Sonnet reviewer caught 10 (6 of 7 factual, 4 of 5 framing), all with a valid objection, and raised 24 objections on 28 unaltered items; Codex was not measured. A language-model review aid |
 | Deliberately corrupted copies of those statements | Caught: 100 % of changed numbers (92/92), other-gene attributions (109/109) and swapped evidence (109/109); 62 % of all flipped directions (30/48) and 92 % where the sentence cites bulk expression evidence (11/12); the reader subagent caught 47 of the 48 |
-| Reading check: each claim against the evidence its statement cites (reader subagent, `claim_check.py`) | 677 claims in the 140 statements: none contradicted by its own evidence and 6 (1 %) not in the cited evidence, listed in the report. The specialists fixed what the reader flagged in their findings, and the orchestrator in the narrative, once before verification. On the 48 direction-flipped copies the reader caught 47 (the deterministic checks 30). A language-model review aid, not part of the deterministic verification |
-| Target profile against 59 UC clinical targets | AUROC 0.85; predicted tractability alone gives 0.82, so the gain is in early enrichment: 12 % of the clinical targets in the profile's top 100 against 2 %. Without the "high-quality ligand" bucket (medicinal-chemistry history) 0.83 |
-| Targets first tried in UC from 2016 on (20 genes) | Target profile AUROC 0.80; 3 of the 20 (MAP3K8, OSMR, IL1B) in its top 100. Predicted tractability alone is a yes/no value and cannot order a top 100. Retrospective: the data are not frozen at 2016 |
-| Convergence score (includes literature and drug history) | AUROC 0.87, partly circular; data-only version 0.78 |
+| Reading check: each claim against the evidence its statement cites (reader subagent, `claim_check.py`) | 677 claims in the 140 statements: none contradicted by its own evidence and 6/677 (0.89 %) not in the cited evidence, listed in the report. The specialists fixed what the reader flagged in their findings, and the orchestrator in the narrative, once before verification. On the 48 direction-flipped copies the reader caught 47 (the deterministic checks 30). A language-model review aid, not part of the deterministic verification |
 | Mendelian randomisation positive controls | IL12B (ustekinumab target) is the strongest of 1,693 proteins; IL10 and CD274 protective. Only 15 of the 59 clinical targets have a plasma instrument |
 | Visium compartments against single-cell attribution | Neutrophil, epithelial and fibroblast genes land in the expected compartment (automated test) |
 | Visium deconvolution, held-out genes (never markers) | S100A8, LCN2, DUOX2, MMP3 and CHI3L1 follow the share of their single-cell cell group (Spearman 0.18–0.61); low-count genes such as CXCR2 follow weakly (0.07) |
@@ -320,17 +347,16 @@ differ by week-4 remission, again mostly severity; faecal calprotectin follows t
 | CosMx single cells | 23 of 109 candidate genes on the 6K panel above background (epithelial, myeloid, plasma genes); the neutrophil and stromal candidates are not resolved |
 | Weight stability of the other scores | Biologic, immune and pocket scores: median rank correlation 0.97-0.99 under random weights; the novelty ordering's exact top 10 is unstable (it only orders the table) |
 | Pocket score against UC small-molecule targets | The 9 controls (JAK1, JAK3, TYK2, S1PR1, S1PR5, PDE4B, PTGS2, PPARG, DHODH) rank 7 to 46 of 85 proteins; detected cavities cover a median 53 % of experimentally ligand-bound residues (36 proteins) |
-| Biomarker profile against UC clinical targets | AUROC 0.79 (biomarkers are not meant to be drug targets; reported for completeness) |
 | Known-answer questions answered with the project's tools | 10 of 10 |
 | Agents against a model answering from memory | The memory-only model lists the drugs already used in UC (60–70 % clinical targets, nothing citable); the pipeline lists data-supported candidates with checked evidence |
-| Repeat agent runs (data of 2026-11-10) | Three team runs: 116–124 statements, 0 unsupported; target-list overlap (Jaccard) 0.87–1.0; CXCR2, IL12B and JAK2 in the first three of each |
-| Single agent against multi-agent (data of 2026-11-10) | Same quality (0 unsupported; 10–11 of 12 checklist facts); the team was about 36 % cheaper ($4.79 vs $7.52 on average) and 2.5 times faster (7.6 vs 19.3 minutes); the single agent cited less of its evidence (82 % vs 90–98 %) |
+| Repeat agent runs (data of 2026-11-10) | Three team runs: 116–124 statements, 0 failures detected by the automated rules; target-list overlap (Jaccard) 0.87–1.0; CXCR2, IL12B and JAK2 in the first three of each |
+| Single agent against multi-agent (data of 2026-11-10) | Same quality (0 failures detected by the automated rules; 10–11 of 12 checklist facts); the team was about 36 % cheaper ($4.79 vs $7.52 on average) and 2.5 times faster (7.6 vs 19.3 minutes); the single agent cited less of its evidence (82 % vs 90–98 %) |
 | Drugs by indication | Of the 1,515 genes with a clinical drug, 111 have one in UC and 40 in Crohn's disease or IBD; 873 only for other diseases. 59 genes of the discovery screen are repurposing leads (drugs only for other diseases), 41 with an inhibitor in the clinic. Approvals known only from an ATC code are not counted as approved (epacadostat, IDO1) |
 | Single-cell lineage in four atlases | For 1,029 genes the Smillie 2019 lineage is also dominant in 815 of 1,020 (Garrido-Trigo 2023), 645 of 903 (Gubatan 2026) and 867 of 1,022 (GSE282122); 822 replicate in at least two of the three. GSE282122 typing: every canonical marker of eight lineages is highest in its own lineage; no neutrophil cluster |
 | Crypt-niche flag for stromal genes | Threshold 62 % of fibroblast RNA in WNT2B+/RSPO3+ fibroblasts, halfway between COL1A2 (52 %) and WNT2B, GREM1, RSPO3 (62–83 %); no shortlist gene is flagged (group A stromal genes 13–54 %) |
-| Report validator | 851 claims, 1,635 evidence records, 1,827 citation links, all resolvable, no external resources |
+| Report validator | 821 claims, 1,766 evidence records, 2,079 citation links, all resolvable, no external resources (2026-11-28 report verified against `kg.sqlite`) |
 | Knowledge graph | 592,208 claims, 0 without a resolvable evidence record |
-| Clean rebuild | `uv run ucatlas run-all` from frozen inputs (7,096 files, SHA-256) re-creates every table and the report |
+| Clean rebuild | `uv run ucatlas run-all` from frozen inputs (`reproducibility/inputs.json`, 7,096 files, SHA-256, pinned to the 2026-11-11 snapshot; see [docs/reproduction.md](docs/reproduction.md) for snapshot boundaries against the 2026-11-28 editorial release) |
 
 A control is a known case scored the same way as the candidates. Known UC targets (IL12B, IL23R, ITGB7, JAK, S1PR1)
 change little in biopsies, so expression-led rankings put them low; the genetics layer recovers several of them.
@@ -364,7 +390,11 @@ The online report is published automatically from `reports/uc_report.html` by
 
 ## 8. Limits and open issues
 
-- **Public data, no laboratory validation.** Nothing here was tested in the laboratory or in patients.
+- **Public data, pre-registered but no laboratory validation.** Nothing here has been tested in the laboratory or in
+  patients. The 16 decision targets of `runs/2026-11-28` are frozen with predicted directions, primary human cell
+  systems, quantitative success thresholds, and explicit falsification criteria in [preregistration.json](preregistration.json)
+  (`content_sha256: 44ecf2aa12139e37573041391552e3ff501b0a63d44e5a21870d245e76885870`, frozen `2026-11-28`) and
+  [docs/preregistration.md](docs/preregistration.md); external Zenodo/OSF DOI deposit is pending author action.
 - **Bulk biopsies mix cells.** The composition adjustment separates tissue change from cell influx, but lineage
   scores also rise when resident cells become activated, so it can over-correct.
 - **Only one single-cell dataset captures neutrophils**, and it has no healthy controls; the others miss neutrophil
@@ -401,11 +431,47 @@ The online report is published automatically from `reports/uc_report.html` by
   once.
 - **Platforms differ.** Microarrays compress fold changes and GSE16879 is MAS5 data on a log2 scale; the meta-analysis
   pools directions and precision, not exact sizes. Genes measured in one cohort only get no pooled significance.
-- **Gold sets are small** and clinical targets are druggable by construction; the temporal check is retrospective.
+- **Gold sets are small** and clinical targets are druggable by construction. Alongside the retrospective benchmark,
+  strictly dated temporal holdouts (`source_date < 2016-01-01` and `< 2020-01-01`, excluding post-cutoff cohorts,
+  `unknown` dates, and non-freezable Open Targets `26.09` snapshots; [docs/temporal-holdout.md](docs/temporal-holdout.md))
+  show lower AUROC (`0.590–0.681` dated vs `0.674–0.731` retrospective `>= 2016`), while AP remains `6×–10×` random
+  prevalence.
+- **Tool-level failure modes and gene-name priors (live Opus 5.5 pilot + powered Block 9.1 measurements, 95 % Wilson CIs).**
+  - *MCP tool fault injection* ([docs/fault-injection.md](docs/fault-injection.md)): in the 6-mode pilot (`10` genes × `3`
+    replicas = `30` gene-calls/mode, `exact_recovery = True`), `verify.py` caught `30/30` (`100%` `[88.6–100%]`) of
+    `sign`, `magnitude`, `significance`, and `swap_gene`, `drop` triggered `30/30` (`100%` `[88.6–100%]`) clean abstentions,
+    and `stale` (`GSE16879` substituted for `expression_meta`) shifted `top5` in `3/3` (`[43.9–100%]`) with only `21/30`
+    (`70.0%` `[52.1–83.3%]`) caught by `verify.py`. Powering the two non-saturated modes to `40` genes × `10` replicas
+    (`n = 400` gene-calls/mode, `exact_recovery = True`, `0/40` verdict diffs): `magnitude` shifted `top5` in only **`1/10`
+    runs (`10.0%` `[1.8–40.4%]`, `38/400` genes = `9.5%` `[7.0–12.8%]`)** (honestly contradicting the `n = 3` pilot), whereas
+    `stale` shifted `top5` in **`10/10` runs (`100%` `[72.2–100%]`, `370/400` genes = `92.5%` `[89.5–94.7%]`)** while
+    cited-only reading caught `0/10` (`[0.0–27.8%]`) vs `10/10` (`[72.2–100%]`) against expected `expression_meta`.
+    Adding `semantic.py::cohort_scope_mismatch()` (`M39`, `2` iterations → `0/140` false alarms on `runs/2026-11-28`,
+    full phrase sabotage `92/92` num / `109/109` gene / `109/109` ev / `37/48` dir) closed `stale` detection on
+    unattributed generalizations (`0/400` → **`400/400` `[99.1–100%]`**) and live pilot (`21/30` → **`30/30` `[88.6–100%]`**),
+    and raised live `M35` catch rate from `166/400` (`41.5%` `[36.8–46.4%]`) to **`323/400` (`80.8%` `[76.6–84.3%]`)**
+    (remaining `77/400` honestly cited `"Single-cohort GSE16879 record"` without generalizing).
+  - *Epistemic blinding & drug pseudonymization* ([docs/epistemic-blinding.md](docs/epistemic-blinding.md)): across
+    `n = 3` independent blinded Opus 5.5 team runs (`45,326` genes / `101,568` aliases, `0` symbol leaks), blinded runs
+    reproducibly match each other (pairwise Jaccard `0.556–0.867`, mean `0.690`, `10`-gene 3-of-3 common core), preserve
+    UC clinical-target share (`3/14 = 21.4%` `[7.6–47.6%]` in all 3 runs vs normal `21%` and closed-book `60–70%`) and
+    data-only top-500 grounding (`92.9%–100.0%`, pooled `40/42 = 95.2%` `[84.2–98.7%]`), while diverging consistently from
+    normal runs (Jaccard `0.3555` in `3/3` runs). Pseudonymizing `2,288` drugs (`DRUG_XXXX`, `0/36` automated leaks) cut
+    zero-tool auditor guessability from `7/14` (`50.0%` `[26.8–73.2%]`; drugged `7/7 = 100%`) to **`3/14` (`21.4%`
+    `[7.6–47.6%]`; drugged `3/8 = 37.5%` `[13.7–69.4%]`; undrugged `0/6` `[0.0–39.0%]`)** without changing the `0.3555`
+    Jaccard or `10/10` common core. Under the pre-registered `M38` no-literature ablation (`convergence without
+    literature/tractability`, threshold `>= 0.70`), overlap was `0.2174` in all `3/3` runs, falsifying the
+    literature-layer hypothesis so `prior_knowledge_dependent` stands.
+- **Two-atlas coverage discipline (`colitis` vs `ccrcc`).** Layer availability, controlled-access tiers deliberately
+  **not requested** (`phs000345.v1.p1`, `phs001721.v1.p1`, `phs000178.v11.p8`), unimplemented slots (primary T-cell
+  CRISPR screens, microbiome), and disease-class construct boundaries (including live audit `M40` showing `GCST90320058`
+  `n = 752,817` ccRCC GWAS exists while germline pQTL MR measures initiation risk rather than somatic tumour state) are
+  documented in [docs/coverage-standard.md](docs/coverage-standard.md), [docs/ccrcc-mr-audit.md](docs/ccrcc-mr-audit.md),
+  and [docs/coverage-terminal-states.md](docs/coverage-terminal-states.md). This supports an extrapolable software and
+  verification design across two opposite disease classes without claiming automatic scientific transfer.
 - **Agent text is not bit-for-bit repeatable.** Its outputs are saved and checked, and the checks have the limits
   described in [docs/numeric-claims.md](docs/numeric-claims.md).
-- **Licence.** Code under MIT, report and documentation under CC BY 4.0 ([LICENSE](LICENSE)); third-party data keep
-  their providers' terms.
+- **Licence.** Code under MIT; original report text and documentation under CC BY 4.0, excluding third-party images, verbatim article extracts, AlphaGenome Atlas scores and direct AlphaGenome API outputs ([LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); third-party data keep their providers' terms.
 
 **Decisions made after seeing data** (not pre-registered, logged with their effect in
 [evals/history.md](evals/history.md)):
@@ -454,13 +520,23 @@ tests/               automated tests
 | `verify.py`, `semantic.py`, `provenance.py`, `coverage.py`, `assemble.py` | Sentence checks, the stale-evidence guard, key-finding coverage |
 | `mcp_servers/` | The tools the agents use |
 | `evaluate.py`, `qa.py`, `baselines.py`, `sabotage.py`, `agent_benchmark.py` | Tests against clinical targets, known-answer questions, a memory-only model, corrupted statements, one agent vs the team |
+| `source_dates.py`, `temporal_holdout.py`, `fault_injection.py`, `blinding.py`, `preregistration.py` | Block 9 methodological suite: scientific `source_date` schema v2 & backfill (`M19`), strictly dated 2016/2020 temporal holdout (`M20`), 6-mode MCP tool fault injection (`M21`), epistemic blinding scrubber (`M22`), and reproducible SHA-256 16-target pre-registration (`M23`) |
 | `drug_literature.py` | What a drug binds and how it did in its trials: verbatim sentences from twelve peer-reviewed papers (trials of ustekinumab, mirikizumab, risankizumab, guselkumab, tofacitinib, upadacitinib, filgotinib, deucravacitinib, brepocitinib and two CXCR2 antagonists, and a JAK-selectivity study), checked against PubMed, plus the NLM MeSH names of navarixin; the drug tags of the candidates use them |
 | `claim_check.py` | Reading check: a reader subagent (`.claude/agents/lector-afirmaciones.md`) checks each claim against the evidence its statement cites, on the real statements and the sabotage copies |
 | `clinical_list.py` | Fifth target list: genes with a drug tried in UC or IBD that the omics back (significant in the meta-analysis, same direction in at least 5 of 8 cohorts, more than 100 UC papers), plus every gene with a drug approved in UC or IBD, marked, on the same convergence and data-only ranks |
 | `decision.py` | The orchestrator's decision: the pool (group A of each list of targets with no therapy in UC) with a dossier per gene, the rule checked by `verify.py final`, and the decision tab's data |
 | `pubmed_quotes.py` | PubMed search and the registration of verbatim sentences from peer-reviewed, non-retracted papers as citable evidence during a run (`data/pubmed_quotes.json`) |
-| `expert_review.py` | Expert review of the summary and the decision by a reviewer subagent (`.claude/agents/revisor-experto.md`): a cited verdict per candidate, cited factual and framing objections, validation against PubMed, and the seeded-error measurement; `docs/expert-review-redo.md` redoes it on a saved run |
+| `expert_review.py` | LLM-assisted review of the summary and the decision by a reviewer subagent (`.claude/agents/revisor-experto.md`): a cited verdict per candidate, cited factual and framing objections, validation against PubMed, and the seeded-error measurement; `docs/expert-review-redo.md` redoes it on a saved run |
 | `render.py`, `report_figures.py`, `report_extra.py`, `report_help.py`, `report_text.py`, `report_assets/` | The HTML report: figures, plain-language help, tissue and protein viewers |
+
+### 2026 comparative references
+
+- **Dated temporal evaluation:** arXiv:2611.34247 (motivates freezing all scientific inputs prior to historical trial cutoffs in `M19`–`M20`).
+- **Tool-level fault injection (BioAgent-DF):** arXiv:2611.01527 (motivates corrupting MCP tool responses rather than finished text in `M21`).
+- **Epistemic blinding:** arXiv:2604.06013 (motivates opaque gene identifiers to separate data-driven prioritization from model prior knowledge in `M22`).
+- **FEV evaluation framework:** Pham & Hy 2026, arXiv:2607.27556 (Function, Evidence, Validation framework for 109 agentic systems).
+- **Multi-step omics target agents:** Medea (Sui et al. 2026, bioRxiv `10.64898/2026.01.16.696667`) and LungChat (Rajdeo et al. 2026, bioRxiv `10.64898/2026.08.08.743577`).
+- **Prospective experimental validation standard:** *Science* `aeg6779`, OriGene, and Robin (motivates falsifiable `M23` pre-registration while keeping absence of wet-lab validation explicit).
 
 ## 10. Glossary
 

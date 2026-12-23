@@ -1,5 +1,16 @@
 {
   "mcpServers": {
+    "agentic-atlas": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "python",
+        "-m",
+        "ucatlas.atlas_app.mcp_server"
+      ]
+    },
     "expression-mcp": {
       "type": "stdio",
       "command": "uv",
