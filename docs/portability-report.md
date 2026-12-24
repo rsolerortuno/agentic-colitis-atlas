@@ -9,7 +9,7 @@ This report documents the empirical portability audit between **`uc-graphrag`** 
 | Dimension | `uc-graphrag` (`colitis`) | `ccrcc-graphrag` (`ccrcc`) | Portability Impact |
 |---|---|---|---|
 | Source SQLite (`data/graph/kg.sqlite`) | `393,506,816` bytes (`39,696` nodes, `384,503` evidence, `592,211` claims) | `141,926,400` bytes (`26,655` nodes, `192,745` evidence, `230,646` claims) | Identical 3-table schema (`nodes`, `evidence`, `claims`) — 100 % reusable by `ReadOnlyAtlasStore` |
-| Licence status | MIT (code) + CC BY 4.0 (original outputs); `THIRD_PARTY_NOTICES.md` present | **No `LICENSE` file yet** (`README.md:260`) | `ccrcc` packages MUST default to `redistributable=False` until author adds a licence |
+| Licence status | MIT (code) + CC BY 4.0 (original outputs); `THIRD_PARTY_NOTICES.md` present | MIT (code) + CC BY 4.0 (original outputs); `LICENSE` and `THIRD_PARTY_NOTICES.md` present since 2026-12-24 (B13) | `ccrcc` packages default to `redistributable=True`, like `colitis`; third-party sources keep their providers' terms (until 2026-12-24 the policy was `False` because the repository had no licence) |
 | Evidence ID format | `EV:<type>:<12-hex>` | `EV:<type>:<12-hex>` | Compatible, **but identical IDs collide across atlases** (see §2) |
 | Node types | 12 types (`Gene`, `Chunk`, `CellCommunication`, `PathwayActivity`, `Drug`, `Publication`, `Pathway`, `Protein`, `Concept`, `CellType`, `Dataset`, `Disease`) | 11 types (`Gene`, `Chunk`, `Pathway`, `Drug`, `Protein`, `Publication`, `Pocket`, `Concept`, `Dataset`, `CellType`, `Disease`) | `retrieve()` expanded to include `Pocket` alongside `Gene`/`Drug`/`Pathway`/`Protein` |
 | Evidence types | 48 total (15 shared, 33 UC-only) | 40 total (15 shared, 25 ccRCC-only) | Multi-omic ranking assigns explicit priorities to known layers and neutral priority (`50`) to unknown types |
@@ -34,7 +34,7 @@ This report documents the empirical portability audit between **`uc-graphrag`** 
    - For high-evidence genes (`SERPINB5` in UC, `CA9` in ccRCC), `LIMIT 12` returned arbitrary types without `expression_meta` or `proteomics_de`.
    - **Mitigation:** Implemented priority-ordered round-robin ranking across evidence types in `ReadOnlyAtlasStore.evidence_for()`.
 4. **Missing licence in `ccrcc-graphrag`:**
-   - Documented explicitly in `ATLAS_PROFILES["ccrcc"]` (`redistributable=False`) and enforced by `atlas validate` (which rejects `redistributable=True` when `license` contains `UNLICENSED`).
+   - Documented explicitly in `ATLAS_PROFILES["ccrcc"]` (`redistributable=True` since 2026-12-24, when the ccRCC repository received its `LICENSE`) and enforced by `atlas validate` (which still rejects `redistributable=True` when `license` contains `UNLICENSED`).
 
 ---
 
@@ -46,7 +46,7 @@ Measured on Windows (`Python 3.12.16`, `ATLAS_HOME` in a clean temporary directo
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | `demo` | `1.0.0` | `55,365` | `91.02 ms` | `8` | `9` | `9` | `4` | `3` | `True` (CC0/MIT) |
 | `colitis` (clean) | `2026.11.28` | `399,641,161` | `61.63 s` | `32,813` | `377,670` | `582,283` | `43` | `9` | `True` (CC BY 4.0*) |
-| `ccrcc` (clean) | `2026.11.03` | `158,519,062` | `17.29 s` | `26,574` | `192,544` | `230,247` | `38` | `6` | `False` (no licence file yet) |
+| `ccrcc` (clean) | `2026.11.03` | `158,519,062` | `17.29 s` | `26,574` | `192,544` | `230,247` | `38` | `6` | `True` (licence added 2026-12-24; this row was measured on 2026-12-22 with `False`) |
 
 *\*Colitis structured literature summaries (`mouse_colitis_literature`, `shortlist_literature`, `repurposing_literature`, `known_literature`) are kept for local querying; curator `key_papers` excerpts remain flagged for author sign-off before external public bundle upload.*
 
