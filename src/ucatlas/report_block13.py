@@ -46,8 +46,9 @@ def surface_view(pool: dict[str, list[dict]]) -> dict:
                 row["evidence_ids"].append(evidence_id("normal_tissue_proteome", g))
             rows.append(row)
     c1, c2 = ev["controls"]["1_surface_and_approved_drug_ITGA4_ITGB7"], ev["controls"]["2_gtex_layer_measures_what_it_claims"]
+    c2v2 = corrected_control2()
     return {"surfaceome": ev["surfaceome"], "proteome": ev["normal_proteome"], "organs": organs, "agree": ev["agreement_with_biologics_surface_score"], "diff": ev["declared_differences_from_ccrcc"],
-            "c1": c1, "c2": c2, "post_hoc": ev["controls_post_hoc_context"], "rows": rows, "preregistered_in": ev["preregistered_in"]}
+            "c1": c1, "c2": c2, "c2v2": c2v2, "post_hoc": ev["controls_post_hoc_context"], "rows": rows, "preregistered_in": ev["preregistered_in"]}
 
 
 def splicing_view() -> dict:
@@ -124,3 +125,18 @@ def parity_html() -> str:
     md = (ROOT / "docs" / "universal-core-parity.md").read_text(encoding="utf-8")
     md = md.split("\n", 1)[1]                 # the first heading is replaced by the panel's own title
     return markdown_to_html(md)
+
+
+CORRECTED_CONTROL2 = ("CPS1", "CYP2E1", "SFTPB", "TNNT2")      # liver, liver, lung, heart: pre-registered in evals/history.md (B14) after control 2 failed
+
+
+def corrected_control2(required: int = 3) -> dict:
+    """B14: the corrected control 2, designed after the failure of the original (plasma proteins as liver controls): at least `required` of four tissue-restricted, non-plasma proteins are tissue-enriched."""
+    d = pd.read_parquet(PROCESSED / "normal_proteome.parquet").drop_duplicates("gene").set_index("gene")
+    items = []
+    for g in CORRECTED_CONTROL2:
+        p = d.loc[g] if g in d.index else None
+        items.append({"gene": g, "ts_max": None if p is None else round(float(p["vital_protein_ts_max"]), 2), "tissue": None if p is None else p["vital_protein_ts_tissue"],
+                      "enriched": bool(p["vital_protein_enriched"]) if p is not None else False})
+    n = sum(i["enriched"] for i in items)
+    return {"items": items, "enriched": n, "required": required, "met": n >= required}
