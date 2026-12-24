@@ -704,3 +704,95 @@ Designs fixed before running. Nothing below changes the convergence score or the
   unsupported, `0` stale), `scripts/validate_report.py` (`823` claims, `1,768` IDs, `2,081` links, `0` external, valid),
   `publication.regenerate(check=True)` (`PUB_OK`), and `data/graph/kg.sqlite` SHA-256 unchanged (`CA780631...`).
   Pending author action: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo/OSF and add the DOI to `README.md`.
+
+## 2026-12-24, Block 13 pre-registration of the v3/v4 separation (written BEFORE any Block 13 layer is built or measured)
+- **v3 is frozen.** The published run `2026-11-28` (convergence v3, `data/graph/kg.sqlite` SHA-256 `CA7806311DDD8E418463764BF3653A694F008D698E26E3BDFF402ED4F2164EB6`,
+  pre-registration `44ecf2aa12139e37573041391552e3ff501b0a63d44e5a21870d245e76885870`, 16 targets) keeps its figures, weights and hash.
+  No figure in `evals/` is rewritten by Block 13.
+- **v4 is separate.** Layers added in Block 13 (surfaceome/normal tissue in colitis; sQTL/tuQTL in both atlases; pathway/TF, ligand-receptor,
+  germline-etiology MR slot, multi-cohort replication, mouse phenotype in ccRCC) enter as convergence v4. v4 stream weights are committed to this file
+  with their commit SHA before any v4 result is inspected.
+- **The report shows both** rankings (v3 as pre-registered, v4) and the delta. If v4 moves the pre-registered top-16, that displacement is published as a
+  result; weights are not tuned until the two agree.
+- **Positive controls per new layer are fixed before running it** (ccRCC pathway/TF: HIF1A/EPAS1, PROGENy hypoxia + angiogenesis; ligand-receptor: VEGFA-KDR;
+  germline MR: TYMP, UMOD, USP28 with >= 2 of 3 concordant; colitis surfaceome: ITGA4, ITGB7; replication: CA9, NDUFA4L2; mouse: Vhl).
+- **The ccRCC `kg.sqlite` (`70AA58EE...`) and colitis `kg.sqlite` (`CA780631...`) are rebuilt only in B13-M70**, and the new hash is recorded next to the old one.
+- Pending author action that gates B13-M70: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo/OSF before the ranking changes.
+
+## 2026-12-24, B13-M63 pre-registration: curated surfaceome and normal-tissue proteome in colitis (written before the layers are computed)
+Starting point, corrected: the Block 13 objective said colitis has no surfaceome, normal-tissue or ADC-suitability layer. It does have
+the antibody-suitability counterpart of the ccRCC ADC score: `biologics.parquet` (`report_layers.biologics`), with the same weights
+(surface 0.30, increase 0.25, vital-organ expression low 0.25, patient carriers 0.20), a surface component from Open Targets antibody
+tractability location categories, and `discovery.vital_expression()` (HPA RNA consensus). What colitis lacks is (a) the curated surfaceome
+resources the ccRCC atlas uses (SURFY, Bausch-Fluck 2018; Cell Surface Protein Atlas, Bausch-Fluck 2015) and (b) the normal-tissue protein
+layer (GTEx proteome, Jiang 2020: tissue-specificity score in vital organs). Only (a) and (b) are added here; `biologics.parquet` and every
+v3 figure stay as published.
+Method: the ccRCC modules (`m16.surfaceome`, `m16.surface_call`, `m16.normal_proteome`) ported with the same rules, parameters in
+`config.yaml` (`surface_safety`). Surface call per gene: CSPA high confidence (category 1) -> surface; otherwise SURFY label
+(surface / nonsurface) when no more specific location is known; else unknown. Protein vital-organ enrichment: GTEx tissue-specificity
+score >= 4 in any vital organ.
+Inputs: the three tables (SURFY table S3, CSPA S2 table A, GTEx proteome table S2) are copied unchanged from the ccRCC repository's
+`data/raw/m16/` with their manifest entries (URL, date, sha256); nothing is downloaded. HPA RNA consensus is already on disk.
+Declared differences from ccRCC (not hidden): (1) UniProt subcellular location is not used in the colitis call (no UniProt download for the
+whole genome), so the call rests on CSPA and SURFY only; (2) the organ of interest is the colon, so its two GTEx proteome entries
+(Colon Sigmoid, Colon Transverse) are not counted as vital organs in colitis, as kidney is not in ccRCC; (3) the HPA RNA vital-organ list of
+colitis (`discovery.VITAL`: heart muscle, cerebral cortex, cerebellum, liver, lung, kidney) differs from the ccRCC list by design and is
+left as it is.
+Positive controls, fixed here: (1) ITGA4 and ITGB7 (vedolizumab) are both called `surface` AND both have an approved UC drug in
+`drug_indications.parquet` (`uc_stage` APPROVAL); (2) the GTEx layer measures what it claims: at least 3 of ALB, APOA1 (liver), TNNT2 and
+MYH7 (heart) have `vital_protein_enriched` true. If a control is not met the layer is reported as it came out and the author is asked.
+Reported without a threshold: how many genes get a surface call, and how the new call agrees with the existing `biologics` surface score.
+ADC: not built (the cytotoxic-payload construct needs tumour-cell homogeneity and tumour over-expression). The author decides whether it is
+declared not_applicable_construct, with `biologics` as the colitis counterpart in the parity table.
+Not done here: loading into `kg.sqlite` (frozen until B13-M70) and any change to v3.
+
+## 2026-12-24, B13-M64 / M70 pre-registration: how the new layers may enter convergence v4 (written before any M64, M65 or M67 result exists; weights NOT yet fixed)
+Facts that constrain the design, checked in `config.yaml` of both atlases: in v3 the colitis convergence streams are expression 2.0,
+replication 1.0, inflammation 1.0, genetics 2.0 (Open Targets germline association), literature 1.0 and tractability 0.5; the ccRCC
+streams are omics 2.0, cnv 0.5, literature 1.0, genetics 2.0, tractability 0.5, dependency 1.0 and replication 1.0. Mendelian randomisation
+is not a stream in either atlas: it is an evidence layer that the agents read. The Block 13 objective also forbids undoing the ccRCC
+classification `not_applicable_construct` for the somatic target slot, which a germline MR stream inside the target ranking would do.
+Proposal, for the author to confirm or amend BEFORE B13-M70 (no weight below is in force until then):
+ 1. Colitis: either (A, recommended) keep MR as agent evidence only, so convergence v4 equals v3 numerically and the delta against the
+    pre-registration is measured as zero; or (B) add one stream `causal_qtl` with weight 1.0, component = max over the MR layers of
+    1.0 if q < 0.05 and colocalising, 0.5 if q < 0.05 otherwise, 0 if not significant.
+ 2. ccRCC: only `replication` changes, to use every accepted independent cohort (the share with a same-direction significant change); its
+    weight stays 1.0. The germline aetiology MR is reported as its own table and is not a target-ranking stream.
+ 3. Pathway and TF activity, ligand-receptor communication, the curated surfaceome, the normal-tissue proteome and the mouse phenotype are
+    evidence for the agents and the report, not streams, as their colitis analogues are in v3.
+Rule that applies whatever the author chooses: the weights are committed here, with their SHA, before any v4 ranking is computed; if v4
+moves the pre-registered top 16 the displacement is published; weights are not tuned to make the two agree.
+
+## 2026-12-24, B13-M64 pre-registration: colon splicing (sQTL) and transcript-usage (tuQTL) Mendelian randomisation in colitis (written before any estimate exists)
+Layers: `colon_sqtl` and `colon_tuqtl`, GTEx v10 sigmoid and transverse colon, run with the same engine (`ucatlas.qtl_mr`, sha256 7174fe0a905edacf...), the same
+outcome (de Lange 2017 UC), the same instrument rules and the same summary rule as the colon-tissue eQTL layer. Their credible-set extract is built in a single pass
+over the Open Targets 26.09 credible_set parts (200 parts, 2.85 GB), approved by the author for this purpose, together with the ccRCC extracts.
+No gene-level ground truth exists for splicing MR, so the controls are structural and fixed here:
+ S1, overlap with expression. Among the genes tested in both the splicing layer and the v3 colon-tissue eQTL layer, the genes significant at q < 0.05 in the splicing layer
+ are over-represented among the genes significant in the eQTL layer: one-sided Fisher exact test, p < 0.05, for each of sQTL and tuQTL. Shared lead variants make this expected;
+ its failure would point to a mapping or harmonisation problem. It is judged only if each layer has at least 5 significant genes in both tables; otherwise it is "not testable",
+ which is reported as such and is not a pass.
+ Example gene, rule fixed here: among the genes with q < 0.05 in colon_sqtl or colon_tuqtl and q >= 0.05 or no estimate in both the colon-tissue eQTL layer and the plasma layer,
+ the one with the smallest splicing q (ties: more instruments) is named as the splicing-only example; if none exists that is written.
+Reported without a threshold: genes tested, genes at q < 0.05, colocalising genes, the inflation lambda, and next to them the number of studies and donors of the layer.
+If S1 is not met the layer is reported as it came out and the author is asked; nothing is tuned.
+
+## 2026-12-24, B13-M55 extension: the shortlist size k raised from 14 to 20 for the deterministic arm of colitis (declared after seeing k = 14)
+Source of k = 14 (checked in `arms_m55.py` and `evals/epistemic_blinding.json`): it is the length of the target list that the orchestrator nominated in each archived 2026-11-10 run
+(3 team runs and 1 single-agent run, free-form lists of 14 genes), and the deterministic arm was cut to 14 to match. It is not a parameter of the current protocol: since the structured decision
+pool (`.claude/commands/informe.md`) the orchestrator nominates exactly four genes from each of four lists, 16 in all.
+Requested by the author: raise k to 20. What can be done without running an agent, and is done here: the five deterministic Arm A lists (target profile M14, target profile without ligand
+history, convergence v1, convergence data-only, expression alone) recomputed at k = 14, which must reproduce the Block 12 artifact exactly (if not, nothing else is reported), and at k = 20,
+with the same metrics (clinical hits with Wilson interval, recall at k, fold enrichment, composition-confounded share), plus the recovery of clinical targets for k from 10 to 30 without a threshold.
+What cannot be said, and is written next to the result: the archived agent lists have 14 genes, so Arm B and Arm C cannot be evaluated at 20 and a deterministic list of 20 against an agent list of
+14 is not a like-for-like comparison. Completing it needs new agent runs with a five-genes-per-list rule (20 entries): a change to the decision rule in `informe.md` and to `decision.py`, not made here,
+and runs launched by the author (about 4.8 USD and 7.6 minutes per team run). The Block 12 protocol (`protocol.json`, sha256 f04601ab...) is not edited; k = 14 stays the pre-registered result and
+k = 20 is a declared later extension, reported beside it.
+
+## 2026-12-24, B13 closure of the colitis atlas (what entered, what did not pass, what is still open)
+State at this date: local branches only, nothing pushed; the published run `2026-11-28` and its graph `CA780631...` are untouched and kept beside v4.
+- **Entered, with its control:** surfaceome and normal-tissue proteome (control 1 met, control 2 NOT met); colon sQTL and tuQTL (S1 met twice); the deterministic shortlist arm at k = 20.
+- **v4:** equals v3 by recomputation (option A, taken by default after the author asked to continue; reversible). No new convergence stream, so the pre-registration `44ecf2aa...` is untouched.
+- **Open, for the author:** the DOI deposit of `preregistration.json` was not done before the v4 comparison was computed (the comparison found no displacement, so the timing cannot have mattered for this result; the deposit is still needed); the ADC variant for colitis; whether
+  Mendelian randomisation should ever become a convergence stream (option B), which would be a new pre-registration; the push.
+- **Not pre-registered, labelled so:** the genomic-window context of the splicing genes (`evals/block13/m64_loci_context_colitis.json`).

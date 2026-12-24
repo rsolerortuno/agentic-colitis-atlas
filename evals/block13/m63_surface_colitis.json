@@ -1,0 +1,215 @@
+{
+  "milestone": "B13-M63",
+  "date": "2026-12-24",
+  "atlas": "colitis",
+  "preregistered_in": "evals/history.md, commit 06328f3, before the layers were computed",
+  "parameters": {
+    "ts_enriched": 4.0,
+    "vital_proteome": [
+      "Adrenal Gland",
+      "Brain Cerebellum",
+      "Brain Cortex",
+      "Esophagus Mucosa",
+      "Esophagus Muscle",
+      "Heart Atrial",
+      "Heart Ventricle",
+      "Liver",
+      "Lung",
+      "Muscle Skeletal",
+      "Pancreas",
+      "Small Intestine",
+      "Spleen",
+      "Stomach"
+    ],
+    "organ_of_interest_proteome": [
+      "Colon Sigmoid",
+      "Colon Transverse"
+    ]
+  },
+  "inputs": [
+    {
+      "file": "surfy_table_S3.xlsx",
+      "url": "https://wollscheidlab.org/SURFY/table_S3_surfaceome.xlsx",
+      "bytes": 6864772,
+      "sha256": "2f1b8262463ce1c59a1f945d22f0e9638cb3bfbf5aabe197f43b562a62fb055a",
+      "downloaded_utc": "2026-11-03T12:17:48+00:00",
+      "copied_from": "ccrcc-graphrag/data/raw/m16 (existing local file; not downloaded again)",
+      "sha256_verified_after_copy": true
+    },
+    {
+      "file": "cspa_S2_File.xlsx",
+      "url": "https://wollscheidlab.org/CSPA/data/S2_File.xlsx",
+      "bytes": 1430284,
+      "sha256": "9b02c85d4c1d49847cf37e23755f07e57ea65b79cc0ebcdaeef1752dab8b5c8a",
+      "downloaded_utc": "2026-11-03T12:17:48+00:00",
+      "copied_from": "ccrcc-graphrag/data/raw/m16 (existing local file; not downloaded again)",
+      "sha256_verified_after_copy": true
+    },
+    {
+      "file": "gtex_proteome_table_S2.xlsx",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867420310783-mmc3.xlsx",
+      "bytes": 122973020,
+      "sha256": "f278d406990059a625cb0d5c4c29e56dd8634052138a38bd053bc0d61124af80",
+      "downloaded_utc": "2026-11-03T12:17:48+00:00",
+      "copied_from": "ccrcc-graphrag/data/raw/m16 (existing local file; not downloaded again)",
+      "sha256_verified_after_copy": true
+    }
+  ],
+  "declared_differences_from_ccrcc": [
+    "UniProt subcellular location is not used (no UniProt download for the genome): the call rests on CSPA and SURFY",
+    "the colon is the organ of interest: Colon Sigmoid and Colon Transverse are not vital organs here"
+  ],
+  "surfaceome": {
+    "proteins_in_surfy_or_cspa": 20195,
+    "genes_with_a_call": 19682,
+    "atlas_universe": 26551,
+    "atlas_genes_with_a_call": 19196,
+    "atlas_coverage": 0.723,
+    "calls": {
+      "unknown": 14143,
+      "surface": 2922,
+      "internal": 2131
+    }
+  },
+  "normal_proteome": {
+    "genes": 12619,
+    "vital_proteome_tissues": 14,
+    "tissue_enriched_genes": 2367
+  },
+  "agreement_with_biologics_surface_score": {
+    "genes_compared": 1152,
+    "both_surface": 259,
+    "only_existing_open_targets_score": 396,
+    "only_new_surfy_cspa_call": 5,
+    "neither": 492,
+    "note": "descriptive; biologics.parquet is not modified and v3 does not use the new call"
+  },
+  "controls": {
+    "1_surface_and_approved_drug_ITGA4_ITGB7": {
+      "items": [
+        {
+          "gene": "ITGA4",
+          "surface_call": "surface",
+          "uc_stage": "APPROVAL",
+          "drugs": "['Vedolizumab']",
+          "met": true
+        },
+        {
+          "gene": "ITGB7",
+          "surface_call": "surface",
+          "uc_stage": "APPROVAL",
+          "drugs": "['Vedolizumab']",
+          "met": true
+        }
+      ],
+      "met": true
+    },
+    "2_gtex_layer_measures_what_it_claims": {
+      "items": [
+        {
+          "gene": "ALB",
+          "ts_max": 0.5,
+          "tissue": "Esophagus Muscle",
+          "enriched": false
+        },
+        {
+          "gene": "APOA1",
+          "ts_max": 0.78,
+          "tissue": "Heart Atrial",
+          "enriched": false
+        },
+        {
+          "gene": "TNNT2",
+          "ts_max": 4.61,
+          "tissue": "Heart Ventricle",
+          "enriched": true
+        },
+        {
+          "gene": "MYH7",
+          "ts_max": 6.85,
+          "tissue": "Muscle Skeletal",
+          "enriched": true
+        }
+      ],
+      "enriched": 2,
+      "required": 3,
+      "met": false
+    },
+    "all_met": false
+  },
+  "controls_post_hoc_context": {
+    "note": "post hoc, NOT the pre-registered criterion: ALB and APOA1 are plasma proteins, present in every tissue through blood, so their GTEx tissue-specificity score in liver is negative; the layer does flag proteins that are really tissue-restricted",
+    "alb_apoa1_liver_ts_in_the_gtex_table": {
+      "ALB": -2.21,
+      "APOA1": -0.95
+    },
+    "top_tissue_specificity_scores": {
+      "Liver": [
+        [
+          "ALAS1",
+          10.0
+        ],
+        [
+          "ABCC2",
+          10.0
+        ],
+        [
+          "GYG2",
+          10.0
+        ],
+        [
+          "ABCB11",
+          10.0
+        ],
+        [
+          "UNG",
+          10.0
+        ]
+      ],
+      "Heart Ventricle": [
+        [
+          "SMPX",
+          10.0
+        ],
+        [
+          "SAMM50",
+          10.0
+        ],
+        [
+          "NT5C1A",
+          10.0
+        ],
+        [
+          "LIAS",
+          10.0
+        ],
+        [
+          "KLHL31",
+          10.0
+        ]
+      ],
+      "Lung": [
+        [
+          "BTN3A1",
+          10.0
+        ],
+        [
+          "LAMP3",
+          10.0
+        ],
+        [
+          "MISP",
+          10.0
+        ],
+        [
+          "GRAP2",
+          10.0
+        ],
+        [
+          "ACP5",
+          10.0
+        ]
+      ]
+    }
+  }
+}

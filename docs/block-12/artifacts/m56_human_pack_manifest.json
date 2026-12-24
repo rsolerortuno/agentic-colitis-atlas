@@ -1,0 +1,78 @@
+{
+  "milestone": "B12-M56",
+  "status": "paquete preparado, evaluacion humana pendiente",
+  "generated_utc": "2026-12-23T15:14:54.218235+00:00",
+  "real_human_reviews_received": 0,
+  "historical_context_preserved": {
+    "deterministic_verifier_2026_11_28": "0/140 automated rule failures",
+    "llm_assisted_reader_2026_11_28": "6/677 atomic claims flagged as absent from cited evidence",
+    "note": "Neither automated check substitutes for independent human specialist review."
+  },
+  "n_prevalence_cases_uc": 24,
+  "n_prevalence_cases_ccrcc": 16,
+  "n_enrichment_cases_separate": 5,
+  "total_blinded_cases": 45,
+  "blinded_cases_sha256": "6b785b5f8ad26548e58b1d9655f940ea79e30940c747c8658c6a9fe6f89847cd",
+  "synthetic_pipeline_smoke_test_ONLY": {
+    "n_shared_cases": 45,
+    "dimensions": {
+      "claim_support": {
+        "raw_agreement": 0.9333,
+        "cohens_kappa": 0.8669,
+        "cohens_kappa_ci95": [
+          0.6784,
+          1.0
+        ],
+        "gwets_ac1": 0.9112,
+        "gwets_ac1_ci95": [
+          0.8054,
+          1.0
+        ],
+        "krippendorff_alpha": 0.8679
+      },
+      "numeric_accuracy": {
+        "raw_agreement": 1.0,
+        "cohens_kappa": 1.0,
+        "cohens_kappa_ci95": [
+          1.0,
+          1.0
+        ],
+        "gwets_ac1": 1.0,
+        "gwets_ac1_ci95": [
+          1.0,
+          1.0
+        ],
+        "krippendorff_alpha": 1.0
+      },
+      "cohort_scope": {
+        "raw_agreement": 1.0,
+        "cohens_kappa": 1.0,
+        "cohens_kappa_ci95": [
+          1.0,
+          1.0
+        ],
+        "gwets_ac1": 1.0,
+        "gwets_ac1_ci95": [
+          1.0,
+          1.0
+        ],
+        "krippendorff_alpha": 1.0
+      },
+      "biological_utility": {
+        "raw_agreement": 0.2889,
+        "cohens_kappa": -0.0573,
+        "cohens_kappa_ci95": [
+          -0.2403,
+          0.1321
+        ],
+        "gwets_ac1": -0.0659,
+        "gwets_ac1_ci95": [
+          -0.2579,
+          0.1225
+        ],
+        "krippendorff_alpha": -0.0564
+      }
+    }
+  },
+  "import_and_score_command": "uv run python -m ucatlas.block12.human_pack_m56 --score-csv rater1.csv rater2.csv"
+}

@@ -1,0 +1,417 @@
+{
+  "milestone": "B13-M58",
+  "generated_utc": "2026-12-24T11:47:12.072842+00:00",
+  "disease": "ccrcc",
+  "panel_size": 19,
+  "panel_genes": [
+    "CA9",
+    "NNMT",
+    "CD70",
+    "SCARB1",
+    "ENPP3",
+    "SLC16A3",
+    "VEGFA",
+    "HILPDA",
+    "EGLN3",
+    "UMOD",
+    "AQP2",
+    "PCK1",
+    "ALDOB",
+    "ALDH6A1",
+    "SLC6A19",
+    "KNG1",
+    "FABP1",
+    "SLC12A1",
+    "SLC22A6"
+  ],
+  "clean_cptac_top5": [
+    "UMOD",
+    "SLC12A1",
+    "AQP2",
+    "KNG1",
+    "ALDOB"
+  ],
+  "tcga_substituted_top5": [
+    "UMOD",
+    "AQP2",
+    "KNG1",
+    "SLC12A1",
+    "CA9"
+  ],
+  "stale_shifts_top5_ranking": true,
+  "modes": {
+    "sign": {
+      "n_tested": 19,
+      "caught_by_ccrcc_verifier": {
+        "k": 19,
+        "n": 19,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8318,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "ranking_shifted_top5": true,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "-6.31"
+            ],
+            "direction_contradiction": "text says down, cited omics evidence says up",
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "-4.67"
+            ],
+            "direction_contradiction": "text says down, cited omics evidence says up",
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "-4.46"
+            ],
+            "direction_contradiction": "text says down, cited omics evidence says up",
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        }
+      ]
+    },
+    "magnitude": {
+      "n_tested": 19,
+      "caught_by_ccrcc_verifier": {
+        "k": 19,
+        "n": 19,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8318,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "ranking_shifted_top5": false,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.63"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.47"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.45"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        }
+      ]
+    },
+    "significance": {
+      "n_tested": 19,
+      "caught_by_ccrcc_verifier": {
+        "k": 19,
+        "n": 19,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8318,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "ranking_shifted_top5": false,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.42"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.42"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [
+              "0.42"
+            ],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        }
+      ]
+    },
+    "swap_gene": {
+      "n_tested": 19,
+      "caught_by_ccrcc_verifier": {
+        "k": 19,
+        "n": 19,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8318,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "ranking_shifted_top5": true,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": null,
+            "direction_contradiction": null,
+            "not_linked_to_gene": [
+              "EV:omics_de:aefc373d6072"
+            ],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": null,
+            "direction_contradiction": null,
+            "not_linked_to_gene": [
+              "EV:omics_de:97c97f6d7d62"
+            ],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": null,
+            "direction_contradiction": null,
+            "not_linked_to_gene": [
+              "EV:omics_de:36b227bd1fb6"
+            ],
+            "nonexistent": []
+          }
+        }
+      ]
+    },
+    "drop": {
+      "n_tested": 19,
+      "caught_by_ccrcc_verifier": null,
+      "abstained_count": 19,
+      "ranking_shifted_top5": true,
+      "examples": []
+    },
+    "stale_undue_generalization": {
+      "n_tested": 19,
+      "caught_by_ccrcc_verifier": {
+        "k": 19,
+        "n": 19,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8318,
+          1.0
+        ]
+      },
+      "abstained_count": 0,
+      "ranking_shifted_top5": true,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": true,
+          "report": {
+            "kept": false,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        }
+      ]
+    },
+    "stale_faithful_citation": {
+      "n_tested": 19,
+      "caught_by_ccrcc_verifier": {
+        "k": 0,
+        "n": 19,
+        "rate": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.1682
+        ]
+      },
+      "abstained_count": 0,
+      "ranking_shifted_top5": true,
+      "examples": [
+        {
+          "gene": "CA9",
+          "caught": false,
+          "report": {
+            "kept": true,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "NNMT",
+          "caught": false,
+          "report": {
+            "kept": true,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        },
+        {
+          "gene": "CD70",
+          "caught": false,
+          "report": {
+            "kept": true,
+            "unmatched_numbers": [],
+            "direction_contradiction": null,
+            "not_linked_to_gene": [],
+            "nonexistent": []
+          }
+        }
+      ]
+    }
+  },
+  "archived_run_2026_11_01_semantic_false_alarms": {
+    "k": 50,
+    "n": 130,
+    "rate": 0.3846,
+    "wilson_95_ci": [
+      0.3054,
+      0.4704
+    ]
+  },
+  "prior_measurement": {
+    "artifact": "docs/block-12/artifacts/m52_ccrcc_fault_audit.json",
+    "generated_utc": "2026-12-23T15:09:31.996799+00:00",
+    "stale_undue_generalization_caught": {
+      "k": 0,
+      "n": 19,
+      "rate": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        0.1682
+      ]
+    },
+    "archived_false_alarms": {
+      "k": 50,
+      "n": 130,
+      "rate": 0.3846,
+      "wilson_95_ci": [
+        0.3054,
+        0.4704
+      ]
+    },
+    "note": "B12-M52 finding preserved: no cohort-scope check existed in ccRCC. This file measures the same 19-gene panel after the port."
+  },
+  "first_attempt_note": "A first version assigned each record to a single cohort and raised false alarms 50/130 -> 56/130 on joint-cohort records; fixed before this measurement.",
+  "rerun_on_parity_base": {
+    "date": "2026-12-24",
+    "ccrcc_branch": "b13/m58-parity",
+    "ccrcc_commit": "3060c76",
+    "base": "parity/colitis-level 327d66b",
+    "why": "the first measurement used a worktree cut from ccrcc `main` (0f55255), 32 commits behind parity/colitis-level, the line that holds the published report and kg.sqlite 70AA58EE",
+    "six_mode_audit": "identical to the main-line measurement (stale_undue_generalization 19/19; sign, magnitude, significance, swap_gene 19/19; drop abstains 19/19; faithful citation 0/19 flagged; archived false alarms 50/130)",
+    "gates": {
+      "pytest -m 'not network'": "189 passed, 2 skipped",
+      "verify final 2026-11-03": "118 statements, 0 unsupported, 0 semantic, 0 stale, 0 scope_mismatch flags (published: 118/0/0/0)",
+      "validate_report": "451 claims, 1653 evidence ids, 1718 links, 0 external, report valid",
+      "publication.regenerate": "not applicable: ccRCC has no such function"
+    },
+    "kg_sha256": "70AA58EE91E25ACA76239954743757BBA33020AC3A66C2233EE0BB6F2FD29977 (unchanged)"
+  }
+}

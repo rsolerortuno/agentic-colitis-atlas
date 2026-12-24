@@ -145,3 +145,17 @@ All milestones below landed on `main` via `--no-ff` merges after passing all fou
 | M49 README architecture (350:1) & 5 limits | `5006123` (`cc352b3`) | ✅ passed | Added 350:1 separation mechanism (`65,944` B raw specialists vs `623,565` B `findings.json` vs `23,365,064` B HTML), strictly scoped generalisation claim (zero automatic transfer claims), 5 numbered evidence-backed limitations (zero bare *"context window"* phrasing), and factual retirement paragraph (`README_AUDIT_OK`, `PUB_OK`). |
 | M48 HGNC gene-family blinding (final pre-paper exp) | `f5c2d40` (protocol) + `7724e0e` (`443a652`) | ✅ passed | Protocol pre-registered in `f5c2d40` BEFORE running (`28,021` scrubbed HGNC families, `0` leaks in `tests/test_blinding_family.py`). `n = 3` sequential Opus 5.5 runs (`evals/epistemic_blinding.json::m48_gene_family_blinding`): Jaccard vs normal `2026-11-10` mean `0.4755` (`[0.4246, 0.5010]`, `+0.1200` over M36, `< 0.70` in `3/3`), pairwise `0.6509` (`[0.556–0.750]`), clin `9/42 = 21.4%`, top-500 `42/42 = 100.0%`, `198/198` valid `EV:`, `0` whole-word target leaks. All 3 candidate mechanisms (`M38`, `M37`, `M48`) failed to reach `0.70` → `prior_knowledge_dependent` stands. |
 | M50 Closure & remote branch pruning | *(this commit)* | ✅ passed | Final ledger (`PROGRESS.md`, `evals/history.md`, `README.md`, `reports/uc_report.html`), verified all 3 `archive/*` tags on `origin`, pruned 34 merged/archived remote branches (`origin` left with `< 5` branches: `main` only), all 4 final gates green on `main`. |
+
+## Block 13: completing both atlases (2026-12-24)
+All branches are local and unpushed until the author approves B13-M72; the published run of 2026-11-28 is v3 and is frozen.
+
+| Milestone | Commit | Status | Notes |
+|---|---|---|---|
+| M58 v3/v4 separation, ccRCC stale-port audit | `b66fe73`, `11b3c6b` | ✅ passed | The cohort-scope check ported to ccRCC: stale substitutions caught 0 of 19 to 19 of 19, other modes unchanged. |
+| M63 surfaceome and normal-tissue proteome | `06328f3` (pre-registration), `13abe6d`, `d1ea797` | ⚠️ one control not met | Control 1 (ITGA4, ITGB7) met; control 2 (2 of 4 tissue-enriched) NOT met, ALB and APOA1 are plasma proteins. |
+| M64 Mendelian-randomisation engine and colon sQTL, tuQTL | `b6155dd`, `4e5c597`, `b2ca25a`, `89cb9be` | ✅ passed | Engine reproduces the v3 layers exactly (max difference 0.0); S1 met (odds ratios 131 and 146). 157 and 133 genes at q < 0.05, 31 and 34 colocalising (22 and 21 windows, post hoc). |
+| M55 deterministic arm at k = 20 | `bef108e`, `047692f` | ✅ passed | k = 14 reproduces Block 12 exactly; target profile 3 of 14 to 6 of 20; the agent arms are not extended. |
+| M69 two-atlas parity table | `177f8fa`, `4e2342d` | ✅ passed | Six pre-registered controls not met and two not testable are listed in section 4. |
+| M70 graph rebuild and v4 | `962975e`, `6fb698e` | ✅ passed | v4 equals v3 (displacement 0 of 16). Graph v3 `CA780631...` kept; v4 `C1D9A270...`, 26,820 records added. Pending author action: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo or OSF. |
+| M71 report | `71ba939` | ✅ passed | Two new tabs; 872 claims, 0 external resources, `PUB_OK`, 268 tests pass. |
+| M72 tags, merge, push | | ⏳ waiting for the author | Needs the author's go-ahead: `archive/v3-frozen` on the published `main`, merge, push. |

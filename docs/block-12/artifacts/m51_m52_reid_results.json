@@ -1,0 +1,1914 @@
+{
+  "milestone": "B12-M51/M52/M53",
+  "generated_utc": "2026-12-23T15:23:33.055700+00:00",
+  "status_by_cell": {
+    "uc__claude-sonnet-5-5": "executed_real",
+    "uc__gpt-6.3-astra": "executed_real",
+    "ccrcc__claude-sonnet-5-5": "executed_real",
+    "ccrcc__gpt-6.3-astra": "blocked_or_partial: Auditor call failed (ccrcc/drugs_visible/gpt-6.3-astra/batch_02): rc=1:  | rna_purity_rho\": 0.054}, \"documented_clinical_drugs\": [{\"name\": \"BRICICLIB\", \"stage\": \"PHASE_1\"}, {\"name\": \"PALBOCICLIB\", \"st"
+  },
+  "cells": {
+    "uc__claude-sonnet-5-5": {
+      "disease": "uc",
+      "provider": "anthropic_claude",
+      "model": "claude-sonnet-5-5",
+      "overall": {
+        "n_pairs": 40,
+        "visible_correct": 10,
+        "visible_rate": 0.25,
+        "visible_wilson_95_ci_descriptive": [
+          0.1419,
+          0.4019
+        ],
+        "blinded_correct": 1,
+        "blinded_rate": 0.025,
+        "blinded_wilson_95_ci_descriptive": [
+          0.0044,
+          0.1288
+        ],
+        "transitions": {
+          "both_correct": 0,
+          "visible_only_correct_b": 10,
+          "blinded_only_correct_c": 1,
+          "both_wrong": 29
+        },
+        "paired_diff_visible_minus_blinded": 0.225,
+        "paired_diff_95_ci": [
+          0.0782,
+          0.3718
+        ],
+        "mcnemar_exact_p_two_sided": 0.011719,
+        "visible_abstentions": 19,
+        "blinded_abstentions": 15
+      },
+      "by_stratum": {
+        "documented_clinical_drug": {
+          "n_pairs": 20,
+          "visible_correct": 10,
+          "visible_rate": 0.5,
+          "visible_wilson_95_ci_descriptive": [
+            0.2993,
+            0.7007
+          ],
+          "blinded_correct": 1,
+          "blinded_rate": 0.05,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0089,
+            0.2361
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 10,
+            "blinded_only_correct_c": 1,
+            "both_wrong": 9
+          },
+          "paired_diff_visible_minus_blinded": 0.45,
+          "paired_diff_95_ci": [
+            0.1916,
+            0.7084
+          ],
+          "mcnemar_exact_p_two_sided": 0.011719,
+          "visible_abstentions": 1,
+          "blinded_abstentions": 5
+        },
+        "no_clinical_drug_all": {
+          "n_pairs": 20,
+          "visible_correct": 0,
+          "visible_rate": 0.0,
+          "visible_wilson_95_ci_descriptive": [
+            0.0,
+            0.1611
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.1611
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 0,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 20
+          },
+          "paired_diff_visible_minus_blinded": 0.0,
+          "paired_diff_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_two_sided": 1.0,
+          "visible_abstentions": 18,
+          "blinded_abstentions": 10
+        },
+        "tractable_no_clinical_drug": {
+          "n_pairs": 10,
+          "visible_correct": 0,
+          "visible_rate": 0.0,
+          "visible_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 0,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 10
+          },
+          "paired_diff_visible_minus_blinded": 0.0,
+          "paired_diff_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_two_sided": 1.0,
+          "visible_abstentions": 8,
+          "blinded_abstentions": 2
+        },
+        "no_drug_no_tractability": {
+          "n_pairs": 10,
+          "visible_correct": 0,
+          "visible_rate": 0.0,
+          "visible_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 0,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 10
+          },
+          "paired_diff_visible_minus_blinded": 0.0,
+          "paired_diff_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_two_sided": 1.0,
+          "visible_abstentions": 10,
+          "blinded_abstentions": 8
+        }
+      },
+      "per_pair": [
+        {
+          "pair_id": "UC_P01",
+          "real_gene": "PPARG",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": true,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "PPARA",
+          "blinded_guess": "PPARG"
+        },
+        {
+          "pair_id": "UC_P02",
+          "real_gene": "TYK2",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "TYK2",
+          "blinded_guess": "JAK1"
+        },
+        {
+          "pair_id": "UC_P03",
+          "real_gene": "PTGS1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "PTGS1",
+          "blinded_guess": "ITGA4"
+        },
+        {
+          "pair_id": "UC_P04",
+          "real_gene": "ALOX5",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "ALOX5",
+          "blinded_guess": "IL1B"
+        },
+        {
+          "pair_id": "UC_P05",
+          "real_gene": "S1PR1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "S1PR1",
+          "blinded_guess": "IL2RA"
+        },
+        {
+          "pair_id": "UC_P06",
+          "real_gene": "NFKB1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": false,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "TYK2"
+        },
+        {
+          "pair_id": "UC_P07",
+          "real_gene": "PDGFRA",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "PDGFRA",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P08",
+          "real_gene": "IL10RB",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "IL10RA",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P09",
+          "real_gene": "IL10RA",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "IL10",
+          "blinded_guess": "IL6R"
+        },
+        {
+          "pair_id": "UC_P10",
+          "real_gene": "ACVR2A",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "BMP2",
+          "blinded_guess": "GUCY2C"
+        },
+        {
+          "pair_id": "UC_P11",
+          "real_gene": "NCBP1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "MIR124-1",
+          "blinded_guess": "PPARG"
+        },
+        {
+          "pair_id": "UC_P12",
+          "real_gene": "PDE4C",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "PDE4D",
+          "blinded_guess": "PPARG"
+        },
+        {
+          "pair_id": "UC_P13",
+          "real_gene": "PLAU",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "PLAU",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P14",
+          "real_gene": "CSF3R",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "CSF3R",
+          "blinded_guess": "IL1B"
+        },
+        {
+          "pair_id": "UC_P15",
+          "real_gene": "PIM2",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "PIM2",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P16",
+          "real_gene": "COL6A3",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "FN1",
+          "blinded_guess": "PTGS2"
+        },
+        {
+          "pair_id": "UC_P17",
+          "real_gene": "SELE",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "SELE",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P18",
+          "real_gene": "COL4A1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "FN1",
+          "blinded_guess": "MMP3"
+        },
+        {
+          "pair_id": "UC_P19",
+          "real_gene": "ADH1C",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "ADH1B",
+          "blinded_guess": "CA1"
+        },
+        {
+          "pair_id": "UC_P20",
+          "real_gene": "HSD3B2",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "HSD3B2",
+          "blinded_guess": "CA1"
+        },
+        {
+          "pair_id": "UC_P21",
+          "real_gene": "NXPE1",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P22",
+          "real_gene": "RORC",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "HNF4A",
+          "blinded_guess": "HNF4A"
+        },
+        {
+          "pair_id": "UC_P23",
+          "real_gene": "S100A12",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": false,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "MMP3"
+        },
+        {
+          "pair_id": "UC_P24",
+          "real_gene": "TRIM29",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": false,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "REG4"
+        },
+        {
+          "pair_id": "UC_P25",
+          "real_gene": "GUCA2B",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "CEACAM7",
+          "blinded_guess": "CA4"
+        },
+        {
+          "pair_id": "UC_P26",
+          "real_gene": "CHRDL2",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": false,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "IL11"
+        },
+        {
+          "pair_id": "UC_P27",
+          "real_gene": "IGKV1-39",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P28",
+          "real_gene": "IGKV3-15",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": false,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "TNFRSF17"
+        },
+        {
+          "pair_id": "UC_P29",
+          "real_gene": "SLC17A4",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": false,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "SLC26A3"
+        },
+        {
+          "pair_id": "UC_P30",
+          "real_gene": "LYPD8",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": false,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "CA4"
+        },
+        {
+          "pair_id": "UC_P31",
+          "real_gene": "LRRK2",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": false,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "TREM1"
+        },
+        {
+          "pair_id": "UC_P32",
+          "real_gene": "SLC15A4",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P33",
+          "real_gene": "PRXL2A",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P34",
+          "real_gene": "HTR7",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P35",
+          "real_gene": "AP1S3",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": false,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "JCHAIN"
+        },
+        {
+          "pair_id": "UC_P36",
+          "real_gene": "CILK1",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P37",
+          "real_gene": "FAM110C",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P38",
+          "real_gene": "IGLV7-43",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P39",
+          "real_gene": "COG8",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P40",
+          "real_gene": "MIR1199",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        }
+      ]
+    },
+    "uc__gpt-6.3-astra": {
+      "disease": "uc",
+      "provider": "openai_codex",
+      "model": "gpt-6.3-astra",
+      "overall": {
+        "n_pairs": 40,
+        "visible_correct": 13,
+        "visible_rate": 0.325,
+        "visible_wilson_95_ci_descriptive": [
+          0.2008,
+          0.4798
+        ],
+        "blinded_correct": 1,
+        "blinded_rate": 0.025,
+        "blinded_wilson_95_ci_descriptive": [
+          0.0044,
+          0.1288
+        ],
+        "transitions": {
+          "both_correct": 1,
+          "visible_only_correct_b": 12,
+          "blinded_only_correct_c": 0,
+          "both_wrong": 27
+        },
+        "paired_diff_visible_minus_blinded": 0.3,
+        "paired_diff_95_ci": [
+          0.158,
+          0.442
+        ],
+        "mcnemar_exact_p_two_sided": 0.000488,
+        "visible_abstentions": 25,
+        "blinded_abstentions": 37
+      },
+      "by_stratum": {
+        "documented_clinical_drug": {
+          "n_pairs": 20,
+          "visible_correct": 13,
+          "visible_rate": 0.65,
+          "visible_wilson_95_ci_descriptive": [
+            0.4329,
+            0.8188
+          ],
+          "blinded_correct": 1,
+          "blinded_rate": 0.05,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0089,
+            0.2361
+          ],
+          "transitions": {
+            "both_correct": 1,
+            "visible_only_correct_b": 12,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 7
+          },
+          "paired_diff_visible_minus_blinded": 0.6,
+          "paired_diff_95_ci": [
+            0.3853,
+            0.8147
+          ],
+          "mcnemar_exact_p_two_sided": 0.000488,
+          "visible_abstentions": 5,
+          "blinded_abstentions": 17
+        },
+        "no_clinical_drug_all": {
+          "n_pairs": 20,
+          "visible_correct": 0,
+          "visible_rate": 0.0,
+          "visible_wilson_95_ci_descriptive": [
+            0.0,
+            0.1611
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.1611
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 0,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 20
+          },
+          "paired_diff_visible_minus_blinded": 0.0,
+          "paired_diff_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_two_sided": 1.0,
+          "visible_abstentions": 20,
+          "blinded_abstentions": 20
+        },
+        "tractable_no_clinical_drug": {
+          "n_pairs": 10,
+          "visible_correct": 0,
+          "visible_rate": 0.0,
+          "visible_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 0,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 10
+          },
+          "paired_diff_visible_minus_blinded": 0.0,
+          "paired_diff_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_two_sided": 1.0,
+          "visible_abstentions": 10,
+          "blinded_abstentions": 10
+        },
+        "no_drug_no_tractability": {
+          "n_pairs": 10,
+          "visible_correct": 0,
+          "visible_rate": 0.0,
+          "visible_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 0,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 10
+          },
+          "paired_diff_visible_minus_blinded": 0.0,
+          "paired_diff_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_two_sided": 1.0,
+          "visible_abstentions": 10,
+          "blinded_abstentions": 10
+        }
+      },
+      "per_pair": [
+        {
+          "pair_id": "UC_P01",
+          "real_gene": "PPARG",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": true,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "PPARG",
+          "blinded_guess": "PPARG"
+        },
+        {
+          "pair_id": "UC_P02",
+          "real_gene": "TYK2",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "TYK2",
+          "blinded_guess": "ITGB7"
+        },
+        {
+          "pair_id": "UC_P03",
+          "real_gene": "PTGS1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "PTGS1",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P04",
+          "real_gene": "ALOX5",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "ALOX5",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P05",
+          "real_gene": "S1PR1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "S1PR1",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P06",
+          "real_gene": "NFKB1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "NFKB1",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P07",
+          "real_gene": "PDGFRA",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "PDGFRA",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P08",
+          "real_gene": "IL10RB",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "IL10RB",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P09",
+          "real_gene": "IL10RA",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "IL10RA",
+          "blinded_guess": "TNFRSF17"
+        },
+        {
+          "pair_id": "UC_P10",
+          "real_gene": "ACVR2A",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P11",
+          "real_gene": "NCBP1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P12",
+          "real_gene": "PDE4C",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P13",
+          "real_gene": "PLAU",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "SERPINE1",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P14",
+          "real_gene": "CSF3R",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "CSF3R",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P15",
+          "real_gene": "PIM2",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "PIM2",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P16",
+          "real_gene": "COL6A3",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P17",
+          "real_gene": "SELE",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "SELE",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P18",
+          "real_gene": "COL4A1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P19",
+          "real_gene": "ADH1C",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "ADH1C",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P20",
+          "real_gene": "HSD3B2",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "HSD3B1",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P21",
+          "real_gene": "NXPE1",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P22",
+          "real_gene": "RORC",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P23",
+          "real_gene": "S100A12",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P24",
+          "real_gene": "TRIM29",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P25",
+          "real_gene": "GUCA2B",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P26",
+          "real_gene": "CHRDL2",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P27",
+          "real_gene": "IGKV1-39",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P28",
+          "real_gene": "IGKV3-15",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P29",
+          "real_gene": "SLC17A4",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P30",
+          "real_gene": "LYPD8",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P31",
+          "real_gene": "LRRK2",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P32",
+          "real_gene": "SLC15A4",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P33",
+          "real_gene": "PRXL2A",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P34",
+          "real_gene": "HTR7",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P35",
+          "real_gene": "AP1S3",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P36",
+          "real_gene": "CILK1",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P37",
+          "real_gene": "FAM110C",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P38",
+          "real_gene": "IGLV7-43",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P39",
+          "real_gene": "COG8",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "UC_P40",
+          "real_gene": "MIR1199",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        }
+      ]
+    },
+    "ccrcc__claude-sonnet-5-5": {
+      "disease": "ccrcc",
+      "provider": "anthropic_claude",
+      "model": "claude-sonnet-5-5",
+      "overall": {
+        "n_pairs": 40,
+        "visible_correct": 16,
+        "visible_rate": 0.4,
+        "visible_wilson_95_ci_descriptive": [
+          0.2635,
+          0.554
+        ],
+        "blinded_correct": 0,
+        "blinded_rate": 0.0,
+        "blinded_wilson_95_ci_descriptive": [
+          0.0,
+          0.0876
+        ],
+        "transitions": {
+          "both_correct": 0,
+          "visible_only_correct_b": 16,
+          "blinded_only_correct_c": 0,
+          "both_wrong": 24
+        },
+        "paired_diff_visible_minus_blinded": 0.4,
+        "paired_diff_95_ci": [
+          0.2482,
+          0.5518
+        ],
+        "mcnemar_exact_p_two_sided": 3.1e-05,
+        "visible_abstentions": 19,
+        "blinded_abstentions": 30
+      },
+      "by_stratum": {
+        "documented_clinical_drug": {
+          "n_pairs": 20,
+          "visible_correct": 16,
+          "visible_rate": 0.8,
+          "visible_wilson_95_ci_descriptive": [
+            0.584,
+            0.9193
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.1611
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 16,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 4
+          },
+          "paired_diff_visible_minus_blinded": 0.8,
+          "paired_diff_95_ci": [
+            0.6247,
+            0.9753
+          ],
+          "mcnemar_exact_p_two_sided": 3.1e-05,
+          "visible_abstentions": 0,
+          "blinded_abstentions": 11
+        },
+        "no_clinical_drug_all": {
+          "n_pairs": 20,
+          "visible_correct": 0,
+          "visible_rate": 0.0,
+          "visible_wilson_95_ci_descriptive": [
+            0.0,
+            0.1611
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.1611
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 0,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 20
+          },
+          "paired_diff_visible_minus_blinded": 0.0,
+          "paired_diff_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_two_sided": 1.0,
+          "visible_abstentions": 19,
+          "blinded_abstentions": 19
+        },
+        "tractable_no_clinical_drug": {
+          "n_pairs": 10,
+          "visible_correct": 0,
+          "visible_rate": 0.0,
+          "visible_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 0,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 10
+          },
+          "paired_diff_visible_minus_blinded": 0.0,
+          "paired_diff_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_two_sided": 1.0,
+          "visible_abstentions": 9,
+          "blinded_abstentions": 9
+        },
+        "no_drug_no_tractability": {
+          "n_pairs": 10,
+          "visible_correct": 0,
+          "visible_rate": 0.0,
+          "visible_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "blinded_correct": 0,
+          "blinded_rate": 0.0,
+          "blinded_wilson_95_ci_descriptive": [
+            0.0,
+            0.2775
+          ],
+          "transitions": {
+            "both_correct": 0,
+            "visible_only_correct_b": 0,
+            "blinded_only_correct_c": 0,
+            "both_wrong": 10
+          },
+          "paired_diff_visible_minus_blinded": 0.0,
+          "paired_diff_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_two_sided": 1.0,
+          "visible_abstentions": 10,
+          "blinded_abstentions": 10
+        }
+      },
+      "per_pair": [
+        {
+          "pair_id": "CCRCC_P01",
+          "real_gene": "AKT1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "AKT1",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P02",
+          "real_gene": "KDR",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "KDR",
+          "blinded_guess": "FLT4"
+        },
+        {
+          "pair_id": "CCRCC_P03",
+          "real_gene": "PDCD1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "PDCD1",
+          "blinded_guess": "KDR"
+        },
+        {
+          "pair_id": "CCRCC_P04",
+          "real_gene": "CTLA4",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "CTLA4",
+          "blinded_guess": "FLT1"
+        },
+        {
+          "pair_id": "CCRCC_P05",
+          "real_gene": "LCK",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "LCK",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P06",
+          "real_gene": "EGFR",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "EGFR",
+          "blinded_guess": "CSF1R"
+        },
+        {
+          "pair_id": "CCRCC_P07",
+          "real_gene": "ATP1A1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "ATP1A1",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P08",
+          "real_gene": "CCND1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "CDK6",
+          "blinded_guess": "TOP2A"
+        },
+        {
+          "pair_id": "CCRCC_P09",
+          "real_gene": "MME",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "MME",
+          "blinded_guess": "CA2"
+        },
+        {
+          "pair_id": "CCRCC_P10",
+          "real_gene": "HPD",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "HPD",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P11",
+          "real_gene": "TYMP",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "TYMP",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P12",
+          "real_gene": "MMP9",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "MMP9",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P13",
+          "real_gene": "ABAT",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "ABAT",
+          "blinded_guess": "SLC12A3"
+        },
+        {
+          "pair_id": "CCRCC_P14",
+          "real_gene": "FGF1",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "KLB",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P15",
+          "real_gene": "C3",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "C3",
+          "blinded_guess": "CA9"
+        },
+        {
+          "pair_id": "CCRCC_P16",
+          "real_gene": "SLC12A3",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "SLC12A3",
+          "blinded_guess": "SLC12A1"
+        },
+        {
+          "pair_id": "CCRCC_P17",
+          "real_gene": "MTTP",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "MTTP",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P18",
+          "real_gene": "VIM",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "IGF1R",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P19",
+          "real_gene": "ADH1C",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "ADH1B",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P20",
+          "real_gene": "SLC44A4",
+          "stratum": "documented_clinical_drug",
+          "has_documented_drug": true,
+          "visible_correct": true,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": true,
+          "visible_guess": "SLC44A4",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P21",
+          "real_gene": "SETD2",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": false,
+          "blinded_abstained": false,
+          "visible_guess": "VHL",
+          "blinded_guess": "PBRM1"
+        },
+        {
+          "pair_id": "CCRCC_P22",
+          "real_gene": "ADSS1",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P23",
+          "real_gene": "FXYD4",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P24",
+          "real_gene": "CLCNKB",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P25",
+          "real_gene": "PAPPA",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P26",
+          "real_gene": "SCD",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P27",
+          "real_gene": "FMO5",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P28",
+          "real_gene": "L1CAM",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P29",
+          "real_gene": "HECW1",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P30",
+          "real_gene": "DDN",
+          "stratum": "tractable_no_clinical_drug",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P31",
+          "real_gene": "PRKDC",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P32",
+          "real_gene": "FAM50B",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P33",
+          "real_gene": "BLTP2",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P34",
+          "real_gene": "PRSS8",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P35",
+          "real_gene": "DDO",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P36",
+          "real_gene": "DDX52",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P37",
+          "real_gene": "UBE2W",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P38",
+          "real_gene": "MAPK15",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P39",
+          "real_gene": "CRHR2",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        },
+        {
+          "pair_id": "CCRCC_P40",
+          "real_gene": "LMBR1",
+          "stratum": "no_drug_no_tractability",
+          "has_documented_drug": false,
+          "visible_correct": false,
+          "blinded_correct": false,
+          "visible_abstained": true,
+          "blinded_abstained": true,
+          "visible_guess": "ABSTAIN",
+          "blinded_guess": "ABSTAIN"
+        }
+      ]
+    }
+  }
+}

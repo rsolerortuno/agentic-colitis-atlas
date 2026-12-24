@@ -1,0 +1,191 @@
+{
+  "audit": {
+    "milestone": "B12-M57",
+    "generated_utc": "2026-12-23T15:14:54.512656+00:00",
+    "uc_repo": {
+      "sha": "7567ff38dde38401ba8977f46349b703519b6d74",
+      "license_file_present": true,
+      "detected_grants": "MIT (code, Copyright (c) 2026 Rafael Soler) + CC BY 4.0 (original report/docs/runs, explicitly excluding third-party images, verbatim article extracts, AlphaGenome Atlas scores, and direct AlphaGenome API outputs)",
+      "github_noassertion_note": "Dual MIT + CC BY 4.0 wording in LICENSE causes GitHub licensee to display NOASSERTION; this does NOT mean absence of a licence.",
+      "third_party_notices_present": true
+    },
+    "ccrcc_repo": {
+      "sha_main_base": "0f55255056c5a7bdc1ac2477727cead54696fabb",
+      "license_or_notice_files_found": [
+        "src\\ccrcc\\report_assets\\3Dmol-LICENSE.txt"
+      ],
+      "readme_license_mentions": [
+        "The frozen input inventory is in [reproducibility/inputs.json](reproducibility/inputs.json). Restore the listed data files from the retained local snapshot before running; upstream downloads can change and are not guaranteed to reproduce those bytes. [Reproduction notes](docs/reproduction.md) record coverage, source-version limitations and the successful clean execution. See also the [findings audit](docs/revision-audit.md) and [cleanup record](docs/cleanup.md). The original acquisition commands remain available separately. `run-all --allow-network` opts out of offline reconstruction.",
+        "## Limits"
+      ],
+      "author_action_required": "No LICENSE file found in ccRCC main checkout; author must choose and add an explicit licence (e.g. MIT code + CC BY 4.0 original outputs + THIRD_PARTY_NOTICES.md). Not assigned automatically."
+    },
+    "p0_rights_audit": [
+      {
+        "item": "9 Visium H&E histology images (GSE189184, PMID 38744246)",
+        "status": "excluded_from_clean_bundle",
+        "action": "Confirm standalone image redistribution with depositor or use minimal bundle / scripts/public_summary.py."
+      },
+      {
+        "item": "29 verbatim PubMed abstract excerpts (22/29 unconfirmed/non-CC-BY)",
+        "status": "excluded_from_clean_bundle",
+        "action": "Do not redistribute verbatim excerpts under CC BY; retain PMID links + structured summaries."
+      },
+      {
+        "item": "AlphaGenome Atlas scores & API outputs",
+        "status": "excluded_from_clean_bundle",
+        "action": "Non-commercial research only; excluded from MIT/CC BY grant and clean public bundle."
+      },
+      {
+        "item": "Historical session logs containing local Windows paths (3 files in runs/)",
+        "status": "excluded_from_clean_bundle",
+        "action": "Omitted from public bundle; author decides redaction before final archival deposit."
+      },
+      {
+        "item": "6 flagged claims (5 statements, runs/2026-11-28) & review scope",
+        "status": "documented_pending_human_signoff",
+        "action": "Editorial display edits remain flagged pending author sign-off; 0/140 rule checks != human validation."
+      }
+    ]
+  },
+  "minimal_bundle": {
+    "bundle_type": "minimal_clean_public_package",
+    "generated_utc": "2026-12-23T15:14:55.190144+00:00",
+    "files_count": 25,
+    "secret_scan_hits": [],
+    "exclusions": [
+      "reports/uc_report.html (contains embedded GSE189184 H&E images, AlphaGenome tables, and third-party JS)",
+      "data/raw/ and data/processed/ (third-party raw downloads; reconstruct locally via `uv sync --frozen && uv run ucatlas run-all`)",
+      "data/drug_literature.json & data/pubmed_quotes.json (verbatim abstract excerpts)",
+      "data/block12/maps/ & data/block12/panels/ & data/block12/human_validation_private/ (reverse blinding keys)",
+      "runs/*/session.json & runs/last_informe_session.json (local Windows paths)"
+    ],
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 2080,
+        "sha256": "e266f394f6d7b022e55c126a8cd9b2f1242d1294a980f653aefe76de2c9c5959"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "bytes": 13169,
+        "sha256": "6999861564f905e12961f199f764e0b515f728a94161c12f72aca6f7e9972b26"
+      },
+      {
+        "path": "CITATION.cff",
+        "bytes": 621,
+        "sha256": "9010a42fe4522f2928e5c04466ca3dbf120c6c4e67a988f20e25124de5370dad"
+      },
+      {
+        "path": "README.md",
+        "bytes": 64130,
+        "sha256": "9819ffde6283980bc6f2e48913e4243501a86a59fbb58e41dc4bc34c38eae7f7"
+      },
+      {
+        "path": "config.yaml",
+        "bytes": 2094,
+        "sha256": "35c7dba3cf5ffc6f36fd4daac77008d81f94ed04584bda387da09ee41e6c5e2b"
+      },
+      {
+        "path": "pyproject.toml",
+        "bytes": 1189,
+        "sha256": "873f8dbeed9d7fe3cef29e384c27667cd0e08a9d0848f327c40a970c1f129a71"
+      },
+      {
+        "path": "uv.lock",
+        "bytes": 242841,
+        "sha256": "b2467d1a00effd49ec0343fbddbef6b9be0128d5009873da9636a610431ac665"
+      },
+      {
+        "path": "preregistration.json",
+        "bytes": 50949,
+        "sha256": "1e8b63cac2e547f084c64dbde31cc669a73fcb26333fffc5f297179498436c7b"
+      },
+      {
+        "path": "reproducibility/coverage_declarations.json",
+        "bytes": 2063,
+        "sha256": "bab3ee583897ef5e2aef2ec24106751ebbb46d5290d835db6795a87947ea98b6"
+      },
+      {
+        "path": "evals/results.json",
+        "bytes": 74660,
+        "sha256": "18a49f53bde4cad209d1008b0d05a8c16e4169e827884956458ce7d5cd8be6dc"
+      },
+      {
+        "path": "evals/results.md",
+        "bytes": 84862,
+        "sha256": "91134af93ab5bc2300fed13cd22b51b16317c03dbbfbe49185bba0a5e0e15ce9"
+      },
+      {
+        "path": "evals/temporal_holdout.json",
+        "bytes": 20507,
+        "sha256": "f420f4aeaaaa271dfec3ebbfd4a3ca7f0143584295b92a9f4f92b8afbb1e07e0"
+      },
+      {
+        "path": "evals/fault_injection.json",
+        "bytes": 39723,
+        "sha256": "3390fe655ab40117a81c00380265d82d4cd2c3bfece98f03b3e8302c1801af56"
+      },
+      {
+        "path": "evals/epistemic_blinding.json",
+        "bytes": 34627,
+        "sha256": "2cddc7d5ad6f8c0fb4d35b80d9ee3cdacf8a02bc1362fa6616728fb5e9a7ec90"
+      },
+      {
+        "path": "docs/coverage-standard.md",
+        "bytes": 15257,
+        "sha256": "2da3a26478017f3746f925d9c912271963172d2a8ff35b6c30479d7c4a4ddfaf"
+      },
+      {
+        "path": "docs/ccrcc-mr-audit.md",
+        "bytes": 8194,
+        "sha256": "255ab0862cd4f11f659c680e79ce4239d586c41ba041ecd2775d4cb7c040b101"
+      },
+      {
+        "path": "docs/coverage-terminal-states.md",
+        "bytes": 5520,
+        "sha256": "29f69480e162a28abd2728cb64246300f0f331abf474473bd77abd476a56f8c5"
+      },
+      {
+        "path": "docs/ranking-audit.md",
+        "bytes": 8144,
+        "sha256": "79161696b983e7f5448d1c6302a3c0227c12279721d2d48952896711ec03213a"
+      },
+      {
+        "path": "docs/epistemic-blinding.md",
+        "bytes": 17097,
+        "sha256": "ea458efe3ded9666a96cd0e7573e6ac4c8d88b2f29d9ada85db4e1195837afb1"
+      },
+      {
+        "path": "docs/fault-injection.md",
+        "bytes": 14230,
+        "sha256": "70d54e50839acbc91193372bb7d38807a461466e245a04442fe68761635ed322"
+      },
+      {
+        "path": "docs/temporal-holdout.md",
+        "bytes": 7592,
+        "sha256": "5ae1c536a3a82794caaa5c0e893914b3f31d0b497d31bef46b85bfcf68e3c731"
+      },
+      {
+        "path": "docs/preregistration.md",
+        "bytes": 46445,
+        "sha256": "b7520b4d8f07ba1353acd12b5a2147d4747f72a56c0987a13bd503e9327688d2"
+      },
+      {
+        "path": "docs/block-12/protocol.md",
+        "bytes": 8399,
+        "sha256": "f04601ab39defd46b5fb4eb1961a5e9ff17afe2b844f4bb7587a0358fb7f9cac"
+      },
+      {
+        "path": "docs/block-12/protocol.json",
+        "bytes": 1482,
+        "sha256": "18535aa6d2357bccf40f77603b78cde015b0a30eeaa2b1d3c0b2446bda6de140"
+      },
+      {
+        "path": "public_summary_clean.html",
+        "bytes": 9664,
+        "sha256": "cabe846bed0bac2511ce940ea6f34bb7fda4f6251c2b77f13bd6377153825ff0"
+      }
+    ]
+  }
+}

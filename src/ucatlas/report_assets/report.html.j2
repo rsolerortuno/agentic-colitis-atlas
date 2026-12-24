@@ -305,6 +305,7 @@ window.atlasPayload=async function(id){var el=document.getElementById(id);var sr
 </section>
 
 <!-- ================================================================ STRUCTURE -->
+{% include "block13_tabs.html.j2" %}
 <section class="panel" id="tab-structure" data-name="structure">
 {{ plain('structure') }}
 <h2>Structure and pockets</h2>
@@ -554,6 +555,11 @@ These checks do not constitute complete scientific validation.{% endif %}
 <li class="claim" data-evidence="{{ d.evidence_id }}"><strong>{{ d.slot_label }}</strong> <span class="tag">{{ d.classification }}</span> — {{ d.statement }} {{ [d.evidence_id] | cite | safe }}</li>
 {% endfor %}
 </ul>
+{% endif %}
+{% if parity_html %}
+<h2>Two atlases, slot by slot (Block 13)</h2>
+<p class="small">Generated from <code>docs/universal-core-parity.md</code>: where the colitis and ccRCC atlases are built the same way, where they differ and why, with the number next to every asymmetry, and the pre-registered controls that were not met.</p>
+{{ parity_html | safe }}
 {% endif %}
 {% if block9_evals %}
 <h2>Methodological evaluation (Blocks 9 &amp; 9.1)</h2>

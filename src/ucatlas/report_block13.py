@@ -1,0 +1,126 @@
+"""B13-M71: the data behind the report tabs that Block 13 adds to the colitis atlas (surface and tissue safety; splicing genetics) and the parity document as HTML.
+
+Everything shown is read from the tracked artifacts (`evals/block13/*.json`) or from the tables they came from; a table row cites an evidence record only if that record is in the graph
+(the caller filters the ids). Nothing here changes a ranking or a score.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+
+import pandas as pd
+
+from .graph import evidence_id
+from .paths import PROCESSED, ROOT
+
+LAYER_LABEL = {"colon_sqtl": "Colon sQTL (splicing)", "colon_tuqtl": "Colon tuQTL (transcript usage)"}
+
+
+def _json(rel: str) -> dict:
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+
+def surface_view(pool: dict[str, list[dict]]) -> dict:
+    """`pool` is decision.pool(): the four target lists of the orchestrator. Rows: surface call and normal-tissue proteome of each gene in them."""
+    ev = _json("evals/block13/m63_surface_colitis.json")
+    sg = pd.read_parquet(PROCESSED / "surface_genes.parquet").set_index("gene")
+    npro = pd.read_parquet(PROCESSED / "normal_proteome.parquet").set_index("gene")
+    organs = len(ev["parameters"]["vital_proteome"])
+    rows, seen = [], set()
+    for lst, items in pool.items():
+        for it in items:
+            g = it["gene"]
+            if (lst, g) in seen:
+                continue
+            seen.add((lst, g))
+            s = sg.loc[g] if g in sg.index else None
+            p = npro.loc[g] if g in npro.index else None
+            row = {"list": lst.replace("_", " "), "gene": g, "call": None if s is None else s["surface_call"], "basis": None if s is None else s["evidence"],
+                   "organs": None if p is None else int(p["vital_protein_detected"]), "ts": None if p is None or pd.isna(p["vital_protein_ts_max"]) else round(float(p["vital_protein_ts_max"]), 2),
+                   "tissue": None if p is None or pd.isna(p["vital_protein_ts_tissue"]) else p["vital_protein_ts_tissue"],
+                   "enriched": None if p is None else bool(p["vital_protein_enriched"]), "evidence_ids": []}
+            if s is not None and s["surface_call"] in ("surface", "internal"):
+                row["evidence_ids"].append(evidence_id("surface_annotation", g))
+            if p is not None:
+                row["evidence_ids"].append(evidence_id("normal_tissue_proteome", g))
+            rows.append(row)
+    c1, c2 = ev["controls"]["1_surface_and_approved_drug_ITGA4_ITGB7"], ev["controls"]["2_gtex_layer_measures_what_it_claims"]
+    return {"surfaceome": ev["surfaceome"], "proteome": ev["normal_proteome"], "organs": organs, "agree": ev["agreement_with_biologics_surface_score"], "diff": ev["declared_differences_from_ccrcc"],
+            "c1": c1, "c2": c2, "post_hoc": ev["controls_post_hoc_context"], "rows": rows, "preregistered_in": ev["preregistered_in"]}
+
+
+def splicing_view() -> dict:
+    s = _json("evals/block13/m64_qtl_colitis.json")
+    loci = _json("evals/block13/m64_loci_context_colitis.json")
+    pre = {t["gene"] for t in _json("preregistration.json")["targets"]}
+    layers, rows, prereg_hits = [], [], []
+    for name, l in s["layers"].items():
+        layers.append({"name": name, "label": LAYER_LABEL.get(name, name), **{k: v for k, v in l.items() if k != "top"}, "loci": loci["layers"][name]})
+        t = pd.read_parquet(PROCESSED / f"qtl_{name}.parquet")
+        col = t[(t["q"] < 0.05) & (t["colocalises"] == True)].sort_values("q")      # noqa: E712 - NaN-safe comparison on an object column
+        windows = {}
+        for w in loci["layers"][name]["colocalising_largest_windows"]:
+            for g in w["genes"]:
+                windows[g] = (w["window"], w["n_genes"])
+        for x in col.head(12).itertuples():
+            rows.append({"layer": name, "label": LAYER_LABEL.get(name, name), "gene": x.gene, "or": round(float(x.or_per_sd), 3), "q": float(f"{x.q:.2g}"), "n": int(x.n_instruments),
+                         "trait": x.coloc_trait, "h4": None if pd.isna(x.coloc_h4) else round(float(x.coloc_h4), 3), "window": windows.get(x.gene, (None, None))[0],
+                         "evidence_ids": [evidence_id("mendelian_randomization_gut", f"{x.gene}|{name}")]})
+        for x in col[col["gene"].isin(pre)].itertuples():
+            w = windows.get(x.gene)
+            prereg_hits.append({"gene": x.gene, "layer": LAYER_LABEL.get(name, name), "window": w[0] if w else None, "genes_in_window": w[1] if w else None,
+                                "evidence_ids": [evidence_id("mendelian_randomization_gut", f"{x.gene}|{name}")]})
+    return {"layers": layers, "controls": s["controls"], "example": s["controls"]["splicing_only_example"], "loci": loci, "rows": rows, "prereg_hits": prereg_hits,
+            "outcome": s["outcome"], "engine_sha256": s["engine_sha256"][:16], "v3": s["v3_reference"]}
+
+
+# ---- the parity document as HTML --------------------------------------------------------------------------------------------------------------------
+def _inline(text: str) -> str:
+    t = html.escape(text, quote=False)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", t)
+    return t
+
+
+def markdown_to_html(md: str) -> str:
+    """The small subset the parity document uses: headings, paragraphs, pipe tables, bold, italic and code. Text is escaped."""
+    out, para, lines, i = [], [], md.split("\n"), 0
+
+    def flush():
+        if para:
+            out.append("<p>" + _inline(" ".join(para)) + "</p>")
+            para.clear()
+
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("|"):
+            flush()
+            block = []
+            while i < len(lines) and lines[i].startswith("|"):
+                block.append(lines[i])
+                i += 1
+            cells = lambda r: [c.strip() for c in r.strip().strip("|").split("|")]
+            head, body = cells(block[0]), [cells(r) for r in block[2:]]
+            out.append('<div class="tw"><table><thead><tr>' + "".join(f"<th>{_inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>")
+            continue
+        m = re.match(r"^(#{1,3}) (.*)", ln)
+        if m:
+            flush()
+            level = min(len(m.group(1)) + 1, 4)
+            out.append(f"<h{level}>{_inline(m.group(2))}</h{level}>")
+        elif ln.strip():
+            para.append(ln.strip())
+        else:
+            flush()
+        i += 1
+    flush()
+    return "\n".join(out)
+
+
+def parity_html() -> str:
+    md = (ROOT / "docs" / "universal-core-parity.md").read_text(encoding="utf-8")
+    md = md.split("\n", 1)[1]                 # the first heading is replaced by the panel's own title
+    return markdown_to_html(md)

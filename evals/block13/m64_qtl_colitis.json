@@ -1,0 +1,218 @@
+{
+  "milestone": "B13-M64",
+  "date": "2026-12-24",
+  "atlas": "colitis",
+  "preregistered_in": "evals/history.md (this repository), commit 4e5c597, before any estimate existed",
+  "engine_sha256": "7174fe0a905edacf0ee0b6dd4ba7079a2a0135b38d7f38c2b9df0a4c7431cae0",
+  "outcome": "ulcerative colitis (de Lange 2017, GCST004133)",
+  "layers": {
+    "colon_sqtl": {
+      "status": "ok",
+      "exposure_kind": "colon tissue sQTL",
+      "studies_selected": 31891,
+      "donors_max": 497,
+      "credible_sets": 30856,
+      "instruments_used": 22295,
+      "genes_tested": 4814,
+      "significant_q05": 157,
+      "colocalising": 31,
+      "lambda_inflation": 1.43,
+      "top": [
+        {
+          "gene": "LINC01475",
+          "or_per_sd": 0.707,
+          "p": 8.71e-22,
+          "q": 4.19e-18,
+          "n_instruments": 1
+        },
+        {
+          "gene": "MST1",
+          "or_per_sd": 0.862,
+          "p": 5.21e-21,
+          "q": 1.26e-17,
+          "n_instruments": 1
+        },
+        {
+          "gene": "NXPE1",
+          "or_per_sd": 0.793,
+          "p": 9.84e-15,
+          "q": 1.58e-11,
+          "n_instruments": 2
+        },
+        {
+          "gene": "GSDMB",
+          "or_per_sd": 1.179,
+          "p": 2.95e-12,
+          "q": 3.56e-09,
+          "n_instruments": 2
+        },
+        {
+          "gene": "TNFRSF14",
+          "or_per_sd": 1.295,
+          "p": 1.94e-11,
+          "q": 1.86e-08,
+          "n_instruments": 1
+        },
+        {
+          "gene": "TNFRSF14-AS1",
+          "or_per_sd": 0.804,
+          "p": 5.52e-11,
+          "q": 4.43e-08,
+          "n_instruments": 1
+        },
+        {
+          "gene": "SLC26A6",
+          "or_per_sd": 1.244,
+          "p": 8.58e-11,
+          "q": 5.9e-08,
+          "n_instruments": 1
+        },
+        {
+          "gene": "MED24",
+          "or_per_sd": 0.901,
+          "p": 7.9e-10,
+          "q": 4.75e-07,
+          "n_instruments": 2
+        },
+        {
+          "gene": "GNA12",
+          "or_per_sd": 0.768,
+          "p": 9.36e-10,
+          "q": 5.01e-07,
+          "n_instruments": 1
+        },
+        {
+          "gene": "IRF5",
+          "or_per_sd": 0.809,
+          "p": 2.49e-09,
+          "q": 1.2e-06,
+          "n_instruments": 1
+        }
+      ]
+    },
+    "colon_tuqtl": {
+      "status": "ok",
+      "exposure_kind": "colon tissue tuQTL",
+      "studies_selected": 16313,
+      "donors_max": 497,
+      "credible_sets": 15205,
+      "instruments_used": 10924,
+      "genes_tested": 4500,
+      "significant_q05": 133,
+      "colocalising": 34,
+      "lambda_inflation": 1.43,
+      "top": [
+        {
+          "gene": "RHOA",
+          "or_per_sd": 1.292,
+          "p": 1.64e-24,
+          "q": 7.38e-21,
+          "n_instruments": 2
+        },
+        {
+          "gene": "DLD",
+          "or_per_sd": 0.756,
+          "p": 4.37e-17,
+          "q": 6.84e-14,
+          "n_instruments": 1
+        },
+        {
+          "gene": "GPX1",
+          "or_per_sd": 0.821,
+          "p": 4.56e-17,
+          "q": 6.84e-14,
+          "n_instruments": 1
+        },
+        {
+          "gene": "GSDMB",
+          "or_per_sd": 0.873,
+          "p": 6.23e-17,
+          "q": 7.01e-14,
+          "n_instruments": 2
+        },
+        {
+          "gene": "LAMB1",
+          "or_per_sd": 0.79,
+          "p": 1.07e-15,
+          "q": 9.64e-13,
+          "n_instruments": 1
+        },
+        {
+          "gene": "SLC26A6",
+          "or_per_sd": 1.609,
+          "p": 6e-11,
+          "q": 4.5e-08,
+          "n_instruments": 1
+        },
+        {
+          "gene": "IRF5",
+          "or_per_sd": 0.865,
+          "p": 4.58e-09,
+          "q": 2.94e-06,
+          "n_instruments": 2
+        },
+        {
+          "gene": "KAT2A",
+          "or_per_sd": 1.122,
+          "p": 1.25e-08,
+          "q": 7.01e-06,
+          "n_instruments": 1
+        },
+        {
+          "gene": "PARK7",
+          "or_per_sd": 0.902,
+          "p": 1.55e-08,
+          "q": 7.75e-06,
+          "n_instruments": 1
+        },
+        {
+          "gene": "RTEL1",
+          "or_per_sd": 0.896,
+          "p": 2.04e-08,
+          "q": 9.19e-06,
+          "n_instruments": 1
+        }
+      ]
+    }
+  },
+  "v3_reference": {
+    "colon_tissue_genes": 5852,
+    "plasma_proteins": 1693
+  },
+  "controls": {
+    "S1_splicing_overlaps_expression": {
+      "colon_sqtl": {
+        "genes_tested_in_both": 2442,
+        "significant_in_a": 72,
+        "significant_in_b": 67,
+        "significant_in_both": 42,
+        "testable": true,
+        "odds_ratio": 131.32,
+        "p_one_sided": 2.1e-53,
+        "met": true
+      },
+      "colon_tuqtl": {
+        "genes_tested_in_both": 2349,
+        "significant_in_a": 63,
+        "significant_in_b": 59,
+        "significant_in_both": 37,
+        "testable": true,
+        "odds_ratio": 146.448,
+        "p_one_sided": 8.7e-49,
+        "met": true
+      }
+    },
+    "splicing_only_example": {
+      "found": true,
+      "gene": "RHOA",
+      "layer": "colon_tuqtl",
+      "or_per_sd": 1.292,
+      "p": 1.64e-24,
+      "q": 7.38e-21,
+      "n_instruments": 2,
+      "candidates": 205
+    },
+    "judged": 2,
+    "every_judged_control_met": true
+  }
+}

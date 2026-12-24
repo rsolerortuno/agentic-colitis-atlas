@@ -1,0 +1,624 @@
+{
+  "milestone": "B13-M55-extension",
+  "date": "2026-12-24",
+  "atlas": "colitis",
+  "n_clinical_gold": 59,
+  "universe": 26551,
+  "preregistered_in": "evals/history.md (this repository), the k = 14 to 20 entry, written before this was computed",
+  "k14_reproduces_block12_exactly": {
+    "deterministic_target_profile_M14": true,
+    "deterministic_target_profile_no_ligand": true,
+    "deterministic_convergence_v1": true,
+    "deterministic_convergence_data_only": true,
+    "deterministic_expression_alone": true
+  },
+  "k20": {
+    "deterministic_target_profile_M14": {
+      "k": 20,
+      "genes": [
+        "CXCR2",
+        "CXCR1",
+        "JAK2",
+        "CD274",
+        "INHBA",
+        "REG3A",
+        "CCL2",
+        "SERPINB5",
+        "FCGR2A",
+        "TNFRSF6B",
+        "DEFA5",
+        "CCL11",
+        "DEFA6",
+        "SAA1",
+        "MMP10",
+        "MMP1",
+        "IL2RA",
+        "DUOX2",
+        "MMP7",
+        "CHI3L1"
+      ],
+      "clinical_hits": {
+        "k": 6,
+        "n": 20,
+        "rate": 0.3,
+        "wilson_95_ci": [
+          0.1455,
+          0.519
+        ]
+      },
+      "clinical_recall_at_k": 0.1017,
+      "clinical_fold_enrichment_at_k": 135.0,
+      "clinical_genes_hit": [
+        "CCL11",
+        "CXCR2",
+        "IL2RA",
+        "JAK2",
+        "MMP1",
+        "MMP7"
+      ],
+      "data_only_top500": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 13,
+        "n": 20,
+        "rate": 0.65,
+        "wilson_95_ci": [
+          0.4329,
+          0.8188
+        ]
+      }
+    },
+    "deterministic_target_profile_no_ligand": {
+      "k": 20,
+      "genes": [
+        "CXCR2",
+        "JAK2",
+        "CD274",
+        "INHBA",
+        "REG3A",
+        "CCL2",
+        "SERPINB5",
+        "FCGR2A",
+        "CXCR1",
+        "TNFRSF6B",
+        "DEFA5",
+        "CCL11",
+        "DEFA6",
+        "SAA1",
+        "MMP10",
+        "MMP1",
+        "IL2RA",
+        "DUOX2",
+        "MMP7",
+        "CHI3L1"
+      ],
+      "clinical_hits": {
+        "k": 6,
+        "n": 20,
+        "rate": 0.3,
+        "wilson_95_ci": [
+          0.1455,
+          0.519
+        ]
+      },
+      "clinical_recall_at_k": 0.1017,
+      "clinical_fold_enrichment_at_k": 135.0,
+      "clinical_genes_hit": [
+        "CCL11",
+        "CXCR2",
+        "IL2RA",
+        "JAK2",
+        "MMP1",
+        "MMP7"
+      ],
+      "data_only_top500": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 13,
+        "n": 20,
+        "rate": 0.65,
+        "wilson_95_ci": [
+          0.4329,
+          0.8188
+        ]
+      }
+    },
+    "deterministic_convergence_v1": {
+      "k": 20,
+      "genes": [
+        "CXCR2",
+        "CXCR1",
+        "CXCL8",
+        "CD274",
+        "IDO1",
+        "MMP1",
+        "AQP9",
+        "CHI3L1",
+        "CXCL1",
+        "DUOX2",
+        "MMP10",
+        "SERPINB5",
+        "SLC26A2",
+        "HMGCS2",
+        "MMP3",
+        "MMP7",
+        "S100A8",
+        "IL1B",
+        "ADH1C",
+        "CCL2"
+      ],
+      "clinical_hits": {
+        "k": 3,
+        "n": 20,
+        "rate": 0.15,
+        "wilson_95_ci": [
+          0.0524,
+          0.3604
+        ]
+      },
+      "clinical_recall_at_k": 0.0508,
+      "clinical_fold_enrichment_at_k": 67.5,
+      "clinical_genes_hit": [
+        "CXCR2",
+        "MMP1",
+        "MMP7"
+      ],
+      "data_only_top500": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 18,
+        "n": 20,
+        "rate": 0.9,
+        "wilson_95_ci": [
+          0.699,
+          0.9721
+        ]
+      }
+    },
+    "deterministic_convergence_data_only": {
+      "k": 20,
+      "genes": [
+        "CXCR2",
+        "CXCR1",
+        "INHBA",
+        "SLC26A3",
+        "AQP8",
+        "AQP9",
+        "CHI3L1",
+        "CXCL1",
+        "DUOX2",
+        "DUOXA2",
+        "MMP10",
+        "MMP3",
+        "MMP7",
+        "SERPINB5",
+        "SERPINB7",
+        "TNIP3",
+        "CLDN8",
+        "CXCL8",
+        "TCN1",
+        "SLC26A2"
+      ],
+      "clinical_hits": {
+        "k": 2,
+        "n": 20,
+        "rate": 0.1,
+        "wilson_95_ci": [
+          0.0279,
+          0.301
+        ]
+      },
+      "clinical_recall_at_k": 0.0339,
+      "clinical_fold_enrichment_at_k": 45.0,
+      "clinical_genes_hit": [
+        "CXCR2",
+        "MMP7"
+      ],
+      "data_only_top500": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 16,
+        "n": 20,
+        "rate": 0.8,
+        "wilson_95_ci": [
+          0.584,
+          0.9193
+        ]
+      }
+    },
+    "deterministic_expression_alone": {
+      "k": 20,
+      "genes": [
+        "ABCA12",
+        "AQP8",
+        "AQP9",
+        "CA1",
+        "CHI3L1",
+        "CHP2",
+        "CLDN8",
+        "CXCL1",
+        "CXCL5",
+        "CXCL8",
+        "DEFB4A",
+        "DEFB4B",
+        "DMBT1",
+        "DPP10-AS1",
+        "DUOX2",
+        "DUOXA2",
+        "FCGR3B",
+        "GUCA2A",
+        "GUCA2B",
+        "HCAR3"
+      ],
+      "clinical_hits": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.1611
+        ]
+      },
+      "clinical_recall_at_k": 0.0,
+      "clinical_fold_enrichment_at_k": 0.0,
+      "clinical_genes_hit": [],
+      "data_only_top500": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.8389,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 13,
+        "n": 20,
+        "rate": 0.65,
+        "wilson_95_ci": [
+          0.4329,
+          0.8188
+        ]
+      }
+    }
+  },
+  "k14_for_comparison": {
+    "deterministic_target_profile_M14": {
+      "k": 14,
+      "genes": [
+        "CXCR2",
+        "CXCR1",
+        "JAK2",
+        "CD274",
+        "INHBA",
+        "REG3A",
+        "CCL2",
+        "SERPINB5",
+        "FCGR2A",
+        "TNFRSF6B",
+        "DEFA5",
+        "CCL11",
+        "DEFA6",
+        "SAA1"
+      ],
+      "clinical_hits": {
+        "k": 3,
+        "n": 14,
+        "rate": 0.2143,
+        "wilson_95_ci": [
+          0.0757,
+          0.4759
+        ]
+      },
+      "clinical_recall_at_k": 0.0508,
+      "clinical_fold_enrichment_at_k": 96.4,
+      "clinical_genes_hit": [
+        "CCL11",
+        "CXCR2",
+        "JAK2"
+      ],
+      "data_only_top500": {
+        "k": 14,
+        "n": 14,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.7847,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 7,
+        "n": 14,
+        "rate": 0.5,
+        "wilson_95_ci": [
+          0.268,
+          0.732
+        ]
+      }
+    },
+    "deterministic_target_profile_no_ligand": {
+      "k": 14,
+      "genes": [
+        "CXCR2",
+        "JAK2",
+        "CD274",
+        "INHBA",
+        "REG3A",
+        "CCL2",
+        "SERPINB5",
+        "FCGR2A",
+        "CXCR1",
+        "TNFRSF6B",
+        "DEFA5",
+        "CCL11",
+        "DEFA6",
+        "SAA1"
+      ],
+      "clinical_hits": {
+        "k": 3,
+        "n": 14,
+        "rate": 0.2143,
+        "wilson_95_ci": [
+          0.0757,
+          0.4759
+        ]
+      },
+      "clinical_recall_at_k": 0.0508,
+      "clinical_fold_enrichment_at_k": 96.4,
+      "clinical_genes_hit": [
+        "CCL11",
+        "CXCR2",
+        "JAK2"
+      ],
+      "data_only_top500": {
+        "k": 14,
+        "n": 14,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.7847,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 7,
+        "n": 14,
+        "rate": 0.5,
+        "wilson_95_ci": [
+          0.268,
+          0.732
+        ]
+      }
+    },
+    "deterministic_convergence_v1": {
+      "k": 14,
+      "genes": [
+        "CXCR2",
+        "CXCR1",
+        "CXCL8",
+        "CD274",
+        "IDO1",
+        "MMP1",
+        "AQP9",
+        "CHI3L1",
+        "CXCL1",
+        "DUOX2",
+        "MMP10",
+        "SERPINB5",
+        "SLC26A2",
+        "HMGCS2"
+      ],
+      "clinical_hits": {
+        "k": 2,
+        "n": 14,
+        "rate": 0.1429,
+        "wilson_95_ci": [
+          0.0401,
+          0.3994
+        ]
+      },
+      "clinical_recall_at_k": 0.0339,
+      "clinical_fold_enrichment_at_k": 64.3,
+      "clinical_genes_hit": [
+        "CXCR2",
+        "MMP1"
+      ],
+      "data_only_top500": {
+        "k": 14,
+        "n": 14,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.7847,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 12,
+        "n": 14,
+        "rate": 0.8571,
+        "wilson_95_ci": [
+          0.6006,
+          0.9599
+        ]
+      }
+    },
+    "deterministic_convergence_data_only": {
+      "k": 14,
+      "genes": [
+        "CXCR2",
+        "CXCR1",
+        "INHBA",
+        "SLC26A3",
+        "AQP8",
+        "AQP9",
+        "CHI3L1",
+        "CXCL1",
+        "DUOX2",
+        "DUOXA2",
+        "MMP10",
+        "MMP3",
+        "MMP7",
+        "SERPINB5"
+      ],
+      "clinical_hits": {
+        "k": 2,
+        "n": 14,
+        "rate": 0.1429,
+        "wilson_95_ci": [
+          0.0401,
+          0.3994
+        ]
+      },
+      "clinical_recall_at_k": 0.0339,
+      "clinical_fold_enrichment_at_k": 64.3,
+      "clinical_genes_hit": [
+        "CXCR2",
+        "MMP7"
+      ],
+      "data_only_top500": {
+        "k": 14,
+        "n": 14,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.7847,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 12,
+        "n": 14,
+        "rate": 0.8571,
+        "wilson_95_ci": [
+          0.6006,
+          0.9599
+        ]
+      }
+    },
+    "deterministic_expression_alone": {
+      "k": 14,
+      "genes": [
+        "ABCA12",
+        "AQP8",
+        "AQP9",
+        "CA1",
+        "CHI3L1",
+        "CHP2",
+        "CLDN8",
+        "CXCL1",
+        "CXCL5",
+        "CXCL8",
+        "DEFB4A",
+        "DEFB4B",
+        "DMBT1",
+        "DPP10-AS1"
+      ],
+      "clinical_hits": {
+        "k": 0,
+        "n": 14,
+        "rate": 0.0,
+        "wilson_95_ci": [
+          0.0,
+          0.2153
+        ]
+      },
+      "clinical_recall_at_k": 0.0,
+      "clinical_fold_enrichment_at_k": 0.0,
+      "clinical_genes_hit": [],
+      "data_only_top500": {
+        "k": 14,
+        "n": 14,
+        "rate": 1.0,
+        "wilson_95_ci": [
+          0.7847,
+          1.0
+        ]
+      },
+      "confounded_by_composition_or_purity": {
+        "k": 8,
+        "n": 14,
+        "rate": 0.5714,
+        "wilson_95_ci": [
+          0.3259,
+          0.7862
+        ]
+      }
+    }
+  },
+  "recovery_by_k": {
+    "deterministic_target_profile_M14": {
+      "10": 2,
+      "14": 3,
+      "16": 4,
+      "20": 6,
+      "25": 6,
+      "30": 6
+    },
+    "deterministic_target_profile_no_ligand": {
+      "10": 2,
+      "14": 3,
+      "16": 4,
+      "20": 6,
+      "25": 6,
+      "30": 6
+    },
+    "deterministic_convergence_v1": {
+      "10": 2,
+      "14": 2,
+      "16": 3,
+      "20": 3,
+      "25": 3,
+      "30": 3
+    },
+    "deterministic_convergence_data_only": {
+      "10": 1,
+      "14": 2,
+      "16": 2,
+      "20": 2,
+      "25": 2,
+      "30": 2
+    },
+    "deterministic_expression_alone": {
+      "10": 0,
+      "14": 0,
+      "16": 0,
+      "20": 0,
+      "25": 0,
+      "30": 0
+    }
+  },
+  "agent_arms": {
+    "status": "not extended",
+    "reason": "the archived agent lists have 14 genes each; k = 20 needs new runs with five genes per list (author-launched)",
+    "archived_agent_clinical_hits_at_14": {
+      "single_agent": 5,
+      "team_mean": 4.0
+    }
+  }
+}
