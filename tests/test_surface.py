@@ -44,3 +44,18 @@ def test_controls_need_both_surface_and_approved_drug():
     assert res["2_gtex_layer_measures_what_it_claims"]["met"] is True and res["all_met"] is False
     genes.loc[1, "surface_call"] = "surface"
     assert surface.evaluate_controls(genes, drugs, prot, cfg)["all_met"] is True
+
+
+def test_load_writes_surface_and_normal_proteome_records(tmp_path, monkeypatch):
+    from ucatlas import graph
+    pd.DataFrame({"gene": ["ITGA4", "ACTB", "NOINFO"], "accession": ["P13612", "P60709", "Q00000"], "surface_call": ["surface", "internal", "unknown"], "evidence": ["CSPA", "SURFY", "none"],
+                  "surfy_label": ["surface", "nonsurface", None], "cspa_category": ["1 - high confidence", None, None]}).to_parquet(tmp_path / "surface_genes.parquet", index=False)
+    pd.DataFrame({"gene": ["ITGA4"], "vital_protein_detected": [9], "vital_protein_ts_max": [1.2], "vital_protein_ts_tissue": ["Spleen"], "vital_protein_enriched": [False]}).to_parquet(
+        tmp_path / "normal_proteome.parquet", index=False)
+    monkeypatch.setattr(surface, "PROCESSED", tmp_path)
+    store = graph.GraphStore(tmp_path / "t.sqlite")
+    for g in ("ITGA4", "ACTB", "NOINFO"):
+        store.add_node(f"GENE:{g}", "Gene", g)
+    assert surface.load(store) == 3                                   # two surface records (unknown is not written) and one proteome record
+    types = {r[0] for r in store.conn.execute("SELECT DISTINCT type FROM evidence")}
+    assert types == {"surface_annotation", "normal_tissue_proteome"}

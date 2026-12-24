@@ -228,6 +228,41 @@ def run(write: bool = True) -> dict:
     return summary
 
 
+def load(store=None) -> int:
+    """Graph records of the two layers, written only at B13-M70 (the graph is frozen until then): one `surface_annotation` per gene with a surface call (surface or
+    internal; genes with no information are not written) and one `normal_tissue_proteome` per gene with a GTEx proteome record."""
+    from .graph import GraphStore, evidence_id
+    store = store or GraphStore()
+    today = date.today().isoformat()
+    n = 0
+    with store.batch():
+        store.add_node("DATASET:SURFACE_SURFY_CSPA", "Dataset", "Curated surfaceome: SURFY (Bausch-Fluck 2018) and Cell Surface Protein Atlas (Bausch-Fluck 2015)")
+        store.add_node("DATASET:GTEX_PROTEOME", "Dataset", "GTEx normal-tissue proteome, tissue-specificity scores in vital organs (Jiang 2020)")
+        genes = pd.read_parquet(PROCESSED / "surface_genes.parquet")
+        for r in genes[genes["surface_call"].isin(["surface", "internal"])].itertuples():
+            node = store.resolve(r.gene)
+            if not node or node["type"] != "Gene":
+                continue
+            rec = {"gene": r.gene, "accession": r.accession, "surface_call": r.surface_call, "basis": r.evidence, "surfy_label": None if pd.isna(r.surfy_label) else r.surfy_label,
+                   "cspa_category": None if pd.isna(r.cspa_category) else r.cspa_category,
+                   "limit": "SURFY and CSPA only; UniProt subcellular location is not used in the colitis atlas"}
+            ev = store.add_evidence(evidence_id("surface_annotation", r.gene), "surface_annotation", "DATASET:SURFACE_SURFY_CSPA", today, **rec)
+            store.add_claim(node["id"], "surface_annotated_as", "DATASET:SURFACE_SURFY_CSPA", ev)
+            n += 1
+        prot = pd.read_parquet(PROCESSED / "normal_proteome.parquet")
+        for r in prot.itertuples():
+            node = store.resolve(r.gene)
+            if not node or node["type"] != "Gene":
+                continue
+            rec = {"gene": r.gene, "vital_organs_where_detected": int(r.vital_protein_detected), "highest_tissue_specificity_score": None if pd.isna(r.vital_protein_ts_max) else round(float(r.vital_protein_ts_max), 2),
+                   "tissue_of_highest_specificity": None if pd.isna(r.vital_protein_ts_tissue) else r.vital_protein_ts_tissue, "tissue_enriched": bool(r.vital_protein_enriched),
+                   "limit": "the colon is the organ of interest and is not counted as a vital organ; plasma proteins are not tissue-enriched in this table"}
+            ev = store.add_evidence(evidence_id("normal_tissue_proteome", r.gene), "normal_tissue_proteome", "DATASET:GTEX_PROTEOME", today, **rec)
+            store.add_claim(node["id"], "protein_in_normal_tissue", "DATASET:GTEX_PROTEOME", ev)
+            n += 1
+    return n
+
+
 if __name__ == "__main__":
     s = run()
     print(json.dumps({k: s[k] for k in ("surfaceome", "normal_proteome", "agreement_with_biologics_surface_score", "controls")}, indent=1))
