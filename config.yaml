@@ -50,3 +50,16 @@ profiles:
     replication: 1.0
     activity: 1.0
     inflammation: 1.0
+
+surface_safety:
+  # B13-M63 (2026-12-24): curated surfaceome and normal-tissue proteome, ported from the ccRCC atlas (m16). Fixed before the
+  # layers were computed (evals/history.md, commit 06328f3).
+  inputs_dir: surface                  # data/raw/surface, with its manifest (copied unchanged from the ccRCC repository)
+  ts_enriched: 4.0                     # GTEx proteome tissue-specificity score at or above which a protein is tissue-enriched
+  organ_of_interest_proteome: ["Colon Sigmoid", "Colon Transverse"]   # not counted as vital organs in colitis
+  vital_proteome: ["Adrenal Gland", "Brain Cerebellum", "Brain Cortex", "Esophagus Mucosa", "Esophagus Muscle", "Heart Atrial",
+                   "Heart Ventricle", "Liver", "Lung", "Muscle Skeletal", "Pancreas", "Small Intestine", "Spleen", "Stomach"]
+  controls:
+    surface_and_approved_drug: ["ITGA4", "ITGB7"]
+    tissue_enriched: ["ALB", "APOA1", "TNNT2", "MYH7"]
+    tissue_enriched_min: 3
