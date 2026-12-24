@@ -6,6 +6,7 @@ failure is resumed, not restarted. Approved by the author for this purpose only 
   uv run python scripts/qtl_extracts_both_atlases.py
 """
 import json
+import os
 import shutil
 import sys
 import time
@@ -14,9 +15,10 @@ from pathlib import Path
 import yaml
 
 from ucatlas import qtl_mr
-from ucatlas.paths import RAW
+from ucatlas.paths import RAW, ROOT
 
-CCRCC = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag-b13")
+# the ccRCC repository: the sibling folder `ccrcc-graphrag` unless CCRCC_REPO names another checkout
+CCRCC = Path(os.environ.get("CCRCC_REPO", ROOT.parent / "ccrcc-graphrag"))
 COLITIS_LAYERS = ["colon_sqtl", "colon_tuqtl"]
 CCRCC_LAYERS = ["kidney_tissue_eqtl", "kidney_tissue_sqtl", "kidney_tissue_tuqtl", "immune_cell"]
 
