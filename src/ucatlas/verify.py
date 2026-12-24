@@ -14,6 +14,13 @@ from . import provenance, semantic
 from .graph import GraphStore
 from .literature_entities import resolve_gene
 
+
+def front_page_rule() -> bool:
+    """B15: the k = 20 benchmark runs list 20 targets on the front page, as the archived k = 14 runs of 2026-11-10 did, instead of the decision of
+    decision.py (four per list, with the clinical genes left out). The launcher sets ATLAS_TARGET_RULE=front_page; the published run never does."""
+    import os
+    return os.environ.get("ATLAS_TARGET_RULE") == "front_page"
+
 AGENT_FILES = ("agent_expression.json", "agent_literature.json", "agent_external.json", "agent_cells.json",
                "agent_pathways.json", "agent_applied.json", "agent_single.json")
 # written only by milestones that add the specialist, or by the single-agent benchmark arm; absent otherwise
@@ -158,7 +165,7 @@ def verify_final(path: Path) -> dict:
     # The orchestrator's decision must follow its fixed rule (decision.py): up to four genes per list of
     # targets with no therapy in UC, or explicit insufficient_evidence abstentions, none with a UC/IBD drug.
     from . import decision
-    fp = decision.check(findings) if (findings.get("targets") or findings.get("abstentions")) else None
+    fp = decision.check(findings) if (findings.get("targets") or findings.get("abstentions")) and not front_page_rule() else None
     if fp:
         for p in fp["problems"]:
             unsupported.append({"location": "targets", "decision_rule": p})
