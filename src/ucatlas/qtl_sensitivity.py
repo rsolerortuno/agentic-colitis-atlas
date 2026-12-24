@@ -22,8 +22,11 @@ from .paths import PROCESSED, RAW, ROOT
 # ---- the constants that differ between the two repositories -----------------------------------------------------------------------------------------------------
 ATLAS = "colitis"
 N_OUTCOME = 12366 + 33609                                                    # the sample of the outcome GWAS (cases + controls), for the Steiger r2
-LAYERS = {name: (f"qtl_{name}.parquet", f"qtl_{name}_instruments.parquet") for name in ("colon_sqtl", "colon_tuqtl")}                                                     # layer -> (estimate table, instrument table) in data/processed
+LAYERS = {**{name: (f"qtl_{name}.parquet", f"qtl_{name}_instruments.parquet") for name in ("colon_sqtl", "colon_tuqtl")},
+          "plasma_protein": ("mr_pqtl.parquet", "mr_instruments.parquet"),
+          "colon_tissue": ("mr_colon.parquet", "mr_colon_instruments.parquet"), "gut_cell": ("mr_colon.parquet", "mr_colon_instruments.parquet")}                                                     # layer -> (estimate table, instrument table) in data/processed
 POSITIVE_CONTROLS = ()
+LAYER_FILTER = {"colon_tissue": "colon_tissue", "gut_cell": "gut_cell"}                                                  # layers that share one table: layer -> the value of its `layer` column
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 SUMMARY = ROOT / "evals" / "block13" / f"b15_mr_sensitivity_{ATLAS}.json"
 RNG_SEED, N_BOOT = 7, 1000
@@ -77,6 +80,8 @@ def layer_table(layer: str, st: pd.Series, rng) -> pd.DataFrame:
     """One row per gene of the layer: the published estimate and the sensitivity quantities, with q recomputed with the random-effects p."""
     est_f, ins_f = LAYERS[layer]
     r = pd.read_parquet(PROCESSED / est_f)
+    if layer in LAYER_FILTER:
+        r = r[r["layer"] == LAYER_FILTER[layer]]
     h = pd.read_parquet(PROCESSED / ins_f)
     hg = {k: d for k, d in h.groupby(["gene", "studyId"])}
     rows = []

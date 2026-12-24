@@ -736,6 +736,8 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
                                   for g in report_genes[:20] if g in da.index]
     if (PROCESSED / "mr_sensitivity_summary.json").exists():
         third["mr_sens"] = json.loads((PROCESSED / "mr_sensitivity_summary.json").read_text())
+    if (ROOT / "evals" / "block13" / "b15_mr_sensitivity_colitis.json").exists():          # B15: the same layers with a random-effects standard error, added after a review
+        third["mr_sens_b15"] = json.loads((ROOT / "evals" / "block13" / "b15_mr_sensitivity_colitis.json").read_text(encoding="utf-8"))["layers"]
         for f_, key in (("mr_pqtl.parquet", "plasma"), ("mr_colon.parquet", "gut")):
             r_ = pd.read_parquet(PROCESSED / f_)
             s_ = r_[r_.q < 0.05]

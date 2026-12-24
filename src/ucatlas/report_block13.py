@@ -75,7 +75,7 @@ def splicing_view() -> dict:
     p3, sens = "evals/block13/b15_mr_sensitivity_colitis.json", None             # B15: sensitivity to heterogeneity and pleiotropy, added after a review
     if (ROOT / p3).exists():
         m3 = _json(p3)
-        sens = {"rows": [{"label": LAYER_LABEL.get(n, n), **v} for n, v in m3["layers"].items() if "genes_tested" in v]}
+        sens = {"rows": [{"label": LAYER_LABEL.get(n, n), **v} for n, v in m3["layers"].items() if n in ("colon_sqtl", "colon_tuqtl")]}
     return {"layers": layers, "controls": s["controls"], "example": s["controls"]["splicing_only_example"], "loci": loci, "rows": rows, "prereg_hits": prereg_hits,
             "outcome": s["outcome"], "engine_sha256": s["engine_sha256"][:16], "v3": s["v3_reference"], "sensitivity": sens}
 

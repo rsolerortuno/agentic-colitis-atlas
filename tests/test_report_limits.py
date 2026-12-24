@@ -12,3 +12,8 @@ def test_the_report_defines_colocalising():
 def test_the_report_shows_the_sensitivity_of_the_splicing_layers_to_heterogeneity():
     t = REPORT.read_text(encoding="utf-8")
     assert "Sensitivity to heterogeneity and pleiotropy (added after a review)" in t and "GPR35, IRF5, NPIPA3, ZNF300" in t
+
+
+def test_the_report_shows_the_random_effects_result_of_the_v3_layers():
+    t = REPORT.read_text(encoding="utf-8")
+    assert "Still significant with random effects (B15)" in t and "23 of the 64 significant plasma proteins stay at q &lt; 0.05" in t
