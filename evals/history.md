@@ -796,3 +796,7 @@ State at this date: local branches only, nothing pushed; the published run `2026
 - **Open, for the author:** the DOI deposit of `preregistration.json` was not done before the v4 comparison was computed (the comparison found no displacement, so the timing cannot have mattered for this result; the deposit is still needed); the ADC variant for colitis; whether
   Mendelian randomisation should ever become a convergence stream (option B), which would be a new pre-registration; the push.
 - **Not pre-registered, labelled so:** the genomic-window context of the splicing genes (`evals/block13/m64_loci_context_colitis.json`).
+
+## 2026-12-24, decision of the author: the cytotoxic-payload ADC is not_applicable_construct in colitis
+The B13-M63 pre-registration left open whether the ADC variant applies to colitis. The author decided that it does not: it is declared `not_applicable_construct` (registry record `adc_cytotoxic_payload`),
+like the somatic tumour layers, and `biologics` is named as its natural biological counterpart in the parity table. Nothing is computed or removed; the ccRCC ADC analysis is unchanged.

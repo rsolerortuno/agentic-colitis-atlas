@@ -53,6 +53,22 @@
       "audit_date": "2026-12-24",
       "reference": "docs/coverage-terminal-states.md; docs/ccrcc-mr-audit.md; docs/universal-core-parity.md",
       "statement": "Not applicable to this disease class. Ulcerative colitis is not a neoplasm, so somatic mutation recurrence, copy-number-to-protein cis effects and cancer cell-line CRISPR dependency measure nothing about a non-neoplastic inflammatory disease; this is a statement about the construct, not about missing data. In the ccRCC atlas these layers fill the somatic target slot (VHL mutated in 247 of 511 tumours; 24 ccRCC cell lines against 1,184 others in DepMap)."
+    },
+    {
+      "evidence_id": "EV:coverage_declaration:6b13490e59b7",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B14-ADC",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "colitis",
+      "slot": "adc_cytotoxic_payload",
+      "slot_label": "Cytotoxic-payload antibody-drug conjugate (ADC) suitability",
+      "classification": "not_applicable_construct",
+      "audit_date": "2026-12-24",
+      "reference": "evals/history.md (B13-M63 pre-registration and the author's decision of 2026-12-24); docs/universal-core-parity.md",
+      "statement": "Not applicable to this disease class. An antibody-drug conjugate carries a cytotoxic payload that kills the cell that holds the target, so it needs a tumour-cell population that is homogeneous for a surface antigen over-expressed against normal tissue, and its aim is to remove those cells. Ulcerative colitis is not a neoplasm and killing mucosal cells is not the therapeutic aim, so cytotoxic-payload suitability measures nothing about a non-neoplastic inflammatory disease; this is a statement about the construct, not about missing data. The natural biological counterpart in this atlas is `biologics` (antibody-modality suitability with the same four weights, 1,152 candidates), which asks which proteins suit an antibody or another large molecule that blocks or neutralises. In the ccRCC atlas the ADC and radioligand suitability analysis (2,017 candidates) fills this slot."
     }
   ]
 }
