@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -119,7 +120,8 @@ ATLAS_PROFILES: dict[str, AtlasProfile] = {
         bm25_index_types=SHARED_BM25_TYPES - {"omics_de", "tcga_de"},  # keep BM25 index compact and fast; genes resolve directly via SQLite
         default_source_candidates=(
             "../ccrcc-graphrag/data/graph/kg.sqlite",
-            "C:/Users/rafae/Documents/ccrcc-graphrag/data/graph/kg.sqlite",
+            # the sibling checkout `ccrcc-graphrag` of this repository, found from any working directory
+            str(Path(__file__).resolve().parents[3].parent / "ccrcc-graphrag" / "data" / "graph" / "kg.sqlite"),
         ),
     ),
 }

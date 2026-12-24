@@ -18,7 +18,7 @@ This single-page checklist isolates the **five exclusively human decisions** req
   - **AlphaGenome outputs:** already explicitly excluded from CC BY 4.0 in `LICENSE`, `README.md`, and the HTML footer (`1704bab` / `d432e85`) — confirm alignment before pushing to `main`.
 
 ## 3. Add a `LICENSE` File to `ccrcc-graphrag` (Kidney Portability)
-- **Where to review:** `docs/portability-report.md` (`C:\Users\rafae\Documents\ccrcc-graphrag` was audited strictly read-only).
+- **Where to review:** `docs/portability-report.md` (the sibling `ccrcc-graphrag` checkout was audited strictly read-only).
 - **Why it matters:** Because `ccrcc-graphrag` currently has no `LICENSE` file, `atlas install ccrcc` marks the installed package `redistributable=False` by policy. Adding an explicit licence and third-party notice inventory in `ccrcc-graphrag` unlocks public redistribution of the renal package alongside `colitis`.
 
 ## 4. Clinical / Biological Sign-Off on DART Notes & Rheumatoid Arthritis Example

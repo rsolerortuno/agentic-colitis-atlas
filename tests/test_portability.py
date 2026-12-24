@@ -20,7 +20,8 @@ from ucatlas.atlas_app.contracts import SUPPORTED_SCHEMA_VERSION
 from ucatlas.graph import GraphStore, SCHEMA, evidence_id
 from ucatlas.paths import GRAPH_DB
 
-CCRCC_KG = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag\data\graph\kg.sqlite")
+# the sibling checkout `ccrcc-graphrag` of this repository (the tests that need it skip when it is absent)
+CCRCC_KG = Path(__file__).resolve().parents[2] / "ccrcc-graphrag" / "data" / "graph" / "kg.sqlite"
 
 
 def _build_synthetic_atlas_with_collision(dest: Path, atlas_id: str, disease: str, contrast: str, pmid: str, lfc: float):
