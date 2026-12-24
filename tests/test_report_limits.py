@@ -7,3 +7,8 @@ REPORT = Path(__file__).resolve().parents[1] / "reports" / "uc_report.html"
 def test_the_report_defines_colocalising():
     t = REPORT.read_text(encoding="utf-8")
     assert "coloc H4) of at least 0.8, or a colocalisation CLPP of at least 0.01" in t
+
+
+def test_the_report_shows_the_sensitivity_of_the_splicing_layers_to_heterogeneity():
+    t = REPORT.read_text(encoding="utf-8")
+    assert "Sensitivity to heterogeneity and pleiotropy (added after a review)" in t and "GPR35, IRF5, NPIPA3, ZNF300" in t

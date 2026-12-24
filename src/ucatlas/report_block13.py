@@ -72,8 +72,12 @@ def splicing_view() -> dict:
             w = windows.get(x.gene)
             prereg_hits.append({"gene": x.gene, "layer": LAYER_LABEL.get(name, name), "window": w[0] if w else None, "genes_in_window": w[1] if w else None,
                                 "evidence_ids": [evidence_id("mendelian_randomization_gut", f"{x.gene}|{name}")]})
+    p3, sens = "evals/block13/b15_mr_sensitivity_colitis.json", None             # B15: sensitivity to heterogeneity and pleiotropy, added after a review
+    if (ROOT / p3).exists():
+        m3 = _json(p3)
+        sens = {"rows": [{"label": LAYER_LABEL.get(n, n), **v} for n, v in m3["layers"].items() if "genes_tested" in v]}
     return {"layers": layers, "controls": s["controls"], "example": s["controls"]["splicing_only_example"], "loci": loci, "rows": rows, "prereg_hits": prereg_hits,
-            "outcome": s["outcome"], "engine_sha256": s["engine_sha256"][:16], "v3": s["v3_reference"]}
+            "outcome": s["outcome"], "engine_sha256": s["engine_sha256"][:16], "v3": s["v3_reference"], "sensitivity": sens}
 
 
 # ---- the parity document as HTML --------------------------------------------------------------------------------------------------------------------

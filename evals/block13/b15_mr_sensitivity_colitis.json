@@ -1,0 +1,47 @@
+{
+  "milestone": "B15-mr-sensitivity",
+  "date": "2026-12-24",
+  "atlas": "colitis",
+  "n_outcome": 45975,
+  "bootstrap": {
+    "draws": 1000,
+    "seed": 7
+  },
+  "preregistered_in": "evals/history.md, B15 pre-registration: the sensitivity of the Block 13 Mendelian-randomisation layers, before it was computed",
+  "layers": {
+    "colon_sqtl": {
+      "genes_tested": 4814,
+      "significant_q05": 157,
+      "with_2plus_instruments": 25,
+      "with_3plus_instruments": 0,
+      "heterogeneity_p05": 1,
+      "still_significant_with_random_effects": 150,
+      "fragile_to_heterogeneity": [
+        "INPP5E"
+      ],
+      "stay_significant_with_random_effects": "more than 30 genes",
+      "egger_intercept_p_at_least_05": 0,
+      "weighted_median_same_sign_p05": 0,
+      "steiger_correct_direction": 157
+    },
+    "colon_tuqtl": {
+      "genes_tested": 4500,
+      "significant_q05": 133,
+      "with_2plus_instruments": 19,
+      "with_3plus_instruments": 1,
+      "heterogeneity_p05": 5,
+      "still_significant_with_random_effects": 125,
+      "fragile_to_heterogeneity": [
+        "GPR35",
+        "IRF5",
+        "NPIPA3",
+        "ZNF300"
+      ],
+      "stay_significant_with_random_effects": "more than 30 genes",
+      "egger_intercept_p_at_least_05": 1,
+      "weighted_median_same_sign_p05": 1,
+      "steiger_correct_direction": 133
+    }
+  },
+  "positive_controls": {}
+}
