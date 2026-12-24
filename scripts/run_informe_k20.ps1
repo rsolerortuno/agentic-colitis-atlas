@@ -5,7 +5,8 @@
 # ATLAS_RUN_DIR isolates the run in runs/<Run> (the MCP servers of .mcp.json and the scripts read it), so the published run, runs/.current and the published report are not touched.
 param(
   [Parameter(Mandatory = $true)][ValidatePattern('^\d{4}-\d{2}-\d{2}_[A-Za-z0-9]+$')][string]$Run,
-  [ValidateSet('team', 'single')][string]$Mode = 'team'
+  [ValidateSet('team', 'single')][string]$Mode = 'team',
+  [string]$Model = 'claude-opus-5-5'           # the pre-registered orchestrator; amendment 1 of the pre-registration changes it for the four runs
 )
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
@@ -24,5 +25,5 @@ $env:ATLAS_RUN_DIR = $Run
 $env:ATLAS_TARGET_RULE = "front_page"     # verify.py final does not apply the decision rule of decision.py to the 20 targets of the front page
 $tools = "mcp__expression-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,mcp__pathway-mcp,Bash(uv run python scripts/*),PowerShell(uv run python scripts/*),Read,Write,Edit"
 if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task" } else { $cmd = "/informe_single_k20"; $allowed = $tools }
-& $claude -p $cmd --model claude-opus-5-5 --mcp-config .mcp.json --allowedTools $allowed --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
+& $claude -p $cmd --model $Model --mcp-config .mcp.json --allowedTools $allowed --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
 "exit=$LASTEXITCODE"
