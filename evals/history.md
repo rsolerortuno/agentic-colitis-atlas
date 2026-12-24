@@ -718,3 +718,30 @@ Designs fixed before running. Nothing below changes the convergence score or the
   germline MR: TYMP, UMOD, USP28 with >= 2 of 3 concordant; colitis surfaceome: ITGA4, ITGB7; replication: CA9, NDUFA4L2; mouse: Vhl).
 - **The ccRCC `kg.sqlite` (`70AA58EE...`) and colitis `kg.sqlite` (`CA780631...`) are rebuilt only in B13-M70**, and the new hash is recorded next to the old one.
 - Pending author action that gates B13-M70: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo/OSF before the ranking changes.
+
+## 2026-12-24, B13-M63 pre-registration: curated surfaceome and normal-tissue proteome in colitis (written before the layers are computed)
+Starting point, corrected: the Block 13 objective said colitis has no surfaceome, normal-tissue or ADC-suitability layer. It does have
+the antibody-suitability counterpart of the ccRCC ADC score: `biologics.parquet` (`report_layers.biologics`), with the same weights
+(surface 0.30, increase 0.25, vital-organ expression low 0.25, patient carriers 0.20), a surface component from Open Targets antibody
+tractability location categories, and `discovery.vital_expression()` (HPA RNA consensus). What colitis lacks is (a) the curated surfaceome
+resources the ccRCC atlas uses (SURFY, Bausch-Fluck 2018; Cell Surface Protein Atlas, Bausch-Fluck 2015) and (b) the normal-tissue protein
+layer (GTEx proteome, Jiang 2020: tissue-specificity score in vital organs). Only (a) and (b) are added here; `biologics.parquet` and every
+v3 figure stay as published.
+Method: the ccRCC modules (`m16.surfaceome`, `m16.surface_call`, `m16.normal_proteome`) ported with the same rules, parameters in
+`config.yaml` (`surface_safety`). Surface call per gene: CSPA high confidence (category 1) -> surface; otherwise SURFY label
+(surface / nonsurface) when no more specific location is known; else unknown. Protein vital-organ enrichment: GTEx tissue-specificity
+score >= 4 in any vital organ.
+Inputs: the three tables (SURFY table S3, CSPA S2 table A, GTEx proteome table S2) are copied unchanged from the ccRCC repository's
+`data/raw/m16/` with their manifest entries (URL, date, sha256); nothing is downloaded. HPA RNA consensus is already on disk.
+Declared differences from ccRCC (not hidden): (1) UniProt subcellular location is not used in the colitis call (no UniProt download for the
+whole genome), so the call rests on CSPA and SURFY only; (2) the organ of interest is the colon, so its two GTEx proteome entries
+(Colon Sigmoid, Colon Transverse) are not counted as vital organs in colitis, as kidney is not in ccRCC; (3) the HPA RNA vital-organ list of
+colitis (`discovery.VITAL`: heart muscle, cerebral cortex, cerebellum, liver, lung, kidney) differs from the ccRCC list by design and is
+left as it is.
+Positive controls, fixed here: (1) ITGA4 and ITGB7 (vedolizumab) are both called `surface` AND both have an approved UC drug in
+`drug_indications.parquet` (`uc_stage` APPROVAL); (2) the GTEx layer measures what it claims: at least 3 of ALB, APOA1 (liver), TNNT2 and
+MYH7 (heart) have `vital_protein_enriched` true. If a control is not met the layer is reported as it came out and the author is asked.
+Reported without a threshold: how many genes get a surface call, and how the new call agrees with the existing `biologics` surface score.
+ADC: not built (the cytotoxic-payload construct needs tumour-cell homogeneity and tumour over-expression). The author decides whether it is
+declared not_applicable_construct, with `biologics` as the colitis counterpart in the parity table.
+Not done here: loading into `kg.sqlite` (frozen until B13-M70) and any change to v3.
