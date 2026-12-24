@@ -33,7 +33,7 @@ def compare(name: str, new: pd.DataFrame, old: pd.DataFrame) -> dict:
 def main() -> dict:
     c = qtl_mr.cfg()
     out = {"milestone": "B13-M64", "date": date.today().isoformat(), "atlas": "colitis",
-           "engine_sha256": hashlib.sha256((ROOT / "src" / "ucatlas" / "qtl_mr.py").read_bytes()).hexdigest(), "layers": []}
+           "engine_sha256": hashlib.sha256((ROOT / "src" / "ucatlas" / "qtl_mr.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest(), "layers": []}
     v3_plasma = pd.read_parquet(PROCESSED / "mr_pqtl.parquet")
     v3_colon = pd.read_parquet(PROCESSED / "mr_colon.parquet")
     for layer, old in (("plasma", v3_plasma), ("colon_tissue", v3_colon[v3_colon["layer"] == "colon_tissue"]),

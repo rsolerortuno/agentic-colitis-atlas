@@ -52,7 +52,7 @@ def run(write: bool = True, layers: tuple[str, ...] = LAYERS) -> dict:
     v3 = pd.read_parquet(PROCESSED / "mr_colon.parquet")
     eqtl, plasma = v3[v3["layer"] == "colon_tissue"], pd.read_parquet(PROCESSED / "mr_pqtl.parquet")
     summary = {"milestone": "B13-M64", "date": date.today().isoformat(), "atlas": "colitis", "preregistered_in": PREREGISTERED,
-               "engine_sha256": hashlib.sha256((ROOT / "src" / "ucatlas" / "qtl_mr.py").read_bytes()).hexdigest(), "outcome": c["outcome"]["name"],
+               "engine_sha256": hashlib.sha256((ROOT / "src" / "ucatlas" / "qtl_mr.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest(),     # the same on every checkout, whatever its line endings "outcome": c["outcome"]["name"],
                "layers": out, "v3_reference": {"colon_tissue_genes": int(len(eqtl)), "plasma_proteins": int(len(plasma))}}
     if tables:
         summary["controls"] = {
