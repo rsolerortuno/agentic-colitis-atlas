@@ -762,3 +762,17 @@ Proposal, for the author to confirm or amend BEFORE B13-M70 (no weight below is 
     evidence for the agents and the report, not streams, as their colitis analogues are in v3.
 Rule that applies whatever the author chooses: the weights are committed here, with their SHA, before any v4 ranking is computed; if v4
 moves the pre-registered top 16 the displacement is published; weights are not tuned to make the two agree.
+
+## 2026-12-24, B13-M64 pre-registration: colon splicing (sQTL) and transcript-usage (tuQTL) Mendelian randomisation in colitis (written before any estimate exists)
+Layers: `colon_sqtl` and `colon_tuqtl`, GTEx v10 sigmoid and transverse colon, run with the same engine (`ucatlas.qtl_mr`, sha256 7174fe0a905edacf...), the same
+outcome (de Lange 2017 UC), the same instrument rules and the same summary rule as the colon-tissue eQTL layer. Their credible-set extract is built in a single pass
+over the Open Targets 26.09 credible_set parts (200 parts, 2.85 GB), approved by the author for this purpose, together with the ccRCC extracts.
+No gene-level ground truth exists for splicing MR, so the controls are structural and fixed here:
+ S1, overlap with expression. Among the genes tested in both the splicing layer and the v3 colon-tissue eQTL layer, the genes significant at q < 0.05 in the splicing layer
+ are over-represented among the genes significant in the eQTL layer: one-sided Fisher exact test, p < 0.05, for each of sQTL and tuQTL. Shared lead variants make this expected;
+ its failure would point to a mapping or harmonisation problem. It is judged only if each layer has at least 5 significant genes in both tables; otherwise it is "not testable",
+ which is reported as such and is not a pass.
+ Example gene, rule fixed here: among the genes with q < 0.05 in colon_sqtl or colon_tuqtl and q >= 0.05 or no estimate in both the colon-tissue eQTL layer and the plasma layer,
+ the one with the smallest splicing q (ties: more instruments) is named as the splicing-only example; if none exists that is written.
+Reported without a threshold: genes tested, genes at q < 0.05, colocalising genes, the inflation lambda, and next to them the number of studies and donors of the layer.
+If S1 is not met the layer is reported as it came out and the author is asked; nothing is tuned.
