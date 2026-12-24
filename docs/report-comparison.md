@@ -154,3 +154,39 @@ Convergence v4 and tie-corrected recall; the Replication cohorts and Mouse kidne
 10. **Pathways** figures and **evaluation metric**: tie-aware average precision with bootstrap intervals, negative control figure. Data: exists.
 11. **Orchestrator decision**: decision pool, four genes per list (or five for k = 20), reviewer verdicts, pre-registration. Needs the orchestrator and the reviewer to be run for ccRCC (language-model runs).
 12. **Methods**: methodological evaluations of Blocks 9 and 9.1 for ccRCC. Needs the same experiments to be run on ccRCC.
+
+## 12. Status after the parity pass (B14, 2026-12-24)
+
+Items 1 to 8 of the work list above are done in the ccRCC report (branch `b14/parity-and-fixes`, commits `6f7a1a0` and `af01b53`); the same extraction as in section 0, run on the regenerated ccRCC report:
+
+| Metric | Colitis | ccRCC before (2026-12-23) | ccRCC after (B14) |
+|---|---:|---:|---:|
+| HTML file size (MB) | 23.4 | 21.8 | 23.4 |
+| Panels (tabs) | 23 | 20 | 23 |
+| Menu categories / sub-groups | 5 / 14 | 5 / 13 | 5 / 14 |
+| Section headings (h2 / h3) | 50 / 158 | 40 / 93 | 49 / 202 |
+| Tables / table rows | 81 / 1,817 | 67 / 957 | 81 / 1,271 |
+| Plotly figures | 52 | 40 | 46 |
+| KPI tiles | 47 | 41 | 50 |
+| Claim elements | 852 | 529 | 808 |
+| Evidence records in the appendix | 1827 | 1785 | 2072 |
+| Citation links | 2,125 | 1,821 | 2,211 |
+| "How to read" boxes | 35 | 11 | 19 |
+| "In plain words" boxes | 22 | 19 | 22 |
+| Note boxes | 21 | 27 | 31 |
+| "?" help bubbles | 92 | 66 | 79 |
+| Collapsible details | 20 | 23 | 23 |
+| Dossier cards | 88 | 39 | 130 |
+| Text characters outside Methods | 416,337 | 219,297 | 349,191 |
+
+What is now the same: the menu (five categories, 14 sub-groups, the same 23 tab keys in the same order; pinned by `tests/test_m15.py::test_section_menu_is_the_one_of_the_colitis_report`), the stylesheet (`style.css` is the colitis file), the Jinja macros, the question box, the traffic-light table and criteria box, the dossier cards with a proposed first experiment, the intent cards of the overview with eight KPI tiles and the architecture picture, the "In plain words" box of every tab, and the evidence appendix with numbered citations (validator: 853 claims, 2,043 evidence ids, 2,219 citation links, no external resources).
+
+How the ccRCC tabs map to the colitis ones: Omics became **Expression** (with the four replication cohorts at the end), ADC & immune became **Biologics & immune**, Discovery moved inside the **First-in-class shortlist** (the screen that found the genes is its last section), Cell communication sits at the end of **Pathways**, the germline tab is split into **Genetics** (plasma, kidney expression, immune cells) and **Splicing genetics** (sQTL and tuQTL), Convergence v4 sits at the end of **Convergence score**, the tie-corrected recall and the mouse kidney phenotype sit at the end of **Validation & robustness**, and **Surface & tissue safety**, **Well known**, **Repurposing**, **Genetics first**, **In clinical validation** and **Decision pool** are new (`src/ccrcc/lists.py`, rules pre-registered in `evals/history.md` before any list was computed).
+
+What is still different, and why:
+
+- **No language-model orchestrator or reviewer for ccRCC.** The decision tab takes five genes per list by a fixed rule (k = 20) and says so on the page; the written reasons, the reviewer verdicts and the pre-registration of the chosen genes (17 "how to read" boxes and nine collapsible key-paper blocks in colitis) need agent runs that have a cost and were not made.
+- **No literature classifier for ccRCC.** The literature light counts verbatim-validated relations; there is no gene-by-gene table of what the papers say.
+- **Figures (46 against 52).** The remaining gap is in Cells (Xenium and neutrophil panels), Genetics (the replication against a second outcome GWAS, which does not exist for ccRCC), Literature and Response (four biologic arms against two trials).
+- **Calibration of the lights is small** (8 of the 75 clinical targets pass the candidate filters), and the surface layer has no pre-registered controls: its two checks are post hoc.
+- The README architecture picture is the one of the earlier release (13 tabs); it is shown unchanged.
