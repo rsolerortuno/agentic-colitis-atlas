@@ -53,11 +53,19 @@ def test_coverage_declarations_have_deterministic_ids_and_pass_verifier(tmp_path
         assert report["nonexistent"] == [] and report["unmatched_numbers"] == [] and report["direction_contradiction"] is None
 
 
-def test_coverage_declarations_do_not_mutate_frozen_kg_sqlite():
-    if not GRAPH_DB.exists() or GRAPH_DB.stat().st_size == 0:
-        return
-    h = hashlib.sha256(GRAPH_DB.read_bytes()).hexdigest().upper()
-    assert h == FROZEN_KG_SHA256
+def test_coverage_declarations_do_not_mutate_the_graph():
+    """B13-M70 rebuilt kg.sqlite on purpose (v4). The invariant that stays: the declarations are read from the registry and never written into a graph, and the v3 graph that is kept
+    beside the v4 one (data/graph/kg_v3_frozen.sqlite) still has the pinned hash."""
+    import sqlite3
+    frozen = GRAPH_DB.with_name("kg_v3_frozen.sqlite")
+    for path in (GRAPH_DB, frozen):
+        if not path.exists() or path.stat().st_size == 0:
+            continue
+        con = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+        assert con.execute("select count(*) from evidence where type = 'coverage_declaration'").fetchone()[0] == 0
+        con.close()
+    if frozen.exists():
+        assert hashlib.sha256(frozen.read_bytes()).hexdigest().upper() == FROZEN_KG_SHA256
     manifest = json.loads((ROOT / "reproducibility" / "coverage_declarations.json").read_text(encoding="utf-8"))
     assert manifest["atlas"] == "colitis"
     assert len(manifest["declarations"]) == 3      # B13-M69: + somatic_tumour_layers

@@ -44,6 +44,8 @@ def main() -> dict:
     shutil.copy2(FROZEN, DB)
     before = counts(DB)
     loaded = {"surfaceome_and_normal_proteome (B13-M63)": surface.load(), "colon_sqtl_and_tuqtl (B13-M64)": qtl_layers.load()}
+    from ucatlas.cli import _write_graph_stats
+    _write_graph_stats()          # data/processed/graph_stats.json: the report and a test compare it with the graph
     after = counts(DB)
     new_types = {t: n - before["evidence_by_type"].get(t, 0) for t, n in after["evidence_by_type"].items() if n != before["evidence_by_type"].get(t, 0)}
     out = {"milestone": "B13-M70", "atlas": "colitis", "date": date.today().isoformat(),

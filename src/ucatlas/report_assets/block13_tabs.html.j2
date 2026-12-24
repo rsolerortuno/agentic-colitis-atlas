@@ -1,0 +1,60 @@
+{% from "macros.j2" import q, plot, plain, paras, findings with context %}
+<!-- ================================================================ B13 SURFACE AND TISSUE SAFETY -->
+<section class="panel" id="tab-surface" data-name="surface">
+{{ plain('surface') }}
+<h2>Which candidates can an antibody reach, and in which vital organs is the protein found?</h2>
+<p class="lede">Two annotation layers added in Block 13, read from public tables and fixed before they were computed (<code>{{ SF.preregistered_in }}</code>). The <strong>surfaceome</strong> says whether a protein sits on the cell surface (SURFY, Bausch-Fluck 2018, and the Cell Surface Protein Atlas, Bausch-Fluck 2015). The <strong>normal-tissue proteome</strong> says in how many vital organs the protein is measured and how tissue-restricted it is (GTEx proteome, Jiang 2020; the colon is the organ of interest and is not counted as vital). They annotate candidates; <strong>they do not change the convergence score or any ranking</strong>.</p>
+<div class="kpis">
+  <div class="kpi"><b>{{ "{:,}".format(SF.surfaceome.calls.surface) }}</b><span>genes called surface; {{ "{:,}".format(SF.surfaceome.calls.internal) }} called internal; {{ "{:,}".format(SF.surfaceome.calls.unknown) }} without information</span></div>
+  <div class="kpi"><b>{{ "%.1f" | format(100 * SF.surfaceome.atlas_coverage) }} %</b><span>of the {{ "{:,}".format(SF.surfaceome.atlas_universe) }}-gene universe has a SURFY or CSPA entry</span></div>
+  <div class="kpi"><b>{{ "{:,}".format(SF.proteome.genes) }}</b><span>genes with a GTEx proteome record, {{ SF.organs }} vital organs</span></div>
+  <div class="kpi"><b>{{ "{:,}".format(SF.proteome.tissue_enriched_genes) }}</b><span>genes tissue-enriched in a vital organ (tissue-specificity score ≥ 4)</span></div>
+</div>
+<h3>Pre-registered controls</h3>
+<div class="tw"><table><thead><tr><th>Control</th><th>Rule fixed before the layer was computed</th><th>Result</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>1 · the surfaceome finds what it should</td><td>ITGA4 and ITGB7, the targets of vedolizumab, are called surface and carry an approved UC drug in Open Targets</td>
+<td>{% for i in SF.c1["items"] %}{{ i.gene }}: {{ i.surface_call }}, {{ i.uc_stage | lower }}, {{ i.drugs | replace("[", "") | replace("]", "") | replace("'", "") }}{% if not loop.last %}; {% endif %}{% endfor %}</td>
+<td><span class="tag">{{ "met" if SF.c1.met else "not met" }}</span></td></tr>
+<tr><td>2 · the proteome measures what it claims</td><td>At least {{ SF.c2.required }} of ALB, APOA1, TNNT2 and MYH7 are tissue-enriched (score ≥ 4) in a vital organ</td>
+<td>{{ SF.c2.enriched }} of {{ SF.c2["items"] | length }}: {% for i in SF.c2["items"] %}{{ i.gene }} {{ i.ts_max }} ({{ i.tissue }}){% if not loop.last %}; {% endif %}{% endfor %}</td>
+<td><span class="tag" style="background:#b3402e;color:#fff">{{ "met" if SF.c2.met else "not met" }}</span></td></tr>
+</tbody></table></div>
+<p class="note"><strong>Control 2 was not met and the layer is reported as it came out.</strong> Post hoc, and not the criterion: ALB and APOA1 are plasma proteins present in every tissue through the blood, so their tissue-specificity score in the liver is negative ({{ SF.post_hoc.alb_apoa1_liver_ts_in_the_gtex_table.ALB }} and {{ SF.post_hoc.alb_apoa1_liver_ts_in_the_gtex_table.APOA1 }}). The layer flags proteins that really are restricted to a tissue (the heart and skeletal-muscle controls pass) and says nothing reliable about abundant blood proteins: read "not tissue-enriched" for a plasma protein as unvalidated.</p>
+<p class="small">Declared differences from the ccRCC atlas: {% for d in SF.diff %}{{ d }}{% if not loop.last %}; {% endif %}{% endfor %}. Against the existing antibody score of the Biologics tab ({{ SF.agree.genes_compared }} genes compared, descriptive): {{ SF.agree.both_surface }} are surface in both, {{ SF.agree.only_existing_open_targets_score }} only in the Open Targets-based score, {{ SF.agree.only_new_surfy_cspa_call }} only in the new call, {{ SF.agree.neither }} in neither.</p>
+<h3>The {{ SF.rows | length }} genes of the orchestrator's four target lists</h3>
+<div class="tw"><table><thead><tr><th>List</th><th>Gene</th><th>Surface call</th><th class="num">Vital organs with the protein (of {{ SF.organs }})</th><th class="num">Highest tissue-specificity</th><th>Tissue-enriched</th></tr></thead><tbody>
+{% for r in SF.rows %}<tr{% if r.evidence_ids %} class="claim" data-evidence="{{ r.evidence_ids | evattr }}"{% endif %}><td>{{ r.list }}</td><td><b>{{ r.gene }}</b> {{ r.evidence_ids | cite | safe }}</td><td>{{ r.call or "—" }}</td><td class="num">{{ "—" if r.organs is none else r.organs }}</td><td class="num">{% if r.ts is none %}—{% else %}{{ r.ts }} ({{ r.tissue }}){% endif %}</td><td>{% if r.enriched is none %}—{% else %}{{ "yes" if r.enriched else "no" }}{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="small">"unknown" means neither SURFY nor CSPA has an entry for the protein; it is not evidence that the protein is internal. A gene absent from the proteome has no GTEx measurement, which says nothing about its safety.</p>
+</section>
+
+<!-- ================================================================ B13 SPLICING GENETICS -->
+<section class="panel" id="tab-splicing" data-name="splicing">
+{{ plain('splicing') }}
+<h2>Does genetically changed splicing of a gene change UC risk?</h2>
+<p class="lede">The Genetics tab asks whether genetically higher protein or expression changes UC risk. Here the exposure is different: how much of a gene's <strong>splicing</strong> (sQTL: intron usage) or <strong>transcript usage</strong> (tuQTL: which isoform is made) varies with inherited variants in colon tissue (GTEx v10, sigmoid and transverse colon, up to {{ SP.layers[0].donors_max }} donors). It is run with the same engine (<code>{{ SP.engine_sha256 }}…</code>, identical in the ccRCC atlas), the same outcome ({{ SP.outcome }}) and the same instrument rules as the colon-tissue layer, and its controls were fixed before any estimate existed.</p>
+<div class="kpis">{% for l in SP.layers %}
+  <div class="kpi"><b>{{ "{:,}".format(l.genes_tested) }}</b><span>genes tested, {{ l.label }}: {{ l.significant_q05 }} at q &lt; 0.05, {{ l.colocalising }} colocalise (λ {{ l.lambda_inflation }})</span></div>
+  <div class="kpi"><b>{{ "{:,}".format(l.studies_selected) }}</b><span>{{ l.label }} studies; {{ "{:,}".format(l.instruments_used) }} instruments from {{ "{:,}".format(l.credible_sets) }} credible sets</span></div>{% endfor %}
+</div>
+<h3>Pre-registered control S1</h3>
+{% set S1 = SP.controls.S1_splicing_overlaps_expression %}
+<div class="tw"><table><thead><tr><th>Layer</th><th class="num">Genes tested in both layers</th><th class="num">Significant in splicing / in colon expression / in both</th><th class="num">Odds ratio</th><th class="num">One-sided Fisher p</th><th>Verdict</th></tr></thead><tbody>
+{% for name, c in S1.items() %}<tr><td>{{ "Colon sQTL" if name == "colon_sqtl" else "Colon tuQTL" }}</td><td class="num">{{ "{:,}".format(c.genes_tested_in_both) }}</td><td class="num">{{ c.significant_in_a }} / {{ c.significant_in_b }} / {{ c.significant_in_both }}</td><td class="num">{{ c.odds_ratio }}</td><td class="num">{{ c.p_one_sided }}</td><td><span class="tag">{{ "met" if c.met else "not met" }}</span></td></tr>
+{% endfor %}</tbody></table></div>
+<p class="small">Rule fixed in advance: the genes significant at q &lt; 0.05 in a splicing layer are over-represented among those significant in the colon-tissue expression layer (one-sided Fisher p &lt; 0.05), judged only with at least 5 significant genes in each table. Shared lead variants make this expected; its failure would have pointed to a mapping problem.</p>
+<h3>The splicing-only example, by the rule fixed beforehand</h3>
+{% set E = SP.example %}
+<p>Among the genes significant in a splicing layer and not significant (or without estimate) in both the colon-tissue expression layer and the plasma layer, the one with the smallest splicing q is <strong>{{ E.gene }}</strong> ({{ E.layer | replace("_", " ") }}: OR {{ E.or_per_sd }} per SD, q {{ "%.1e" | format(E.q) }}, {{ E.n_instruments }} instruments; {{ E.candidates }} genes qualified). It illustrates what the layer adds that expression and plasma do not, <strong>it is not a causal call</strong>:{% for w in SP.layers[1].loci.colocalising_largest_windows if E.gene in w.genes %} {{ w.genes | join(" and ") }} lie in one window ({{ w.window }}) and colocalise with the same IBD signal, so the layer cannot tell them apart.{% endfor %}</p>
+<h3>Genes are not independent findings (post hoc, not pre-registered)</h3>
+<div class="tw"><table><thead><tr><th>Layer</th><th class="num">Significant genes</th><th class="num">Windows of 1 Mb</th><th class="num">Colocalising genes</th><th class="num">Windows of 1 Mb</th><th>Largest windows (colocalising)</th></tr></thead><tbody>
+{% for l in SP.layers %}<tr><td>{{ l.label }}</td><td class="num">{{ l.loci.significant_q05 }}</td><td class="num">{{ l.loci.significant_windows_1mb }}</td><td class="num">{{ l.loci.colocalising }}</td><td class="num">{{ l.loci.colocalising_windows_1mb }}</td><td>{% for w in l.loci.colocalising_largest_windows %}{{ w.window }}: {{ w.genes | join(", ") }}{% if not loop.last %}; {% endif %}{% endfor %}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="small">Genes of one locus share their variants, so the count of genes overstates the number of independent findings, and a colocalising gene is not proof that it is the causal gene of its locus. Windows chain the lead variants of the genes (GRCh38) when they are less than 1 Mb apart.
+{% if SP.prereg_hits %} Of the 16 pre-registered targets, {{ SP.prereg_hits | map(attribute="gene") | unique | join(", ") }} appear{% if (SP.prereg_hits | map(attribute="gene") | unique | list) | length == 1 %}s{% endif %} among the colocalising genes: {% for h in SP.prereg_hits %}{{ h.layer }}, window {{ h.window }} with {{ h.genes_in_window }} colocalising genes{% if h.evidence_ids %} {{ h.evidence_ids | cite | safe }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}. The splicing signal cannot be attributed to that gene alone.{% endif %}</p>
+<h3>The {{ SP.rows | length }} strongest colocalising genes (12 per layer)</h3>
+<div class="tw"><table><thead><tr><th>Layer</th><th>Gene</th><th class="num">OR per SD</th><th class="num">q</th><th class="num">Instruments</th><th>Colocalises with</th><th class="num">H4</th></tr></thead><tbody>
+{% for r in SP.rows %}<tr class="claim" data-evidence="{{ r.evidence_ids | evattr }}"><td>{{ r.label }}</td><td><b>{{ r.gene }}</b> {{ r.evidence_ids | cite | safe }}</td><td class="num">{{ r["or"] }}</td><td class="num">{{ "%.1e" | format(r.q) }}</td><td class="num">{{ r.n }}</td><td>{{ r.trait }}</td><td class="num">{{ r.h4 }}</td></tr>
+{% endfor %}</tbody></table></div>
+<div class="note"><strong>Limits.</strong> Splicing layers have more tests than the expression layer and a genomic inflation of {{ SP.layers[0].lambda_inflation }}; the instruments are fine-mapped cis credible sets, mostly one per gene, so MR-Egger and the weighted median cannot be run. A significant splicing estimate says that the variant changes both the splicing of this gene and UC risk; it does not say which isoform matters. Nothing in this tab feeds the convergence score.</div>
+</section>

@@ -22,6 +22,7 @@ from .claim_display import statement_html
 from .graph import GraphStore, evidence_id, load_coverage_declarations
 from .paths import PROCESSED, RAW, REPORTS, ROOT
 from .report_help import HELP
+from .report_block13 import parity_html, splicing_view, surface_view
 from .report_text import NAV, NAV_TEXT, PLAIN, QUESTIONS
 
 ASSETS = Path(__file__).parent / "report_assets"
@@ -116,6 +117,11 @@ def evidence_view(e: dict) -> dict:
                   f"publications; with UC/IBD/colitis: {uc}")
     elif t == "literature_relation":
         detail = f"“{e['sentence']}” ({e['subject_text']} → {e['object_text']})"
+    elif t == "surface_annotation":
+        detail = (f"{e['gene']} · surface call {e['surface_call']} (SURFY: {e.get('surfy_label') or 'no entry'}; CSPA: {e.get('cspa_category') or 'no entry'}); {e['limit']}")
+    elif t == "normal_tissue_proteome":
+        detail = (f"{e['gene']} · GTEx normal-tissue proteome: detected in {e['vital_organs_where_detected']} vital organs; highest tissue-specificity score "
+                  f"{e['highest_tissue_specificity_score']} ({e['tissue_of_highest_specificity']}); tissue-enriched: {'yes' if e['tissue_enriched'] else 'no'}; {e['limit']}")
     elif t == "coverage_declaration":
         detail = (f"{e.get('slot_label') or e.get('slot')} [{e.get('classification')}]: {e.get('statement')} "
                   f"(audit {e.get('audit_date') or e.get('date')}; {e.get('reference')})")
@@ -914,6 +920,8 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
                                     "valid": ex["caught_with_valid_objection"],
                                     "unaltered": ex["unaltered"]["items"],
                                     "objections_unaltered": ex["unaltered"]["objections"]}
+    from . import decision as _decision
+    SF, SP = surface_view(_decision.pool()), splicing_view()
     # table evidence must be numbered too
     coverage_decls = list(load_coverage_declarations().values())
     extra_ids = [d["evidence_id"] for d in coverage_decls]
@@ -923,7 +931,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
               third.get("proteomics_rows", []), third.get("mouse_rows", []), third.get("cosmx_rows", []),
               third.get("safety_rows", []), third.get("antitnf_rows", []), third.get("antitnf_own", []), SL["rows"], SL["rp"], SL["kn"], G.get("alphagenome", {}).get("rows", []), GT.get("rows", []),
               cell.get("rep4", {}).get("rows", []), D.get("repurposing", []), top25_drug, CL.get("rows", []),
-              dec_dossiers, dec_reasons]
+              dec_dossiers, dec_reasons, SF["rows"], SP["rows"], SP["prereg_hits"]]
     for block in blocks:
         for r in block:
             extra_ids += r["evidence_ids"]
@@ -965,7 +973,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
             block9_evals[key] = json.loads(p_ev.read_text(encoding="utf-8"))
     html_out = env.get_template("report.html.j2").render(
         benchmark_table=html_table(evals),
-        coverage_decls=coverage_decls,
+        coverage_decls=coverage_decls, SF=SF, SP=SP, parity_html=parity_html(),
         block9_evals=block9_evals,
         f=f, top25=ranking[:25], drugind=drugind, top_reading=top_reading, sw=sw, evidence=ev_views, figs=figs, nav=NAV, nav_text=NAV_TEXT, kpis=kpis,
         badges=badges(f, cell), DEC=DEC, previous_run=PREVIOUS_RUN, expert=expert, architecture_svg=architecture_svg, CL=CL, cell=cell, third=third, SL=SL, GT=GT,
