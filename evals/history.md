@@ -788,3 +788,11 @@ What cannot be said, and is written next to the result: the archived agent lists
 14 is not a like-for-like comparison. Completing it needs new agent runs with a five-genes-per-list rule (20 entries): a change to the decision rule in `informe.md` and to `decision.py`, not made here,
 and runs launched by the author (about 4.8 USD and 7.6 minutes per team run). The Block 12 protocol (`protocol.json`, sha256 f04601ab...) is not edited; k = 14 stays the pre-registered result and
 k = 20 is a declared later extension, reported beside it.
+
+## 2026-12-24, B13 closure of the colitis atlas (what entered, what did not pass, what is still open)
+State at this date: local branches only, nothing pushed; the published run `2026-11-28` and its graph `CA780631...` are untouched and kept beside v4.
+- **Entered, with its control:** surfaceome and normal-tissue proteome (control 1 met, control 2 NOT met); colon sQTL and tuQTL (S1 met twice); the deterministic shortlist arm at k = 20.
+- **v4:** equals v3 by recomputation (option A, taken by default after the author asked to continue; reversible). No new convergence stream, so the pre-registration `44ecf2aa...` is untouched.
+- **Open, for the author:** the DOI deposit of `preregistration.json` was not done before the v4 comparison was computed (the comparison found no displacement, so the timing cannot have mattered for this result; the deposit is still needed); the ADC variant for colitis; whether
+  Mendelian randomisation should ever become a convergence stream (option B), which would be a new pre-registration; the push.
+- **Not pre-registered, labelled so:** the genomic-window context of the splicing genes (`evals/block13/m64_loci_context_colitis.json`).
