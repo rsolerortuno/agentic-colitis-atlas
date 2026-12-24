@@ -21,11 +21,17 @@ COLITIS_LAYERS = ["colon_sqtl", "colon_tuqtl"]
 CCRCC_LAYERS = ["kidney_tissue_eqtl", "kidney_tissue_sqtl", "kidney_tissue_tuqtl", "immune_cell"]
 
 
-def main() -> None:
+def merged_config() -> tuple[dict, dict, dict]:
+    """(colitis config, ccRCC config, merged config with the new layers of both atlases)."""
     c = qtl_mr.cfg()
     cc = yaml.safe_load((CCRCC / "config.yaml").read_text(encoding="utf-8"))["qtl_mr"]
     merged = {**c, "layers": {**{n: c["layers"][n] for n in COLITIS_LAYERS}, **{n: cc["layers"][n] for n in CCRCC_LAYERS}}}
     assert merged["open_targets"] == cc["open_targets"] and merged["p_instrument"] == cc["p_instrument"]
+    return c, cc, merged
+
+
+def main() -> None:
+    c, cc, merged = merged_config()
     print("studies per layer:", {n: int(len(qtl_mr.select_studies(s["select"]))) for n, s in merged["layers"].items()}, flush=True)
     res = None
     for attempt in range(1, 13):
