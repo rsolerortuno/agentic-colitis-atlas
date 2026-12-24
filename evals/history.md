@@ -704,3 +704,17 @@ Designs fixed before running. Nothing below changes the convergence score or the
   unsupported, `0` stale), `scripts/validate_report.py` (`823` claims, `1,768` IDs, `2,081` links, `0` external, valid),
   `publication.regenerate(check=True)` (`PUB_OK`), and `data/graph/kg.sqlite` SHA-256 unchanged (`CA780631...`).
   Pending author action: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo/OSF and add the DOI to `README.md`.
+
+## 2026-12-24, Block 13 pre-registration of the v3/v4 separation (written BEFORE any Block 13 layer is built or measured)
+- **v3 is frozen.** The published run `2026-11-28` (convergence v3, `data/graph/kg.sqlite` SHA-256 `CA7806311DDD8E418463764BF3653A694F008D698E26E3BDFF402ED4F2164EB6`,
+  pre-registration `44ecf2aa12139e37573041391552e3ff501b0a63d44e5a21870d245e76885870`, 16 targets) keeps its figures, weights and hash.
+  No figure in `evals/` is rewritten by Block 13.
+- **v4 is separate.** Layers added in Block 13 (surfaceome/normal tissue in colitis; sQTL/tuQTL in both atlases; pathway/TF, ligand-receptor,
+  germline-etiology MR slot, multi-cohort replication, mouse phenotype in ccRCC) enter as convergence v4. v4 stream weights are committed to this file
+  with their commit SHA before any v4 result is inspected.
+- **The report shows both** rankings (v3 as pre-registered, v4) and the delta. If v4 moves the pre-registered top-16, that displacement is published as a
+  result; weights are not tuned until the two agree.
+- **Positive controls per new layer are fixed before running it** (ccRCC pathway/TF: HIF1A/EPAS1, PROGENy hypoxia + angiogenesis; ligand-receptor: VEGFA-KDR;
+  germline MR: TYMP, UMOD, USP28 with >= 2 of 3 concordant; colitis surfaceome: ITGA4, ITGB7; replication: CA9, NDUFA4L2; mouse: Vhl).
+- **The ccRCC `kg.sqlite` (`70AA58EE...`) and colitis `kg.sqlite` (`CA780631...`) are rebuilt only in B13-M70**, and the new hash is recorded next to the old one.
+- Pending author action that gates B13-M70: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo/OSF before the ranking changes.
