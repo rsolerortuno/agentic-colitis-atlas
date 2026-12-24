@@ -231,9 +231,9 @@ def run(write: bool = True) -> dict:
 def load(store=None) -> int:
     """Graph records of the two layers, written only at B13-M70 (the graph is frozen until then): one `surface_annotation` per gene with a surface call (surface or
     internal; genes with no information are not written) and one `normal_tissue_proteome` per gene with a GTEx proteome record."""
-    from .graph import GraphStore, evidence_id
+    from .graph import V4_BUILD_DATE, GraphStore, evidence_id
     store = store or GraphStore()
-    today = date.today().isoformat()
+    today = V4_BUILD_DATE
     n = 0
     with store.batch():
         store.add_node("DATASET:SURFACE_SURFY_CSPA", "Dataset", "Curated surfaceome: SURFY (Bausch-Fluck 2018) and Cell Surface Protein Atlas (Bausch-Fluck 2015)")
