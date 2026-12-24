@@ -25,7 +25,7 @@ N_OUTCOME = 12366 + 33609                                                    # t
 LAYERS = {**{name: (f"qtl_{name}.parquet", f"qtl_{name}_instruments.parquet") for name in ("colon_sqtl", "colon_tuqtl")},
           "plasma_protein": ("mr_pqtl.parquet", "mr_instruments.parquet"),
           "colon_tissue": ("mr_colon.parquet", "mr_colon_instruments.parquet"), "gut_cell": ("mr_colon.parquet", "mr_colon_instruments.parquet")}                                                     # layer -> (estimate table, instrument table) in data/processed
-POSITIVE_CONTROLS = ()
+POSITIVE_CONTROLS = ("IL12B", "IL10", "CD274")
 LAYER_FILTER = {"colon_tissue": "colon_tissue", "gut_cell": "gut_cell"}                                                  # layers that share one table: layer -> the value of its `layer` column
 # ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 SUMMARY = ROOT / "evals" / "block13" / f"b15_mr_sensitivity_{ATLAS}.json"

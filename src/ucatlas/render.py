@@ -22,7 +22,7 @@ from .claim_display import statement_html
 from .graph import GraphStore, evidence_id, load_coverage_declarations
 from .paths import PROCESSED, RAW, REPORTS, ROOT
 from .report_help import HELP
-from .report_block13 import parity_html, splicing_view, surface_view
+from .report_block13 import fragile_estimates, flag_fragile, k20_view, parity_html, splicing_view, surface_view
 from .report_text import NAV, NAV_TEXT, PLAIN, QUESTIONS
 
 ASSETS = Path(__file__).parent / "report_assets"
@@ -840,6 +840,10 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
                     if row["gene"] in rl.index:
                         row["papers"] = json.loads(rl.at[row["gene"], "key_papers"])
             SL["rp_summary"] = json.loads((PROCESSED / "validation_repurposing_summary.json").read_text(encoding="utf-8"))
+        FR = fragile_estimates()    # B15: a genetics light that rests on an estimate fragile to heterogeneity says so (the colour and the points do not change)
+        for key in ("rows", "kn", "rp"):
+            for row in SL.get(key, []):
+                row["criteria"] = flag_fragile(row["criteria"], row["gene"], FR)
         cal_p = PROCESSED / "validation_shortlist_calibration.parquet"
         if cal_p.exists():
             SL["cal"] = [{"gene": r.gene, "score": int(r.score)} for r in pd.read_parquet(cal_p).itertuples()]
@@ -865,6 +869,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     rep = pd.read_parquet(PROCESSED / "replication.parquet").to_dict("records")
     ab = json.loads((ROOT / "evals" / "agent_benchmark.json").read_text(encoding="utf-8"))
     team_mean = {"cost": float(np.mean([r["cost_usd"] for r in ab["team"]])), "minutes": float(np.mean([r["minutes"] for r in ab["team"]]))}
+    k20 = k20_view()      # B15: the agent arms at 20 targets, beside the archived 14
     vpath = findings_path.parent / "verification_final.json"
     verification = json.loads(vpath.read_text(encoding="utf-8")) if vpath.exists() else None
     sess_p = findings_path.parent / "session.json"
@@ -986,7 +991,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         confirm_rows=confirm_rows(report_genes), profiles=f["convergence"].get("profiles") or {},
         profile_weights=f["convergence"].get("profile_weights") or {}, evals=evals,
         baselines=json.loads((ROOT / "evals" / "baselines.json").read_text(encoding="utf-8")),
-        agents_vs_ranking=agents_vs_ranking(f), AB=ab, team_mean=team_mean, session=session, sabotage=sabotage, claim_check=claim_check,
+        agents_vs_ranking=agents_vs_ranking(f), AB=ab, K20=k20, team_mean=team_mean, session=session, sabotage=sabotage, claim_check=claim_check,
         verification=verification, graph_stats=graph_stats, datasets=datasets(),
         css=(ASSETS / "style.css").read_text(encoding="utf-8"), plotly_js=get_plotlyjs(),
         cytoscape_js=(ASSETS / "cytoscape.min.js").read_text(encoding="utf-8"),

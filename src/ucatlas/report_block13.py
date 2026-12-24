@@ -51,6 +51,40 @@ def surface_view(pool: dict[str, list[dict]]) -> dict:
             "c1": c1, "c2": c2, "c2v2": c2v2, "post_hoc": ev["controls_post_hoc_context"], "rows": rows, "preregistered_in": ev["preregistered_in"]}
 
 
+FRAGILE_LABEL = {"plasma_protein": "plasma", "colon_tissue": "colon"}       # the two layers whose estimates set the genetics light
+
+
+def fragile_estimates() -> dict[tuple[str, str], float]:
+    """(gene, layer) -> its q with a random-effects standard error, for the estimates flagged fragile to heterogeneity (B15, qtl_sensitivity.py); empty when it was not run."""
+    out: dict = {}
+    for f in sorted(PROCESSED.glob("mr_sensitivity_b15_*.parquet")):
+        s = pd.read_parquet(f)
+        for x in s[s["fragile_to_heterogeneity"].fillna(False).astype(bool)].itertuples():
+            out[(x.gene, x.layer)] = float(x.q_random)
+    return out
+
+
+def flag_fragile(criteria: dict, gene: str, fragile: dict) -> dict:
+    """B15: the text of a genetics light whose significant estimate was flagged fragile says so; the colour and the points do not change."""
+    g = criteria.get("genetics")
+    if not g:
+        return criteria
+    notes = [f"the {lab} estimate is fragile to heterogeneity between its instruments (q {q:.2f} with random effects)"
+             for (gg, layer), q in sorted(fragile.items()) if gg == gene and (lab := FRAGILE_LABEL.get(layer)) and f"{lab} OR" in g[1]]
+    return {**criteria, "genetics": [g[0], g[1] + "; " + "; ".join(notes)]} if notes else criteria
+
+
+def k20_view() -> dict | None:
+    """The agent arms at k = 20 (B15), from the tracked evaluation file; None when it does not exist."""
+    p = ROOT / "evals" / "block13" / "b15_agent_arms_k20_uc.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8"))
+    runs = [{"name": n.replace("2026-12-24_k20", ""), **e} for n, e in d["runs"].items()]
+    det = [{"label": n.replace("deterministic_", "").replace("_", " "), **v} for n, v in d["deterministic_k20"].items()]
+    return {"d": d, "runs": runs, "det": det, "evaluated": [r for r in runs if r["status"] == "evaluated"]}
+
+
 def splicing_view() -> dict:
     s = _json("evals/block13/m64_qtl_colitis.json")
     loci = _json("evals/block13/m64_loci_context_colitis.json")
