@@ -17,9 +17,9 @@ This single-page checklist isolates the **five exclusively human decisions** req
   - **29 verbatim PubMed abstract quotes** (checked via Europe PMC in `THIRD_PARTY_NOTICES.md`): confirm fair-use quotation scope or replace with structured paraphrases + PMID links in the public web release.
   - **AlphaGenome outputs:** already explicitly excluded from CC BY 4.0 in `LICENSE`, `README.md`, and the HTML footer (`1704bab` / `d432e85`) — confirm alignment before pushing to `main`.
 
-## 3. Add a `LICENSE` File to `ccrcc-graphrag` (Kidney Portability)
+## 3. `LICENSE` in `ccrcc-graphrag` (Kidney Portability): done
 - **Where to review:** `docs/portability-report.md` (the sibling `ccrcc-graphrag` checkout was audited strictly read-only).
-- **Why it matters:** Because `ccrcc-graphrag` currently has no `LICENSE` file, `atlas install ccrcc` marks the installed package `redistributable=False` by policy. Adding an explicit licence and third-party notice inventory in `ccrcc-graphrag` unlocks public redistribution of the renal package alongside `colitis`.
+- **Status:** `ccrcc-graphrag` received the same `LICENSE` as this repository (B13-M60) and a `THIRD_PARTY_NOTICES.md` (2026-12-24), so `atlas install ccrcc` now marks the package `redistributable=True`, like `colitis`.
 
 ## 4. Clinical / Biological Sign-Off on DART Notes & Rheumatoid Arthritis Example
 - **DART compartment audit (`docs/dart-compartment-audit.md`):** Confirm the proposed wording clarifications for `CXCL1` (dual fibroblast + neutrophil expression in Gubatan 2026), `CHI3L1` (lexical false positive from epithelial safety warning), and `SELP` (vascular endothelium grouped under coarse `stromal` lineage).

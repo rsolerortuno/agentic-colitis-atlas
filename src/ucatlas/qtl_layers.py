@@ -69,7 +69,7 @@ def run(write: bool = True, layers: tuple[str, ...] = LAYERS) -> dict:
 
 def load(store=None) -> int:
     """One mendelian_randomization_gut record per gene and splicing layer (same evidence type and id scheme as the v3 gut layers)."""
-    from .graph import GraphStore, evidence_id
+    from .graph import V4_BUILD_DATE, GraphStore, evidence_id
     store = store or GraphStore()
     n = 0
     with store.batch():
@@ -89,7 +89,7 @@ def load(store=None) -> int:
                 if getattr(x, "colocalises", None) is not None and not pd.isna(x.colocalises):
                     rec["colocalises_with_ibd_gwas"] = bool(x.colocalises)
                 ev = store.add_evidence(evidence_id("mendelian_randomization_gut", f"{x.gene}|{name}"), "mendelian_randomization_gut",
-                                        "DATASET:MR_COLON_SPLICING_UC", date.today().isoformat(), **rec)
+                                        "DATASET:MR_COLON_SPLICING_UC", V4_BUILD_DATE, **rec)
                 store.add_claim(node["id"], "causal_estimate_for", "DATASET:MR_COLON_SPLICING_UC", ev)
                 n += 1
     return n

@@ -51,7 +51,7 @@ CCRCC_EXCLUDED_TYPES = frozenset({
 })
 
 CCRCC_EXCLUSIONS_DOC = (
-    "Source repository ccrcc-graphrag has no LICENSE file yet; package is marked redistributable=False until the author adds a licence.",
+    "Source repository ccrcc-graphrag carries the same LICENSE as this one (MIT for code; CC BY 4.0 for original material, excluding third-party items); third-party sources keep their providers' terms.",
     "Raw CPTAC / TCGA-KIRC / DepMap / PRISM / CZ CELLxGENE / Visium matrices and microscope images excluded (reconstruct from provider portals).",
     "Verbatim PubMed abstract sentences and source quotes (literature_relation, literature_review, pubmed_quote, chunk) excluded in clean export.",
 )
@@ -112,8 +112,8 @@ ATLAS_PROFILES: dict[str, AtlasProfile] = {
         disease="clear cell renal cell carcinoma (MONDO:0005005)",
         contrast_label="in ccRCC tumour vs normal kidney",
         provenance="Derived from agentic-kidney-atlas (ccrcc-graphrag) kg.sqlite in read-only mode",
-        license="UNLICENSED (ccrcc-graphrag has no LICENSE file yet; author confirmation required before public redistribution)",
-        redistributable=False,
+        license="CC BY 4.0 (original structured outputs; third-party sources retain provider terms)",
+        redistributable=True,
         report_url="https://rsolerortuno.github.io/agentic-kidney-atlas/",
         excluded_types=CCRCC_EXCLUDED_TYPES,
         exclusions_doc=CCRCC_EXCLUSIONS_DOC,

@@ -192,7 +192,7 @@ def test_real_colitis_and_ccrcc_portability_and_isolation(shared_real_packages_h
     assert doc["ok"] is True
     by_id = {p["atlas_id"]: p for p in doc["packages"]}
     assert set(by_id) == {"colitis", "ccrcc"}
-    assert by_id["ccrcc"]["redistributable"] is False
+    assert by_id["ccrcc"]["redistributable"] is True
     assert by_id["colitis"]["redistributable"] is True
 
     with pm.open_store("ccrcc") as cc_st:

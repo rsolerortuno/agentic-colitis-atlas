@@ -796,3 +796,12 @@ State at this date: local branches only, nothing pushed; the published run `2026
 - **Open, for the author:** the DOI deposit of `preregistration.json` was not done before the v4 comparison was computed (the comparison found no displacement, so the timing cannot have mattered for this result; the deposit is still needed); the ADC variant for colitis; whether
   Mendelian randomisation should ever become a convergence stream (option B), which would be a new pre-registration; the push.
 - **Not pre-registered, labelled so:** the genomic-window context of the splicing genes (`evals/block13/m64_loci_context_colitis.json`).
+
+## 2026-12-24, decision of the author: the cytotoxic-payload ADC is not_applicable_construct in colitis
+The B13-M63 pre-registration left open whether the ADC variant applies to colitis. The author decided that it does not: it is declared `not_applicable_construct` (registry record `adc_cytotoxic_payload`),
+like the somatic tumour layers, and `biologics` is named as its natural biological counterpart in the parity table. Nothing is computed or removed; the ccRCC ADC analysis is unchanged.
+
+
+## 2026-12-24, B14 pre-registration: a corrected control 2 for the normal-tissue proteome layer (written before the corrected control was computed)
+The pre-registered control 2 of the GTEx proteome layer (B13-M63: at least 3 of ALB, APOA1, TNNT2 and MYH7 have `vital_protein_enriched` true) was **not met, 2 of 4**, and that result stays as it is. The reason is in the design of the control, not in the layer: ALB and APOA1 are plasma proteins present in every tissue through the blood, so their tissue-specificity score in liver is negative by construction.
+This entry adds a **corrected control, designed after the failure** and therefore not an independent confirmation: tissue-restricted proteins that are not plasma-abundant, taken from textbook tissue specificity without looking at their values in the table: liver CPS1 and CYP2E1, lung SFTPB, heart TNNT2 (kept from the original control). **Rule:** at least 3 of the 4 have `vital_protein_enriched` true in `normal_proteome.parquet` of the atlas (a gene absent from the table counts as not enriched). The result is reported as it comes out; whatever it is, the original control keeps its verdict (not met), and the layer is not described as validated. Nothing else changes.
