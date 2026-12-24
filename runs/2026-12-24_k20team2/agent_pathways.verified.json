@@ -1,0 +1,207 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "role": "pathway",
+   "statement": "JAK-STAT activity is raised in inflamed or UC mucosa versus control in all eight cohorts, for example t in GSE193677 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE193677.t=15.68]. The signal is not specific, because most inflammatory pathways rise together.",
+   "evidence_ids": [
+    "EV:pathway_activity:857e4a238866"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:857e4a238866",
+     "field": [
+      "per_cohort",
+      "GSE193677",
+      "t"
+     ],
+     "display": "15.68",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "TNFa pathway activity is up in all eight cohorts, with t in GSE206285 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE206285.t=20.07]. NFkB is also up in all eight cohorts. These are among the most uniform and strongest pathway signals, but they are broad and shared with other inflammatory states.",
+   "evidence_ids": [
+    "EV:pathway_activity:354d06d55f30",
+    "EV:pathway_activity:83609ee9d45c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:354d06d55f30",
+     "field": [
+      "per_cohort",
+      "GSE206285",
+      "t"
+     ],
+     "display": "20.07",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "role": "pathway",
+   "statement": "TGFb activity is up in all eight cohorts, with t in GSE206285 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE206285.t=25.17]. This is the largest single-cohort pathway t in this scan. It probably reflects stromal remodelling, but this is an interpretation, not a tested result.",
+   "evidence_ids": [
+    "EV:pathway_activity:c1edd8eab753"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:c1edd8eab753",
+     "field": [
+      "per_cohort",
+      "GSE206285",
+      "t"
+     ],
+     "display": "25.17",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "Androgen pathway activity does not replicate. It is down in four cohorts, up in one (GSE165512) and flat in others, with t in GSE109142 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE109142.t=-10.8]. p53 is down in only one of eight cohorts. Neither is a robust UC signature.",
+   "evidence_ids": [
+    "EV:pathway_activity:26c4b49f5c57",
+    "EV:pathway_activity:f22c2605df7f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:26c4b49f5c57",
+     "field": [
+      "per_cohort",
+      "GSE109142",
+      "t"
+     ],
+     "display": "-10.8",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "role": "pathway",
+   "statement": "AP1 is the top transcription factor by cohort count, raised in all eight cohorts, with t in GSE193677 [type=tf_activity; source=ANALYSIS:pathways; per_cohort.GSE193677.t=18.4]. Other leading TFs of the ATF family, BATF and BCL3 are also raised in all eight cohorts, consistent with a stress, MAPK and NFkB-driven programme.",
+   "evidence_ids": [
+    "EV:tf_activity:a75555334464"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tf_activity:a75555334464",
+     "field": [
+      "per_cohort",
+      "GSE193677",
+      "t"
+     ],
+     "display": "18.4",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 ranks first in the convergence ranking, with meta-analysis fold change (log2) [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381] and a significant increase in all eight cohorts. Inhibitors of both interleukin-8 receptors (navarixin, reparixin, ladarixin) have been tested in other diseases, and the reparixin trial in islet transplantation did not support receptor inhibition there. None is a UC drug in these records, and a neutrophil-count drop was dose-limiting for navarixin in COPD.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:rank_context:69a4791233c3",
+    "EV:open_targets_drug:d584726e0cd6",
+    "EV:drug_literature:a2bfb9f668cb",
+    "EV:drug_literature:9a2d73f56b2d",
+    "EV:drug_literature:98efb743d8b2",
+    "EV:drug_literature:a549e3790913"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.8381",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "mechanism",
+   "statement": "The cell source of CXCR2 is not replicated across atlases: the Smillie atlas, which has no neutrophils, assigns it to T/NK, while the Garrido-Trigo and Gubatan atlases assign it to myeloid cells. The bulk increase therefore likely reflects neutrophil infiltration and not a change of the epithelium or stroma.",
+   "evidence_ids": [
+    "EV:sc_summary:1fce9fb2531f"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "CXCR1",
+   "role": "target",
+   "statement": "CXCR1 ranks second in convergence with meta fold change (log2) [gene=CXCR1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.7183], significant in seven of eight cohorts, one fewer than CXCR2. It shares inhibitor pharmacology with CXCR2, so the two receptors should be treated as one target.",
+   "evidence_ids": [
+    "EV:expression_meta:450a602fd6f8",
+    "EV:open_targets_drug:f18c23175e7a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:450a602fd6f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.7183",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target",
+   "statement": "CHI3L1 is increased in all eight cohorts with meta fold change (log2) [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9126] and has no drug in the ranking, but it has no genetic support (genetics component zero). It is a biomarker-led candidate and not a genetics-backed target.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:open_targets_tract:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.9126",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "TREM1",
+   "role": "target",
+   "statement": "TREM1 is increased in all eight cohorts with meta fold change (log2) [gene=TREM1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8871], with no genetic evidence in the ranking.",
+   "evidence_ids": [
+    "EV:expression_meta:cf67e67b4e3b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:cf67e67b4e3b",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.8871",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision_pool.json file was not found at the path tried, so no pool-gene findings are reported beyond the genes that appear in the convergence ranking.",
+  "PROGENy and CollecTRI activities are inferred from bulk biopsies, so they mix tissue change with immune infiltration. Inflamed mucosa raises many pathways at once, so broad pathway agreement is weak evidence for any one target.",
+  "Ligand-receptor scores are co-expression in one single-cell dataset (Gubatan 2026) and do not prove signalling. No neutrophil to inflammatory fibroblast cytokine circuit was verified because only CXCR2, CXCL8 and IL1B were queried.",
+  "Drug evidence comes from trials in other diseases. None of the CXCR1 or CXCR2 trials is in UC."
+ ]
+}

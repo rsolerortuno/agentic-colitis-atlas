@@ -1,0 +1,103 @@
+{
+ "agent": "agente-literatura",
+ "findings": [
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "CHI3L1 was significantly upregulated in UC patients and correlated with NLRP3 inflammasome expression. A single study reports that it promotes macrophage pyroptosis through BCAT1-mediated NF-kappaB activation. Velpatasvir binding to recombinant CHI3L1 was confirmed by microscale thermophoresis, which is a repurposing lead from computational plus in vitro work. No in vivo or clinical validation is shown in the returned sentences.",
+   "evidence_ids": [
+    "EV:literature:2fc20563c788",
+    "EV:literature:b362caea066b",
+    "EV:literature:8d66721bd093"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "DUOX2",
+   "role": "biomarker",
+   "key": false,
+   "statement": "DUOX2 is reported at high protein level in inflamed UC biopsies versus healthy controls, shared with CRC in an IBD/CRC overlap, and named among eight credible potential diagnostic biomarkers in a bioinformatic study. A herbal formula (TLXDS) is reported to alleviate UC by inhibiting DUOX2 overexpression, but this is a single preclinical study.",
+   "evidence_ids": [
+    "EV:literature:4720b127faf8",
+    "EV:literature:292de8367805",
+    "EV:literature:fe80697a88f3",
+    "EV:literature:8e1cd17f4bc3"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "MMP1",
+   "role": "biomarker",
+   "key": false,
+   "statement": "MMP1 transcripts were significantly modified by mirikizumab and correlated with the modified Mayo score, Geboes score and Robarts Histopathology Index, which supports a disease-activity and treatment-response marker role. A separate bioinformatic study reports strong diagnostic potential for MMP1 in UC-associated CRC, so that finding is about a different disease context.",
+   "evidence_ids": [
+    "EV:literature:8a5730511173",
+    "EV:literature:b7cef02b17a6"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "AQP9",
+   "role": "mechanism",
+   "key": false,
+   "statement": "AQP9 is expressed mainly in neutrophils and is upregulated in the colon of UC mice. One study reports that it promotes NET formation via JAK2-STAT3-mediated pyroptosis, aggravating epithelial injury. Upregulation was also confirmed in DSS and anti-CD40 mouse colitis models. All evidence is murine and from few papers, and no drug targets AQP9.",
+   "evidence_ids": [
+    "EV:literature:25b19ac1c291",
+    "EV:literature:edbfbecae6d9",
+    "EV:literature:e9b54fc0ddf1"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "IL1B",
+   "role": "biomarker",
+   "key": false,
+   "statement": "IL1B is listed with seven other genes as a credible potential biomarker for diagnosis and therapy of UC in one bioinformatic study. In a tofacitinib single-cell study, IL1B was upregulated after treatment in non-responders. Literature in the corpus does not show IL-1 blockade as a UC therapy.",
+   "evidence_ids": [
+    "EV:literature:1fd9be308744",
+    "EV:literature:262711d3dcf3"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "TREM1",
+   "role": "target",
+   "key": false,
+   "statement": "TREM1 has no literature_relation in the graph, but the abstract corpus has a paper titled 'TREM1 signaling amplifies neutrophil-mediated inflammation in inflammatory bowel disease', and it reports that TREM1 activation exacerbates colitis in mice. This supports a neutrophil-axis mechanism at preclinical level only.",
+   "evidence_ids": [
+    "EV:chunk:8a86b2888d44",
+    "EV:chunk:d3fd1779769b"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "key": false,
+   "statement": "CD274 (PD-L1) is reported only in a bioinformatic hub-gene study, where it was positively associated with macrophage infiltration alongside MMP1, NCF2 and PLAU. Open Targets literature and genetics scores are high but no verbatim literature relation exists for it in this corpus, so the literature is thin relative to its ranking.",
+   "evidence_ids": [
+    "EV:open_targets_assoc:3cad6fefb485"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SLC26A3",
+   "role": "biomarker",
+   "key": false,
+   "statement": "SLC26A3 is significantly lower in UC than in controls in ONT-RNA-seq (one study). It is a loss-of-function epithelial signal rather than an activatable target, and no other verbatim relation is available.",
+   "evidence_ids": [
+    "EV:literature:19bcc7948503"
+   ],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "The decision pool file (runs/2026-12-24_k20team3/decision_pool.json) does not exist at the given path, so no pool-specific findings were made; ranked genes were analysed instead.",
+  "CXCR1, CXCR2, CD274, JAK2, IL2RA, INHBA and FCGR2A have zero verbatim literature relations in the graph despite high Open Targets literature scores; support there is from abstract chunks or database scores only.",
+  "Most literature relations are from bioinformatic hub-gene analyses or single DSS mouse studies; none is a UC clinical trial of the named target.",
+  "CXCR1/2 inhibitor trials cited are in type 1 diabetes, COPD and cancer models, not UC.",
+  "Several biomarker AUC values come from blood or UC-associated CRC contexts and were not quoted numerically.",
+  "Not all top-40 genes were searched; coverage is limited to about a dozen genes within the tool budget."
+ ]
+}

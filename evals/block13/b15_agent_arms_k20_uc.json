@@ -1,0 +1,517 @@
+{
+ "milestone": "B15-agent-arms-k20",
+ "date": "2026-12-24",
+ "atlas": "colitis",
+ "preregistered_in": "evals/history.md (this repository), commit 7798302, before any run was launched",
+ "n_clinical_gold": 59,
+ "universe": 26551,
+ "deterministic_k20": {
+  "deterministic_target_profile_M14": {
+   "clinical_hits": {
+    "k": 6,
+    "n": 20,
+    "rate": 0.3,
+    "wilson_95_ci": [
+     0.1455,
+     0.519
+    ]
+   },
+   "confounded": {
+    "k": 13,
+    "n": 20,
+    "rate": 0.65,
+    "wilson_95_ci": [
+     0.4329,
+     0.8188
+    ]
+   }
+  },
+  "deterministic_target_profile_no_ligand": {
+   "clinical_hits": {
+    "k": 6,
+    "n": 20,
+    "rate": 0.3,
+    "wilson_95_ci": [
+     0.1455,
+     0.519
+    ]
+   },
+   "confounded": {
+    "k": 13,
+    "n": 20,
+    "rate": 0.65,
+    "wilson_95_ci": [
+     0.4329,
+     0.8188
+    ]
+   }
+  },
+  "deterministic_convergence_v1": {
+   "clinical_hits": {
+    "k": 3,
+    "n": 20,
+    "rate": 0.15,
+    "wilson_95_ci": [
+     0.0524,
+     0.3604
+    ]
+   },
+   "confounded": {
+    "k": 18,
+    "n": 20,
+    "rate": 0.9,
+    "wilson_95_ci": [
+     0.699,
+     0.9721
+    ]
+   }
+  },
+  "deterministic_convergence_data_only": {
+   "clinical_hits": {
+    "k": 2,
+    "n": 20,
+    "rate": 0.1,
+    "wilson_95_ci": [
+     0.0279,
+     0.301
+    ]
+   },
+   "confounded": {
+    "k": 16,
+    "n": 20,
+    "rate": 0.8,
+    "wilson_95_ci": [
+     0.584,
+     0.9193
+    ]
+   }
+  },
+  "deterministic_expression_alone": {
+   "clinical_hits": {
+    "k": 0,
+    "n": 20,
+    "rate": 0.0,
+    "wilson_95_ci": [
+     0.0,
+     0.1611
+    ]
+   },
+   "confounded": {
+    "k": 13,
+    "n": 20,
+    "rate": 0.65,
+    "wilson_95_ci": [
+     0.4329,
+     0.8188
+    ]
+   }
+  }
+ },
+ "runs": {
+  "2026-12-24_k20team1": {
+   "arm": "team",
+   "status": "evaluated",
+   "session": {
+    "status": "ok",
+    "cost_usd": 3.22,
+    "api_minutes": 11.3,
+    "wall_minutes": 4.5,
+    "turns": 38,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 3.22
+    }
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 118,
+    "unsupported": 20
+   },
+   "k": 20,
+   "genes": [
+    "CXCR2",
+    "IL12B",
+    "JAK2",
+    "DUOX2",
+    "MMP1",
+    "IDO1",
+    "CD274",
+    "CXCR1",
+    "CHI3L1",
+    "SLC26A3",
+    "TREM1",
+    "CXCL8",
+    "CXCL5",
+    "CHRDL2",
+    "CPXM1",
+    "MMP10",
+    "AQP9",
+    "IL1B",
+    "S100A8",
+    "HMGCS2"
+   ],
+   "clinical_hits": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2,
+    "wilson_95_ci": [
+     0.0807,
+     0.416
+    ]
+   },
+   "clinical_recall_at_k": 0.0678,
+   "clinical_fold_enrichment_at_k": 90.0,
+   "clinical_genes_hit": [
+    "CXCR2",
+    "IL12B",
+    "JAK2",
+    "MMP1"
+   ],
+   "data_only_top500": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson_95_ci": [
+     0.8389,
+     1.0
+    ]
+   },
+   "confounded_by_composition_or_purity": {
+    "k": 19,
+    "n": 20,
+    "rate": 0.95,
+    "wilson_95_ci": [
+     0.7639,
+     0.9911
+    ]
+   },
+   "confounded_genes": [
+    "AQP9",
+    "CD274",
+    "CHI3L1",
+    "CHRDL2",
+    "CPXM1",
+    "CXCL5",
+    "CXCL8",
+    "CXCR1",
+    "CXCR2",
+    "DUOX2",
+    "HMGCS2",
+    "IDO1",
+    "IL12B",
+    "IL1B",
+    "MMP1",
+    "MMP10",
+    "S100A8",
+    "SLC26A3",
+    "TREM1"
+   ],
+   "versus_deterministic": {
+    "deterministic_target_profile_M14": {
+     "jaccard_exact": 0.25,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_target_profile_no_ligand": {
+     "jaccard_exact": 0.25,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v1": {
+     "jaccard_exact": 0.48148148148148145,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard_exact": 0.25,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_expression_alone": {
+     "jaccard_exact": 0.14285714285714285,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  },
+  "2026-12-24_k20team2": {
+   "arm": "team",
+   "status": "evaluated",
+   "session": {
+    "status": "ok",
+    "cost_usd": 3.57,
+    "api_minutes": 13.1,
+    "wall_minutes": 4.7,
+    "turns": 54,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 3.57
+    }
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 120,
+    "unsupported": 9
+   },
+   "k": 20,
+   "genes": [
+    "CXCR2",
+    "CXCR1",
+    "DUOX2",
+    "MMP1",
+    "IL12B",
+    "CXCL8",
+    "JAK2",
+    "IDO1",
+    "CHI3L1",
+    "CD274",
+    "TREM1",
+    "OSM",
+    "IL1B",
+    "CXCL5",
+    "AQP9",
+    "CXCL1",
+    "MMP3",
+    "HMGCS2",
+    "CHRDL2",
+    "XKR9"
+   ],
+   "clinical_hits": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2,
+    "wilson_95_ci": [
+     0.0807,
+     0.416
+    ]
+   },
+   "clinical_recall_at_k": 0.0678,
+   "clinical_fold_enrichment_at_k": 90.0,
+   "clinical_genes_hit": [
+    "CXCR2",
+    "IL12B",
+    "JAK2",
+    "MMP1"
+   ],
+   "data_only_top500": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson_95_ci": [
+     0.8389,
+     1.0
+    ]
+   },
+   "confounded_by_composition_or_purity": {
+    "k": 18,
+    "n": 20,
+    "rate": 0.9,
+    "wilson_95_ci": [
+     0.699,
+     0.9721
+    ]
+   },
+   "confounded_genes": [
+    "AQP9",
+    "CD274",
+    "CHI3L1",
+    "CHRDL2",
+    "CXCL1",
+    "CXCL5",
+    "CXCL8",
+    "CXCR1",
+    "CXCR2",
+    "DUOX2",
+    "HMGCS2",
+    "IDO1",
+    "IL12B",
+    "IL1B",
+    "MMP1",
+    "MMP3",
+    "OSM",
+    "TREM1"
+   ],
+   "versus_deterministic": {
+    "deterministic_target_profile_M14": {
+     "jaccard_exact": 0.21212121212121213,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_target_profile_no_ligand": {
+     "jaccard_exact": 0.21212121212121213,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v1": {
+     "jaccard_exact": 0.48148148148148145,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard_exact": 0.25,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_expression_alone": {
+     "jaccard_exact": 0.17647058823529413,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  },
+  "2026-12-24_k20team3": {
+   "arm": "team",
+   "status": "evaluated",
+   "session": {
+    "status": "ok",
+    "cost_usd": 2.73,
+    "api_minutes": 9.6,
+    "wall_minutes": 3.7,
+    "turns": 36,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 2.73
+    }
+   },
+   "verification": {
+    "status": "ok",
+    "statements": 102,
+    "unsupported": 22
+   },
+   "k": 20,
+   "genes": [
+    "IL12B",
+    "MMP1",
+    "DUOX2",
+    "CHI3L1",
+    "SLC26A3",
+    "OSM",
+    "CXCR2",
+    "CXCR1",
+    "CD274",
+    "CXCL8",
+    "IDO1",
+    "AQP9",
+    "TREM1",
+    "IL1B",
+    "MMP3",
+    "S100A8",
+    "CXCL5",
+    "HMGCS2",
+    "XKR9",
+    "CHRDL2"
+   ],
+   "clinical_hits": {
+    "k": 3,
+    "n": 20,
+    "rate": 0.15,
+    "wilson_95_ci": [
+     0.0524,
+     0.3604
+    ]
+   },
+   "clinical_recall_at_k": 0.0508,
+   "clinical_fold_enrichment_at_k": 67.5,
+   "clinical_genes_hit": [
+    "CXCR2",
+    "IL12B",
+    "MMP1"
+   ],
+   "data_only_top500": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson_95_ci": [
+     0.8389,
+     1.0
+    ]
+   },
+   "confounded_by_composition_or_purity": {
+    "k": 19,
+    "n": 20,
+    "rate": 0.95,
+    "wilson_95_ci": [
+     0.7639,
+     0.9911
+    ]
+   },
+   "confounded_genes": [
+    "AQP9",
+    "CD274",
+    "CHI3L1",
+    "CHRDL2",
+    "CXCL5",
+    "CXCL8",
+    "CXCR1",
+    "CXCR2",
+    "DUOX2",
+    "HMGCS2",
+    "IDO1",
+    "IL12B",
+    "IL1B",
+    "MMP1",
+    "MMP3",
+    "OSM",
+    "S100A8",
+    "SLC26A3",
+    "TREM1"
+   ],
+   "versus_deterministic": {
+    "deterministic_target_profile_M14": {
+     "jaccard_exact": 0.17647058823529413,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_target_profile_no_ligand": {
+     "jaccard_exact": 0.17647058823529413,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_v1": {
+     "jaccard_exact": 0.48148148148148145,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_convergence_data_only": {
+     "jaccard_exact": 0.25,
+     "clinical_hits_difference_detectable": false
+    },
+    "deterministic_expression_alone": {
+     "jaccard_exact": 0.14285714285714285,
+     "clinical_hits_difference_detectable": false
+    }
+   }
+  },
+  "2026-12-24_k20single": {
+   "arm": "single",
+   "status": "no targets",
+   "session": {
+    "status": "ok",
+    "cost_usd": 0.24,
+    "api_minutes": 0.5,
+    "wall_minutes": 0.5,
+    "turns": 17,
+    "stop_reason": "end_turn",
+    "is_error": false,
+    "models": {
+     "claude-sonnet-5-5": 0.24
+    }
+   },
+   "verification": {
+    "status": "no verification_final.json"
+   }
+  }
+ },
+ "team_pairwise_jaccard": {
+  "pairs": 3,
+  "mean": 0.7413,
+  "range": [
+   0.6667,
+   0.8182
+  ]
+ },
+ "team_mean_clinical_hits": {
+  "mean": 3.67,
+  "per_run": [
+   4,
+   4,
+   3
+  ],
+  "k": [
+   20,
+   20,
+   20
+  ]
+ },
+ "total_cost_usd": 9.76
+}

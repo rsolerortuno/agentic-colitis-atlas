@@ -1,0 +1,380 @@
+{
+ "agents": {
+  "agent_expression.json": {
+   "submitted": 11,
+   "kept": 11,
+   "dropped": 0,
+   "dropped_detail": [],
+   "semantic_failures": 0,
+   "ids_removed": 0
+  },
+  "agent_literature.json": {
+   "submitted": 14,
+   "kept": 10,
+   "dropped": 4,
+   "dropped_detail": [
+    {
+     "text": "Clinical stage: reparixin (CXCR1/2 inhibitor) is listed at phase 3 and navarixin at phase 2 for CXCR2, but the supporting trial papers in this record set are ou",
+     "gene": "CXCR2",
+     "cited": 4,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2",
+      "1",
+      "2",
+      "2"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "The literature states that the CXCL8-CXCR1/2 axis participates in UC pathogenesis through PI3k/Akt, MAPKs and NF-kappaB signaling. CXCL8 was also a PPI hub gene",
+     "gene": "CXCL8",
+     "cited": 4,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2",
+      "0.786"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "A single study (PMID 40370742) reports IDO1 elevated in UC patients, correlated with M1 macrophage polarization, driving UC progression via the ER stress-associ",
+     "gene": "IDO1",
+     "cited": 4,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "1"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "MMP1 transcripts were modified by mirikizumab and correlated with UC disease activity indices, and a bioinformatic hub-gene study linked MMP1 with macrophage in",
+     "gene": "MMP1",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.927"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 4,
+   "ids_removed": 1
+  },
+  "agent_external.json": {
+   "submitted": 11,
+   "kept": 8,
+   "dropped": 3,
+   "dropped_detail": [
+    {
+     "text": "CXCR2 ranks first in the convergence ranking: up in UC biopsies (meta-analysis log2FC [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=",
+     "gene": "CXCR2",
+     "cited": 7,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "1",
+      "2"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CD274 ranks [gene=CD274; type=rank_context; source=ANALYSIS:rank_context; rank=7] among the significant plasma MR genes for UC, and it is among the colocalising",
+     "gene": "CD274",
+     "cited": 4,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.0259"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CXCR1 is the second-ranked candidate: up in biopsies in nearly all cohorts with a modest Open Targets genetic association, and it is bound by the same CXCR1/2 i",
+     "gene": "CXCR1",
+     "cited": 4,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:drug_literature:9a2d73f56b2d",
+      "EV:drug_literature:a549e3790913"
+     ],
+     "kept": false,
+     "unmatched_numbers": [
+      "2",
+      "1"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [
+      "ladarixin",
+      "reparixin"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 3,
+   "ids_removed": 2
+  },
+  "agent_cells.json": {
+   "submitted": 12,
+   "kept": 11,
+   "dropped": 1,
+   "dropped_detail": [
+    {
+     "text": "CXCR1 is, like CXCR2, almost entirely neutrophil in Gubatan 2026 inflamed mucosa (neutrophil share 0.962 in the neutrophil_genes output), so it is a neutrophil-",
+     "gene": "CXCR1",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.962"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 1,
+   "ids_removed": 0
+  },
+  "agent_pathways.json": {
+   "submitted": 12,
+   "kept": 6,
+   "dropped": 6,
+   "dropped_detail": [
+    {
+     "text": "CollecTRI STAT3 activity is up in all eight cohorts, e.g. t in GSE206285 [type=tf_activity; source=ANALYSIS:pathways; per_cohort.GSE206285.t=24.0]. It is consis",
+     "gene": "STAT3",
+     "cited": 4,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:pathway_activity:857e4a238866",
+      "EV:tf_activity:a75555334464",
+      "EV:tf_activity:bfbb9c8db835"
+     ],
+     "kept": false,
+     "unmatched_numbers": [
+      "24.0"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CXCR2 transcripts in inflamed mucosa come mostly from neutrophil states [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965]. S",
+     "gene": "CXCR2",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2.755"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[1]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CXCL8 is replicated across all eight cohorts and made by myeloid cells in Smillie. With neutrophils included, they make a large share of transcripts in inflamed",
+     "gene": "CXCL8",
+     "cited": 4,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "1.991"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[1]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "The CXCR1/2 axis has drugs, but none in UC. Navarixin (also coded MK-7123) lowered absolute neutrophil count in a COPD phase 2 trial, with discontinuations for ",
+     "gene": "CXCR2",
+     "cited": 4,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2",
+      "2"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "The neutrophil OSM to fibroblast circuit is weak and does not rise in inflamed mucosa. OSM from Neutrophil OSM to IL6ST on LP fibroblast scores low and falls vs",
+     "gene": "OSM",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "-0.709"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "IL1B is up in all eight cohorts and has approved IL-1 drugs outside UC. Its strongest inflamed-mucosa pairs go to IL1R2, which is a decoy receptor, on neutrophi",
+     "gene": "IL1B",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2.059"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 6,
+   "ids_removed": 5
+  },
+  "agent_applied.json": {
+   "submitted": 15,
+   "kept": 9,
+   "dropped": 6,
+   "dropped_detail": [
+    {
+     "text": "The PROGENy TNFa pathway is higher at baseline in non-responders to ustekinumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.pad",
+     "gene": "TNFa",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:response_pathway:fc27db5790e8"
+     ],
+     "kept": false
+    },
+    {
+     "text": "NFkB activity is higher in infliximab non-responders (GSE16879, BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.infliximab.padj=0.000294]) and i",
+     "gene": "NFkB",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:response_pathway:eff997b3c38c"
+     ],
+     "kept": false
+    },
+    {
+     "text": "JAK-STAT activity is higher in ustekinumab non-responders (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0124]) but not in ",
+     "gene": "JAK-STAT",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:response_pathway:c77a5b95ab65"
+     ],
+     "kept": false
+    },
+    {
+     "text": "TGFb pathway activity is higher in ustekinumab non-responders (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.000493]) but n",
+     "gene": "TGFb",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:response_pathway:4331af1da225"
+     ],
+     "kept": false
+    },
+    {
+     "text": "OSM is higher in ustekinumab non-responders (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000264]) and, unlik",
+     "gene": "OSM",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [
+      "adalimumab"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "XKR9 is the only one of the first 15 first-in-class candidates classified as intrinsic to the epithelium, with most of its increase retained after composition c",
+     "gene": "XKR9",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "15"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 2,
+   "ids_removed": 4
+  }
+ }
+}

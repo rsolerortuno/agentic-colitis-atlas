@@ -9,6 +9,7 @@ convergent evidence?"
 Follow these steps exactly. All numbers come from tools and scripts; you never compute or invent values.
 
 This is the k = 20 benchmark run of B15 (evals/history.md): the instructions are those of the archived k = 14 runs of 2026-11-10, with 20 targets instead of 10 to 14. The run folder is isolated by ATLAS_RUN_DIR; `<RUN date>` below is the name of that folder (the last element of RUN).
+The launcher has already set ATLAS_RUN_DIR and ATLAS_TARGET_RULE for this process and for the MCP servers: do not inspect or change them (your shell tools are limited to `uv run python scripts/*`); start with step 1, and `integrate.py` prints the isolated run folder.
 
 For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/first-pass.md).
 

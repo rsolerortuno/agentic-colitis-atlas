@@ -1,0 +1,196 @@
+{
+ "agents": {
+  "agent_expression.json": {
+   "submitted": 12,
+   "kept": 12,
+   "dropped": 0,
+   "dropped_detail": [],
+   "semantic_failures": 0,
+   "ids_removed": 0
+  },
+  "agent_literature.json": {
+   "submitted": 11,
+   "kept": 8,
+   "dropped": 3,
+   "dropped_detail": [
+    {
+     "text": "No UC clinical trial of a CXCR1 and CXCR2 antagonist appears in this corpus. The drug-literature records for CXCR2 concern COPD, healthy volunteers, mouse tumou",
+     "gene": "CXCR2",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [
+      "navarixin"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CXCL8 is supported by verbatim literature as a mechanism and a diagnostic marker: the CXCL8-CXCR1/2 axis participates in UC pathogenesis through several signall",
+     "gene": "CXCL8",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:chunk:38394db79925"
+     ],
+     "kept": false,
+     "unmatched_numbers": [
+      "2"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "IDO1 is a single-paper but mechanistic target: expression was significantly elevated in UC patients and correlated with inflammatory macrophage polarization in ",
+     "gene": "IDO1",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "1"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 3,
+   "ids_removed": 4
+  },
+  "agent_external.json": {
+   "submitted": 12,
+   "kept": 11,
+   "dropped": 1,
+   "dropped_detail": [
+    {
+     "text": "CXCR2 tops the convergence ranking with a pooled biopsy log2FC of [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381] and an Open ",
+     "gene": "CXCR2",
+     "cited": 6,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 1,
+   "ids_removed": 1
+  },
+  "agent_cells.json": {
+   "submitted": 10,
+   "kept": 10,
+   "dropped": 0,
+   "dropped_detail": [],
+   "semantic_failures": 0,
+   "ids_removed": 0
+  },
+  "agent_pathways.json": {
+   "submitted": 13,
+   "kept": 10,
+   "dropped": 3,
+   "dropped_detail": [
+    {
+     "text": "In Gubatan single-cell data the CXCL8 to CXCR2 pair is an intra-neutrophil circuit: CXCL8 from Neutrophil CXCR4 to CXCR2 on general Neutrophils rose in inflamed",
+     "gene": "CXCR2",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2.755"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CXCL8 is made mainly by myeloid cells in Smillie (macrophages lead) and by neutrophil states in Gubatan, and the lineage call replicates in all three other atla",
+     "gene": "CXCL8",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "7870.993"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "IL1B from monocyte-derived macrophages pairs mainly with the receptor IL1R2 on neutrophil states, for example Neutrophil CXCR4 with a change on the log2 scale o",
+     "gene": "IL1B",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2.059"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 3,
+   "ids_removed": 1
+  },
+  "agent_applied.json": {
+   "submitted": 15,
+   "kept": 13,
+   "dropped": 2,
+   "dropped_detail": [
+    {
+     "text": "TNFa pathway activity is higher in non-responders to ustekinumab (BH padj [gene=TNFa; type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.",
+     "gene": "TNFa",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:response_pathway:fc27db5790e8"
+     ],
+     "kept": false
+    },
+    {
+     "text": "JAK-STAT pathway activity is higher in ustekinumab non-responders (padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0124]) but no",
+     "gene": "JAK-STAT",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:response_pathway:c77a5b95ab65"
+     ],
+     "kept": false
+    }
+   ],
+   "semantic_failures": 0,
+   "ids_removed": 2
+  }
+ }
+}
