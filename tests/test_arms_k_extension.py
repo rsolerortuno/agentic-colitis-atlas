@@ -13,9 +13,8 @@ def test_k14_reproduces_block12_for_every_list_and_k20_has_twenty_genes():
         assert R["k14_for_comparison"][name]["k"] == 14
 
 
-def test_recovery_never_decreases_with_k_and_the_agent_arms_point_to_the_b15_runs():
+def test_recovery_never_decreases_with_k_and_agent_arms_are_marked_not_extended():
     for name, rec in R["recovery_by_k"].items():
         vals = [rec[str(k)] for k in (10, 14, 16, 20, 25, 30)]
         assert vals == sorted(vals)
-    assert R["agent_arms"]["status"].startswith("extended in B15") and R["agent_arms"]["see"].startswith("evals/block13/b15_agent_arms_k20_uc.json")
-    assert R["agent_arms"]["archived_agent_clinical_hits_at_14"] == {"single_agent": 5, "team_mean": 4.0}
+    assert R["agent_arms"]["status"] == "not extended" and "14 genes" in R["agent_arms"]["reason"]

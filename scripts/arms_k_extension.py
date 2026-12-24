@@ -1,6 +1,6 @@
 """B13-M55 extension: the deterministic arm of colitis at k = 20 (and a dose-response over k), declared after the k = 14 result (evals/history.md).
 
-The Block 12 artifact (k = 14) must be reproduced exactly first; if it is not, nothing else is written. The archived agent arms have 14 genes and are not extended here: B15 made four new runs with 20 targets (evals/block13/b15_agent_arms_k20_uc.json).
+The Block 12 artifact (k = 14) must be reproduced exactly first; if it is not, nothing else is written. The archived agent arms have 14 genes and are not extended here.
   uv run python scripts/arms_k_extension.py
 """
 import json
@@ -46,9 +46,7 @@ def main() -> dict:
         out["k20"] = {name: {k: v for k, v in metrics(top(col_, 20)).items() if k != "confounded_genes"} for name, (col_, _) in LISTS.items()}
         out["k14_for_comparison"] = {name: {k: v for k, v in metrics(top(col_, 14)).items() if k != "confounded_genes"} for name, (col_, _) in LISTS.items()}
         out["recovery_by_k"] = {name: {str(k): len(set(top(col_, k)) & clin) for k in (10, 14, 16, 20, 25, 30)} for name, (col_, _) in LISTS.items()}
-        out["agent_arms"] = {"status": "extended in B15 by four new runs with 20 targets (one single agent, three teams), not by this script",
-                             "see": "evals/block13/b15_agent_arms_k20_uc.json and the pre-registration of B15 in evals/history.md",
-                             "note": "the plan of five genes per list was withdrawn there: the decision rule leaves out the clinical genes that this benchmark counts",
+        out["agent_arms"] = {"status": "not extended", "reason": "the archived agent lists have 14 genes each; k = 20 needs new runs with five genes per list (author-launched)",
                              "archived_agent_clinical_hits_at_14": {"single_agent": 5, "team_mean": 4.0}}
     p = ROOT / "evals" / "block13" / "m55_k_extension_uc.json"
     p.parent.mkdir(parents=True, exist_ok=True)

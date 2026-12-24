@@ -23,7 +23,18 @@ if (Test-Path $runDir) { throw "$runDir already exists: a run folder is never re
 New-Item -ItemType Directory -Path $runDir | Out-Null
 $env:ATLAS_RUN_DIR = $Run
 $env:ATLAS_TARGET_RULE = "front_page"     # verify.py final does not apply the decision rule of decision.py to the 20 targets of the front page
+# integrate.py rewrites the analysis_ranking records of the shared graph (same ids, new date), so the graph file would no longer have the audited SHA-256: the isolation by ATLAS_RUN_DIR
+# covers the run folder and the MCP servers, not that file. The launcher puts the exact bytes back when the run ends.
+$graph = Join-Path (Get-Location) "data/graph/kg.sqlite"
+$graphBefore = (Get-FileHash $graph -Algorithm SHA256).Hash
+$graphCopy = "$graph.before_$Run"
+Copy-Item $graph $graphCopy
 $tools = "mcp__expression-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,mcp__pathway-mcp,Bash(uv run python scripts/*),PowerShell(uv run python scripts/*),Read,Write,Edit"
 if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task" } else { $cmd = "/informe_single_k20"; $allowed = $tools }
 & $claude -p $cmd --model $Model --mcp-config .mcp.json --allowedTools $allowed --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
-"exit=$LASTEXITCODE"
+$code = $LASTEXITCODE
+Copy-Item -Force $graphCopy $graph
+Remove-Item $graphCopy
+if ((Get-FileHash $graph -Algorithm SHA256).Hash -ne $graphBefore) { throw "the graph file was not restored" }
+"graph restored: $graphBefore"
+"exit=$code"
