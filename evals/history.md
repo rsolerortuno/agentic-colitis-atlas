@@ -776,3 +776,15 @@ No gene-level ground truth exists for splicing MR, so the controls are structura
  the one with the smallest splicing q (ties: more instruments) is named as the splicing-only example; if none exists that is written.
 Reported without a threshold: genes tested, genes at q < 0.05, colocalising genes, the inflation lambda, and next to them the number of studies and donors of the layer.
 If S1 is not met the layer is reported as it came out and the author is asked; nothing is tuned.
+
+## 2026-12-24, B13-M55 extension: the shortlist size k raised from 14 to 20 for the deterministic arm of colitis (declared after seeing k = 14)
+Source of k = 14 (checked in `arms_m55.py` and `evals/epistemic_blinding.json`): it is the length of the target list that the orchestrator nominated in each archived 2026-11-10 run
+(3 team runs and 1 single-agent run, free-form lists of 14 genes), and the deterministic arm was cut to 14 to match. It is not a parameter of the current protocol: since the structured decision
+pool (`.claude/commands/informe.md`) the orchestrator nominates exactly four genes from each of four lists, 16 in all.
+Requested by the author: raise k to 20. What can be done without running an agent, and is done here: the five deterministic Arm A lists (target profile M14, target profile without ligand
+history, convergence v1, convergence data-only, expression alone) recomputed at k = 14, which must reproduce the Block 12 artifact exactly (if not, nothing else is reported), and at k = 20,
+with the same metrics (clinical hits with Wilson interval, recall at k, fold enrichment, composition-confounded share), plus the recovery of clinical targets for k from 10 to 30 without a threshold.
+What cannot be said, and is written next to the result: the archived agent lists have 14 genes, so Arm B and Arm C cannot be evaluated at 20 and a deterministic list of 20 against an agent list of
+14 is not a like-for-like comparison. Completing it needs new agent runs with a five-genes-per-list rule (20 entries): a change to the decision rule in `informe.md` and to `decision.py`, not made here,
+and runs launched by the author (about 4.8 USD and 7.6 minutes per team run). The Block 12 protocol (`protocol.json`, sha256 f04601ab...) is not edited; k = 14 stays the pre-registered result and
+k = 20 is a declared later extension, reported beside it.
