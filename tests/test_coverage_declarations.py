@@ -16,7 +16,7 @@ FROZEN_KG_SHA256 = "CA7806311DDD8E418463764BF3653A694F008D698E26E3BDFF402ED4F216
 
 def test_coverage_declarations_have_deterministic_ids_and_pass_verifier(tmp_path: Path):
     decls = load_coverage_declarations()
-    assert len(decls) == 2
+    assert len(decls) == 3      # B13-M69 adds somatic_tumour_layers (not_applicable_construct)
 
     expected_slots = {
         "primary_human_immune_crispr_screens": evidence_id(
@@ -60,4 +60,10 @@ def test_coverage_declarations_do_not_mutate_frozen_kg_sqlite():
     assert h == FROZEN_KG_SHA256
     manifest = json.loads((ROOT / "reproducibility" / "coverage_declarations.json").read_text(encoding="utf-8"))
     assert manifest["atlas"] == "colitis"
-    assert len(manifest["declarations"]) == 2
+    assert len(manifest["declarations"]) == 3      # B13-M69: + somatic_tumour_layers
+
+
+def test_somatic_tumour_layers_is_declared_not_applicable_for_colitis():
+    decls = load_coverage_declarations()
+    rec = decls[evidence_id("coverage_declaration", "colitis", "somatic_tumour_layers")]
+    assert rec["classification"] == "not_applicable_construct" and "not a neoplasm" in rec["statement"]

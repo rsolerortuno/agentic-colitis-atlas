@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "milestone": "M47",
+  "milestone": "M47, B13-M69",
   "atlas": "colitis",
   "mondo_id": "MONDO:0005101",
   "audit_date": "2026-12-23",
@@ -37,6 +37,22 @@
       "audit_date": "2026-12-23",
       "reference": "docs/coverage-terminal-states.md; docs/coverage-standard.md",
       "statement": "Host-associated gut microbiome profiling (amplicon and shotgun metagenomics) has public ulcerative colitis cohorts available, and the layer is classified as not_implemented because it has not been built in this atlas."
+    },
+    {
+      "evidence_id": "EV:coverage_declaration:5e6e07a18e6f",
+      "type": "coverage_declaration",
+      "source": "COVERAGE_AUDIT:B13-M69",
+      "date": "2026-12-24",
+      "built_at": "2026-12-24",
+      "source_date": "2026-12-24",
+      "source_date_kind": "release_version",
+      "atlas": "colitis",
+      "slot": "somatic_tumour_layers",
+      "slot_label": "Tumour somatic layers: mutation recurrence, copy-number cis effects and cancer cell-line CRISPR dependency",
+      "classification": "not_applicable_construct",
+      "audit_date": "2026-12-24",
+      "reference": "docs/coverage-terminal-states.md; docs/ccrcc-mr-audit.md; docs/universal-core-parity.md",
+      "statement": "Not applicable to this disease class. Ulcerative colitis is not a neoplasm, so somatic mutation recurrence, copy-number-to-protein cis effects and cancer cell-line CRISPR dependency measure nothing about a non-neoplastic inflammatory disease; this is a statement about the construct, not about missing data. In the ccRCC atlas these layers fill the somatic target slot (VHL mutated in 247 of 511 tumours; 24 ccRCC cell lines against 1,184 others in DepMap)."
     }
   ]
 }
