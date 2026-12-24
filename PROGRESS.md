@@ -158,4 +158,25 @@ All branches are local and unpushed until the author approves B13-M72; the publi
 | M69 two-atlas parity table | `177f8fa`, `4e2342d` | ✅ passed | Six pre-registered controls not met and two not testable are listed in section 4. |
 | M70 graph rebuild and v4 | `962975e`, `6fb698e` | ✅ passed | v4 equals v3 (displacement 0 of 16). Graph v3 `CA780631...` kept; v4 `C1D9A270...`, 26,820 records added. Pending author action: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo or OSF. |
 | M71 report | `71ba939` | ✅ passed | Two new tabs; 872 claims, 0 external resources, `PUB_OK`, 268 tests pass. |
-| M72 tags, merge, push | | ⏳ waiting for the author | Needs the author's go-ahead: `archive/v3-frozen` on the published `main`, merge, push. |
+| M72 tags, merge, push | `cb94451` (merge), tag `archive/v3-frozen` (`49a2d00`) | ✅ passed | Done on 2026-12-24 with the author's approval: Block 13 merged into `main`, tag on the published `main`, pushed. |
+
+## Block 14: report parity, controls and clean-up (2026-12-24)
+Merged into `main` and pushed on 2026-12-24 (merge `d2249bd`).
+
+| Milestone | Commit | Status | Notes |
+|---|---|---|---|
+| Registry and licence | `28dbc94` | ✅ passed | The app registry and the documents no longer say that the ccRCC atlas has no licence or is not redistributable. |
+| Cytotoxic-payload ADC | `f83af23` | ✅ passed | `not_applicable_construct` in colitis, with `biologics` as its biological counterpart. |
+| Reproducibility of v4 | `eee8c2f` | ✅ passed | `inputs_v4.json` delta over the frozen v3 inventory; the v4 graph rebuilds byte for byte. |
+| Corrected control 2 of the proteome layer | `6cab155` | ⚠️ not independent | 4 of 4 with tissue-restricted, non-plasma proteins; designed after the original control failed, which stays "not met". |
+| ccRCC report parity | `0d31293` | ✅ passed | Measured with the same extraction (`docs/report-comparison.md`, section 12). |
+
+## Block 15: review of the project (2026-12-24)
+On the local branch `b15/work`; not merged and not pushed, waiting for the author.
+
+| Milestone | Commit | Status | Notes |
+|---|---|---|---|
+| Splicing and the colour of the genetics light | `4a81718` (pre-registration), `09712e7` | ✅ passed | Splicing is a sentence in the text of the light, never its colour; scores, ranks, groups and colours identical (`scripts/b15_splicing_light_check.py`). |
+| Three unreferenced documents deleted | `01d5635` | ✅ passed | `ask-the-atlas-architecture.md`, `engine-hardening.md`, `interview-demo.md`. |
+| Agent arms at k = 20 | `7798302` (pre-registration), `60e0213`, `84ce997`, `4299195` | ❌ not run | Both launches (Opus 5.5 and Opus 5.6) were stopped at the first turn by the safeguards of the model; no benchmark run exists. |
+| Review fixes | `bf2237a`, `345355b` | ✅ passed | Deterministic report figure ids, the colocalisation rule in the report, sensitivity of the splicing layers to heterogeneity. |

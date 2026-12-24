@@ -157,7 +157,7 @@ Convergence v4 and tie-corrected recall; the Replication cohorts and Mouse kidne
 
 ## 12. Status after the parity pass (B14, 2026-12-24)
 
-Items 1 to 8 of the work list above are done in the ccRCC report (branch `b14/parity-and-fixes`, commits `6f7a1a0` and `af01b53`); the same extraction as in section 0, run on the regenerated ccRCC report:
+Items 1 to 8 of the work list above are done in the ccRCC report (ccRCC repository, merged into its `main` as `df2b418`; commits `6f7a1a0` and `af01b53`); the same extraction as in section 0, run on the regenerated ccRCC report:
 
 | Metric | Colitis | ccRCC before (2026-12-23) | ccRCC after (B14) |
 |---|---:|---:|---:|

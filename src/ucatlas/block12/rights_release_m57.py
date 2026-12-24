@@ -57,7 +57,10 @@ def audit_licences_and_rights() -> dict[str, Any]:
             "sha_main_base": _git_sha(CCRCC_WORKTREE),
             "license_or_notice_files_found": cc_lic_files,
             "readme_license_mentions": cc_readme_lic_lines[:10],
-            "author_action_required": "No LICENSE file found in ccRCC main checkout; author must choose and add an explicit licence (e.g. MIT code + CC BY 4.0 original outputs + THIRD_PARTY_NOTICES.md). Not assigned automatically.",
+            "author_action_required": (
+                "none: the ccRCC checkout has a LICENSE file (since 2026-12-24: MIT code + CC BY 4.0 original outputs, with THIRD_PARTY_NOTICES.md)"
+                if any(Path(f).name.upper().startswith("LICENSE") for f in cc_lic_files) else
+                "No LICENSE file found in ccRCC main checkout; author must choose and add an explicit licence (e.g. MIT code + CC BY 4.0 original outputs + THIRD_PARTY_NOTICES.md). Not assigned automatically."),
         },
         "p0_rights_audit": [
             {"item": "9 Visium H&E histology images (GSE189184, PMID 38744246)", "status": "excluded_from_clean_bundle", "action": "Confirm standalone image redistribution with depositor or use minimal bundle / scripts/public_summary.py."},
