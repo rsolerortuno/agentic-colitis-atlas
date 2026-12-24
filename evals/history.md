@@ -745,3 +745,20 @@ Reported without a threshold: how many genes get a surface call, and how the new
 ADC: not built (the cytotoxic-payload construct needs tumour-cell homogeneity and tumour over-expression). The author decides whether it is
 declared not_applicable_construct, with `biologics` as the colitis counterpart in the parity table.
 Not done here: loading into `kg.sqlite` (frozen until B13-M70) and any change to v3.
+
+## 2026-12-24, B13-M64 / M70 pre-registration: how the new layers may enter convergence v4 (written before any M64, M65 or M67 result exists; weights NOT yet fixed)
+Facts that constrain the design, checked in `config.yaml` of both atlases: in v3 the colitis convergence streams are expression 2.0,
+replication 1.0, inflammation 1.0, genetics 2.0 (Open Targets germline association), literature 1.0 and tractability 0.5; the ccRCC
+streams are omics 2.0, cnv 0.5, literature 1.0, genetics 2.0, tractability 0.5, dependency 1.0 and replication 1.0. Mendelian randomisation
+is not a stream in either atlas: it is an evidence layer that the agents read. The Block 13 objective also forbids undoing the ccRCC
+classification `not_applicable_construct` for the somatic target slot, which a germline MR stream inside the target ranking would do.
+Proposal, for the author to confirm or amend BEFORE B13-M70 (no weight below is in force until then):
+ 1. Colitis: either (A, recommended) keep MR as agent evidence only, so convergence v4 equals v3 numerically and the delta against the
+    pre-registration is measured as zero; or (B) add one stream `causal_qtl` with weight 1.0, component = max over the MR layers of
+    1.0 if q < 0.05 and colocalising, 0.5 if q < 0.05 otherwise, 0 if not significant.
+ 2. ccRCC: only `replication` changes, to use every accepted independent cohort (the share with a same-direction significant change); its
+    weight stays 1.0. The germline aetiology MR is reported as its own table and is not a target-ranking stream.
+ 3. Pathway and TF activity, ligand-receptor communication, the curated surfaceome, the normal-tissue proteome and the mouse phenotype are
+    evidence for the agents and the report, not streams, as their colitis analogues are in v3.
+Rule that applies whatever the author chooses: the weights are committed here, with their SHA, before any v4 ranking is computed; if v4
+moves the pre-registered top 16 the displacement is published; weights are not tuned to make the two agree.
