@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 import re
 import sqlite3
@@ -36,8 +37,9 @@ from ucatlas.block12.registry import ExecutionRegistry, call_llm_no_tools, extra
 from ucatlas.evaluate import build_score_table as uc_build_score_table, clinical_targets as uc_clinical_targets
 from ucatlas.paths import GRAPH_DB as UC_GRAPH_DB, ROOT as UC_ROOT
 
-CCRCC_DATA_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag\data")
-CCRCC_CODE_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag-b12")
+# the ccRCC repository and its Block 12 worktree are sibling folders of this repository; CCRCC_DATA, CCRCC_CODE and CCRCC_ROOT name other locations
+CCRCC_DATA_DEFAULT = Path(os.environ.get("CCRCC_DATA", UC_ROOT.parent / "ccrcc-graphrag" / "data"))
+CCRCC_CODE_DEFAULT = Path(os.environ.get("CCRCC_CODE", UC_ROOT.parent / "ccrcc-graphrag-b12"))
 
 MODELS_MATRIX: tuple[tuple[str, str], ...] = (
     ("anthropic_claude", "claude-sonnet-5-5"),

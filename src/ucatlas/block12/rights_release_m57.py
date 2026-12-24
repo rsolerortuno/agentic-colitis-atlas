@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -17,7 +18,8 @@ from typing import Any
 
 from ucatlas.paths import ROOT as UC_ROOT
 
-CCRCC_WORKTREE = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag-b12")
+# the ccRCC Block 12 worktree is a sibling folder of this repository; CCRCC_CODE names another location
+CCRCC_WORKTREE = Path(os.environ.get("CCRCC_CODE", UC_ROOT.parent / "ccrcc-graphrag-b12"))
 
 SECRET_PATTERNS = [
     re.compile(r"sk-[A-Za-z0-9_-]{20,}"),

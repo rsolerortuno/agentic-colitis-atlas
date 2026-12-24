@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import math
 import random
 import re
@@ -29,7 +30,8 @@ from ucatlas.block12.registry import ExecutionRegistry, call_llm_no_tools, extra
 from ucatlas.fault_injection import wilson_ci
 from ucatlas.paths import GRAPH_DB as UC_GRAPH_DB, PROCESSED as UC_PROCESSED, RAW as UC_RAW, ROOT as UC_ROOT
 
-CCRCC_DATA_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag\data")
+# the ccRCC repository and its Block 12 worktree are sibling folders of this repository; CCRCC_DATA, CCRCC_CODE and CCRCC_ROOT name other locations
+CCRCC_DATA_DEFAULT = Path(os.environ.get("CCRCC_DATA", UC_ROOT.parent / "ccrcc-graphrag" / "data"))
 PANEL_SEED = 20261223
 
 UC_PILOT_EXCLUDED = {

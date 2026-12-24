@@ -8,6 +8,7 @@ exact gene-level additions/removals). Audits whether top-500 grounding is an inp
 from __future__ import annotations
 
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,8 +22,9 @@ from ucatlas.evaluate import build_score_table as uc_build_score_table, clinical
 from ucatlas.fault_injection import proportion_stats
 from ucatlas.paths import PROCESSED as UC_PROCESSED, ROOT as UC_ROOT
 
-CCRCC_DATA_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag\data")
-CCRCC_CODE_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag-b12")
+# the ccRCC repository and its Block 12 worktree are sibling folders of this repository; CCRCC_DATA, CCRCC_CODE and CCRCC_ROOT name other locations
+CCRCC_DATA_DEFAULT = Path(os.environ.get("CCRCC_DATA", UC_ROOT.parent / "ccrcc-graphrag" / "data"))
+CCRCC_CODE_DEFAULT = Path(os.environ.get("CCRCC_CODE", UC_ROOT.parent / "ccrcc-graphrag-b12"))
 
 
 def _shortlist_metrics(

@@ -17,6 +17,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import random
 from datetime import datetime, timezone
 from pathlib import Path
@@ -25,6 +26,9 @@ from typing import Any
 import numpy as np
 
 from ucatlas.paths import ROOT as UC_ROOT
+
+# the ccRCC Block 12 worktree is a sibling folder of this repository; CCRCC_CODE names another location
+CCRCC_WORKTREE = Path(os.environ.get("CCRCC_CODE", UC_ROOT.parent / "ccrcc-graphrag-b12"))
 
 
 def cohens_kappa(y1: list[str], y2: list[str]) -> float:
@@ -137,7 +141,7 @@ def build_human_validation_pack(
 
     # Sample representative statements from UC runs/2026-11-28/findings.json and ccRCC runs/2026-11-01/findings.json
     uc_f = json.loads((UC_ROOT / "runs" / "2026-11-28" / "findings.json").read_text(encoding="utf-8"))
-    cc_f = json.loads((Path(r"C:\Users\rafae\Documents\ccrcc-graphrag-b12\runs\2026-11-01\findings.json")).read_text(encoding="utf-8"))
+    cc_f = json.loads((CCRCC_WORKTREE / "runs" / "2026-11-01" / "findings.json").read_text(encoding="utf-8"))
 
     # Exclude the 6 historical flagged claim_check sentences from prevalence estimation; place them in separate enrichment set!
     cc_hist_p = UC_ROOT / "evals" / "claim_check.json"

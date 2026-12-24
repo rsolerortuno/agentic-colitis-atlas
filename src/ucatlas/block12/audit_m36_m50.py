@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sqlite3
 from datetime import datetime, timezone
@@ -26,7 +27,8 @@ from ucatlas.blinding import (
 )
 from ucatlas.paths import ROOT as UC_ROOT
 
-CCRCC_DATA_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag\data")
+# the ccRCC repository and its Block 12 worktree are sibling folders of this repository; CCRCC_DATA, CCRCC_CODE and CCRCC_ROOT name other locations
+CCRCC_DATA_DEFAULT = Path(os.environ.get("CCRCC_DATA", UC_ROOT.parent / "ccrcc-graphrag" / "data"))
 NEW_MAP_SEEDS: tuple[int, ...] = (101, 202, 303, 404, 505)
 
 

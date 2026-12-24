@@ -17,6 +17,7 @@ citation, ranking shift on a 20-gene ccRCC panel, and false alarms on real archi
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import sys
 from datetime import datetime, timezone
@@ -26,8 +27,9 @@ from typing import Any
 from ucatlas.fault_injection import proportion_stats
 from ucatlas.paths import ROOT as UC_ROOT
 
-CCRCC_DATA_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag\data")
-CCRCC_CODE_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag-b12")
+# the ccRCC repository and its Block 12 worktree are sibling folders of this repository; CCRCC_DATA, CCRCC_CODE and CCRCC_ROOT name other locations
+CCRCC_DATA_DEFAULT = Path(os.environ.get("CCRCC_DATA", UC_ROOT.parent / "ccrcc-graphrag" / "data"))
+CCRCC_CODE_DEFAULT = Path(os.environ.get("CCRCC_CODE", UC_ROOT.parent / "ccrcc-graphrag-b12"))
 
 CCRCC_FAULT_PANEL: tuple[str, ...] = (
     "CA9", "NNMT", "CD70", "SCARB1", "ENPP3", "SLC16A3", "VEGFA", "HILPDA", "NDUFA4L2", "EGLN3",

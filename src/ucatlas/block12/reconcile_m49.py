@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,8 +41,9 @@ from ucatlas.evaluate import (
 )
 from ucatlas.paths import PROCESSED as UC_PROCESSED, RAW as UC_RAW, ROOT as UC_ROOT
 
-CCRCC_ROOT_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag")
-CCRCC_WORKTREE_DEFAULT = Path(r"C:\Users\rafae\Documents\ccrcc-graphrag-b12")
+# the ccRCC repository and its Block 12 worktree are sibling folders of this repository; CCRCC_DATA, CCRCC_CODE and CCRCC_ROOT name other locations
+CCRCC_ROOT_DEFAULT = Path(os.environ.get("CCRCC_ROOT", UC_ROOT.parent / "ccrcc-graphrag"))
+CCRCC_WORKTREE_DEFAULT = Path(os.environ.get("CCRCC_CODE", UC_ROOT.parent / "ccrcc-graphrag-b12"))
 
 UC_HISTORICAL_AP_REF: dict[str, float] = {
     "tractability alone": 0.2291,
@@ -360,7 +362,7 @@ def reconcile_ccrcc(
     import ccrcc.paths as c_paths
     import ccrcc.scores as c_scores
 
-    # Point ccRCC modules strictly read-only to C:\Users\rafae\Documents\ccrcc-graphrag\data
+    # Point ccRCC modules strictly read-only to the data folder of the ccRCC checkout
     for mod in (c_paths, c_int, c_out, c_lit, c_scores, c_layers):
         if hasattr(mod, "DATA"):
             mod.DATA = ccrcc_data_root

@@ -16,7 +16,7 @@ This is the single coordinator index for **Block 12** across both repositories (
 | Frozen protocol (`protocol.json`) SHA-256 | `f04601ab39defd46b5fb4eb1961a5e9ff17afe2b844f4bb7587a0358fb7f9cac` |
 | UC `data/graph/kg.sqlite` SHA-256 (unchanged) | `CA7806311DDD8E418463764BF3653A694F008D698E26E3BDFF402ED4F2164EB6` |
 | Renal repo (`ccrcc-graphrag`) base `main` | `0f55255056c5a7bdc1ac2477727cead54696fabb` |
-| Renal isolated worktree & local branch | `C:\Users\rafae\Documents\ccrcc-graphrag-b12` (`block12/evaluation-and-transfer`, local only; author's `parity/colitis-level` untouched) |
+| Renal isolated worktree & local branch | `ccrcc-graphrag-b12`, a sibling folder of this repository (`block12/evaluation-and-transfer`, local only; author's `parity/colitis-level` untouched) |
 | ccRCC `data/graph/kg.sqlite` SHA-256 (unchanged) | `70AA58EE91E25ACA76239954743757BBA33020AC3A66C2233EE0BB6F2FD29977` |
 | Companion renal cross-reference index | `ccrcc-graphrag-b12/docs/block-12/README.md` |
 
