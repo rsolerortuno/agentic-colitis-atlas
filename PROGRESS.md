@@ -147,7 +147,7 @@ All milestones below landed on `main` via `--no-ff` merges after passing all fou
 | M50 Closure & remote branch pruning | *(this commit)* | ✅ passed | Final ledger (`PROGRESS.md`, `evals/history.md`, `README.md`, `reports/uc_report.html`), verified all 3 `archive/*` tags on `origin`, pruned 34 merged/archived remote branches (`origin` left with `< 5` branches: `main` only), all 4 final gates green on `main`. |
 
 ## Block 13: completing both atlases (2026-12-24)
-All branches are local and unpushed until the author approves B13-M72; the published run of 2026-11-28 is v3 and is frozen.
+Merged into `main` and pushed on 2026-12-24 with the author's approval (M72 below); the published run of 2026-11-28 is v3 and is frozen.
 
 | Milestone | Commit | Status | Notes |
 |---|---|---|---|
@@ -172,7 +172,7 @@ Merged into `main` and pushed on 2026-12-24 (merge `d2249bd`).
 | ccRCC report parity | `0d31293` | ✅ passed | Measured with the same extraction (`docs/report-comparison.md`, section 12). |
 
 ## Block 15: review of the project (2026-12-24)
-On the local branch `b15/work`; not merged and not pushed, waiting for the author.
+Merged into `main` and pushed on 2026-12-25 with the author's approval (merge commit "Merge Block 15 into main"); developed on the branch `b15/work`.
 
 | Milestone | Commit | Status | Notes |
 |---|---|---|---|
