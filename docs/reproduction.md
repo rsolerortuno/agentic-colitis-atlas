@@ -98,3 +98,24 @@ uv run python scripts/arms_k20_agents.py                            # writes eva
 ```
 
 `scripts/verify_heldout_v4.py` of the held-out validation requires `config.yaml` and the scoring modules (`integrate.py`, `profiles.py`, `evaluate.py`, `config.py`) to stay byte-identical to the audited main, so none of these analyses puts a value in `config.yaml`.
+
+## 6. The analyses added in Block 16 (2026-12-25)
+
+The first four were pre-registered or labelled post hoc in `evals/history.md`; none puts a value in `config.yaml` or changes a published estimate. A second run of the four modules reproduces the tracked summaries byte for byte. Run them from the repository root.
+
+```
+# The five Mendelian-randomisation layers against an independent second outcome, FinnGen R13 ulcerative colitis (K11_UC_STRICT2, 803,752,575 bytes, MD5 c8ce47dc9a9658a0200a7978d82e9222).
+# Put the file in a new folder data/raw/finngen_r13_uc_strict2/ (the URL is the constant SECOND_OUTCOME in src/ucatlas/second_outcome.py) and refreeze the inventory with
+# scripts/freeze_inputs_v4.py --trees raw --exclude 'raw/extra/_manual_parts/*' --run runs/2026-11-28
+uv run python -m ucatlas.second_outcome                             # reduces the file to the instrument positions, runs the engine unchanged, writes evals/block13/b16_second_outcome_colitis.json
+
+# Post hoc: Open Targets association as a comparator of the target profile, the Hartung-Knapp adjustment of the expression meta-analysis, and the ablation of the target profile by stream
+uv run python -m ucatlas.ot_comparator                              # writes evals/block13/b16_open_targets_comparator_colitis.json
+uv run python -m ucatlas.meta_sensitivity                           # writes evals/block13/b16_meta_hksj_colitis.json
+uv run python -m ucatlas.target_ablation                            # writes evals/block13/b16_ablation_colitis.json
+
+# Post hoc: the independent re-implementation audit (scikit-learn and statsmodels are not otherwise required; the folder of the renal atlas is needed too)
+CCRCC_REPO=../agentic-kidney-atlas uv run --with scikit-learn --with statsmodels python scripts/estimator_audit_b16.py     # writes evals/block13/b16_estimator_audit.json
+```
+
+The held-out validation of the V4 atlases was run outside the repository; `evals/heldout_v4/` archives its results with the checksums of its downloads (`tests/test_heldout_archive.py`).
