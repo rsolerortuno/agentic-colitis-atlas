@@ -14,7 +14,6 @@ import json
 import os
 import subprocess
 import sys
-import time
 from datetime import date
 from pathlib import Path
 
@@ -34,7 +33,6 @@ sys.path[:0] = [str(UC / "src"), str(CC / "src")]
 sys.dont_write_bytecode = True
 from ccrcc import integrate as cc_int, outcomes as cc_out                           # noqa: E402
 from ucatlas import evaluate as ev                                                   # noqa: E402
-from ucatlas.expression import random_effects                                        # noqa: E402
 
 CHECKS: list[dict] = []
 
@@ -65,7 +63,7 @@ gold = set(ev.clinical_targets()["gene"])
 d = t.sort_values("gene", kind="mergesort").reset_index(drop=True)
 g = d["gene"].isin(gold).to_numpy()
 ap_d, auc_d = [], []
-for label, col in scores.items():
+for col in scores.values():
     s = d[col].to_numpy(float)
     ap_d.append(abs(ev.average_precision(s, g) - average_precision_score(g, s)))
     auc_d.append(abs(ev.auroc(s, g) - roc_auc_score(g, s)))
@@ -117,7 +115,6 @@ def ivw_vectorised(h: pd.DataFrame) -> pd.DataFrame:
 
 
 def mr_layers(base: Path, spec: list) -> None:
-    rng = np.random.default_rng(17)
     for atlas, est_f, ins_f, flt in spec:
         est = pd.read_parquet(base / "data" / "processed" / est_f)
         est = est[est["layer"] == flt] if flt else est
@@ -178,7 +175,7 @@ for gname in genes:
 record("colitis: Hartung-Knapp-Sidik-Jonkman estimate, standard error and p value of the same 2,000 genes against statsmodels (variance floored at the DerSimonian-Laird one, t distribution on k - 1 degrees of freedom)", len(genes), max(dh), 1e-9,
        genes_where_the_hksj_variance_is_the_wider_one=n_wider, genes_with_negative_tau2_in_statsmodels=n_trunc)
 
-out = {"milestone": "B16", "date": date.today().isoformat(), "what": "independent re-implementation of the core estimators of both atlases", "atlas_commits": {name: subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() for name, repo in (("colitis", UC), ("ccrcc", CC))},
+out = {"milestone": "B16", "date": date.today().isoformat(), "what": "independent re-implementation of the core estimators of both atlases", "atlas_commits": {name: subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=False).stdout.strip() for name, repo in (("colitis", UC), ("ccrcc", CC))},
        "libraries": {"scikit-learn": __import__("sklearn").__version__, "statsmodels": sm.__version__, "scipy": stats.__name__ and __import__("scipy").__version__, "numpy": np.__version__},
        "checks": CHECKS, "all_ok": all(c["ok"] for c in CHECKS), "n_checks": len(CHECKS)}
 Path(os.environ.get("AUDIT_OUT", UC / "evals" / "block13" / "b16_estimator_audit.json")).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")

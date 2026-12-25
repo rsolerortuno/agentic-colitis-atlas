@@ -56,7 +56,7 @@ def test_the_score_without_a_stream_is_the_stored_score_minus_weight_times_compo
     real = ta.evaluate.evaluate_group
 
     def spy(table, scores, *a, **k):
-        for label, col in scores.items():
+        for col in scores.values():
             seen[col] = table[col].to_numpy(float).copy()
         return real(table, scores, *a, **k)
 

@@ -18,7 +18,6 @@ import json
 
 import numpy as np
 import pandas as pd
-import pytest
 
 
 def _synthetic(monkeypatch, tmp_path, same_genetics=True):

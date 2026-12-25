@@ -151,7 +151,6 @@ def test_new_in_second_is_sorted_by_q_limited_and_excludes_the_hits_of_the_first
 
 
 def test_the_plasma_subsets_split_the_hits_by_robustness_and_keep_the_three_controls(monkeypatch):
-    import numpy as np
     from ucatlas import qtl_sensitivity as qs
 
     genes = [f"G{i}" for i in range(12)] + ["IL12B", "IL10", "CD274"]
