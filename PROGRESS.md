@@ -182,7 +182,7 @@ Merged into `main` and pushed on 2026-12-25 with the author's approval (merge co
 | Review fixes | `bf2237a`, `345355b`, `0629580`, `c147d8f` | ⚠️ finding | Deterministic report figure ids; the colocalisation rule in the report; a licence message and a stale ledger corrected; sensitivity of the splicing layers and of the three v3 layers to heterogeneity: **only 23 of the 64 significant plasma proteins stay at q < 0.05 with random effects** (colon tissue 127 of 135, gut cells 160 of 161). |
 
 ## Block 16: a second outcome and a public comparator (2026-12-25)
-On the local branch `b16/work`; not merged and not pushed, waiting for the author.
+Merged into `main` and pushed on 2026-12-25 with the author's approval (merge commit "Merge Block 16 into main"); developed on the branch `b16/work`.
 
 | Milestone | Commit | Status | Notes |
 |---|---|---|---|
