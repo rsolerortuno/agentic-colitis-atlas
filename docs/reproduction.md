@@ -118,4 +118,10 @@ uv run python -m ucatlas.target_ablation                            # writes eva
 CCRCC_REPO=../agentic-kidney-atlas uv run --with scikit-learn --with statsmodels python scripts/estimator_audit_b16.py     # writes evals/block13/b16_estimator_audit.json
 ```
 
+How strong are the tests of the statistical code? `scripts/mutation_probe.py` changes one operator, constant or Boolean at a time inside named functions and runs their tests; a change that no test notices is a survivor (many are equivalent changes: a rounding digit, a default). The numbers of the entries of 2026-12-25 in `evals/history.md` come from it.
+
+```
+uv run python scripts/mutation_probe.py src/ucatlas/qtl_mr.py harmonise,per_study,summarise tests/test_qtl_mr.py,tests/test_qtl_mr_engine.py --max 120 --seed 1
+```
+
 The held-out validation of the V4 atlases was run outside the repository; `evals/heldout_v4/` archives its results with the checksums of its downloads (`tests/test_heldout_archive.py`).
