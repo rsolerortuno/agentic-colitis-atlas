@@ -11,12 +11,13 @@ This is the single coordinator index for **Block 12** across both repositories (
 | Item | Value |
 |---|---|
 | Coordinator repo (`uc-graphrag`) base `main` | `7567ff38dde38401ba8977f46349b703519b6d74` |
-| Coordinator local branch | `block12/evaluation-and-transfer` (local only, unpushed) |
+| Coordinator branch during the Block 12 execution | `block12/evaluation-and-transfer` (local at the time; its commits reached `main` with Block 13 and Block 14) |
 | Pre-execution protocol commit SHA | `105c70844355976d8d1538623b44445860ecc6d4` |
-| Frozen protocol (`protocol.json`) SHA-256 | `f04601ab39defd46b5fb4eb1961a5e9ff17afe2b844f4bb7587a0358fb7f9cac` |
+| Frozen protocol text (`protocol.md`) SHA-256 | `f04601ab39defd46b5fb4eb1961a5e9ff17afe2b844f4bb7587a0358fb7f9cac` (recorded inside `protocol.json` as `protocol_md_sha256`) |
+| Frozen protocol file (`protocol.json`) SHA-256 | `18535aa6d2357bccf40f77603b78cde015b0a30eeaa2b1d3c0b2446bda6de140` (an earlier version of this table gave the hash of `protocol.md` under this label; corrected 2026-12-25, see `evals/history.md`) |
 | UC `data/graph/kg.sqlite` SHA-256 (unchanged) | `CA7806311DDD8E418463764BF3653A694F008D698E26E3BDFF402ED4F2164EB6` |
 | Renal repo (`ccrcc-graphrag`) base `main` | `0f55255056c5a7bdc1ac2477727cead54696fabb` |
-| Renal isolated worktree & local branch | `ccrcc-graphrag-b12`, a sibling folder of this repository (`block12/evaluation-and-transfer`, local only; author's `parity/colitis-level` untouched) |
+| Renal isolated worktree & local branch | `ccrcc-graphrag-b12`, a sibling folder of this repository (`block12/evaluation-and-transfer`; local at the time of the Block 12 execution, and the worktree commit `98a8bbc` is still not on `main`; the author's `parity/colitis-level` untouched) |
 | ccRCC `data/graph/kg.sqlite` SHA-256 (unchanged) | `70AA58EE91E25ACA76239954743757BBA33020AC3A66C2233EE0BB6F2FD29977` |
 | Companion renal cross-reference index | `ccrcc-graphrag-b12/docs/block-12/README.md` |
 

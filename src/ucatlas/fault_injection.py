@@ -200,7 +200,7 @@ def _load_panel_records(db_path: Path = GRAPH_DB, panel: tuple[str, ...] = PANEL
 
 def build_fault_specs(
     *,
-    modes: list[str] = list(MODES),
+    modes: list[str] | None = None,
     replicas: int = 3,
     base_seed: int = 100,
     panel: tuple[str, ...] = PANEL_10,
@@ -208,6 +208,7 @@ def build_fault_specs(
     milestone: str = "M21",
 ) -> list[dict[str, Any]]:
     """Build deterministic JSON fault specs for every (mode, replica) on the chosen panel (1 fault mode per run)."""
+    modes = list(MODES) if modes is None else list(modes)
     out_dir.mkdir(parents=True, exist_ok=True)
     meta_by_gene, de_by_gene = _load_panel_records(panel=panel)
 
