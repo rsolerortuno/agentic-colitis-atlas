@@ -1,0 +1,153 @@
+{
+ "agent": "agente-literatura",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 is upregulated across the expression meta-analysis (log2FC [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.84]), and a Mendelian randomization, colocalization and transcriptomic paper titled 'CXCR1 and CXCR2 are potential neutrophil extracellular trap-related treatment targets in ulcerative colitis'. Another abstract reports that the CXCL5/CXCR2 axis was involved in neutrophil chemotaxis and immune activation in UC.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:chunk:ccd7cc761771",
+    "EV:chunk:a93c0a9b8786"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.84",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "Negative result: after adjusting for cell composition the CXCR2 increase is largely lost (retained fraction [gene=CXCR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.17], verdict partly_composition). The cell-attribution check did not replicate a single dominant lineage across atlases (replicated_2_of_3 false), consistent with a signal that mostly reflects infiltrating neutrophils rather than a change of the tissue itself.",
+   "evidence_ids": [
+    "EV:composition_effect:1fce9fb2531f",
+    "EV:sc_replication_4atlas:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:1fce9fb2531f",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.17",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR1",
+   "role": "target",
+   "statement": "CXCR1 shows the same pattern as CXCR2: replicated upregulation in the meta-analysis but only a small part of the change survives composition adjustment (retained fraction [gene=CXCR1; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.195], partly_composition). No verbatim literature relation for CXCR1 was extracted in this corpus.",
+   "evidence_ids": [
+    "EV:expression_meta:450a602fd6f8",
+    "EV:composition_effect:450a602fd6f8",
+    "EV:chunk:ccd7cc761771"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:450a602fd6f8",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.195",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "statement": "CHI3L1 was upregulated in UC patients and correlated with NLRP3 inflammasome expression; one study reports it promotes macrophage pyroptosis via the BCAT1/NF-kappaB axis, and another found velpatasvir binding to recombinant CHI3L1 by microscale thermophoresis. Evidence is preclinical and from few papers; no drug in clinical development for UC is in the records.",
+   "evidence_ids": [
+    "EV:literature:2fc20563c788",
+    "EV:literature:b362caea066b",
+    "EV:literature:8d66721bd093"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "DUOX2",
+   "role": "biomarker",
+   "statement": "DUOX2 protein was among the most elevated in inflamed UC biopsies versus healthy controls, and was named among eight genes proposed as credible potential biomarkers for UC diagnosis and therapy. TLXDS (a herbal formula) is reported to alleviate UC by inhibiting DUOX2 overexpression, a single study.",
+   "evidence_ids": [
+    "EV:literature:4720b127faf8",
+    "EV:literature:fe80697a88f3",
+    "EV:literature:8e1cd17f4bc3",
+    "EV:literature:29fe59966e76"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "MMP10",
+   "role": "biomarker",
+   "statement": "MMP10 is the best literature-supported biomarker among the MMPs here: upregulated in preclinical UC (before diagnosis) in a protein panel, and in active UC versus remission UC, CD and controls, and named among eight potential UC biomarkers. These are small-cohort or bioinformatic studies.",
+   "evidence_ids": [
+    "EV:literature:12aa37a7bfcb",
+    "EV:literature:7d54a0fc31f0"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "AQP9",
+   "role": "mechanism",
+   "statement": "AQP9 is reported to be predominantly expressed in neutrophils and upregulated in colon tissue of UC mice, and promotes NET formation via JAK2-STAT3-mediated pyroptosis. Evidence is a single mouse-based study with no drug in the records, and it also points to neutrophil-derived signal.",
+   "evidence_ids": [
+    "EV:literature:25b19ac1c291",
+    "EV:literature:edbfbecae6d9"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "IL1B",
+   "role": "biomarker",
+   "statement": "IL1B was named a potential UC biomarker, and was upregulated in non-responders to tofacitinib after treatment (macrophage and fibroblast activation), pointing to a possible refractory-state marker rather than a validated one.",
+   "evidence_ids": [
+    "EV:literature:1fd9be308744",
+    "EV:literature:262711d3dcf3"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "S100A8",
+   "role": "biomarker",
+   "statement": "S100A8 (calprotectin) was associated with endoscopic disease and named among potential UC biomarkers; it was also reported overexpressed in pancolitis. Convergent with the calprotectin concept but no new clinical validation in this corpus.",
+   "evidence_ids": [
+    "EV:literature:84b4bf458a59",
+    "EV:literature:aa6bd1636886"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "statement": "CD274 (PD-L1) has strong expression and Open Targets support but only bioinformatic literature here: a hub-gene study concluded CD274, MMP1, NCF2 and PLAU can serve as hub genes associated with UC. No UC-specific therapeutic literature was found.",
+   "evidence_ids": [
+    "EV:open_targets_assoc:3cad6fefb485"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision_pool.json file was not found at the path tried (runs/2026-12-24_k20team1/decision_pool.json), so pool genes were not looked up as such; findings cover the top of the convergence ranking only.",
+  "CXCR2, CXCR1, CD274, CXCL5 and several other top genes have no verbatim literature relations in the corpus (n_literature_relations 0); their literature scores come from Open Targets.",
+  "Most UC literature for these genes is bioinformatic (hub genes, diagnostic models) or single-study mouse work; no clinical-stage UC trial was found for CXCR1/2, IDO1 or CHI3L1 in the returned records.",
+  "Many top-ranked genes (CXCR2, CXCR1, IDO1) are partly neutrophil or myeloid composition signal, which limits their value as tissue targets.",
+  "Several limits apply: a few abstracts were searched, PubTator relations were not used extensively, and some numbers quoted in sentences (AUCs) were not bound to numeric fields and are described only in prose."
+ ]
+}

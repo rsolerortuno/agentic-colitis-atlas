@@ -73,3 +73,28 @@ report shows. Then refresh the frozen inventory with
 ## 4. Publication
 
 `.github/workflows/pages.yml` publishes `reports/uc_report.html` to GitHub Pages whenever it changes on `main`.
+
+## 5. The analyses added by the review of Block 15 (2026-12-24)
+
+All of them read what Blocks 13 and 14 already built; none changes a published estimate. Run them from the repository root.
+
+```
+# The splicing rule: nothing but the text of the genetics light may move.
+# BEFORE_DIR holds copies of validation_{shortlist,known,repurposing,shortlist_calibration}.parquet and the three validation_*_summary.json built at commit d2249bd.
+uv run python -m ucatlas.validation_shortlist
+uv run python scripts/b15_splicing_light_check.py BEFORE_DIR        # writes evals/block13/b15_splicing_light_colitis.json, exits 1 if the rule is broken
+
+# Sensitivity of the Mendelian-randomisation layers to heterogeneity (random-effects IVW, Egger, weighted median, Steiger)
+uv run python -m ucatlas.qtl_sensitivity                            # writes evals/block13/b15_mr_sensitivity_colitis.json
+
+# The report is byte-reproducible: two renders have the same SHA-256, and the committed file equals a fresh render (tests/test_report_is_fresh.py)
+uv run python scripts/render.py 2026-11-28
+uv run python scripts/validate_report.py
+
+# The agent arms at k = 20, pre-registered in evals/history.md (B15 and its amendments); one run at a time, in isolated folders, with the Claude Code login
+powershell -File scripts/run_informe_k20.ps1 -Run 2026-12-24_k20team1 -Mode team -Model claude-sonnet-5-5
+powershell -File scripts/run_informe_k20.ps1 -Run 2026-12-24_k20single -Mode single -Model claude-sonnet-5-5
+uv run python scripts/arms_k20_agents.py                            # writes evals/block13/b15_agent_arms_k20_uc.json
+```
+
+`scripts/verify_heldout_v4.py` of the held-out validation requires `config.yaml` and the scoring modules (`integrate.py`, `profiles.py`, `evaluate.py`, `config.py`) to stay byte-identical to the audited main, so none of these analyses puts a value in `config.yaml`.

@@ -1,0 +1,124 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "role": "pathway",
+   "statement": "TNFa, NFkB, JAK-STAT, TGFb, MAPK, PI3K, EGFR and Hypoxia pathway activity rose in all eight cohorts with no cohort going down. TNFa is among the strongest, e.g. t in GSE206285 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE206285.t=20.07]. Inflamed mucosa switches on many pathways together, so these broad signatures are robust but not specific.",
+   "evidence_ids": [
+    "EV:pathway_activity:354d06d55f30",
+    "EV:pathway_activity:83609ee9d45c",
+    "EV:pathway_activity:857e4a238866",
+    "EV:pathway_activity:c1edd8eab753",
+    "EV:pathway_activity:6bce27c2d6df",
+    "EV:pathway_activity:2dff0fb8bf66"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:354d06d55f30",
+     "field": [
+      "per_cohort",
+      "GSE206285",
+      "t"
+     ],
+     "display": "20.07",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "WNT is up in seven of eight cohorts but not in GSE73661 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE73661.t=-0.17]. VEGF is up in only four cohorts and Trail in four, so these are less robust than the eight-cohort pathways.",
+   "evidence_ids": [
+    "EV:pathway_activity:6a53d23117b3",
+    "EV:pathway_activity:5aed088f1c1e",
+    "EV:pathway_activity:4c9c67fc6d7b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:6a53d23117b3",
+     "field": [
+      "per_cohort",
+      "GSE73661",
+      "t"
+     ],
+     "display": "-0.17",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "Androgen pathway activity is not consistent: it is down in four cohorts, up in one and unchanged in the rest, with the strongest fall in GSE109142 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE109142.t=-10.8]. p53 shows no consistent change, down in only one cohort.",
+   "evidence_ids": [
+    "EV:pathway_activity:26c4b49f5c57",
+    "EV:pathway_activity:f22c2605df7f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:26c4b49f5c57",
+     "field": [
+      "per_cohort",
+      "GSE109142",
+      "t"
+     ],
+     "display": "-10.8",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 tops the convergence ranking (all eight cohorts same direction, expression, genetics, tractability). It ranks 68th of the genes up in the eight-cohort meta-analysis, by pooled log2FC [gene=CXCR2; type=rank_context; source=ANALYSIS:rank_context; rank=68]. It is a high-score gene with no UC drug yet.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:rank_context:69a4791233c3",
+    "EV:rank_context:806373b7758c",
+    "EV:open_targets_drug:d584726e0cd6"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:rank_context:69a4791233c3",
+     "field": [
+      "rank"
+     ],
+     "display": "68",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "TREM1",
+   "role": "target",
+   "statement": "TREM1 is up in all eight cohorts and ranks in the top 30 of the convergence ranking, with a phase 2 peptide inhibitor listed in Open Targets. The communication tool returns no ligand-receptor pair above the expression thresholds, so the single-cell circuit cannot be assigned.",
+   "evidence_ids": [
+    "EV:expression_meta:cf67e67b4e3b",
+    "EV:open_targets_drug:a6e14813a452"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CXCL1",
+   "role": "target",
+   "statement": "CXCL1, CXCL5 and AQP9 are up in all eight cohorts and in inflamed vs non-inflamed pairs, with no drug listed. They have no genetics support. CXCL1 and CXCL5 are CXCR2 ligands, so they add to the same neutrophil chemokine axis.",
+   "evidence_ids": [
+    "EV:expression_meta:b36f0e2e423a",
+    "EV:omics_de:448aa513cc0e"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision_pool.json file was not found at C:\\Users\\USER\\Documents\\uc-graphrag\\runs\\2026-12-24_k20team1\\decision_pool.json, so no pool-specific findings are given; only CXCR2, CXCL8, OSM, IL1B, TREM1, CXCL1 were looked up as ranking leaders.",
+  "Pathway and TF activity are inferred from bulk transcriptomes and mix infiltrating cell composition with tissue change; widespread pathway activation is not specific.",
+  "Ligand-receptor scores are co-expression, not proof of signalling; Gubatan is a single dataset.",
+  "IL-23, TNF and integrin targets were not individually queried beyond the TNFa and JAK-STAT pathway signals; these existing drug classes are consistent with the robust signals but not tested here.",
+  "Neutrophil cell source is only visible in the Gubatan atlas; Smillie has no neutrophils."
+ ]
+}

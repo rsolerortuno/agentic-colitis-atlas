@@ -1,0 +1,126 @@
+{
+ "agent": "agente-expresion",
+ "findings": [
+  {
+   "gene": "CXCR1",
+   "role": "target_and_biomarker",
+   "statement": "CXCR1 behaves like CXCR2: pooled log2FC 2.718 [gene=CXCR1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.718], up in most cohorts and strongly local to inflamed mucosa in the paired comparison. It is another neutrophil-linked receptor, so its change is likely a cell-infiltration signal.",
+   "evidence_ids": [
+    "EV:expression_meta:450a602fd6f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:450a602fd6f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.718",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCL8",
+   "role": "biomarker",
+   "statement": "CXCL8 (IL-8), the ligand of CXCR1 and CXCR2, is increased with pooled log2FC 3.687 [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.687], significantly up in all eight cohorts. Its genetic support is absent in the ranking, so the axis rests on expression and literature.",
+   "evidence_ids": [
+    "EV:expression_meta:1e78b2f07f0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1e78b2f07f0c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.687",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "AQP8",
+   "role": "biomarker",
+   "statement": "AQP8 shows the strongest pooled decrease in the top-down list, log2FC -5.7633 [gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633], significantly down in all eight cohorts: a reproducible loss of epithelial differentiation, suited as a biomarker.",
+   "evidence_ids": [
+    "EV:expression_meta:752c95b3a829"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:752c95b3a829",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-5.7633",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "DUOX2",
+   "role": "biomarker",
+   "statement": "DUOX2 is increased with pooled log2FC 4.3033 [gene=DUOX2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.3033], significant in all eight cohorts and higher in inflamed mucosa in the paired comparison; an epithelial inflammation marker.",
+   "evidence_ids": [
+    "EV:expression_meta:69eb34ed119c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:69eb34ed119c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.3033",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "MMP3",
+   "role": "biomarker",
+   "statement": "MMP3 is increased with pooled log2FC 4.8223 [gene=MMP3; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.8223] in all eight cohorts; with MMP1, MMP7 and MMP10 it forms a tissue-remodelling cluster that is local to inflamed mucosa.",
+   "evidence_ids": [
+    "EV:expression_meta:de1e9e07b063"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:de1e9e07b063",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.8223",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "statement": "CD274 (PD-L1) is increased with pooled log2FC 1.937 [gene=CD274; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.937], in all eight cohorts; as an immune and interferon-response gene, the bulk increase may partly reflect infiltrating cells.",
+   "evidence_ids": [
+    "EV:expression_meta:822a01cbf7e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:822a01cbf7e8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.937",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision_pool.json file was not found at the path given (runs/2026-12-24_k20team3/decision_pool.json), so no pool-specific findings are reported.",
+  "Bulk biopsy increases in neutrophil and immune genes (CXCR1, CXCR2, CXCL8, IDO1, CD274) may reflect infiltrating cells; the cell-context specialist must check this.",
+  "Heterogeneity between cohorts is high (I2 above 0.85 for the genes shown); microarray fold changes are compressed, so compare directions and significance, not sizes.",
+  "Proteomics covers a small independent study; absence or weak protein change (CHI3L1) is not evidence against the RNA change.",
+  "Only a subset of the top-ranked genes was examined in detail within the tool-call budget."
+ ]
+}

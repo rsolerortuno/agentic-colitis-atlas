@@ -157,7 +157,9 @@ Convergence v4 and tie-corrected recall; the Replication cohorts and Mouse kidne
 
 ## 12. Status after the parity pass (B14, 2026-12-24)
 
-Items 1 to 8 of the work list above are done in the ccRCC report (branch `b14/parity-and-fixes`, commits `6f7a1a0` and `af01b53`); the same extraction as in section 0, run on the regenerated ccRCC report:
+*The table below is the snapshot measured at the end of B14. Block 15 added a sensitivity table to the Genetics tab of both reports, a note on sample overlap and on the colocalisation rule in the ccRCC one, and a Heterogeneity column to its genetics-first list; the menu, the tabs and the claim counts are unchanged.*
+
+Items 1 to 8 of the work list above are done in the ccRCC report (ccRCC repository, merged into its `main` as `df2b418`; commits `6f7a1a0` and `af01b53`); the same extraction as in section 0, run on the regenerated ccRCC report:
 
 | Metric | Colitis | ccRCC before (2026-12-23) | ccRCC after (B14) |
 |---|---:|---:|---:|
@@ -187,6 +189,6 @@ What is still different, and why:
 
 - **No language-model orchestrator or reviewer for ccRCC.** The decision tab takes five genes per list by a fixed rule (k = 20) and says so on the page; the written reasons, the reviewer verdicts and the pre-registration of the chosen genes (17 "how to read" boxes and nine collapsible key-paper blocks in colitis) need agent runs that have a cost and were not made.
 - **No literature classifier for ccRCC.** The literature light counts verbatim-validated relations; there is no gene-by-gene table of what the papers say.
-- **Figures (46 against 52).** The remaining gap is in Cells (Xenium and neutrophil panels), Genetics (the replication against a second outcome GWAS, which does not exist for ccRCC), Literature and Response (four biologic arms against two trials).
+- **Figures (46 against 52).** The remaining gap is in Cells (Xenium and neutrophil panels), Genetics (the replication against an independent second outcome GWAS: none exists for ccRCC, because the public all-renal-cell-carcinoma GWAS, GCST90320057, contains the ccRCC cases and is used in B15 only for the plasma control), Literature and Response (four biologic arms against two trials).
 - **Calibration of the lights is small** (8 of the 75 clinical targets pass the candidate filters), and the surface layer has no pre-registered controls: its two checks are post hoc.
 - The README architecture picture is the one of the earlier release (13 tabs); it is shown unchanged.

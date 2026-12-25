@@ -1,0 +1,125 @@
+{
+ "agent": "agente-literatura",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "key": true,
+   "statement": "CXCR2 leads the convergence ranking, and the corpus names the CXCR1 and CXCR2 receptors as UC treatment targets: a Mendelian randomization, colocalization and transcriptomic study is titled 'CXCR1 and CXCR2 are potential neutrophil extracellular trap-related treatment targets in ulcerative colitis', and its GSEA indicated that these receptors promoted UC and NET formation through neutrophil chemotaxis and PAD4-mediated pathways. In the pooled meta-analysis CXCR2 ranks [gene=CXCR2; type=rank_context; source=ANALYSIS:rank_context; rank=68] among the genes up in UC, and [gene=CXCR2; type=rank_context; source=ANALYSIS:rank_context; rank=25] by Open Targets association.",
+   "evidence_ids": [
+    "EV:chunk:ccd7cc761771",
+    "EV:rank_context:69a4791233c3",
+    "EV:rank_context:806373b7758c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:rank_context:69a4791233c3",
+     "field": [
+      "rank"
+     ],
+     "display": "68",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:rank_context:806373b7758c",
+     "field": [
+      "rank"
+     ],
+     "display": "25",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "key": false,
+   "statement": "CHI3L1 is upregulated in UC and correlates with inflammasome expression. One mechanistic paper reports that CHI3L1 promotes macrophage pyroptosis through the BCAT-NF-kappaB axis and that exogenous NF-kappaB activation reversed the protective effect of CHI3L1 inhibition. Velpatasvir was shown to bind recombinant CHI3L1 by microscale thermophoresis, a repurposing hint only. It has no approved drug.",
+   "evidence_ids": [
+    "EV:literature:2fc20563c788",
+    "EV:literature:b362caea066b",
+    "EV:literature:111b19cdfe29",
+    "EV:literature:8d66721bd093"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "DUOX2",
+   "role": "biomarker",
+   "key": true,
+   "statement": "DUOX2 is a replicated tissue marker: it is among the most elevated proteins in inflamed UC biopsies versus healthy controls, and a panel including DUOX2 was proposed as potential diagnostic and therapeutic biomarkers. Evidence for DUOX2 as a drug target rests on a single herbal-formula study (TLXDS) that inhibited DUOX2 overexpression and ferroptosis, and the sentence states only that DUOX2 'may serve' as a target. It is a biomarker of epithelial inflammation, not a validated target.",
+   "evidence_ids": [
+    "EV:literature:4720b127faf8",
+    "EV:literature:fe80697a88f3",
+    "EV:literature:8e1cd17f4bc3"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "AQP9",
+   "role": "mechanism",
+   "key": false,
+   "statement": "AQP9 has little literature but a recent mechanistic paper: it was predominantly expressed in neutrophils, was upregulated in colon of UC mice, and promoted NET formation through JAK-STAT pathway-mediated pyroptosis. The signal therefore points to infiltrating neutrophils, not to the epithelium. There is no drug record for it.",
+   "evidence_ids": [
+    "EV:literature:25b19ac1c291",
+    "EV:literature:edbfbecae6d9"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "MMP1",
+   "role": "biomarker",
+   "key": false,
+   "statement": "MMP1 transcripts were modified by mirikizumab and correlated with UC disease activity indices (modified Mayo, Geboes, Robarts), which supports its use as an activity or response marker. A bioinformatic study also reports strong diagnostic potential for MMP1 in UC-associated CRC, and a hub-gene study linked it to macrophage infiltration.",
+   "evidence_ids": [
+    "EV:literature:8a5730511173",
+    "EV:literature:b7cef02b17a6",
+    "EV:literature:e23d2f8cb981"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CXCL1",
+   "role": "biomarker",
+   "key": false,
+   "statement": "CXCL1 appears as a candidate diagnostic or activity marker in several machine-learning and bioinformatic studies, with a modest single-gene AUC in one cohort and a high combined-model AUC in another. It is overexpressed in pancolitis, and all of the evidence is computational or from single cohorts.",
+   "evidence_ids": [
+    "EV:literature:09c00158dd8e",
+    "EV:literature:e542795d63c8",
+    "EV:literature:39f80ba0f2a4",
+    "EV:literature:0a8bb8c4711b"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "S100A9",
+   "role": "biomarker",
+   "key": false,
+   "statement": "S100A9 is reported to diagnose active UC with excellent ROC performance in one study, is raised in UC by nanopore RNA-seq, and its downregulation in resident macrophages accompanied treatment response. It is a neutrophil and myeloid marker, so tissue expression may reflect infiltrating cells.",
+   "evidence_ids": [
+    "EV:literature:3f6b72c806c7",
+    "EV:literature:5722b2746d48",
+    "EV:literature:1295d8fd8384"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "key": true,
+   "statement": "CD274 ranks high (replicated across cohorts, high Open Targets literature score) but the corpus has no verbatim UC relation for it. A hub-gene study names it as associated with UC, and a separate paper shows CBX3 antagonizes interferon-gamma/STAT signalling in colon epithelium by repressing CD274. UC-specific literature support is thin, so it is better treated as an inflammation marker than as a validated target.",
+   "evidence_ids": [
+    "EV:open_targets_assoc:3cad6fefb485",
+    "EV:expression_meta:822a01cbf7e8"
+   ],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "The decision_pool.json file was not found at runs/2026-12-24_k20team2/decision_pool.json, so pool genes were not checked separately.",
+  "Most CXCR1, CXCR2, CD274, INHBA, JAK2, FCGR2A and IL2RA ranking support comes from Open Targets scores with no verbatim literature relations in this graph.",
+  "Most literature relations are bioinformatic hub-gene or single mouse studies; few are patient trials.",
+  "Many top genes (DUOX2, S100A9, CXCL1, AQP9) are neutrophil or epithelial inflammation markers, so tissue expression may reflect infiltrating immune cells.",
+  "Only part of the top genes was queried; the rest were not examined."
+ ]
+}

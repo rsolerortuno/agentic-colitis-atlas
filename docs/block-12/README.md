@@ -129,6 +129,7 @@ uv run python -m ucatlas.block12.ccrcc_faults_m52
 uv run python -m ucatlas.block12.arms_m55
 uv run python -m ucatlas.block12.human_pack_m56
 uv run python -m ucatlas.block12.rights_release_m57
+# (the stored audit `artifacts/m57_rights_and_bundle_audit.json` is the Block 12 snapshot and says that the ccRCC repository had no LICENSE; it has one since 2026-12-24)
 
 # 3. Resume OpenAI Codex (gpt-6.3-astra) live cells after ChatGPT Plus quota resets (20:40 CET)
 #    All completed Claude & UC Codex calls are cached; only remaining Codex calls will execute:

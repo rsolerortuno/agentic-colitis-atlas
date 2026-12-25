@@ -1,0 +1,233 @@
+{
+ "agent": "agente-celular",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "biomarker",
+   "key": true,
+   "statement": "CXCR2, the top-ranked gene, is almost entirely a neutrophil transcript in inflamed mucosa (Gubatan 2026 neutrophil share [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965]). The Smillie T/NK attribution does not replicate (only one other atlas agrees), because Smillie captured no neutrophils. After composition adjustment the change shrinks to [gene=CXCR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4409], verdict partly_composition. It is mainly a marker of neutrophil influx; a drug would act on the arriving neutrophil, not on the tissue.",
+   "evidence_ids": [
+    "EV:sc_summary:1fce9fb2531f",
+    "EV:composition_effect:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:1fce9fb2531f",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.965",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:1fce9fb2531f",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "0.4409",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CXCR1",
+   "role": "biomarker",
+   "key": false,
+   "statement": "CXCR1 shows the same pattern as CXCR2: nearly all of its inflamed-mucosa transcripts come from neutrophils in the Gubatan 2026 atlas, so its bulk rise tracks neutrophil influx.",
+   "evidence_ids": [
+    "EV:sc_summary:450a602fd6f8"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CXCL8",
+   "role": "composition",
+   "key": true,
+   "statement": "CXCL8 is made by neutrophils in Gubatan 2026 [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.873] and by macrophages in Smillie. The myeloid attribution replicates in all three other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122). The bulk increase loses significance after adjustment [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0525], verdict composition. This is a marker of myeloid and neutrophil influx; the adjustment may over-correct if resident cells are activated.",
+   "evidence_ids": [
+    "EV:sc_summary:1e78b2f07f0c",
+    "EV:composition_effect:1e78b2f07f0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:1e78b2f07f0c",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.873",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:1e78b2f07f0c",
+     "field": [
+      "adjusted_padj"
+     ],
+     "display": "0.0525",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "MMP1",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "MMP1 comes from stromal cells, mainly inflammatory fibroblasts, and the attribution replicates in all three other atlases [gene=MMP1; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.871]. The change survives adjustment [gene=MMP1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.2636] (partly_composition, retained fraction is the largest among the genes checked). Visium deconvolution assigns most of the in-situ signal to inflammatory fibroblasts [gene=MMP1; type=spatial_visium_cell; source=DATASET:GSE189184; in_situ_contribution=0.568]; CosMx is at background. A tissue-intrinsic fibroblast signal.",
+   "evidence_ids": [
+    "EV:sc_summary:221893f3b477",
+    "EV:composition_effect:221893f3b477",
+    "EV:spatial_visium_cell:221893f3b477"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:221893f3b477",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.871",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:221893f3b477",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "1.2636",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:spatial_visium_cell:221893f3b477",
+     "field": [
+      "in_situ_contribution"
+     ],
+     "display": "0.568",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "DUOX2",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "DUOX2 is epithelial (enterocytes) and the attribution replicates in all three other atlases [gene=DUOX2; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.947]. It keeps a significant change after adjustment [gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3161], a tissue change rather than influx. Visium deconvolution gives epithelium most of the signal [gene=DUOX2; type=spatial_visium_cell; source=DATASET:GSE189184; in_situ_contribution=0.818], and Xenium places the transcripts in epithelial cells in inflamed sections.",
+   "evidence_ids": [
+    "EV:sc_summary:69eb34ed119c",
+    "EV:composition_effect:69eb34ed119c",
+    "EV:spatial_visium_cell:69eb34ed119c",
+    "EV:spatial_summary:69eb34ed119c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:69eb34ed119c",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.947",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:69eb34ed119c",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "1.3161",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:spatial_visium_cell:69eb34ed119c",
+     "field": [
+      "in_situ_contribution"
+     ],
+     "display": "0.818",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "IDO1",
+   "role": "target_and_biomarker",
+   "key": false,
+   "statement": "IDO1 is myeloid (macrophages and DC1) in Smillie; the lineage replicates in Garrido-Trigo 2023 and GSE282122 but not Gubatan 2026, where epithelium dominates, so two of three atlases agree. Neutrophils contribute little. It keeps a change after adjustment [gene=IDO1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8505] (partly_composition), so the rise is partly intrinsic.",
+   "evidence_ids": [
+    "EV:sc_summary:2b76723dce27",
+    "EV:composition_effect:2b76723dce27"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:2b76723dce27",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "0.8505",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "key": false,
+   "statement": "CD274 (PD-L1) is spread over plasma cells, macrophages and neutrophils, with a low dominant-lineage share; myeloid dominance replicates in Garrido-Trigo 2023 and Gubatan 2026 but GSE282122 shows T/NK. Most inflamed transcripts are neutrophil in Gubatan 2026. The change persists after adjustment [gene=CD274; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4978] (partly_composition), so some is intrinsic, but the producing cell is diffuse.",
+   "evidence_ids": [
+    "EV:sc_summary:822a01cbf7e8",
+    "EV:composition_effect:822a01cbf7e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:822a01cbf7e8",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "0.4978",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "TREM1",
+   "role": "biomarker",
+   "key": false,
+   "statement": "TREM1 is predominantly a neutrophil transcript in Gubatan 2026 and its bulk change falls to [gene=TREM1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.6621] after adjustment (partly_composition), so it mostly reports neutrophil and myeloid influx.",
+   "evidence_ids": [
+    "EV:sc_summary:cf67e67b4e3b",
+    "EV:composition_effect:cf67e67b4e3b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:cf67e67b4e3b",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "0.6621",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "S100A8",
+   "role": "biomarker",
+   "key": true,
+   "statement": "S100A8 is mostly neutrophil in Gubatan 2026 and shrinks after adjustment [gene=S100A8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.9231] (partly_composition). It is a good influx and activity marker, not a tissue-intrinsic target.",
+   "evidence_ids": [
+    "EV:sc_summary:6ff831ae12f7",
+    "EV:composition_effect:6ff831ae12f7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:6ff831ae12f7",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "0.9231",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "decision_pool.json was not found in the run folder (the path read failed), so no pool-gene findings were written.",
+  "The composition adjustment can over-correct when resident cells become activated: a lost change (CXCL8) is not proof of pure influx, and a kept change is strong evidence of a tissue change.",
+  "Shares compare cell types, not tissue abundance; Smillie 2019 lacks neutrophils, so Smillie lineage calls for neutrophil genes (CXCR2, CXCL8) are unreliable and the Gubatan 2026 neutrophil share is the better guide.",
+  "CosMx detection of MMP1 is at background; Xenium does not cover MMP1.",
+  "Only about a third of the top-40 genes were checked with all tools, within the call budget."
+ ]
+}

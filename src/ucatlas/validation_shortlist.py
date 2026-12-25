@@ -61,9 +61,12 @@ Criteria (green / amber / red; grey = not measured):
   flag caps the cell light: the per-cell rise of a defence effector is the protective response itself, not evidence
   for blocking it (with the safety flag alone, DUOXA2 stayed second on the well-known list while DUOX2 dropped). The
   experiment adds a defence read-out;
-- causal genetics: a significant Mendelian-randomisation estimate in plasma or colon in the direction that supports
-  inhibition (genetically higher level raises risk) is green, the opposite direction red, tested and null amber (it
-  scores 0: a null test is not support), no instrument grey;
+- causal genetics: a significant Mendelian-randomisation estimate in plasma or in colon tissue expression in the
+  direction that supports inhibition (genetically higher level raises risk) is green, the opposite direction red,
+  tested and null amber (it scores 0: a null test is not support), no instrument grey. The colon splicing estimates
+  (sQTL, tuQTL; B13-M64) are a sentence in the text of the light and never set its colour (B15): more use of an intron
+  or a transcript can mean a functional isoform, a truncated protein or no protein, so its sign does not say whether
+  inhibiting the gene helps;
 - druggable: an antibody route or strong small-molecule evidence in
   Open Targets (high-quality ligand, high-quality pocket, druggable family, clinical precedent) is green; a pocket
   score >= 0.6 alone, a weak bucket (structure with ligand) or a predicted membrane or signal peptide only is amber
@@ -347,6 +350,45 @@ def _experiment(systems: list, lineage: str, surface: bool, sm: bool, mouse_pape
     return f"{system}; {route}.{(' Published lead: ' + lead) if lead else ''}{mouse}"
 
 
+SPLICING_FILES = (("qtl_colon_sqtl.parquet", "colon sQTL"), ("qtl_colon_tuqtl.parquet", "colon tuQTL"))
+
+
+def _splicing_rows() -> dict:
+    """The colon splicing estimates (B13-M64) per gene as (label, beta, q, colocalises or None): a sentence in the genetics light, never its colour (B15)."""
+    rows: dict = {}
+    for f_, lab in SPLICING_FILES:
+        p = PROCESSED / f_
+        if not p.exists():
+            continue
+        for x in pd.read_parquet(p).itertuples():
+            co = getattr(x, "colocalises", None)
+            rows.setdefault(x.gene, []).append((lab, float(x.beta), float(x.q), None if co is None or pd.isna(co) else bool(co)))
+    return rows
+
+
+def _splicing_note(rows: list) -> str:
+    """One sentence about the splicing estimates at q < 0.05 (the smallest q first, at most two); empty when there is none."""
+    sig = sorted((r for r in rows if r[2] < 0.05), key=lambda r: r[2])[:2]
+    if not sig:
+        return ""
+    parts = [f"{lab} OR {np.exp(b):.2f} per SD (q {q:.1e}, " + ("colocalises" if co else "no colocalisation" if co is False else "colocalisation not tested") + ")" for lab, b, q, co in sig]
+    return ("splicing estimate: " + "; ".join(parts)
+            + "; the direction of a splicing exposure is not read as inhibition, so it does not set the colour")
+
+
+def _genetics_light(mrs: list, splice: list) -> tuple[str, str]:
+    """The causal-genetics light. The colour comes only from plasma and colon-tissue expression, whose direction can be read as inhibition; splicing is a sentence (B15)."""
+    sig = [m for m in mrs if m[2] < 0.05]
+    if sig:
+        col, txt = "green" if any(m[1] > 0 for m in sig) else "red", "; ".join(f"{m[0]} OR {np.exp(m[1]):.2f} (q {m[2]:.1e})" for m in sig)
+    elif mrs:
+        col, txt = "amber", f"tested in {' and '.join(dict.fromkeys(m[0] for m in mrs))}, no causal effect (scores 0)"
+    else:
+        col, txt = "grey", "no genetic instrument in plasma or colon tissue"
+    note = _splicing_note(splice)
+    return col, txt + (f"; {note}" if note else "")
+
+
 def _load():
     t = {"adj": pd.read_parquet(PROCESSED / "de_adjusted.parquet").set_index("gene"),
          "prot": pd.read_parquet(PROCESSED / "proteomics.parquet").set_index("gene"),
@@ -367,6 +409,7 @@ def _load():
         for x in r.itertuples():
             mr_rows.setdefault(x.gene, []).append((lab, float(x.beta), float(x.q)))
     t["mr"] = mr_rows
+    t["splice"] = _splicing_rows()
     s3 = pd.read_parquet(PROCESSED / "sc3_celltype_share.parquet", columns=["gene", "health", "cluster", "compartment", "share"])
     s3 = s3[(s3.health == "inflamed") & (s3.compartment == "Neutrophil")].sort_values("share", ascending=False)
     t["neu_states"] = {g: " and ".join(d.cluster.head(2)) for g, d in s3.groupby("gene", sort=False)}
@@ -475,15 +518,7 @@ def _row(x, t, lit=None) -> dict:
     else:
         c["cell"] = (col, (f"{lname} {lshare:.0%} of transcripts{rtxt}{ctxt}{vtxt}" if not np.isnan(lshare)
                            else "not in the single-cell atlas"))
-    mrs = t["mr"].get(g, [])
-    sig = [m for m in mrs if m[2] < 0.05]
-    if sig:
-        c["genetics"] = ("green" if any(m[1] > 0 for m in sig) else "red",
-                         "; ".join(f"{m[0]} OR {np.exp(m[1]):.2f} (q {m[2]:.1e})" for m in sig))
-    elif mrs:
-        c["genetics"] = ("amber", "tested, no causal effect (scores 0)")
-    else:
-        c["genetics"] = ("grey", "no genetic instrument")
+    c["genetics"] = _genetics_light(t["mr"].get(g, []), t.get("splice", {}).get(g, []))
     ab, ab_txt = antibody_route(g)
     surface = ab == "full"
     sm = t["sm"](g)
