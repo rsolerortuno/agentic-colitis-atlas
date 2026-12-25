@@ -188,3 +188,5 @@ On the local branch `b16/work`; not merged and not pushed, waiting for the autho
 |---|---|---|---|
 | Second outcome of the MR layers (FinnGen R13) | `05838a0` (pre-registration), *(this commit)* | ✅ passed | All five layers replicate in direction (88 to 92% of the hits keep the sign); the v3 layers already had a FinnGen R12 replication, the splicing layers did not. |
 | Open Targets comparator | `05838a0` (pre-registration), *(this commit)* | ⚠️ finding | The circular overall score reaches AP 0.43; the integrated profile is not detectably above the genetic association alone (+0.044, 95% CI -0.008 to +0.095). |
+| Expression meta-analysis with the Hartung-Knapp adjustment | `3f6062e` (pre-registration), *(this commit)* | ⚠️ finding | 5,786 of 11,281 significant genes (51%) lose the stream; the top 20 of the target profile keeps 18 and that of the convergence score 20. |
+| Ablation of the target profile | `3f6062e` (pre-registration), *(this commit)* | ✅ passed | Only the expression of the increase carries the average precision; the AUROC falls most without predicted tractability (0.845 to 0.739). |

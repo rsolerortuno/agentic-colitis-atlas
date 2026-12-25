@@ -1,0 +1,247 @@
+{
+  "milestone": "B16",
+  "date": "2026-12-25",
+  "atlas": "colitis",
+  "preregistered_in": "evals/history.md (this repository), commit 3f6062e, before it was computed",
+  "label": "post hoc ablation: which stream carries the retrospective result; nothing here changes a score",
+  "n_gold": 59,
+  "universe": 26551,
+  "weights": {
+    "expression_up": 2.0,
+    "tissue_change": 1.0,
+    "genetics": 2.0,
+    "tractability_predicted": 0.5
+  },
+  "stored_score_equals_the_weighted_sum": true,
+  "max_abs_difference": 0.0,
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 42
+  },
+  "profiles": {
+    "target profile (M14)": {
+      "weight": null,
+      "ap": 0.061799,
+      "ap_ci95": [
+        0.017609,
+        0.134771
+      ],
+      "auroc": 0.845,
+      "auroc_ci95": [
+        0.8,
+        0.886
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 6,
+        "min_hits": 6,
+        "max_hits": 6,
+        "expected_hits": 6.0,
+        "min": 0.101695,
+        "max": 0.101695,
+        "expected": 0.101695
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 7,
+        "min_hits": 7,
+        "max_hits": 7,
+        "expected_hits": 7.0,
+        "min": 0.118644,
+        "max": 0.118644,
+        "expected": 0.118644
+      }
+    },
+    "without expression_up": {
+      "weight": 2.0,
+      "ap": 0.019872,
+      "ap_ci95": [
+        0.006199,
+        0.067559
+      ],
+      "auroc": 0.8,
+      "auroc_ci95": [
+        0.756,
+        0.841
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 2,
+        "min_hits": 2,
+        "max_hits": 2,
+        "expected_hits": 2.0,
+        "min": 0.033898,
+        "max": 0.033898,
+        "expected": 0.033898
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 4,
+        "min_hits": 4,
+        "max_hits": 4,
+        "expected_hits": 4.0,
+        "min": 0.067797,
+        "max": 0.067797,
+        "expected": 0.067797
+      },
+      "delta_ap_full_minus_without": 0.041927,
+      "delta_ap_ci95": [
+        0.005268,
+        0.090644
+      ],
+      "bootstrap_p_two_sided": 0.016,
+      "reading": "carries the result"
+    },
+    "without tissue_change": {
+      "weight": 1.0,
+      "ap": 0.050671,
+      "ap_ci95": [
+        0.01846,
+        0.110982
+      ],
+      "auroc": 0.873,
+      "auroc_ci95": [
+        0.828,
+        0.915
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 59,
+        "tie_at_cutoff": true,
+        "tie_group_size": 19,
+        "strict_hits": 2,
+        "min_hits": 2,
+        "max_hits": 4,
+        "expected_hits": 2.9474,
+        "min": 0.033898,
+        "max": 0.067797,
+        "expected": 0.049955
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 59,
+        "tie_at_cutoff": true,
+        "tie_group_size": 31,
+        "strict_hits": 9,
+        "min_hits": 9,
+        "max_hits": 9,
+        "expected_hits": 9.0,
+        "min": 0.152542,
+        "max": 0.152542,
+        "expected": 0.152542
+      },
+      "delta_ap_full_minus_without": 0.011128,
+      "delta_ap_ci95": [
+        -0.004056,
+        0.038478
+      ],
+      "bootstrap_p_two_sided": 0.268,
+      "reading": "not detectable"
+    },
+    "without genetics": {
+      "weight": 2.0,
+      "ap": 0.028528,
+      "ap_ci95": [
+        0.012343,
+        0.074597
+      ],
+      "auroc": 0.842,
+      "auroc_ci95": [
+        0.796,
+        0.882
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 3,
+        "min_hits": 3,
+        "max_hits": 3,
+        "expected_hits": 3.0,
+        "min": 0.050847,
+        "max": 0.050847,
+        "expected": 0.050847
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 5,
+        "min_hits": 5,
+        "max_hits": 5,
+        "expected_hits": 5.0,
+        "min": 0.084746,
+        "max": 0.084746,
+        "expected": 0.084746
+      },
+      "delta_ap_full_minus_without": 0.033271,
+      "delta_ap_ci95": [
+        -0.006246,
+        0.088955
+      ],
+      "bootstrap_p_two_sided": 0.15,
+      "reading": "not detectable"
+    },
+    "without tractability_predicted": {
+      "weight": 0.5,
+      "ap": 0.054024,
+      "ap_ci95": [
+        0.012468,
+        0.126197
+      ],
+      "auroc": 0.739,
+      "auroc_ci95": [
+        0.675,
+        0.805
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 4,
+        "min_hits": 4,
+        "max_hits": 4,
+        "expected_hits": 4.0,
+        "min": 0.067797,
+        "max": 0.067797,
+        "expected": 0.067797
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 8,
+        "min_hits": 8,
+        "max_hits": 8,
+        "expected_hits": 8.0,
+        "min": 0.135593,
+        "max": 0.135593,
+        "expected": 0.135593
+      },
+      "delta_ap_full_minus_without": 0.007775,
+      "delta_ap_ci95": [
+        -0.016593,
+        0.028619
+      ],
+      "bootstrap_p_two_sided": 0.39,
+      "reading": "not detectable"
+    }
+  },
+  "reading": "reported whatever it is; nothing here changes a score, a list or the graph"
+}
