@@ -1,0 +1,357 @@
+{
+ "milestone": "B16",
+ "date": "2026-12-25",
+ "what": "independent re-implementation of the core estimators of both atlases",
+ "atlas_commits": {
+  "colitis": "453b62fb46e6b6643a84a544fc79d79717a7534e",
+  "ccrcc": "456f3189bfb5a87cd859fd5b70f6c105c9656ee9"
+ },
+ "libraries": {
+  "scikit-learn": "1.10.0",
+  "statsmodels": "0.15.0",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5"
+ },
+ "checks": [
+  {
+   "check": "colitis: tie-aware average precision of the 11 scores against scikit-learn",
+   "n": 11,
+   "max_abs_difference": 2.7755575615628914e-17,
+   "tolerance": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "colitis: AUROC of the 11 scores against scikit-learn",
+   "n": 11,
+   "max_abs_difference": 1.1102230246251565e-16,
+   "tolerance": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "colitis: expected recall at 100 with a tie at the cut, against random tie-breaking (1,500 draws)",
+   "n": 3,
+   "ok": true,
+   "detail": [
+    {
+     "score": "tractability alone",
+     "tie_group_size": 204,
+     "repo_expected_hits": 35.0,
+     "repo_min_max": [
+      35,
+      35
+     ],
+     "monte_carlo_mean": 35.0,
+     "monte_carlo_se": 0.0,
+     "within_3_se": true,
+     "mc_range_inside_repo_range": true
+    },
+    {
+     "score": "predicted tractability alone",
+     "tie_group_size": 5296,
+     "repo_expected_hits": 0.9252,
+     "repo_min_max": [
+      0,
+      49
+     ],
+     "monte_carlo_mean": 0.911,
+     "monte_carlo_se": 0.024,
+     "within_3_se": true,
+     "mc_range_inside_repo_range": true
+    },
+    {
+     "score": "predicted tractability without ligand history, alone",
+     "tie_group_size": 3965,
+     "repo_expected_hits": 0.9079,
+     "repo_min_max": [
+      0,
+      36
+     ],
+     "monte_carlo_mean": 0.926,
+     "monte_carlo_se": 0.025,
+     "within_3_se": true,
+     "mc_range_inside_repo_range": true
+    }
+   ]
+  },
+  {
+   "check": "ccRCC: AUROC of the scores against scikit-learn",
+   "n": 7,
+   "max_abs_difference": 1.1102230246251565e-16,
+   "tolerance": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: exact tie range of the recall at 100, against random tie-breaking (1,500 draws)",
+   "n": 2,
+   "ok": true,
+   "detail": [
+    {
+     "score": "ot_somatic",
+     "tied_genes_at_the_cut": 397,
+     "repo_expected": 3.465994962216625,
+     "monte_carlo_mean": 3.477,
+     "monte_carlo_se": 0.035,
+     "range_repo": [
+      1,
+      12
+     ],
+     "range_mc": [
+      1,
+      8
+     ],
+     "within_3_se": true
+    },
+    {
+     "score": "c_tractability_predicted",
+     "tied_genes_at_the_cut": 5301,
+     "repo_expected": 1.3582342954159592,
+     "monte_carlo_mean": 1.327,
+     "monte_carlo_se": 0.03,
+     "range_repo": [
+      0,
+      72
+     ],
+     "range_mc": [
+      0,
+      6
+     ],
+     "within_3_se": true
+    }
+   ]
+  },
+  {
+   "check": "colitis: 95% bootstrap interval of the AP of the target profile, an independent stratified resampling with scikit-learn (1,000 draws)",
+   "n": 1000,
+   "mine": [
+    0.0186,
+    0.1458
+   ],
+   "repo": [
+    0.017609,
+    0.134771
+   ],
+   "ok": true
+  },
+  {
+   "check": "colitis: mr_pqtl: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 1693,
+   "max_abs_difference": 8.881784197001252e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: mr_pqtl: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 5.828670879282072e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: mr_pqtl: BH q of the stored p, own implementation and statsmodels",
+   "n": 1693,
+   "max_abs_difference": 2.220446049250313e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: mr_colon/colon_tissue: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 5852,
+   "max_abs_difference": 5.551115123125783e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: mr_colon/colon_tissue: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 5.551115123125783e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: mr_colon/colon_tissue: BH q of the stored p, own implementation and statsmodels",
+   "n": 5852,
+   "max_abs_difference": 2.220446049250313e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: mr_colon/gut_cell: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 6895,
+   "max_abs_difference": 5.551115123125783e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: mr_colon/gut_cell: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 5.551115123125783e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: mr_colon/gut_cell: BH q of the stored p, own implementation and statsmodels",
+   "n": 6895,
+   "max_abs_difference": 2.220446049250313e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: qtl_colon_sqtl: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 4814,
+   "max_abs_difference": 5.551115123125783e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: qtl_colon_sqtl: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 2.7755575615628914e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: qtl_colon_sqtl: BH q of the stored p, own implementation and statsmodels",
+   "n": 4814,
+   "max_abs_difference": 2.220446049250313e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: qtl_colon_tuqtl: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 4500,
+   "max_abs_difference": 5.551115123125783e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: qtl_colon_tuqtl: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 8.326672684688674e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: qtl_colon_tuqtl: BH q of the stored p, own implementation and statsmodels",
+   "n": 4500,
+   "max_abs_difference": 2.220446049250313e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_plasma: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 1705,
+   "max_abs_difference": 5.551115123125783e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_plasma: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 4.440892098500626e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_plasma: BH q of the stored p, own implementation and statsmodels",
+   "n": 1705,
+   "max_abs_difference": 1.1102230246251565e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_kidney_tissue_eqtl: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 571,
+   "max_abs_difference": 1.3877787807814457e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_kidney_tissue_eqtl: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 2.7755575615628914e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_kidney_tissue_eqtl: BH q of the stored p, own implementation and statsmodels",
+   "n": 571,
+   "max_abs_difference": 2.220446049250313e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_kidney_tissue_sqtl: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 874,
+   "max_abs_difference": 2.7755575615628914e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_kidney_tissue_sqtl: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 4.163336342344337e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_kidney_tissue_sqtl: BH q of the stored p, own implementation and statsmodels",
+   "n": 874,
+   "max_abs_difference": 2.220446049250313e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_kidney_tissue_tuqtl: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 717,
+   "max_abs_difference": 1.3877787807814457e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_kidney_tissue_tuqtl: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 1.3877787807814457e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_kidney_tissue_tuqtl: BH q of the stored p, own implementation and statsmodels",
+   "n": 717,
+   "max_abs_difference": 2.220446049250313e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_immune_cell: IVW estimate and standard error from the instruments (vectorised formula)",
+   "n": 4297,
+   "max_abs_difference": 1.1102230246251565e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_immune_cell: IVW estimate and standard error, weighted regression through the origin of statsmodels (300 gene-study pairs)",
+   "n": 300,
+   "max_abs_difference": 5.551115123125783e-17,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "ccRCC: germline_mr_immune_cell: BH q of the stored p, own implementation and statsmodels",
+   "n": 4297,
+   "max_abs_difference": 1.1102230246251565e-16,
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "colitis: DerSimonian-Laird random-effects estimate and standard error of 2,000 genes against statsmodels combine_effects (tau^2 truncated at 0)",
+   "n": 2000,
+   "max_abs_difference": 3.4139358007223564e-15,
+   "tolerance": 1e-09,
+   "ok": true,
+   "genes_with_negative_tau2_in_statsmodels": 85,
+   "note": "statsmodels leaves a negative DL tau^2 as it is; the standard estimator truncates it at 0, so the random-effects result equals the fixed-effect one"
+  }
+ ],
+ "all_ok": true,
+ "n_checks": 37
+}
