@@ -1,0 +1,244 @@
+{
+  "milestone": "B16",
+  "date": "2026-12-25",
+  "atlas": "colitis",
+  "preregistered_in": "evals/history.md (this repository), commit 05838a09529c, before the comparators were computed",
+  "label": "post hoc comparator asked for by the reviewer simulation; c2 is the genetics stream of the profiles, not an independent resource",
+  "n_gold": 59,
+  "universe": 26551,
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 42
+  },
+  "source": "data/processed/external_ot_associations.parquet, the table that feeds the engine",
+  "scores": {
+    "target profile (M14)": {
+      "column": "score_target",
+      "ap": 0.061799,
+      "ap_ci95": [
+        0.017609,
+        0.134771
+      ],
+      "auroc": 0.845,
+      "auroc_ci95": [
+        0.8,
+        0.886
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 6,
+        "min_hits": 6,
+        "max_hits": 6,
+        "expected_hits": 6.0,
+        "min": 0.101695,
+        "max": 0.101695,
+        "expected": 0.101695
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 7,
+        "min_hits": 7,
+        "max_hits": 7,
+        "expected_hits": 7.0,
+        "min": 0.118644,
+        "max": 0.118644,
+        "expected": 0.118644
+      },
+      "genes_with_a_record": 11693,
+      "distinct_scores": 8408,
+      "genes": 26551
+    },
+    "target profile, tractability without ligand history": {
+      "column": "score_target_no_ligand",
+      "ap": 0.06537,
+      "ap_ci95": [
+        0.01581,
+        0.137749
+      ],
+      "auroc": 0.826,
+      "auroc_ci95": [
+        0.776,
+        0.869
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 6,
+        "min_hits": 6,
+        "max_hits": 6,
+        "expected_hits": 6.0,
+        "min": 0.101695,
+        "max": 0.101695,
+        "expected": 0.101695
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 7,
+        "min_hits": 7,
+        "max_hits": 7,
+        "expected_hits": 7.0,
+        "min": 0.118644,
+        "max": 0.118644,
+        "expected": 0.118644
+      },
+      "genes_with_a_record": 10966,
+      "distinct_scores": 8407,
+      "genes": 26551
+    },
+    "Open Targets overall association (c1, circular: contains known drugs)": {
+      "column": "ot_score",
+      "ap": 0.428095,
+      "ap_ci95": [
+        0.307606,
+        0.551579
+      ],
+      "auroc": 0.99,
+      "auroc_ci95": [
+        0.986,
+        0.993
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 18,
+        "min_hits": 18,
+        "max_hits": 18,
+        "expected_hits": 18.0,
+        "min": 0.305085,
+        "max": 0.305085,
+        "expected": 0.305085
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 30,
+        "min_hits": 30,
+        "max_hits": 30,
+        "expected_hits": 30.0,
+        "min": 0.508475,
+        "max": 0.508475,
+        "expected": 0.508475
+      },
+      "genes_with_a_record": 1999,
+      "distinct_scores": 1895,
+      "genes": 26551
+    },
+    "Open Targets genetic association alone (c2)": {
+      "column": "ot_genetic",
+      "ap": 0.018289,
+      "ap_ci95": [
+        0.003395,
+        0.071189
+      ],
+      "auroc": 0.559,
+      "auroc_ci95": [
+        0.517,
+        0.61
+      ],
+      "recall_at_20": {
+        "k": 20,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 3,
+        "min_hits": 3,
+        "max_hits": 3,
+        "expected_hits": 3.0,
+        "min": 0.050847,
+        "max": 0.050847,
+        "expected": 0.050847
+      },
+      "recall_at_100": {
+        "k": 100,
+        "n_gold": 59,
+        "tie_at_cutoff": false,
+        "tie_group_size": 0,
+        "strict_hits": 4,
+        "min_hits": 4,
+        "max_hits": 4,
+        "expected_hits": 4.0,
+        "min": 0.067797,
+        "max": 0.067797,
+        "expected": 0.067797
+      },
+      "genes_with_a_record": 930,
+      "distinct_scores": 925,
+      "genes": 26551
+    }
+  },
+  "paired_ap_differences": [
+    {
+      "score_a": "target profile (M14)",
+      "score_b": "Open Targets overall association (c1, circular: contains known drugs)",
+      "description": "target profile (M14) minus Open Targets overall association (c1, circular: contains known drugs)",
+      "ap_a": 0.061799,
+      "ap_b": 0.428095,
+      "delta_ap": -0.366296,
+      "delta_ap_ci95": [
+        -0.48738,
+        -0.236859
+      ],
+      "prob_a_gt_b": 0.0,
+      "bootstrap_p_two_sided": 0.0
+    },
+    {
+      "score_a": "target profile (M14)",
+      "score_b": "Open Targets genetic association alone (c2)",
+      "description": "target profile (M14) minus Open Targets genetic association alone (c2)",
+      "ap_a": 0.061799,
+      "ap_b": 0.018289,
+      "delta_ap": 0.04351,
+      "delta_ap_ci95": [
+        -0.007544,
+        0.095499
+      ],
+      "prob_a_gt_b": 0.958,
+      "bootstrap_p_two_sided": 0.084
+    },
+    {
+      "score_a": "target profile, tractability without ligand history",
+      "score_b": "Open Targets overall association (c1, circular: contains known drugs)",
+      "description": "target profile, tractability without ligand history minus Open Targets overall association (c1, circular: contains known drugs)",
+      "ap_a": 0.06537,
+      "ap_b": 0.428095,
+      "delta_ap": -0.362725,
+      "delta_ap_ci95": [
+        -0.48553,
+        -0.234682
+      ],
+      "prob_a_gt_b": 0.0,
+      "bootstrap_p_two_sided": 0.0
+    },
+    {
+      "score_a": "target profile, tractability without ligand history",
+      "score_b": "Open Targets genetic association alone (c2)",
+      "description": "target profile, tractability without ligand history minus Open Targets genetic association alone (c2)",
+      "ap_a": 0.06537,
+      "ap_b": 0.018289,
+      "delta_ap": 0.047081,
+      "delta_ap_ci95": [
+        -0.00514,
+        0.09613
+      ],
+      "prob_a_gt_b": 0.9635,
+      "bootstrap_p_two_sided": 0.073
+    }
+  ],
+  "c2_equals_the_existing_genetics_alone_row": true,
+  "reading": "reported whatever it is; nothing here changes a score, a list or the graph"
+}

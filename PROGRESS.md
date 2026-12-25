@@ -180,3 +180,11 @@ Merged into `main` and pushed on 2026-12-25 with the author's approval (merge co
 | Three unreferenced documents deleted | `01d5635` | ✅ passed | `ask-the-atlas-architecture.md`, `engine-hardening.md`, `interview-demo.md`. |
 | Agent arms at k = 20 | `7798302` (pre-registration), `4299195`, `60e0213`, `84ce997`, `7d3246b`, `3c75c79` (amendments) | ⚠️ run with another orchestrator | Four runs (3 teams, 1 single agent) with Sonnet 5.5 after the Opus safeguards stopped two launches: clinical hits 4, 4, 3 and 3 of 20 against 6 for the deterministic target profile; no detectable difference (0 of 20 comparisons); unsupported claims 20, 9, 22 and 0. |
 | Review fixes | `bf2237a`, `345355b`, `0629580`, `c147d8f` | ⚠️ finding | Deterministic report figure ids; the colocalisation rule in the report; a licence message and a stale ledger corrected; sensitivity of the splicing layers and of the three v3 layers to heterogeneity: **only 23 of the 64 significant plasma proteins stay at q < 0.05 with random effects** (colon tissue 127 of 135, gut cells 160 of 161). |
+
+## Block 16: a second outcome and a public comparator (2026-12-25)
+On the local branch `b16/work`; not merged and not pushed, waiting for the author.
+
+| Milestone | Commit | Status | Notes |
+|---|---|---|---|
+| Second outcome of the MR layers (FinnGen R13) | `05838a0` (pre-registration), *(this commit)* | ✅ passed | All five layers replicate in direction (88 to 92% of the hits keep the sign); the v3 layers already had a FinnGen R12 replication, the splicing layers did not. |
+| Open Targets comparator | `05838a0` (pre-registration), *(this commit)* | ⚠️ finding | The circular overall score reaches AP 0.43; the integrated profile is not detectably above the genetic association alone (+0.044, 95% CI -0.008 to +0.095). |
