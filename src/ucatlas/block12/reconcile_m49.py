@@ -247,7 +247,6 @@ def reconcile_uc() -> dict[str, Any]:
     t, scores = build_score_table()
     clin = uc_clinical_targets()
     allc, hold = set(clin["gene"]), set(clin.loc[clin["holdout"], "gene"])
-    pre = allc - hold
     wide, earlier = uc_temporal_targets()
 
     clin_res, clin_paired = evaluate_group(

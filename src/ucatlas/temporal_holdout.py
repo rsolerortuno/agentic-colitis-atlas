@@ -258,13 +258,14 @@ def build_dated_score_table(db_path: Path, cutoff_year: int) -> tuple[pd.DataFra
 
 def run_temporal_holdout(
     *,
-    cutoffs: list[int] = [2016, 2020],
+    cutoffs: list[int] | None = None,
     db_path: Path = DATED_GRAPH_DB,
     n_boot: int = DEFAULT_BOOTSTRAP_REPLICATES,
     seed: int = DEFAULT_SEED,
     write: bool = False,
 ) -> dict[str, Any]:
-    """Run strictly dated temporal holdouts for the requested cutoff years."""
+    """Run strictly dated temporal holdouts for the requested cutoff years (default 2016 and 2020)."""
+    cutoffs = [2016, 2020] if cutoffs is None else list(cutoffs)
     retro_path = ROOT / "evals" / "results.json"
     retro = json.loads(retro_path.read_text(encoding="utf-8")) if retro_path.exists() else {}
 

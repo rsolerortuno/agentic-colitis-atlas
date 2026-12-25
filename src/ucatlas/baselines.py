@@ -47,7 +47,6 @@ def _jaccard(lists):
 def run(lists_cb: list[list[str]] | None = None) -> dict:
     from .evaluate import clinical_targets
     clin = set(clinical_targets()["gene"])
-    conv = json.loads((ROOT / "runs" / "2026-11-09_full" / "convergence.json").read_text(encoding="utf-8"))
     import pandas as pd
     from .integrate import compute
     from .profiles import components

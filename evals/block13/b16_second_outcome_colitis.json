@@ -1,0 +1,785 @@
+{
+  "milestone": "B16",
+  "date": "2026-12-25",
+  "atlas": "colitis",
+  "preregistered_in": "evals/history.md (this repository), commit 05838a09529c, before the file was downloaded and before any estimate existed",
+  "label": "an independent outcome chosen before any estimate existed: it replicates the outcome side only, and a sign that replicates is not a causal claim",
+  "engine_sha256": "7174fe0a905edacf0ee0b6dd4ba7079a2a0135b38d7f38c2b9df0a4c7431cae0",
+  "outcomes": {
+    "first": {
+      "name": "ulcerative colitis (de Lange 2017, GCST004133)",
+      "n_cases": 12366,
+      "n_controls": 33609
+    },
+    "second": {
+      "name": "ulcerative colitis, strict definition (FinnGen R13, K11_UC_STRICT2; 7,447 cases and 491,820 controls)",
+      "md5": "c8ce47dc9a9658a0200a7978d82e9222",
+      "md5_verified": true,
+      "bytes": 803752575,
+      "n_cases": 7447,
+      "n_controls": 491820
+    }
+  },
+  "rule": {
+    "same_sign_min": 0.7,
+    "min_testable": 10,
+    "coverage_min": 0.9,
+    "binomial": "exact, one-sided, against 0.5"
+  },
+  "layers": {
+    "plasma": {
+      "status": "ok",
+      "credible_sets": 13581,
+      "instruments_second": 9606,
+      "instruments_first": 8013,
+      "coverage_second_over_first": 1.1988,
+      "testable": true,
+      "estimates_first": 1693,
+      "significant_first": 64,
+      "estimates_second": 1762,
+      "tested_in_both": 1691,
+      "significant_first_and_tested_second": 64,
+      "same_sign": [
+        56,
+        64
+      ],
+      "same_sign_share": 0.875,
+      "same_sign_binomial_p_one_sided": 2.78e-10,
+      "nominal_replication": [
+        32,
+        64
+      ],
+      "nominal_replication_share": 0.5,
+      "expected_nominal_replication_upper_bound": 58.92,
+      "verdict": "replicates in direction",
+      "spearman_rho_all_tested": 0.1422,
+      "pearson_r_all_tested": 0.3431,
+      "significant_second_q05": 46,
+      "significant_in_second_and_not_in_first": [
+        {
+          "gene": "LCAT",
+          "studyId": "UKB_PPP_EUR_LCAT_P04180_OID30677_v1",
+          "beta": 1.2136,
+          "p": 1.21e-10,
+          "q": 3.73e-08
+        },
+        {
+          "gene": "PLA2G15",
+          "studyId": "UKB_PPP_EUR_PLA2G15_Q8NCC3_OID21473_v1",
+          "beta": -0.5055,
+          "p": 1.28e-10,
+          "q": 3.73e-08
+        },
+        {
+          "gene": "CCL7",
+          "studyId": "UKB_PPP_EUR_CCL7_P80098_OID20523_v1",
+          "beta": 1.897,
+          "p": 3.95e-10,
+          "q": 9.87e-08
+        },
+        {
+          "gene": "ARHGEF10",
+          "studyId": "UKB_PPP_EUR_ARHGEF10_O15013_OID30994_v1",
+          "beta": 0.1108,
+          "p": 2.12e-06,
+          "q": 0.000338
+        },
+        {
+          "gene": "DNMBP",
+          "studyId": "UKB_PPP_EUR_DNMBP_Q6XZF7_OID20956_v1",
+          "beta": -2.1649,
+          "p": 4.18e-06,
+          "q": 0.00061
+        },
+        {
+          "gene": "GRIK2",
+          "studyId": "UKB_PPP_EUR_GRIK2_Q13002_OID30977_v1",
+          "beta": 0.6334,
+          "p": 1.65e-05,
+          "q": 0.00222
+        },
+        {
+          "gene": "CEACAM20",
+          "studyId": "UKB_PPP_EUR_CEACAM20_Q6UY09_OID31308_v1",
+          "beta": 0.0238,
+          "p": 2.46e-05,
+          "q": 0.00308
+        },
+        {
+          "gene": "FCGR2A",
+          "studyId": "UKB_PPP_EUR_FCGR2A_P12318_OID20391_v1",
+          "beta": -0.149,
+          "p": 3.45e-05,
+          "q": 0.00377
+        },
+        {
+          "gene": "HAVCR2",
+          "studyId": "UKB_PPP_EUR_HAVCR2_Q8TDQ0_OID21137_v1",
+          "beta": 0.8314,
+          "p": 3.67e-05,
+          "q": 0.00378
+        },
+        {
+          "gene": "CCL20",
+          "studyId": "UKB_PPP_EUR_CCL20_P78556_OID20671_v1",
+          "beta": 1.2694,
+          "p": 3.97e-05,
+          "q": 0.00386
+        },
+        {
+          "gene": "TIMD4",
+          "studyId": "UKB_PPP_EUR_TIMD4_Q96H15_OID20375_v1",
+          "beta": 0.3603,
+          "p": 7.82e-05,
+          "q": 0.00652
+        },
+        {
+          "gene": "SLAMF8",
+          "studyId": "UKB_PPP_EUR_SLAMF8_Q9P0V8_OID21214_v1",
+          "beta": 0.158,
+          "p": 8.6e-05,
+          "q": 0.00685
+        },
+        {
+          "gene": "DPEP2",
+          "studyId": "UKB_PPP_EUR_DPEP2_Q9H4A9_OID21305_v1",
+          "beta": 0.6509,
+          "p": 0.000126,
+          "q": 0.00958
+        },
+        {
+          "gene": "CTRL",
+          "studyId": "UKB_PPP_EUR_CTRL_P40313_OID31157_v1",
+          "beta": 1.6328,
+          "p": 0.00014,
+          "q": 0.0098
+        },
+        {
+          "gene": "RAB44",
+          "studyId": "UKB_PPP_EUR_RAB44_Q7Z6P3_OID31346_v1",
+          "beta": 1.5933,
+          "p": 0.000267,
+          "q": 0.0175
+        }
+      ]
+    },
+    "colon_tissue": {
+      "status": "ok",
+      "credible_sets": 14963,
+      "instruments_second": 10988,
+      "instruments_first": 10355,
+      "coverage_second_over_first": 1.0611,
+      "testable": true,
+      "estimates_first": 5852,
+      "significant_first": 135,
+      "estimates_second": 9820,
+      "tested_in_both": 5836,
+      "significant_first_and_tested_second": 135,
+      "same_sign": [
+        124,
+        135
+      ],
+      "same_sign_share": 0.9185,
+      "same_sign_binomial_p_one_sided": 1.13e-25,
+      "nominal_replication": [
+        77,
+        135
+      ],
+      "nominal_replication_share": 0.5704,
+      "expected_nominal_replication_upper_bound": 127.77,
+      "verdict": "replicates in direction",
+      "spearman_rho_all_tested": 0.2019,
+      "pearson_r_all_tested": 0.2941,
+      "significant_second_q05": 98,
+      "significant_in_second_and_not_in_first": [
+        {
+          "gene": "IGHV7-4-1",
+          "studyId": "gtex-v10_ge_colon_transverse_ensg00000282122",
+          "beta": -0.1178,
+          "p": 1.59e-13,
+          "q": 1.4e-10
+        },
+        {
+          "gene": "CARINH",
+          "studyId": "gtex-v10_ge_colon_sigmoid_ensg00000197536",
+          "beta": 0.4543,
+          "p": 5.02e-11,
+          "q": 3.1e-08
+        },
+        {
+          "gene": "TMEM259",
+          "studyId": "gtex-v10_ge_colon_transverse_ensg00000182087",
+          "beta": 0.3616,
+          "p": 1.22e-07,
+          "q": 4.7e-05
+        },
+        {
+          "gene": "FADS1",
+          "studyId": "gtex-v10_ge_colon_sigmoid_ensg00000149485",
+          "beta": -0.2978,
+          "p": 6.62e-06,
+          "q": 0.00157
+        },
+        {
+          "gene": "IGHV1-3",
+          "studyId": "gtex-v10_ge_colon_transverse_ensg00000211935",
+          "beta": -0.0966,
+          "p": 7.29e-06,
+          "q": 0.00167
+        },
+        {
+          "gene": "LINC01668",
+          "studyId": "gtex-v10_ge_colon_sigmoid_ensg00000283051",
+          "beta": -0.1093,
+          "p": 9.09e-06,
+          "q": 0.00186
+        },
+        {
+          "gene": "SSU72",
+          "studyId": "cedar_microarray_transverse_colon_ilmn_1664956",
+          "beta": 0.1619,
+          "p": 9.32e-06,
+          "q": 0.00186
+        },
+        {
+          "gene": "ACAP3",
+          "studyId": "gtex-v10_ge_colon_sigmoid_ensg00000131584",
+          "beta": -0.3827,
+          "p": 1.11e-05,
+          "q": 0.00215
+        },
+        {
+          "gene": "FAM3B",
+          "studyId": "cedar_microarray_transverse_colon_ilmn_2355486",
+          "beta": 0.1599,
+          "p": 1.58e-05,
+          "q": 0.00297
+        },
+        {
+          "gene": "SLX1B",
+          "studyId": "gtex-v10_ge_colon_transverse_ensg00000181625",
+          "beta": 0.1056,
+          "p": 2.29e-05,
+          "q": 0.00416
+        },
+        {
+          "gene": "REEP3",
+          "studyId": "cedar_microarray_transverse_colon_ilmn_1722642",
+          "beta": 0.2255,
+          "p": 2.69e-05,
+          "q": 0.0044
+        },
+        {
+          "gene": "GLTP",
+          "studyId": "gtex-v10_ge_colon_transverse_ensg00000139433",
+          "beta": 0.2273,
+          "p": 2.74e-05,
+          "q": 0.0044
+        },
+        {
+          "gene": "LCA5L",
+          "studyId": "gtex-v10_ge_colon_sigmoid_ensg00000157578",
+          "beta": 0.0586,
+          "p": 2.78e-05,
+          "q": 0.0044
+        },
+        {
+          "gene": "BRD3",
+          "studyId": "gtex-v10_ge_colon_transverse_ensg00000169925",
+          "beta": -0.5545,
+          "p": 3.31e-05,
+          "q": 0.00511
+        },
+        {
+          "gene": "BRWD1",
+          "studyId": "cedar_microarray_transverse_colon_ilmn_1801866",
+          "beta": 0.1383,
+          "p": 3.81e-05,
+          "q": 0.00534
+        }
+      ]
+    },
+    "gut_cell": {
+      "status": "ok",
+      "credible_sets": 53013,
+      "instruments_second": 33377,
+      "instruments_first": 32812,
+      "coverage_second_over_first": 1.0172,
+      "testable": true,
+      "estimates_first": 6895,
+      "significant_first": 161,
+      "estimates_second": 31917,
+      "tested_in_both": 6887,
+      "significant_first_and_tested_second": 161,
+      "same_sign": [
+        146,
+        161
+      ],
+      "same_sign_share": 0.9068,
+      "same_sign_binomial_p_one_sided": 1.88e-28,
+      "nominal_replication": [
+        93,
+        161
+      ],
+      "nominal_replication_share": 0.5776,
+      "expected_nominal_replication_upper_bound": 155.36,
+      "verdict": "replicates in direction",
+      "spearman_rho_all_tested": 0.2375,
+      "pearson_r_all_tested": 0.3508,
+      "significant_second_q05": 91,
+      "significant_in_second_and_not_in_first": [
+        {
+          "gene": "RADIL",
+          "studyId": "OTAR2057_IBDverse_ge_Colon_Goblet_MUC2+_SPDEF+_ENSG00000157927",
+          "beta": 0.1233,
+          "p": 2.97e-14,
+          "q": 1.03e-10
+        },
+        {
+          "gene": "UBA7",
+          "studyId": "OTAR2057_IBDverse_ge_Enterocyte_top_villus_ENSG00000182179",
+          "beta": 0.5265,
+          "p": 1.13e-13,
+          "q": 1.97e-10
+        },
+        {
+          "gene": "STMN3",
+          "studyId": "OTAR2057_IBDverse_ge_CD4+_CRM_Naive_ENSG00000197457",
+          "beta": 0.4568,
+          "p": 2.78e-12,
+          "q": 3.66e-09
+        },
+        {
+          "gene": "SLC29A4",
+          "studyId": "OTAR2057_IBDverse_ge_Enterocyte_stem_cell_OLFM4+_LGR5+_ENSG00000164638",
+          "beta": -0.2472,
+          "p": 3.68e-12,
+          "q": 3.66e-09
+        },
+        {
+          "gene": "GSDMB",
+          "studyId": "OTAR2057_IBDverse_ge_Colon_Progenitor_OLMF4+Ki67+_ENSG00000073605",
+          "beta": -0.2989,
+          "p": 1.13e-11,
+          "q": 9.81e-09
+        },
+        {
+          "gene": "PLA2G5",
+          "studyId": "OTAR2057_IBDverse_ge_Colon_Goblet_MUC2+_SPDEF+_ENSG00000127472",
+          "beta": -0.189,
+          "p": 9.52e-11,
+          "q": 6.02e-08
+        },
+        {
+          "gene": "INSL6",
+          "studyId": "OTAR2057_IBDverse_ge_Enterocyte_stem_cell_MKI67+_ENSG00000120210",
+          "beta": 0.2376,
+          "p": 3.41e-08,
+          "q": 1.32e-05
+        },
+        {
+          "gene": "TMEM163",
+          "studyId": "OTAR2057_IBDverse_ge_CD8+_TRM_TGCR2+_ENSG00000152128",
+          "beta": 0.2309,
+          "p": 7.06e-08,
+          "q": 2.34e-05
+        },
+        {
+          "gene": "TPTE2P5",
+          "studyId": "OTAR2057_IBDverse_ge_Colonocyte_stem_cell_LGR5+_ENSG00000168852",
+          "beta": -0.4184,
+          "p": 1.51e-06,
+          "q": 0.000389
+        },
+        {
+          "gene": "P4HA2",
+          "studyId": "OTAR2057_IBDverse_ge_Enterocyte_progenitor_precursor_crypt_OLFM4+_ENSG00000072682",
+          "beta": 0.2886,
+          "p": 1.9e-06,
+          "q": 0.000472
+        },
+        {
+          "gene": "ZNF831",
+          "studyId": "OTAR2057_IBDverse_ge_CD4+_memory_CXCR6+_ENSG00000124203",
+          "beta": -0.3122,
+          "p": 2.38e-06,
+          "q": 0.00057
+        },
+        {
+          "gene": "NXPE1",
+          "studyId": "OTAR2057_IBDverse_ge_Colon_Goblet_MUC2+_SPDEF+_ENSG00000095110",
+          "beta": 0.2476,
+          "p": 4.52e-06,
+          "q": 0.000983
+        },
+        {
+          "gene": "LCA5L",
+          "studyId": "OTAR2057_IBDverse_ge_Colon_Goblet_MUC2+_SPDEF+_ENSG00000157578",
+          "beta": 0.1459,
+          "p": 4.97e-06,
+          "q": 0.00105
+        },
+        {
+          "gene": "CASTOR3P",
+          "studyId": "OTAR2057_IBDverse_ge_CD4+_memory_ENSG00000239521",
+          "beta": 0.1334,
+          "p": 5.58e-06,
+          "q": 0.00111
+        },
+        {
+          "gene": "SLC25A15",
+          "studyId": "OTAR2057_IBDverse_ge_Enterocyte_top_villus_ENSG00000102743",
+          "beta": -0.347,
+          "p": 5.8e-06,
+          "q": 0.00112
+        }
+      ]
+    },
+    "colon_sqtl": {
+      "status": "ok",
+      "credible_sets": 30856,
+      "instruments_second": 23536,
+      "instruments_first": 22295,
+      "coverage_second_over_first": 1.0557,
+      "testable": true,
+      "estimates_first": 4814,
+      "significant_first": 157,
+      "estimates_second": 22297,
+      "tested_in_both": 4790,
+      "significant_first_and_tested_second": 157,
+      "same_sign": [
+        142,
+        157
+      ],
+      "same_sign_share": 0.9045,
+      "same_sign_binomial_p_one_sided": 2.03e-27,
+      "nominal_replication": [
+        94,
+        157
+      ],
+      "nominal_replication_share": 0.5987,
+      "expected_nominal_replication_upper_bound": 147.79,
+      "verdict": "replicates in direction",
+      "spearman_rho_all_tested": 0.223,
+      "pearson_r_all_tested": 0.3448,
+      "significant_second_q05": 122,
+      "significant_in_second_and_not_in_first": [
+        {
+          "gene": "CARINH",
+          "studyId": "gtex-v10_majiq_colon_sigmoid_ensg00000197536_s_132449650-132449991_132449689-132475667",
+          "beta": -0.3047,
+          "p": 3.51e-11,
+          "q": 4.07e-08
+        },
+        {
+          "gene": "IRF1",
+          "studyId": "gtex-v10_majiq_colon_sigmoid_ensg00000125347_s_132486251-132486373_132484497-132486251",
+          "beta": -0.2619,
+          "p": 4.05e-11,
+          "q": 4.07e-08
+        },
+        {
+          "gene": "FCGR2C",
+          "studyId": "gtex-v10_majiq_colon_transverse_ensg00000244682_t_161599571-161599803_161596244-161599570",
+          "beta": -0.2978,
+          "p": 3.62e-07,
+          "q": 0.000101
+        },
+        {
+          "gene": "ATAD3C",
+          "studyId": "gtex-v10_majiq_colon_transverse_ensg00000215915_t_1455460-1455519_1454500-1455460",
+          "beta": -0.1215,
+          "p": 1.25e-06,
+          "q": 0.000284
+        },
+        {
+          "gene": "FCGR2A",
+          "studyId": "gtex-v10_majiq_colon_sigmoid_ensg00000143226_t_161517975-161518603_161514875-161517974",
+          "beta": -0.2535,
+          "p": 1.53e-06,
+          "q": 0.00033
+        },
+        {
+          "gene": "MXRA8",
+          "studyId": "gtex-v10_majiq_colon_transverse_ensg00000162576_s_1354030-1354106_1353947-1354029",
+          "beta": -0.2051,
+          "p": 4.87e-06,
+          "q": 0.000872
+        },
+        {
+          "gene": "IGHG1",
+          "studyId": "gtex-v10_leafcutter_colon_transverse_14_105742385_105742777_clu_60081_-",
+          "beta": 0.1029,
+          "p": 6.66e-06,
+          "q": 0.00108
+        },
+        {
+          "gene": "CCNL2",
+          "studyId": "gtex-v10_majiq_colon_sigmoid_ensg00000221978_s_1388626-1388767_1388065-1388626",
+          "beta": 0.1413,
+          "p": 1.64e-05,
+          "q": 0.00222
+        },
+        {
+          "gene": "FDX2",
+          "studyId": "gtex-v10_majiq_colon_transverse_ensg00000267673_s_10315852-10316015_10315796-10315851",
+          "beta": 0.2138,
+          "p": 1.87e-05,
+          "q": 0.0024
+        },
+        {
+          "gene": "RPS16",
+          "studyId": "gtex-v10_leafcutter_colon_sigmoid_19_39433761_39434300_clu_13639_-",
+          "beta": -0.0789,
+          "p": 2.71e-05,
+          "q": 0.00324
+        },
+        {
+          "gene": "LINC02478",
+          "studyId": "gtex-v10_leafcutter_colon_transverse_2_160258046_160271126_clu_58433_-",
+          "beta": -0.1894,
+          "p": 3.46e-05,
+          "q": 0.00386
+        },
+        {
+          "gene": "EIF3C",
+          "studyId": "gtex-v10_leafcutter_colon_transverse_16_28715434_28723164_clu_21430__",
+          "beta": 0.0811,
+          "p": 3.66e-05,
+          "q": 0.00399
+        },
+        {
+          "gene": "ATP23",
+          "studyId": "gtex-v10_majiq_colon_transverse_ensg00000166896_t_57951758-57951895_57949832-57951762",
+          "beta": -0.215,
+          "p": 4.03e-05,
+          "q": 0.0043
+        },
+        {
+          "gene": "C3orf18",
+          "studyId": "gtex-v10_majiq_colon_sigmoid_ensg00000088543_t_50558025-50559737_50559737-50567463",
+          "beta": -0.2524,
+          "p": 5.64e-05,
+          "q": 0.00577
+        },
+        {
+          "gene": "MPI",
+          "studyId": "gtex-v10_majiq_colon_transverse_ensg00000178802_t_74897512-74899441_74891489-74897539",
+          "beta": -0.4003,
+          "p": 6.4e-05,
+          "q": 0.0063
+        }
+      ]
+    },
+    "colon_tuqtl": {
+      "status": "ok",
+      "credible_sets": 15205,
+      "instruments_second": 11499,
+      "instruments_first": 10924,
+      "coverage_second_over_first": 1.0526,
+      "testable": true,
+      "estimates_first": 4500,
+      "significant_first": 133,
+      "estimates_second": 10795,
+      "tested_in_both": 4481,
+      "significant_first_and_tested_second": 132,
+      "same_sign": [
+        117,
+        132
+      ],
+      "same_sign_share": 0.8864,
+      "same_sign_binomial_p_one_sided": 4.53e-21,
+      "nominal_replication": [
+        77,
+        132
+      ],
+      "nominal_replication_share": 0.5833,
+      "expected_nominal_replication_upper_bound": 125.25,
+      "verdict": "replicates in direction",
+      "spearman_rho_all_tested": 0.21,
+      "pearson_r_all_tested": 0.2993,
+      "significant_second_q05": 89,
+      "significant_in_second_and_not_in_first": [
+        {
+          "gene": "IRF1",
+          "studyId": "gtex-v10_txrev_colon_sigmoid_ensg00000125347_grp_2_contained_enst00000472045",
+          "beta": 0.1596,
+          "p": 3.54e-11,
+          "q": 2.36e-08
+        },
+        {
+          "gene": "TMEM259",
+          "studyId": "gtex-v10_txrev_colon_sigmoid_ensg00000182087_grp_2_upstream_enst00000592052",
+          "beta": 0.2384,
+          "p": 1.72e-07,
+          "q": 5e-05
+        },
+        {
+          "gene": "FCGR2A",
+          "studyId": "gtex-v10_txrev_colon_transverse_ensg00000143226_grp_2_downstream_enst00000467525",
+          "beta": -0.1221,
+          "p": 8.2e-07,
+          "q": 0.000191
+        },
+        {
+          "gene": "FCGR2B",
+          "studyId": "gtex-v10_txrev_colon_sigmoid_ensg00000072694_grp_1_contained_enst00000485778",
+          "beta": 0.216,
+          "p": 9.65e-07,
+          "q": 0.000214
+        },
+        {
+          "gene": "CCL2",
+          "studyId": "gtex-v10_txrev_colon_transverse_ensg00000108691_grp_2_downstream_enst00000582017",
+          "beta": -0.1572,
+          "p": 1.1e-06,
+          "q": 0.000234
+        },
+        {
+          "gene": "DLG5",
+          "studyId": "gtex-v10_txrev_colon_transverse_ensg00000151208_grp_1_contained_enst00000476354",
+          "beta": -0.109,
+          "p": 4.14e-06,
+          "q": 0.000703
+        },
+        {
+          "gene": "MXRA8",
+          "studyId": "gtex-v10_txrev_colon_transverse_ensg00000162576_grp_2_upstream_ensg00000162576_cage23",
+          "beta": -0.275,
+          "p": 4.87e-06,
+          "q": 0.000741
+        },
+        {
+          "gene": "SLX9",
+          "studyId": "gtex-v10_txrev_colon_transverse_ensg00000160256_grp_1_contained_enst00000479127",
+          "beta": -0.0995,
+          "p": 4.92e-06,
+          "q": 0.000741
+        },
+        {
+          "gene": "DVL1",
+          "studyId": "gtex-v10_txrev_colon_sigmoid_ensg00000107404_grp_1_upstream_enst00000378891",
+          "beta": -0.0923,
+          "p": 1.11e-05,
+          "q": 0.00153
+        },
+        {
+          "gene": "CCNL2",
+          "studyId": "gtex-v10_txrev_colon_transverse_ensg00000221978_grp_1_contained_enst00000492998",
+          "beta": 0.1512,
+          "p": 1.64e-05,
+          "q": 0.00212
+        },
+        {
+          "gene": "FDX2",
+          "studyId": "gtex-v10_txrev_colon_sigmoid_ensg00000267673_grp_2_upstream_ensg00000267673_cage4",
+          "beta": 0.1126,
+          "p": 1.87e-05,
+          "q": 0.00229
+        },
+        {
+          "gene": "COX5A",
+          "studyId": "gtex-v10_txrev_colon_sigmoid_ensg00000178741_grp_1_downstream_enst00000322347",
+          "beta": -0.157,
+          "p": 2.56e-05,
+          "q": 0.00307
+        },
+        {
+          "gene": "CEP43",
+          "studyId": "gtex-v10_txrev_colon_sigmoid_ensg00000213066_grp_1_downstream_enst00000646989",
+          "beta": 0.1956,
+          "p": 4.04e-05,
+          "q": 0.00459
+        },
+        {
+          "gene": "ULK3",
+          "studyId": "gtex-v10_txrev_colon_transverse_ensg00000140474_grp_1_contained_enst00000440863",
+          "beta": -0.0533,
+          "p": 7.61e-05,
+          "q": 0.00812
+        },
+        {
+          "gene": "RPS16",
+          "studyId": "gtex-v10_txrev_colon_transverse_ensg00000105193_grp_2_contained_enst00000601390",
+          "beta": -0.1495,
+          "p": 7.66e-05,
+          "q": 0.00812
+        }
+      ]
+    }
+  },
+  "plasma_subsets": {
+    "stay_significant_with_random_effects": {
+      "genes_in_first": 23,
+      "tested_in_both": 23,
+      "significant_first_and_tested_second": 23,
+      "same_sign": [
+        20,
+        23
+      ],
+      "same_sign_share": 0.8696,
+      "same_sign_binomial_p_one_sided": 0.000244,
+      "nominal_replication": [
+        14,
+        23
+      ],
+      "expected_nominal_replication_upper_bound": 22.52,
+      "verdict": "replicates in direction"
+    },
+    "lose_significance_with_random_effects": {
+      "genes_in_first": 41,
+      "tested_in_both": 41,
+      "significant_first_and_tested_second": 41,
+      "same_sign": [
+        36,
+        41
+      ],
+      "same_sign_share": 0.878,
+      "same_sign_binomial_p_one_sided": 3.92e-07,
+      "nominal_replication": [
+        18,
+        41
+      ],
+      "expected_nominal_replication_upper_bound": 36.41,
+      "verdict": "replicates in direction"
+    },
+    "controls": [
+      {
+        "gene": "IL12B",
+        "first": {
+          "beta": 0.4314,
+          "p": 6.58e-25
+        },
+        "second": {
+          "beta": 0.2299,
+          "p": 9.59e-07
+        },
+        "same_sign": true
+      },
+      {
+        "gene": "IL10",
+        "first": {
+          "beta": -2.6388,
+          "p": 8.09e-24
+        },
+        "second": {
+          "beta": -3.1624,
+          "p": 1.54e-31
+        },
+        "same_sign": true
+      },
+      {
+        "gene": "CD274",
+        "first": {
+          "beta": -0.5187,
+          "p": 3.54e-10
+        },
+        "second": {
+          "beta": -0.3156,
+          "p": 0.000269
+        },
+        "same_sign": true
+      }
+    ]
+  }
+}
