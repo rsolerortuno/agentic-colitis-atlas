@@ -16,10 +16,10 @@ def audit() -> dict:
 
 def test_the_stored_audit_passed_every_check():
     a = audit()
-    assert a["all_ok"] is True and a["n_checks"] == len(a["checks"]) == 37
+    assert a["all_ok"] is True and a["n_checks"] == len(a["checks"]) == 38
     assert all(c["ok"] for c in a["checks"])
     numeric = [c["max_abs_difference"] for c in a["checks"] if "max_abs_difference" in c]
-    assert len(numeric) == 34 and max(numeric) < 1e-9
+    assert len(numeric) == 35 and max(numeric) < 1e-9
     assert set(a["atlas_commits"]) == {"colitis", "ccrcc"} and all(len(v) == 40 for v in a["atlas_commits"].values())
 
 

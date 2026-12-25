@@ -3,8 +3,8 @@
  "date": "2026-12-25",
  "what": "independent re-implementation of the core estimators of both atlases",
  "atlas_commits": {
-  "colitis": "453b62fb46e6b6643a84a544fc79d79717a7534e",
-  "ccrcc": "456f3189bfb5a87cd859fd5b70f6c105c9656ee9"
+  "colitis": "1bd2aa0c56fff9408cb9f8ff0026db3e87b7f5f8",
+  "ccrcc": "3a233ef6fff0c8e563f504eb729fea5b3ce88f16"
  },
  "libraries": {
   "scikit-learn": "1.10.0",
@@ -350,8 +350,17 @@
    "ok": true,
    "genes_with_negative_tau2_in_statsmodels": 85,
    "note": "statsmodels leaves a negative DL tau^2 as it is; the standard estimator truncates it at 0, so the random-effects result equals the fixed-effect one"
+  },
+  {
+   "check": "colitis: Hartung-Knapp-Sidik-Jonkman estimate, standard error and p value of the same 2,000 genes against statsmodels (variance floored at the DerSimonian-Laird one, t distribution on k - 1 degrees of freedom)",
+   "n": 2000,
+   "max_abs_difference": 2.886579864025407e-15,
+   "tolerance": 1e-09,
+   "ok": true,
+   "genes_where_the_hksj_variance_is_the_wider_one": 1408,
+   "genes_with_negative_tau2_in_statsmodels": 85
   }
  ],
  "all_ok": true,
- "n_checks": 37
+ "n_checks": 38
 }

@@ -158,6 +158,26 @@ for gname in genes:
 record("colitis: DerSimonian-Laird random-effects estimate and standard error of 2,000 genes against statsmodels combine_effects (tau^2 truncated at 0)", len(genes), max(dd), 1e-9,
        genes_with_negative_tau2_in_statsmodels=n_trunc, note="statsmodels leaves a negative DL tau^2 as it is; the standard estimator truncates it at 0, so the random-effects result equals the fixed-effect one")
 
+# ---------------------------------------------------------------- 6. Hartung-Knapp-Sidik-Jonkman test of the same genes (the Block 16 sensitivity of the expression stream)
+# Expected values come from statsmodels (var_hksj_re for tau^2 >= 0; for the genes whose statsmodels tau^2 is negative, the standard estimator truncates it at 0, the weights are the fixed-effect ones
+# and the HKSJ variance is Cochran's Q over (k - 1) times the fixed-effect variance), floored at the DerSimonian-Laird variance as the atlas does, with the p value from a t distribution on k - 1 degrees of freedom.
+from ucatlas.meta_sensitivity import hksj                                              # noqa: E402
+
+dh, n_wider = [], 0
+for gname in genes:
+    x = grp[gname]; fc, se_ = x["log2fc"].to_numpy(), x["se"].to_numpy(); k = len(fc)
+    res = combine_effects(fc, se_ ** 2, method_re="dl", use_t=False); sf = res.summary_frame()
+    if res.tau2 >= 0:
+        row, var_hk = "random effect", float(np.asarray(res.var_hksj_re).ravel()[0])
+    else:
+        row = "fixed effect"; var_hk = float(res.q) * float(sf.loc[row, "sd_eff"]) ** 2 / (k - 1)
+    est_e, var_floor = float(sf.loc[row, "eff"]), float(sf.loc[row, "sd_eff"]) ** 2
+    s_e = float(np.sqrt(max(var_hk, var_floor))); p_e = float(2 * stats.t.sf(abs(est_e / s_e), k - 1)); n_wider += int(var_hk > var_floor)
+    est_m, s_m, p_m, k_m = hksj(fc, se_)
+    dh.append(max(abs(est_m - est_e), abs(s_m - s_e), abs(p_m - p_e), float(k_m != k)))
+record("colitis: Hartung-Knapp-Sidik-Jonkman estimate, standard error and p value of the same 2,000 genes against statsmodels (variance floored at the DerSimonian-Laird one, t distribution on k - 1 degrees of freedom)", len(genes), max(dh), 1e-9,
+       genes_where_the_hksj_variance_is_the_wider_one=n_wider, genes_with_negative_tau2_in_statsmodels=n_trunc)
+
 out = {"milestone": "B16", "date": date.today().isoformat(), "what": "independent re-implementation of the core estimators of both atlases", "atlas_commits": {name: subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() for name, repo in (("colitis", UC), ("ccrcc", CC))},
        "libraries": {"scikit-learn": __import__("sklearn").__version__, "statsmodels": sm.__version__, "scipy": stats.__name__ and __import__("scipy").__version__, "numpy": np.__version__},
        "checks": CHECKS, "all_ok": all(c["ok"] for c in CHECKS), "n_checks": len(CHECKS)}
