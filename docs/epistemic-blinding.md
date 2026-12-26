@@ -121,14 +121,14 @@ Pre-registered in `evals/history.md` at commit **`f5c2d40dbcbe1d178e532aa42dcdd8
 
 ## 8. Audit of the scrubber at the server boundary (`2026-12-26`; the runs above are blinding v1)
 
-While the blinding was ported to the ccRCC atlas, a probe called every MCP tool that takes a gene with the **opaque id** of genes with no record anywhere (`OR1A1`) and of candidates (`SERPINB5`, `IL6` and 15 more) and looked for the **real symbol** in the replies. It found two ways in which the blinding used by the runs of sections 1 to 7 let a symbol through:
+While the blinding was ported to the ccRCC atlas, a probe called every MCP tool that takes a gene with the **opaque id** of a gene with no record anywhere (`OR1A1`) and of two candidates (`SERPINB5`, `IL6`) and looked for the **real symbol** in the replies. It found two ways in which the blinding used by the runs of sections 1 to 7 let a symbol through:
 
 | Leak | Tools (blinded specialists that could call them) | Cause |
 |---|---|---|
 | The message for a gene that has no record carried `"gene": "<real symbol>"` | `pathway.antitnf_singlecell` (`agente-aplicado`), `external.open_targets_association` (`agente-externo`), `kg.pubtator_relations` (literature agent only, outside the blinded team) | These replies are built without `clean()`, so the scrubber never saw them; the tool had decoded the opaque id to work on the real symbol. |
 | A paper title that names the gene in a compound, *"... via the SERPINB5-mediated pathway"* | `external.mouse_phenotype` (`agente-externo`), `kg.neighbors` (`agente-expresion`), `kg.evidence_for` (all five) | The token pattern took `SERPINB5-mediated` as one word, which is not a gene alias. |
 
-**Fix (`2026-12-26`, `tests/test_blinding_boundary.py`).** `AuditedServer` (`src/ucatlas/mcp_servers/common.py`) wraps every tool of the five servers and blinds the whole reply, whatever path built it (blinding twice gives what blinding once gives; the fault injection stays in `clean()`, as it was when section 1 of `docs/fault-injection.md` was run); and a word with a hyphen or an underscore (`SERPINB5-mediated`, `IL12B_HUMAN`) is scrubbed part by part. After the fix the same probe, `18` genes by every tool with a gene argument (`450` calls), finds no real symbol in any reply.
+**Fix (`2026-12-26`, `tests/test_blinding_boundary.py`).** `AuditedServer` (`src/ucatlas/mcp_servers/common.py`) wraps every tool of the five servers and blinds the whole reply, whatever path built it (blinding twice gives what blinding once gives; the fault injection stays in `clean()`, as it was when section 1 of `docs/fault-injection.md` was run); and a word with a hyphen or an underscore (`SERPINB5-mediated`, `IL12B_HUMAN`) is scrubbed part by part. After the fix, a wider probe (`18` genes, the three above and `15` more, by every tool with a gene argument: `450` calls) finds no real symbol in any reply.
 
 **What this does and does not change.**
 - The archived runs keep the specialists' findings and not the tool replies, so it is **not known whether a blinded specialist actually received a real symbol**; the statements above (`0` real HGNC symbols in `findings.json`, the guess rates, the Jaccard values) are what was measured and stay as they are.
