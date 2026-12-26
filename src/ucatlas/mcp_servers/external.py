@@ -2,15 +2,14 @@
 from __future__ import annotations
 
 import pandas as pd
-from mcp.server.fastmcp import FastMCP
 
 from .. import external as ext
 from ..config import load
 from ..graph import evidence_id
 from ..paths import PROCESSED, RAW
-from .common import canonical_gene, clean, existing
+from .common import AuditedServer, canonical_gene, clean, existing
 
-mcp = FastMCP("external-mcp")
+mcp = AuditedServer("external-mcp")
 
 
 def _ensembl(symbol: str) -> str | None:

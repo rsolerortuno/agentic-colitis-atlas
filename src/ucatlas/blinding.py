@@ -368,7 +368,8 @@ class Blinder:
             else None
         )
         # Token regex scans candidate gene/alias/drug tokens and looks up in O(1) dict (no 100k-branch regex!)
-        self._token_re = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z][A-Za-z0-9\-]{1,32})(?![A-Za-z0-9_])")
+        # a word may carry hyphens and underscores (SERPINB5-mediated, IL6_HUMAN): such a token is scrubbed part by part
+        self._token_re = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z][A-Za-z0-9_\-]{1,40})(?![A-Za-z0-9_])")
 
     def decode_gene(self, symbol: str) -> str | None:
         s = (symbol or "").strip().upper()
@@ -384,6 +385,29 @@ class Blinder:
 
     def decode_drug(self, opaque_id: str) -> str | None:
         return self.opaque_to_drug.get((opaque_id or "").strip().upper())
+
+    def _blind_word(self, raw: str) -> str:
+        """One word: the opaque id when it names a gene, a protein or a drug, the word itself otherwise."""
+        up, low = raw.upper(), raw.lower()
+        if up.startswith(("GENE_", "DRUG_", "__EVHOLD_")) or up in PROSE_STOPWORDS:
+            return raw
+        if self.blind_drugs and low in self.drug_to_opaque:
+            return self.drug_to_opaque[low]
+        # exact approved symbol, previous symbol or alias (plain lowercase English words stay unless explicitly listed)
+        if up in self.alias_to_opaque:
+            if raw.islower() and low not in self._explicit_lower:
+                return raw
+            return self.alias_to_opaque[up]
+        if low in self._explicit_lower:
+            return self._explicit_lower[low]
+        return raw
+
+    def _blind_token(self, raw: str) -> str:
+        out = self._blind_word(raw)
+        if out != raw or not ("-" in raw or "_" in raw) or raw.upper().startswith(("GENE_", "DRUG_", "__EVHOLD_")):
+            return out
+        parts = re.split(r"([-_])", raw)                           # SERPINB5-mediated, IL6_HUMAN: each part is a word of its own
+        return "".join(p if p in ("-", "_") or len(p) < 2 else self._blind_word(p) for p in parts)
 
     def blind_text(self, text: str) -> str:
         if not text:
@@ -405,24 +429,7 @@ class Blinder:
         if self._phrase_re is not None:
             s = self._phrase_re.sub(lambda m: self._explicit_lower.get(m.group(1).lower(), m.group(0)), s)
 
-        def _repl_tok(m: re.Match) -> str:
-            raw = m.group(1)
-            up = raw.upper()
-            low = raw.lower()
-            if up.startswith("GENE_") or up.startswith("DRUG_") or up.startswith("__EVHOLD_") or up in PROSE_STOPWORDS:
-                return raw
-            if self.blind_drugs and low in self.drug_to_opaque:
-                return self.drug_to_opaque[low]
-            # Exact approved symbol, previous symbol, or alias match (avoid replacing plain lowercase English words unless explicitly listed)
-            if up in self.alias_to_opaque:
-                if raw.islower() and low not in self._explicit_lower:
-                    return raw
-                return self.alias_to_opaque[up]
-            if low in self._explicit_lower:
-                return self._explicit_lower[low]
-            return raw
-
-        s = self._token_re.sub(_repl_tok, s)
+        s = self._token_re.sub(lambda m: self._blind_token(m.group(1)), s)
         for idx, tok in enumerate(ev_tokens):
             s = s.replace(f"__EVHOLD_{idx}__", tok)
         return s

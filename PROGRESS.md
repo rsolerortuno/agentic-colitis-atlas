@@ -2,7 +2,7 @@
 
 Spec: [OBJETIVO.md](OBJETIVO.md). A milestone is closed only when its check passes; evidence is recorded below.
 
-**Current milestone:** Block 16 (2026-12-25), merged into `main`. M0-M18 below were closed on 2026-11-10; the sections after them follow in date order, up to Block 16.
+**Current milestone:** the agentic parity pass (2026-12-26), merged into `main`. M0-M18 below were closed on 2026-11-10; the sections after them follow in date order, up to Block 16 and the parity pass.
 
 | Milestone | Status | Evidence |
 |---|---|---|
@@ -195,3 +195,13 @@ Merged into `main` and pushed on 2026-12-25 with the author's approval (merge co
 | Independent re-implementation audit of the estimators | `4e6a17e`, `61ea603` (Hartung-Knapp check), `90969e0` (final heads) | ✅ passed | 38 checks against scikit-learn, statsmodels and plain NumPy, largest absolute difference 3.4e-15 over 35 numerical comparisons; `scripts/estimator_audit_b16.py`, `evals/block13/b16_estimator_audit.json`, 3 tests. |
 | Code hygiene and a hash label | `0866ab0` | ✅ passed | Static analysis found no defect that changes a result; a dead read, a missing import, two mutable defaults and an unused set removed; the Block 12 README labels `protocol.md` and `protocol.json` correctly (erratum in the history). |
 | README, publication tracker and reproduction guide | `453b62f`, `1bd2aa0` | ✅ passed | The publication tracker states the real status of each item (it still described the November branches); the README adds the held-out and second-outcome checks; the reproduction guide describes how to rerun Block 16. |
+
+## Agentic parity pass (2026-12-26)
+Merged into `main` and pushed on 2026-12-26 with the author's approval; developed on the branch `arch/parity-2026-12-26` (commits `e776fce` to `9944918`). Structure only: the agentic layer of the two atlases is the same, slot by slot (`docs/agentic-layer-parity.md`); no score, list, graph or published number changed (held-out check 12 of 12).
+
+| Step | Commit | Status | Notes |
+|---|---|---|---|
+| Agentic contract, parity script, generated page and test | `e776fce` | ✅ passed | The same contract and test as in the ccRCC repository; synced after each ccRCC change (`733699f`, `0fe6c2d`, `2d5e694`). |
+| Structure tool and normal-tissue protein tool | `c2a4cd3`, `0f4db28` | ✅ passed | `structure_pockets` for the cells agent (87 records), `normal_tissue_protein` for the expression agent (12,485 records). |
+| Blinding at the server boundary | `1d6fd2e`, `e53752f` | ✅ passed | A probe found the real symbol in six tools under blinding (messages built outside `clean()` and paper titles with hyphenated compounds); fixed, and a probe of 18 genes (450 calls) finds none. The archived blinded runs keep findings and not tool replies: the exposure is unknown (section 8 of `docs/epistemic-blinding.md`). |
+| Guide, report comparison, architecture picture, history | `fa4e9d7`, `3ac482a`, `9944918` | ✅ passed | `assets/architecture.svg` is generated from the code and a test keeps it current. |
