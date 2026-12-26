@@ -45,7 +45,7 @@ Every layer has one of three roles, defined under the table, so none is left out
 5. **Verify.** A checker tests every sentence. The cited record must exist and belong to the same gene, each number must match its field with the right sign and unit, the up or down wording must agree with the data, and the record must not have changed since the agent read it. Sentences that fail are removed.
 6. **Render.** Python builds the interactive report. No language model writes a number or the HTML.
 
-![From biopsy cohorts to candidate dossiers, claim checks and the interactive atlas](assets/uc-architecture.png)
+![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.svg)
 
 ## Explore it
 
