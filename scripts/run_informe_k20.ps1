@@ -6,7 +6,8 @@
 param(
   [Parameter(Mandatory = $true)][ValidatePattern('^\d{4}-\d{2}-\d{2}_[A-Za-z0-9]+$')][string]$Run,
   [ValidateSet('team', 'single')][string]$Mode = 'team',
-  [string]$Model = 'claude-opus-5-5'           # the pre-registered orchestrator; amendment 1 of the pre-registration changes it for the four runs
+  [string]$Model = 'claude-opus-5-5',          # the pre-registered orchestrator; amendment 1 of the pre-registration changes it for the four runs
+  [double]$MaxBudgetUsd = 0                    # --max-budget-usd of the call; 0 = the cap of the B18 v2 pre-registration (team 15, single 10)
 )
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
@@ -30,8 +31,9 @@ $graphBefore = (Get-FileHash $graph -Algorithm SHA256).Hash
 $graphCopy = "$graph.before_$Run"
 Copy-Item $graph $graphCopy
 $tools = "mcp__expression-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,mcp__pathway-mcp,Bash(uv run python scripts/*),PowerShell(uv run python scripts/*),Read,Write,Edit"
-if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task" } else { $cmd = "/informe_single_k20"; $allowed = $tools }
-& $claude -p $cmd --model $Model --mcp-config .mcp.json --allowedTools $allowed --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
+if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task"; $cap = 15 } else { $cmd = "/informe_single_k20"; $allowed = $tools; $cap = 10 }
+if ($MaxBudgetUsd -gt 0) { $cap = $MaxBudgetUsd }
+& $claude -p $cmd --model $Model --mcp-config .mcp.json --allowedTools $allowed --max-budget-usd $cap --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
 $code = $LASTEXITCODE
 Copy-Item -Force $graphCopy $graph
 Remove-Item $graphCopy
