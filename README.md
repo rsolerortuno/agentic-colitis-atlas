@@ -1,22 +1,69 @@
 # Ulcerative Colitis Target Atlas
 
-**When a gene looks more active in an inflamed biopsy, are cells changing what they do, or are different cells arriving?**
+[![tests](https://github.com/rsolerortuno/agentic-colitis-atlas/actions/workflows/tests.yml/badge.svg)](https://github.com/rsolerortuno/agentic-colitis-atlas/actions/workflows/tests.yml)
 
-[**Explore the interactive atlas →**](https://rsolerortuno.github.io/agentic-colitis-atlas/) · [Methods and results](GUIDE.md) · [Rebuild the atlas](docs/reproduction.md)
+**Which genes are worth testing first as ulcerative colitis (UC) drug targets? This atlas ranks them by combining every public omic layer, from biopsy RNA to single cells, tissue sections and human genetics, and checks each sentence it writes against the evidence behind it.**
 
-Start with **CXCR2**. It ranks near the top across eight biopsy cohorts. Single-cell data place most of its signal in neutrophils. After accounting for the mix of cells in each biopsy, only **17% of the original expression change** remains. That changes how we interpret the signal.
+[**Explore the interactive atlas →**](https://rsolerortuno.github.io/agentic-colitis-atlas/) · [Methods and results](GUIDE.md) · [Rebuild the atlas](docs/reproduction.md) · [Kidney cancer atlas, same engine](https://github.com/rsolerortuno/agentic-kidney-atlas)
 
-## Follow a candidate through the evidence
+## Why combine every omic
 
-1. **Start with the shortlist.** Explore 16 candidates selected from a screen of roughly 26,500 genes. Each dossier explains the selection and proposes an experiment that could challenge it.
-2. **Locate the signal.** Compare four single-cell atlases with Xenium, Visium and CosMx tissue sections. Check which cells express the gene and where they sit.
-3. **Look for independent support.** Compare human genetics, treatment response, pathways and 3D protein structures. Follow the evidence links to see where results disagree.
+Each omic answers one question and has one blind spot. Bulk RNA mixes cell types, single-cell data come from few patients, genetics says little about the tissue, and drug databases only know what has already been tried. A target picked from one layer inherits that layer's blind spot.
 
-## How much can you trust the ranking?
+**CXCR2 shows the problem.** It ranks near the top across eight biopsy cohorts. Single-cell data place most of its signal in neutrophils, and after accounting for the mix of cells in each biopsy only **17% of the original expression change** remains. CXCR2 marks neutrophils arriving, not the tissue changing. No single omic shows that; together they do.
 
-In a retrospective test against 59 clinical UC targets, the multi-omics profile reached **0.0654 average precision** versus **0.0064** for predicted tractability alone when both excluded ligand history (that comparator is not a row of the table below; it is in the ranking audit). A separate score that uses known drug history reached **0.2291**. That comparison partly rewards prior drug development. [Read the ranking audit](docs/ranking-audit.md).
+So the atlas asks every layer its own question about the same gene, puts the answers on one scale, and ranks a gene highly when several layers agree.
 
-Two later checks qualify the ranking. Public cohorts that played no part in building the atlas agree with its tissue effects (Spearman rho 0.83 and 0.77 in two colitis cohorts; [held-out validation](evals/heldout_v4/README.md)), and the Mendelian-randomisation hits keep their sign in an independent outcome (FinnGen R13: 56 of 64 plasma hits), but with a random-effects standard error only 23 of those 64 stay significant ([Block 16 notes](GUIDE.md)).
+## How the omics add up
+
+Every layer has one of three roles, defined under the table, so none is left out.
+
+| Omic layer | Question it asks | Role |
+| --- | --- | --- |
+| Biopsy RNA, 8 cohorts | Is the gene changed in UC, in every cohort and within the same patient? | **Score**: expression, replication, inflammation · **Light**: reproducible |
+| Cell mix of each biopsy | Does the tissue change, or do cells arrive? | **Score**: target profile · **Light**: tissue change |
+| Single cells, 4 atlases | Which cell makes it? | **Light**: cell source |
+| Tissue sections (Xenium, CosMx, Visium) | Where does it sit, and next to which cells? | **Context** |
+| Proteomics | Does the RNA change show up as protein? | **Light**: protein |
+| Human genetics: Open Targets, Mendelian randomisation (plasma, colon, gut cells), variant effects predicted from DNA sequence | Does the gene cause disease, and in which direction? | **Score**: genetics · **Light**: causal genetics · starts the genetics-first list |
+| Disease activity | Does it follow how severe the disease is? | **Score**: biomarker profile |
+| Pathways, cell-to-cell signalling, treatment response | Which circuits drive disease, and who responds to which drug? | **Context** |
+| Literature | What is published, checked word for word? | **Score**: literature · **Light**: literature |
+| Drugs, tractability, protein structure, safety, mouse models | Can a drug reach it, is it safe, has it been tested in colitis models? | **Score**: tractability · **Lights**: druggable, safety, mouse |
+
+- **Score** adds points to the scores that rank every gene: the convergence score (six streams) and the target and biomarker profiles, which use measurements only. Each stream is scaled from 0 to 1 and multiplied by a weight fixed in [`config.yaml`](config.yaml) before the results were examined. In the convergence score no stream can supply more than 2 of the 7.5 points, and biopsy RNA supplies three of the six streams, 4 of the 7.5 points.
+- **Light** is a green, amber, red or grey check that each shortlisted gene gets for each question. Green adds 2 points, amber 1 and red takes away 1. Grey means no data and adds nothing, so a gene never gains from a missing measurement. The mouse light is shown but not scored. Mendelian randomisation sets a light but is in no score; making it a stream would need its own pre-registration.
+- **Context** appears in the report and is read by the specialist agents, but changes no number.
+- **Declared gaps.** A layer that cannot be built is declared, not dropped: no public UC mucosal phosphoproteome or colon protein-QTL study exists, controlled-access genomics was not requested, and the host microbiome is not built ([coverage standard](docs/coverage-standard.md)).
+
+## How it works, step by step
+
+1. **Measure.** Python runs every statistic on public data: eight biopsy cohorts, single cells, tissue sections, genetics, pathways, treatment response and drug databases. No language model sees raw data or computes a number.
+2. **Store with receipts.** Each result enters a knowledge graph as a claim attached to an evidence record that holds the value, the dataset and the date. The database refuses a claim without a record.
+3. **Score.** Fixed rules turn the layers into a ranking of about 26,500 genes, with an interval from 1,000 random re-weightings, and into nine lights for every shortlisted gene.
+4. **Interpret.** Six specialist agents read the graph through five MCP servers, each with its own limited tools, and write short findings: expression, cells, pathways, translational questions, external genetics and drugs, and literature. An orchestrator writes the summary and checks that every key finding reaches it.
+5. **Verify.** A checker tests every sentence. The cited record must exist and belong to the same gene, each number must match its field with the right sign and unit, the up or down wording must agree with the data, and the record must not have changed since the agent read it. Sentences that fail are removed.
+6. **Render.** Python builds the interactive report. No language model writes a number or the HTML.
+
+![From biopsy cohorts to candidate dossiers, claim checks and the interactive atlas](assets/uc-architecture.png)
+
+## Explore it
+
+| Question | Where to look in the atlas |
+| --- | --- |
+| Does the signal replicate? | Compare the eight biopsy cohorts, then the protein level in an independent proteomics study. |
+| Which cells carry it? | Compare four single-cell atlases with Xenium, CosMx and Visium tissue sections. Check how much of the change survives the adjustment for cell mix. |
+| What kind of target might it be? | Compare human genetics, treatment response, pathways and 3D protein structures. Then open the 16 candidates selected from a screen of about 26,500 genes: each dossier explains the choice and proposes an experiment that could disprove it. |
+
+## How far to trust it
+
+| Question | What we measured |
+| --- | --- |
+| Does it recover known targets? | Against 59 clinical UC targets the target profile reached **0.0654 average precision**, against **0.0064** for predicted tractability alone, both without ligand history (that comparator is not a row of the table below; it is in the [ranking audit](docs/ranking-audit.md)). A score that uses known drug history reached 0.2291, which partly rewards prior drug development. |
+| Does every layer pull its weight? | In the target profile only expression is detectably needed, and 59 known targets are too few to say more. Removing the rise in expression cuts average precision from 0.062 to 0.020; removing genetics, tissue change or tractability does not change it detectably, although the AUROC falls most without tractability (0.845 to 0.739) ([ablation, post hoc](evals/block13/b16_ablation_colitis.json)). The other layers stay because each asks a question the benchmark cannot, such as which cell makes the gene. |
+| Does it hold on data it never saw? | Public cohorts that played no part in building the atlas agree with its tissue effects (Spearman rho 0.83 and 0.77 in two colitis cohorts; [held-out validation](evals/heldout_v4/README.md)). Mendelian-randomisation hits keep their sign in an independent outcome (FinnGen R13: 56 of 64 plasma hits), but with a random-effects standard error only 23 of those 64 stay significant. |
+| Are the written findings right? | Automated checks flagged none of 140 statements. An AI-assisted review found 6 of 677 claims unsupported by their citations and no direct contradictions ([claim review](docs/phase-1.md)). |
+| What happens when a tool fails? | When one cohort replaced a multi-cohort result, a new check raised detection from 41.5% to 80.8% across 400 calls ([tool failures](docs/fault-injection.md)). Masking gene identities changed the shortlist; hiding drug names made genes harder to recognise, but overlap with the original shortlist stayed low ([blinded selection](docs/epistemic-blinding.md)). |
 
 <details>
 <summary>Show the full benchmark table, including historical cutoffs</summary>
@@ -45,20 +92,31 @@ Retrospective recovery of clinical references (tie-aware step-function Average P
 
 </details>
 
-## What did the agents get wrong?
+## Run it yourself
 
-Python calculates the statistics and renders the report. Six specialist agents use five MCP servers to inspect evidence and draft explanations. We tested where that process can fail.
+You need [uv](https://docs.astral.sh/uv/).
 
-| Test | What we found |
+```bash
+uv sync --frozen
+uv run pytest -q -m "not network"    # the tests that need no downloaded data
+```
+
+The full rebuild downloads about 6 GB of public data and runs `uv run ucatlas run-all`, which refuses to start if an input, the configuration or the lock file has changed ([step-by-step guide](docs/reproduction.md)). To query the frozen evidence from your own AI client through MCP, see [docs/mcp-setup.md](docs/mcp-setup.md).
+
+## Where things are
+
+| Path | What it holds |
 | --- | --- |
-| [Claim review](docs/phase-1.md) | Automated checks flagged none of 140 statements. An AI-assisted review found 6 of 677 claims unsupported by their citations and no direct contradictions. |
-| [Tool failures](docs/fault-injection.md) | When one cohort replaced a multi-cohort result, a new check raised detection from 41.5% to 80.8% across 400 calls. |
-| [Blinded selection](docs/epistemic-blinding.md) | Masking gene identities changed the shortlist. Hiding drug names made genes harder to recognise, but overlap with the original shortlist stayed low. |
+| `config.yaml` | every threshold and weight, fixed before the results were examined |
+| `src/ucatlas/` | the code: statistics, graph, scoring, verifier, report |
+| `.claude/agents/` | the specialist agents and their tools |
+| `runs/` | saved agent outputs and their verification |
+| `evals/` | benchmarks, validations and the [history of every change](evals/history.md) |
+| `docs/` | audits and guides |
+| `reports/` | the interactive HTML report |
 
-[View the full workflow](assets/uc-architecture.png) · [Query frozen evidence via MCP](docs/mcp-setup.md)
+## Limits, licence and citation
 
-![From biopsy cohorts to candidate dossiers, claim checks and the interactive atlas](assets/uc-architecture.png)
+**Research limits.** The 16 candidates await experimental validation. The 28 November 2026 report is newer than the 11 November input manifest, so a full reproduction of that report is unconfirmed. [Publication status](docs/publication-status.md)
 
-**Research limits.** The 16 candidates await experimental validation. The 28 November 2026 report is newer than the 11 November input manifest. Full reproduction of that report remains unconfirmed.
-
-[Publication status](docs/publication-status.md) · [Licence: MIT for code](LICENSE), [CC BY 4.0 for reports and documents](THIRD_PARTY_NOTICES.md#licence-of-the-original-material) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Kidney cancer atlas](https://github.com/rsolerortuno/agentic-kidney-atlas)
+[Licence: MIT for code](LICENSE), [CC BY 4.0 for reports and documents](THIRD_PARTY_NOTICES.md#licence-of-the-original-material) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [How to cite](CITATION.cff)
