@@ -115,5 +115,16 @@ def adjusted_change(gene: str) -> dict:
     return _rec("expression_adjusted", g) or clean({"gene": g, "message": "no adjusted estimate (not significant in the meta-analysis)"})
 
 
+@mcp.tool()
+def normal_tissue_protein(gene: str) -> dict:
+    """Protein in vital normal organs (GTEx proteome, Jiang et al. 2020): in how many vital organs the protein is detected,
+    the organ where its tissue-specificity score is highest and that score, and whether it is enriched there (an on-target,
+    off-colon safety concern). The colon is the organ of interest and is not counted as a vital organ; plasma proteins are
+    not tissue-enriched in this table. Absence from this proteome is not proof of absence (detection limit). Cite the
+    evidence_id."""
+    g = canonical_gene(gene)
+    return _rec("normal_tissue_proteome", g) or clean({"gene": g, "message": "not detected in the GTEx normal-tissue proteome"})
+
+
 if __name__ == "__main__":
     mcp.run()
