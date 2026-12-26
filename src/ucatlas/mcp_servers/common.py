@@ -1,9 +1,13 @@
 """Helpers shared by the MCP servers."""
 from __future__ import annotations
 
+import functools
+import inspect
 import math
 import os
 from functools import lru_cache
+
+from mcp.server.fastmcp import FastMCP
 
 from ..graph import GraphStore
 from ..literature_entities import resolve_gene
@@ -67,3 +71,34 @@ def applied_record(gene: str, ev_type: str, missing: str) -> dict:
         return {"gene": g, "message": missing}
     out = {k: v for k, v in rec[0].items() if k not in ("source", "retrieved", "date", "type")}
     return clean({**out, "evidence_id": eid})
+
+
+class AuditedServer(FastMCP):
+    """A FastMCP server whose every tool reply is blinded at the boundary when ATLAS_BLINDING_MAP is set.
+
+    clean() blinds the replies that are built with it, but a reply built without it (the message for a gene that is not measured, an error, a
+    ranking read from a file) used to leave the real symbol in front of a blinded specialist: the 2026-12-26 probe of docs/epistemic-blinding.md
+    found it in six tools. Blinding twice gives what blinding once gives, so the wrapper applies it again to the whole reply. Fault injection
+    stays in clean(), as it was when the runs of docs/fault-injection.md were made. Off by default: with the variable unset a tool returns what
+    it returned.
+    """
+
+    def tool(self, *args, **kwargs):
+        register = super().tool(*args, **kwargs)
+
+        def decorator(fn):
+            if inspect.iscoroutinefunction(fn):
+                raise TypeError(f"{fn.__name__}: the blinding wraps synchronous tools only")
+
+            @functools.wraps(fn)
+            def wrapper(*a, **kw):
+                reply = fn(*a, **kw)
+                if not os.environ.get("ATLAS_BLINDING_MAP"):
+                    return reply
+                from ..blinding import blind_if_active
+                return blind_if_active(_clean_raw(reply))
+
+            register(wrapper)
+            return wrapper
+
+        return decorator

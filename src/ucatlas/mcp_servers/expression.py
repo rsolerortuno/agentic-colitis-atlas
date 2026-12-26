@@ -6,13 +6,12 @@ from __future__ import annotations
 from functools import lru_cache
 
 import pandas as pd
-from mcp.server.fastmcp import FastMCP
 
 from ..graph import evidence_id
 from ..paths import PROCESSED
-from .common import canonical_gene, clean, existing
+from .common import AuditedServer, canonical_gene, clean, existing
 
-mcp = FastMCP("expression-mcp")
+mcp = AuditedServer("expression-mcp")
 COHORT_TEXT = {"GSE193677": "MSCCR (Mount Sinai), RNA-seq, discovery", "GSE206285": "UNIFI (ustekinumab trial)",
                "GSE92415": "PURSUIT-SC (golimumab trial)", "GSE16879": "Leuven infliximab cohort",
                "GSE73661": "Leuven infliximab/vedolizumab cohort",
