@@ -1,0 +1,201 @@
+{
+ "agent": "agente-celular",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "biomarker",
+   "statement": "CXCR2 transcripts in inflamed mucosa come almost entirely from neutrophils (Gubatan 2026 neutrophil share [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965]). The Smillie lineage call (T/NK) does not replicate (only one of three other atlases agrees), which fits neutrophils being absent from Smillie. After composition adjustment the bulk change is much smaller but still significant, verdict partly_composition [gene=CXCR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4409]. The top convergence rank mostly reflects neutrophil influx, so it is a marker of influx more than a tissue-intrinsic target.",
+   "evidence_ids": [
+    "EV:sc_summary:1fce9fb2531f",
+    "EV:composition_effect:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:1fce9fb2531f",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.965",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:1fce9fb2531f",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "0.4409",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "MMP1",
+   "role": "target_and_biomarker",
+   "statement": "MMP1 is a stromal gene, dominated by inflammatory fibroblasts, and the lineage replicates in all three other atlases [gene=MMP1; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.871]. The change survives composition adjustment (partly_composition, still significant) [gene=MMP1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.2636]. Visium deconvolution points to inflammatory fibroblasts as the in-situ source [gene=MMP1; type=spatial_visium_cell; source=DATASET:GSE189184; in_situ_contribution=0.568]. CosMx detection is at background, so single-cell in-situ confirmation is lacking.",
+   "evidence_ids": [
+    "EV:sc_summary:221893f3b477",
+    "EV:composition_effect:221893f3b477",
+    "EV:spatial_visium_cell:221893f3b477"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:221893f3b477",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.871",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:221893f3b477",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "1.2636",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:spatial_visium_cell:221893f3b477",
+     "field": [
+      "in_situ_contribution"
+     ],
+     "display": "0.568",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "DUOX2",
+   "role": "target_and_biomarker",
+   "statement": "DUOX2 is epithelial (enterocytes), replicated in all three other atlases [gene=DUOX2; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.947], with little neutrophil contribution in Gubatan 2026. The bulk increase retains a significant adjusted change (partly_composition) [gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3161], so it is a tissue-intrinsic epithelial change and a candidate for an epithelial-cell target.",
+   "evidence_ids": [
+    "EV:sc_summary:69eb34ed119c",
+    "EV:composition_effect:69eb34ed119c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:69eb34ed119c",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.947",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:69eb34ed119c",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "1.3161",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "statement": "CHI3L1 is stromal (inflammatory fibroblasts), replicated in two of three other atlases (Garrido-Trigo 2023 and GSE282122 agree; Gubatan 2026 calls myeloid). Neutrophils contribute a sizeable share in Gubatan 2026 [gene=CHI3L1; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.466]. The adjusted change stays significant [gene=CHI3L1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3967], so part is intrinsic to the tissue.",
+   "evidence_ids": [
+    "EV:sc_summary:b3f7b3e784f8",
+    "EV:composition_effect:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:b3f7b3e784f8",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.466",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:b3f7b3e784f8",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "1.3967",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IDO1",
+   "role": "target_and_biomarker",
+   "statement": "IDO1 is attributed to myeloid cells (macrophages and DC1) in Smillie, replicated in two of three other atlases (Garrido-Trigo 2023 and GSE282122; Gubatan 2026 calls epithelial), with low neutrophil share. The adjusted change stays significant, verdict partly_composition [gene=IDO1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8505].",
+   "evidence_ids": [
+    "EV:sc_summary:2b76723dce27",
+    "EV:composition_effect:2b76723dce27"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:2b76723dce27",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "0.8505",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IDO1",
+   "role": "mechanism",
+   "statement": "The AlphaFold model of IDO1 is high confidence [gene=IDO1; type=protein_structure; source=DATASET:ALPHAFOLD; mean_plddt=93.06] with several cavities. This describes the shape of a predicted monomer only; it is not a binding prediction.",
+   "evidence_ids": [
+    "EV:protein_structure:2b76723dce27"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:protein_structure:2b76723dce27",
+     "field": [
+      "mean_plddt"
+     ],
+     "display": "93.06",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CD274",
+   "role": "biomarker",
+   "statement": "CD274 (PD-L1) has a large neutrophil share of transcripts in Gubatan 2026 [gene=CD274; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.687], and the adjusted change is modest but significant, verdict partly_composition [gene=CD274; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4978]. Part of the bulk rise reflects influx and part activation of resident cells.",
+   "evidence_ids": [
+    "EV:sc_summary:822a01cbf7e8",
+    "EV:composition_effect:822a01cbf7e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:822a01cbf7e8",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.687",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:822a01cbf7e8",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "0.4978",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision pool file (decision_pool.json) was not found in the run folder, so no pool-specific findings are reported.",
+  "Composition adjustment can over-correct when resident cells become activated; a lost adjusted change is not proof of pure influx.",
+  "Shares compare cell types, not tissue abundance; Smillie 2019 has no neutrophils, so neutrophil-dominated genes are attributed to other lineages there.",
+  "Only about 20 candidates were examined for neutrophil share and ten for composition or cell type; remaining top-40 genes were not individually checked.",
+  "CosMx detection of MMP1 is at background; Visium spot co-variation is weaker evidence than single-cell data.",
+  "AlphaFold cavities describe a predicted monomer and are not binding predictions."
+ ]
+}

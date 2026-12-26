@@ -1,0 +1,373 @@
+{
+ "agent": "agente-externo",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 is the top gene of the convergence ranking; it is up in UC biopsies in the eight-cohort meta-analysis (log2FC [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.84]) and Open Targets gives it a genetic-association component of [gene=CXCR2; type=open_targets_association; source=Open Targets Platform; genetic_association=0.8171]. It ranks [gene=CXCR2; type=rank_context; source=ANALYSIS:rank_context; rank=25] among the genes in the graph by Open Targets association with UC. UniProt describes it as the receptor for interleukin-8 that activates neutrophils. CXCR2 antagonists have been tested in humans in other diseases (navarixin, also coded MK-7123, in COPD), where dose-dependent neutrophil count falls led to discontinuations, a neutropenia safety flag for a UC trial. No cis-pQTL or gut eQTL instrument exists, so MR is 'not tested' (not evidence against).",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:open_targets_assoc:7d06375723b1",
+    "EV:rank_context:806373b7758c",
+    "EV:uniprot:c6719b228ca6",
+    "EV:drug_literature:98efb743d8b2",
+    "EV:drug_literature:a2bfb9f668cb"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.84",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:7d06375723b1",
+     "field": [
+      "genetic_association"
+     ],
+     "display": "0.8171",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:rank_context:806373b7758c",
+     "field": [
+      "rank"
+     ],
+     "display": "25",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "Mouse colitis has been tested with CXCR2 perturbation in many papers, including one titled 'The selective nonpeptide CXCR2 antagonist SB225002 ameliorates acute experimental colitis in mice'; MGI has no curated single-gene colitis phenotype, so the direction rests on literature titles only and is not a verified result.",
+   "evidence_ids": [
+    "EV:mouse_colitis_literature:1fce9fb2531f"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "statement": "CD274 (PD-L1) is up in UC mucosa (log2FC [gene=CD274; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.94]), but plasma MR says the genetically higher protein is protective (OR per SD [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.595]), colocalising with an IBD GWAS signal (H4 [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; colocalisation_h4=0.985]) and replicating in FinnGen (OR [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; finngen_odds_ratio_per_sd=0.734]). It ranks [gene=CD274; type=rank_context; source=ANALYSIS:rank_context; rank=7] among the significant plasma MR genes. The expression rise therefore looks like a protective feedback, so inhibiting it would be the wrong direction; augmenting PD-L1 is the genetic direction.",
+   "evidence_ids": [
+    "EV:expression_meta:822a01cbf7e8",
+    "EV:mendelian_randomization:822a01cbf7e8",
+    "EV:rank_context:82a157cdbb9c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:822a01cbf7e8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.94",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.595",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+     "field": [
+      "colocalisation_h4"
+     ],
+     "display": "0.985",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+     "field": [
+      "finngen_odds_ratio_per_sd"
+     ],
+     "display": "0.734",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:rank_context:82a157cdbb9c",
+     "field": [
+      "rank"
+     ],
+     "display": "7",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "statement": "Safety and sensitivity checks for CD274: no known safety events are listed and it is not strongly constrained, but the MR instruments are heterogeneous (heterogeneity p [gene=CD274; type=mr_sensitivity; source=DATASET:MR_UKBPPP_UC; layer=plasma_protein; heterogeneity_p=0.0259]) although the Steiger direction is correct. UniProt notes that the PD-1 pathway restrains cytotoxic T cells, consistent with a protective role at the mucosa.",
+   "evidence_ids": [
+    "EV:target_safety:822a01cbf7e8",
+    "EV:mr_sensitivity:27fd0fb9cfeb",
+    "EV:uniprot:f4f1f89c6505"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mr_sensitivity:27fd0fb9cfeb",
+     "field": [
+      "heterogeneity_p"
+     ],
+     "display": "0.0259",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCL5",
+   "role": "target_and_biomarker",
+   "statement": "CXCL5 is strongly up in biopsies (log2FC [gene=CXCL5; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.49]), yet plasma MR indicates genetically higher protein lowers UC risk (OR per SD [gene=CXCL5; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.634]), replicating in FinnGen (OR [gene=CXCL5; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; finngen_odds_ratio_per_sd=0.789]). It does not colocalise with an IBD GWAS signal and the lead instrument is a tag variant, so a neighbouring causal variant cannot be excluded. Inhibition is not supported by genetics; the gene is better read as an inflammation biomarker.",
+   "evidence_ids": [
+    "EV:expression_meta:f16933725bec",
+    "EV:mendelian_randomization:f16933725bec",
+    "EV:target_safety:f16933725bec",
+    "EV:mr_sensitivity:7730f486b032"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:f16933725bec",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.49",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:f16933725bec",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.634",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:f16933725bec",
+     "field": [
+      "finngen_odds_ratio_per_sd"
+     ],
+     "display": "0.789",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL8",
+   "role": "biomarker",
+   "statement": "CXCL8 is among the strongest changes in the biopsies (log2FC [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.69], all eight cohorts up) but has no genetic support: Open Targets genetic association is [gene=CXCL8; type=open_targets_association; source=Open Targets Platform; genetic_association=0] and plasma MR is null (p [gene=CXCL8; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.289]) with no replication in FinnGen. It fits a biomarker of neutrophil inflammation better than a causal target.",
+   "evidence_ids": [
+    "EV:expression_meta:1e78b2f07f0c",
+    "EV:open_targets_assoc:43dd708a12ac",
+    "EV:mendelian_randomization:1e78b2f07f0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1e78b2f07f0c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.69",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:43dd708a12ac",
+     "field": [
+      "genetic_association"
+     ],
+     "display": "0",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:1e78b2f07f0c",
+     "field": [
+      "p"
+     ],
+     "display": "0.289",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "IDO1",
+   "role": "biomarker",
+   "statement": "IDO1 is strongly up in UC mucosa (log2FC [gene=IDO1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.10]) but genetic support is absent: plasma MR is not significant (OR per SD [gene=IDO1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=1.137]) and the colon-tissue eQTL estimate is also not significant. Many mouse colitis papers have perturbed IDO1, with titles pointing to roles in mucus and IL-10 control, but MGI records no curated phenotype.",
+   "evidence_ids": [
+    "EV:expression_meta:2b76723dce27",
+    "EV:mendelian_randomization:2b76723dce27",
+    "EV:mendelian_randomization_gut:228b44455afc",
+    "EV:mouse_colitis_literature:2b76723dce27"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:2b76723dce27",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.10",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:2b76723dce27",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.137",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "FCGR2A",
+   "role": "mechanism",
+   "statement": "FCGR2A has a high Open Targets association (score [gene=FCGR2A; type=open_targets_association; source=Open Targets Platform; score=0.5543]) but only a modest biopsy change, and the evidence is mixed: plasma MR is null (p [gene=FCGR2A; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.68]) while FinnGen and the combined estimate lean protective (combined q [gene=FCGR2A; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_q=0.0366]). The IBDverse memory B-cell eQTL test is not significant.",
+   "evidence_ids": [
+    "EV:open_targets_assoc:cb2f72bdfb24",
+    "EV:mendelian_randomization:532320c14455",
+    "EV:mendelian_randomization_gut:6eaf776adbcb"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:open_targets_assoc:cb2f72bdfb24",
+     "field": [
+      "score"
+     ],
+     "display": "0.5543",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:532320c14455",
+     "field": [
+      "p"
+     ],
+     "display": "0.68",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:532320c14455",
+     "field": [
+      "combined_q"
+     ],
+     "display": "0.0366",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "JAK2",
+   "role": "target",
+   "statement": "JAK2 has the second-highest Open Targets association with UC in the top-target list (score [gene=JAK2; type=open_targets_association; source=Open Targets Platform; score=0.7318]) yet a small biopsy change (log2FC [gene=JAK2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=0.83]); this is a genetically and pharmacologically supported gene that barely changes in expression, and it has no plasma or gut MR instrument (not tested).",
+   "evidence_ids": [
+    "EV:open_targets_assoc:3c2fb97467a0",
+    "EV:expression_meta:c36b80d82ff8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:open_targets_assoc:3c2fb97467a0",
+     "field": [
+      "score"
+     ],
+     "display": "0.7318",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:expression_meta:c36b80d82ff8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.83",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "biomarker",
+   "statement": "CHI3L1 is one of the largest increases in the biopsies (log2FC [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.91]) but genetics do not support causality: plasma MR is not significant (p [gene=CHI3L1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.14]), the colon-tissue estimate is not significant and does not replicate in FinnGen, and no drug is listed. It is a biomarker candidate, not a target.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:mendelian_randomization:b3f7b3e784f8",
+    "EV:mendelian_randomization_gut:c948a9db82a6"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.91",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:b3f7b3e784f8",
+     "field": [
+      "p"
+     ],
+     "display": "0.14",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IL12B",
+   "role": "target",
+   "statement": "IL12B is the positive control for the genetic approach: genetically higher plasma protein raises UC risk (OR per SD [gene=IL12B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=1.539]) and it colocalises with an IBD GWAS signal, and it leads the Open Targets top-target list. This shows the MR layer recovers an established UC target, whereas most of the strongly up-regulated expression genes (CXCL8, IDO1, CHI3L1) lack such support.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:9dfc6633064a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:9dfc6633064a",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.539",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IRF8",
+   "role": "mechanism",
+   "statement": "IRF8 is a genetically supported gene absent from the top of the expression-led convergence ranking: in GTEx transverse colon, higher expression raises UC risk (OR per SD [gene=IRF8; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; odds_ratio_per_sd=1.937]) with IBD GWAS colocalisation, from a single instrument. Whether it changes in biopsies was not checked here.",
+   "evidence_ids": [
+    "EV:mendelian_randomization_gut:2750f88547e4"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization_gut:2750f88547e4",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.937",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision pool file was not found at the run folder path (decision_pool.json), so pool genes were not looked up as a group; only the top convergence genes were covered.",
+  "Gut and plasma MR use few instruments for several genes (single-instrument Wald ratios); 'not tested' (CXCR2, JAK2, CXCL8 in gut) is not evidence against a gene.",
+  "Drug names are only cited where a drug_literature record names them; Open Targets drug listings for other genes were not used.",
+  "Plasma protein is not mucosal protein; blood and gut layers agree for no gene I tested, since few genes have both layers.",
+  "Mouse evidence is a literature-count check; MGI has no curated colitis phenotype for CXCR2, CD274, IDO1 or SLC26A3, so direction is not established."
+ ]
+}

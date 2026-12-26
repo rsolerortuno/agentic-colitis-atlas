@@ -4,8 +4,12 @@ For each run folder of the pre-registration that exists: its targets (findings.j
 top-500 set and composition-confounded set as the deterministic arms of `arms_k_extension.py`, its overlap with each deterministic list at k = 20, the pairwise overlap among the
 team runs, and the cost, minutes and turns of its `session.json`. Whether a run beats a deterministic arm is decided only by the rule written beforehand: the 95 % Wilson
 intervals must not overlap.
-  uv run python scripts/arms_k20_agents.py            # the four runs of the pre-registration
+  uv run python scripts/arms_k20_agents.py            # the four runs of the pre-registration of B15, into evals/block13/b15_agent_arms_k20_uc.json
+  uv run python scripts/arms_k20_agents.py --team 2026-12-26_v2k20team1 2026-12-26_v2k20team2 --single 2026-12-26_v2k20single \
+      --out evals/block13/b18v2_agent_arms_k20_uc.json --milestone B18v2-agent-arms-k20 --preregistered "evals/history.md, commit <sha>"
+With no argument the output is that of B15 byte for byte (tests/test_arms_k20_agents.py). `context()` is what other scripts measure a list against.
 """
+import argparse
 import json
 import sys
 from datetime import date
@@ -25,6 +29,7 @@ from ucatlas.paths import PROCESSED, ROOT                            # noqa: E40
 RUNS = {"team": ["2026-12-24_k20team1", "2026-12-24_k20team2", "2026-12-24_k20team3"], "single": ["2026-12-24_k20single"]}
 OUT = ROOT / "evals" / "block13" / "b15_agent_arms_k20_uc.json"
 PREREGISTERED = "evals/history.md (this repository), commit 7798302, before any run was launched"
+MILESTONE = "B15-agent-arms-k20"
 
 
 def targets_of(run: Path) -> list[str]:
@@ -66,7 +71,8 @@ def detectable(a: dict, b: dict) -> bool:
     return bool(alo > bhi or blo > ahi)
 
 
-def main() -> dict:
+def context() -> dict:
+    """What every list is measured against (B12-M55): the clinical gold, the data-only top-500 set, the composition-confounded set and the five deterministic lists at k = 20."""
     t, _ = build_score_table()
     clin = set(clinical_targets()["gene"])
     universe = len(t)
@@ -77,10 +83,20 @@ def main() -> dict:
     metrics = lambda genes: _shortlist_metrics(genes, universe_size=universe, clinical_set=clin, top500_set=top500, confounded_set=confounded)
     det_lists = {name: t.sort_values([c, "gene"], ascending=[False, True])["gene"].head(20).tolist() for name, (c, _) in LISTS.items()}
     det = {name: {k: v for k, v in metrics(g).items() if k != "confounded_genes"} for name, g in det_lists.items()}
-    out = {"milestone": "B15-agent-arms-k20", "date": date.today().isoformat(), "atlas": "colitis", "preregistered_in": PREREGISTERED, "n_clinical_gold": len(clin), "universe": universe,
+    return {"clin": clin, "universe": universe, "metrics": metrics, "det_lists": det_lists, "det": det}
+
+
+def main(runs: dict | None = None, out_path: Path | None = None, preregistered: str | None = None, milestone: str | None = None,
+         today: str | None = None) -> dict:
+    """The arguments are those of the command line; with none the result and the file are those of B15."""
+    runs, out_path = runs or RUNS, out_path or OUT
+    c = context()
+    clin, universe, metrics, det_lists, det = c["clin"], c["universe"], c["metrics"], c["det_lists"], c["det"]
+    out = {"milestone": milestone or MILESTONE, "date": today or date.today().isoformat(), "atlas": "colitis", "preregistered_in": preregistered or PREREGISTERED,
+           "n_clinical_gold": len(clin), "universe": universe,
            "deterministic_k20": {n: {"clinical_hits": d["clinical_hits"], "confounded": d["confounded_by_composition_or_purity"]} for n, d in det.items()}, "runs": {}}
     lists = {}
-    for arm, names in RUNS.items():
+    for arm, names in runs.items():
         for name in names:
             run = ROOT / "runs" / name
             if not run.exists():
@@ -96,7 +112,7 @@ def main() -> dict:
                 e["versus_deterministic"] = {n: {"jaccard_exact": exact_jaccard_detail(m["genes"], det_lists[n])["jaccard_exact"],
                                                 "clinical_hits_difference_detectable": detectable(m["clinical_hits"], det[n]["clinical_hits"])} for n in det_lists}
             out["runs"][name] = e
-    team = [n for n in RUNS["team"] if n in lists]
+    team = [n for n in runs["team"] if n in lists]
     if len(team) >= 2:
         pj = [exact_jaccard_detail(lists[a], lists[b])["jaccard_exact"] for a, b in combinations(team, 2)]
         out["team_pairwise_jaccard"] = {"pairs": len(pj), "mean": round(float(np.mean(pj)), 4), "range": [round(min(pj), 4), round(max(pj), 4)]}
@@ -105,12 +121,27 @@ def main() -> dict:
         out["team_mean_clinical_hits"] = {"mean": round(float(np.mean(hits)), 2), "per_run": hits, "k": [out["runs"][n]["k"] for n in team]}
     costs = [r["session"]["cost_usd"] for r in out["runs"].values() if r.get("session", {}).get("status") == "ok"]
     out["total_cost_usd"] = round(float(sum(costs)), 2)
-    OUT.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    out_path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     return out
 
 
+def parse_args(argv: list[str] | None = None) -> dict:
+    """The arguments of main(); an argument that is not given is None, which is B15."""
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--team", nargs="*", default=None, help="run folder names of the team arm, in runs/")
+    ap.add_argument("--single", nargs="*", default=None, help="run folder names of the single-agent arm, in runs/")
+    ap.add_argument("--out", type=Path, default=None, help="the JSON file to write")
+    ap.add_argument("--preregistered", default=None, help="where the design was written before the first run")
+    ap.add_argument("--milestone", default=None)
+    ap.add_argument("--date", default=None, help="the date written in the file (default: today)")
+    a = ap.parse_args(argv)
+    runs = None if a.team is None and a.single is None else {"team": a.team or [], "single": a.single or []}
+    out = a.out if a.out is None or a.out.is_absolute() else ROOT / a.out
+    return {"runs": runs, "out_path": out, "preregistered": a.preregistered, "milestone": a.milestone, "today": a.date}
+
+
 if __name__ == "__main__":
-    r = main()
+    r = main(**parse_args())
     print("deterministic k=20 clinical hits:", {n: f"{v['clinical_hits']['k']}/{v['clinical_hits']['n']}" for n, v in r["deterministic_k20"].items()})
     for n, e in r["runs"].items():
         if e["status"] == "evaluated":

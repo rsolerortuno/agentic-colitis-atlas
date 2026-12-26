@@ -1,0 +1,249 @@
+{
+ "agent": "agente-expresion",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "target_and_biomarker",
+   "statement": "CXCR2 is the top gene of the convergence ranking: pooled UC-vs-control change is up in all eight cohorts, and it holds after adjustment for colon segment, age and sex in MSCCR (adjusted log2FC [gene=CXCR2; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=2.552]; meta [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.838]). The signal is most likely neutrophil-derived, so a bulk increase may reflect infiltrating cells and not a change in the tissue itself.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:expression_adjusted:1fce9fb2531f",
+    "EV:omics_de:8110a38ac4fd"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_adjusted:1fce9fb2531f",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "2.552",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.838",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL8",
+   "role": "biomarker",
+   "statement": "CXCL8 is up in all eight cohorts (meta [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.687]) and is raised in inflamed versus non-inflamed mucosa of the same patient, so it marks local inflammation. This is a neutrophil/myeloid chemokine, so part of the bulk signal comes from infiltrating immune cells.",
+   "evidence_ids": [
+    "EV:expression_meta:1e78b2f07f0c",
+    "EV:omics_de:4b4308ba9576"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1e78b2f07f0c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.687",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "biomarker",
+   "statement": "CHI3L1 has one of the largest pooled increases (meta [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.913]) and holds after covariate adjustment. At protein level the inflamed-mucosa increase is much smaller (log2 ratio [gene=CHI3L1; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.607]) and was not called significant by the authors, although the tool reports the direction as replicated.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:expression_adjusted:b3f7b3e784f8",
+    "EV:proteomics_de:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.913",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:proteomics_de:b3f7b3e784f8",
+     "field": [
+      "log2_ratio"
+     ],
+     "display": "0.607",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "IDO1",
+   "role": "target_and_biomarker",
+   "statement": "IDO1 is up in all eight cohorts (meta [gene=IDO1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.102]), holds after adjustment for segment, age and sex, and is confirmed at protein level, with the authors' significance call positive (log2 ratio [gene=IDO1; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.917]). It is one of the few top genes with independent protein replication.",
+   "evidence_ids": [
+    "EV:expression_meta:2b76723dce27",
+    "EV:expression_adjusted:2b76723dce27",
+    "EV:proteomics_de:2b76723dce27"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:2b76723dce27",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.102",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:proteomics_de:2b76723dce27",
+     "field": [
+      "log2_ratio"
+     ],
+     "display": "0.917",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "HMGCS2",
+   "role": "biomarker",
+   "statement": "HMGCS2, an epithelial metabolism gene, is lost in every cohort and is strongly decreased in inflamed mucosa versus non-inflamed mucosa of the same patient (paired [gene=HMGCS2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=-1.9508]). Non-inflamed mucosa is unchanged versus control ([gene=HMGCS2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=-0.0649]), so it marks local inflammation; the loss is also seen at protein level. A biomarker, not a target.",
+   "evidence_ids": [
+    "EV:omics_de:f9c203f63dc8",
+    "EV:omics_de:d965802705ac",
+    "EV:expression_meta:f0b27322cee4",
+    "EV:proteomics_de:f0b27322cee4"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:f9c203f63dc8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-1.9508",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:d965802705ac",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-0.0649",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "statement": "CD274 (PD-L1) is up in all eight cohorts and is higher in inflamed than in non-inflamed mucosa of the same patient (paired [gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.0008]), with a small residual rise in non-inflamed mucosa versus control; it is an inflammation-induced checkpoint response, and an immune-cell contribution to the bulk signal cannot be excluded.",
+   "evidence_ids": [
+    "EV:omics_de:09e4e771389c",
+    "EV:omics_de:377b9fd05677",
+    "EV:expression_meta:822a01cbf7e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:omics_de:09e4e771389c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.0008",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "JAK2",
+   "role": "mechanism",
+   "statement": "JAK2 changes only modestly but reproducibly (meta [gene=JAK2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=0.8326]), significant up in all eight cohorts. Its rank rests on genetics and tractability more than on expression size, so RNA gives limited support for it as an expression marker.",
+   "evidence_ids": [
+    "EV:expression_meta:c36b80d82ff8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:c36b80d82ff8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.8326",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "AQP8",
+   "role": "biomarker",
+   "statement": "AQP8 is the strongest pooled decrease (meta [gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633]), down significantly in all eight cohorts; an epithelial loss gene suited as a biomarker of inflamed mucosa, not as a target.",
+   "evidence_ids": [
+    "EV:expression_meta:752c95b3a829",
+    "EV:omics_de:ac935cf7a28f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:752c95b3a829",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-5.7633",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "MMP3",
+   "role": "biomarker",
+   "statement": "MMP3 is among the largest pooled increases (meta [gene=MMP3; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.8223]) and is up in all eight cohorts and in the paired inflamed-versus-non-inflamed comparison, consistent with a stromal/inflammation-restricted marker.",
+   "evidence_ids": [
+    "EV:expression_meta:de1e9e07b063",
+    "EV:omics_de:286b35705246"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:de1e9e07b063",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.8223",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "DUOX2",
+   "role": "biomarker",
+   "statement": "DUOX2 is strongly and reproducibly up (meta [gene=DUOX2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.3033]) in all eight cohorts and also in the paired inflamed-versus-non-inflamed comparison, so it marks local epithelial inflammation.",
+   "evidence_ids": [
+    "EV:expression_meta:69eb34ed119c",
+    "EV:omics_de:564614d54ec9"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:69eb34ed119c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.3033",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision_pool.json file was not found at the given path, so no pool-specific findings were written.",
+  "Many top up-regulated genes (CXCR2, CXCL8, S100A8/9, IL1B) are neutrophil or myeloid products; bulk increases may reflect infiltration, to be checked by the cell-context specialist.",
+  "Microarray fold changes are compressed; pooled heterogeneity is high (I2 mostly above 0.85) so sizes differ across cohorts while directions agree.",
+  "Protein replication comes from one small proteomics study; absence of measurement is not evidence against a gene.",
+  "Adjusted-change and protein checks were run only for a few leading genes; drug and tractability statements were deliberately left out for lack of drug-literature records."
+ ]
+}

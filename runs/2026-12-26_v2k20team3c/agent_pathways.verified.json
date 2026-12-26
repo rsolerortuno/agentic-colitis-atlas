@@ -1,0 +1,72 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "gene": "",
+   "role": "pathway",
+   "statement": "JAK-STAT pathway activity is increased in inflamed UC vs control in all eight cohorts, with no cohort decreasing [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+   "evidence_ids": [
+    "EV:pathway_activity:857e4a238866"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:857e4a238866",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "8",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "",
+   "role": "pathway",
+   "statement": "TNFa pathway activity is increased in every cohort [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8], and NFkB, MAPK, PI3K, EGFR, TGFb and Hypoxia are likewise increased in all eight cohorts. Because inflamed mucosa switches on many pathways at once, these broad signatures are robust but non-specific.",
+   "evidence_ids": [
+    "EV:pathway_activity:354d06d55f30",
+    "EV:pathway_activity:83609ee9d45c",
+    "EV:pathway_activity:6bce27c2d6df",
+    "EV:pathway_activity:c1edd8eab753"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:354d06d55f30",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "8",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "TREM1",
+   "role": "target",
+   "statement": "TREM1 is increased in the meta-analysis (pooled log2FC 2.887, padj 7.86e-12, same direction in eight cohorts), but the ligand-receptor table returns no pair above expression thresholds, so no sender or receiver circuit can be assigned from these data.",
+   "evidence_ids": [
+    "EV:expression_meta:cf67e67b4e3b"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "AQP9",
+   "role": "target",
+   "statement": "AQP9 is increased in all eight cohorts (pooled log2FC 4.044, padj 8.39e-8) and has no drug listed in the ranking. This is a neutrophil-type marker candidate whose pathway or circuit role cannot be assessed with the ligand-receptor tool.",
+   "evidence_ids": [
+    "EV:expression_meta:324a25b2f283"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "decision_pool.json was not found at runs/2026-12-26_v2k20team3c/decision_pool.json, so pool genes were not looked up specifically.",
+  "Pathway and TF activity are inferred from bulk transcriptomes and cannot separate tissue change from immune infiltration.",
+  "Ligand-receptor scores are co-expression in one single-cell dataset, not signalling. Drug-targeting status (IL-23, TNF, JAK, integrins) was not checked with drug literature records, so no drug is named.",
+  "Tool call budget kept small; only CXCR2, CXCL8 and TREM1 had communication checked."
+ ]
+}
