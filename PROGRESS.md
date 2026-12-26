@@ -2,7 +2,7 @@
 
 Spec: [OBJETIVO.md](OBJETIVO.md). A milestone is closed only when its check passes; evidence is recorded below.
 
-**Current milestone:** M0-M18 passed; review of 2026-11-10 done; four documented limits closed (2026-11-10)
+**Current milestone:** Block 16 (2026-12-25), merged into `main`. M0-M18 below were closed on 2026-11-10; the sections after them follow in date order, up to Block 16.
 
 | Milestone | Status | Evidence |
 |---|---|---|
