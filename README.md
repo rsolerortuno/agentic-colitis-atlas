@@ -14,7 +14,7 @@ Start with **CXCR2**. It ranks near the top across eight biopsy cohorts. Single-
 
 ## How much can you trust the ranking?
 
-In a retrospective test against 59 clinical UC targets, the multi-omics profile reached **0.0654 average precision** versus **0.0064** for predicted tractability alone when both excluded ligand history. A separate score that uses known drug history reached **0.2291**. That comparison partly rewards prior drug development. [Read the ranking audit](docs/ranking-audit.md).
+In a retrospective test against 59 clinical UC targets, the multi-omics profile reached **0.0654 average precision** versus **0.0064** for predicted tractability alone when both excluded ligand history (that comparator is not a row of the table below; it is in the ranking audit). A separate score that uses known drug history reached **0.2291**. That comparison partly rewards prior drug development. [Read the ranking audit](docs/ranking-audit.md).
 
 Two later checks qualify the ranking. Public cohorts that played no part in building the atlas agree with its tissue effects (Spearman rho 0.83 and 0.77 in two colitis cohorts; [held-out validation](evals/heldout_v4/README.md)), and the Mendelian-randomisation hits keep their sign in an independent outcome (FinnGen R13: 56 of 64 plasma hits), but with a random-effects standard error only 23 of those 64 stay significant ([Block 16 notes](GUIDE.md)).
 
