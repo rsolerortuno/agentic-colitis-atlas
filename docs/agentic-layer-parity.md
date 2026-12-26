@@ -14,7 +14,7 @@ The page is generated from `docs/agentic-layer-contract.json` by `scripts/agenti
 | Support roles | 4 | 1 |
 | Specialist MCP servers | 5 | 5 |
 | MCP tools | 43 | 46 |
-| Commands | 4 | 2 |
+| Commands | 4 | 4 |
 | Pipeline steps built | 14 of 14 | 6 of 14 |
 | Audit modules built | 10 of 10 | 2 of 10 |
 
@@ -89,8 +89,8 @@ Each row is a question the agents can ask; a cell lists the tools and their serv
 |---|---|---|---|
 | Team analysis command | `informe` | `informe` | same |
 | Single-agent analysis command | `informe_single` | `informe_single` | same |
-| Team command with a front page of exactly 20 targets | `informe_k20` | `not_implemented` | ccRCC: The k = 20 front-page commands exist for colitis; ccRCC has only the published-run design. |
-| Single-agent command with a front page of exactly 20 targets | `informe_single_k20` | `not_implemented` | ccRCC: The k = 20 front-page commands exist for colitis; ccRCC has only the published-run design. |
+| Team command with a front page of exactly 20 targets | `informe_k20` | `informe_k20` | same |
+| Single-agent command with a front page of exactly 20 targets | `informe_single_k20` | `informe_single_k20` | same |
 
 ## Steps of the analysis command
 
