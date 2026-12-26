@@ -464,7 +464,7 @@ An experimental multi-disease Factory scaffolding layer (`archive/factory`, comm
   verification design across two opposite disease classes without claiming automatic scientific transfer.
 - **Agent text is not bit-for-bit repeatable.** Its outputs are saved and checked, and the checks have the limits
   described in [docs/numeric-claims.md](docs/numeric-claims.md).
-- **Licence.** Code under MIT; original report text and documentation under CC BY 4.0, excluding third-party images, verbatim article extracts, AlphaGenome Atlas scores and direct AlphaGenome API outputs ([LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); third-party data keep their providers' terms.
+- **Licence.** Code under MIT; original report text and documentation under CC BY 4.0, excluding third-party images, verbatim article extracts, AlphaGenome Atlas scores and direct AlphaGenome API outputs ([LICENSE](LICENSE) for the code; [the CC BY terms and the exclusions](THIRD_PARTY_NOTICES.md#licence-of-the-original-material)); third-party data keep their providers' terms.
 
 **Decisions made after seeing data** (not pre-registered, logged with their effect in
 [evals/history.md](evals/history.md)):

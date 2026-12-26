@@ -51,7 +51,7 @@ CCRCC_EXCLUDED_TYPES = frozenset({
 })
 
 CCRCC_EXCLUSIONS_DOC = (
-    "Source repository ccrcc-graphrag carries the same LICENSE as this one (MIT for code; CC BY 4.0 for original material, excluding third-party items); third-party sources keep their providers' terms.",
+    "Source repository ccrcc-graphrag carries the same LICENSE as this one (MIT for code) and the same CC BY 4.0 terms for original material, excluding third-party items (THIRD_PARTY_NOTICES.md); third-party sources keep their providers' terms.",
     "Raw CPTAC / TCGA-KIRC / DepMap / PRISM / CZ CELLxGENE / Visium matrices and microscope images excluded (reconstruct from provider portals).",
     "Verbatim PubMed abstract sentences and source quotes (literature_relation, literature_review, pubmed_quote, chunk) excluded in clean export.",
 )
