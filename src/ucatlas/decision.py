@@ -1,9 +1,9 @@
-"""The orchestrator's decision: four targets to test first from each list of targets with no therapy in UC (2026-11-28).
+"""The orchestrator's decision: five targets to test first from each list of targets with no therapy in UC (2026-11-28; four per list until 2026-12-26).
 
 The atlas answers "which new targets should be tested first?". Four lists hold targets that no drug treats in UC: the
 first-in-class shortlist (no drug for any disease), well known in UC with no drug, repurposing (an inhibitor exists
 for another disease, never tried in UC) and genetics first (inherited risk variants). Each list sorts its genes into
-groups A, B and C by how stable they are under several ways of scoring. The orchestrator chooses four genes from
+groups A, B and C by how stable they are under several ways of scoring. The orchestrator chooses five genes from
 group A of each list and explains each choice with fixed criteria (direction, cell, drug route, safety, first
 experiment); a reviewer subagent then gives a cited verdict per candidate (expert_review.py).
 
@@ -28,7 +28,9 @@ import pandas as pd
 from .graph import evidence_id
 from .paths import PROCESSED
 
-PER_LIST = 4
+PER_LIST = 5                 # the rule since 2026-12-26, as in the ccRCC atlas, which has always had five; group A has five or more genes in every list
+FROZEN_PER_LIST = 4          # the rule of the run of 2026-11-28 and of its pre-registration (preregistration.json). A run is checked against the rule it was made
+                             # under, which it records in decision_pool.json ("per_list"): verify.py, render.py, expert_review.py and preregistration.py read it
 PREVIOUS_RUN = "2026-11-27"   # the last run with the old selection, for "genes considered and not chosen"
 
 # key, title, file, literature file, evidence types cited by the list's own table
@@ -47,13 +49,18 @@ CRITERIA = ["direction", "cell", "drug route", "safety", "first experiment"]
 ABSTENTION_STATUS = "insufficient_evidence"
 MIN_ABSTENTION_REASON_LEN = 10
 
-RULE_TEXT = (f"The orchestrator chooses up to {PER_LIST} genes from group A of each list of targets with no therapy in UC "
-             f"(first-in-class, well known with no drug, repurposing, genetics first): group A holds the genes that "
-             f"stay among the list's first ten under every way of scoring. When evidence is insufficient to fill a "
-             f"slot, the orchestrator may record an explicit '{ABSTENTION_STATUS}' abstention with a documented reason. "
-             f"No chosen gene has a drug tried or approved in UC or IBD. Each choice is explained by its direction, "
-             f"cell, drug route, safety and first experiment, and an LLM-assisted reviewer gives a verdict on each, "
-             f"with PubMed citations for every fact it adds.")
+def rule_text(per_list: int = PER_LIST) -> str:
+    """The rule as a run states it. With FROZEN_PER_LIST it is, character for character, the `selection_rule` of preregistration.json."""
+    return (f"The orchestrator chooses up to {per_list} genes from group A of each list of targets with no therapy in UC "
+            f"(first-in-class, well known with no drug, repurposing, genetics first): group A holds the genes that "
+            f"stay among the list's first ten under every way of scoring. When evidence is insufficient to fill a "
+            f"slot, the orchestrator may record an explicit '{ABSTENTION_STATUS}' abstention with a documented reason. "
+            f"No chosen gene has a drug tried or approved in UC or IBD. Each choice is explained by its direction, "
+            f"cell, drug route, safety and first experiment, and an LLM-assisted reviewer gives a verdict on each, "
+            f"with PubMed citations for every fact it adds.")
+
+
+RULE_TEXT = rule_text()
 
 
 def _clinical_genes() -> set[str]:
@@ -82,8 +89,9 @@ def _biomarker_papers() -> dict[str, list[str]]:
     return out
 
 
-def pool() -> dict[str, list[dict]]:
-    """list key -> its pool, in the list's own order, each gene with its dossier."""
+def pool(per_list: int | None = None) -> dict[str, list[dict]]:
+    """list key -> its pool, in the list's own order, each gene with its dossier. `per_list`: the rule the run was made under (default: the live rule)."""
+    n = per_list or PER_LIST
     clin = _clinical_genes()
     bio = _biomarker_papers()
     out: dict[str, list[dict]] = {}
@@ -95,7 +103,7 @@ def pool() -> dict[str, list[dict]]:
         d = pd.read_parquet(p).sort_values("rank")
         d = d[~d.gene.isin(clin)]
         a = d[d.group == "A"]
-        take = a if len(a) >= PER_LIST else pd.concat([a, d[d.group == "B"].head(PER_LIST - len(a))])
+        take = a if len(a) >= n else pd.concat([a, d[d.group == "B"].head(n - len(a))])
         papers = _papers(lit_f)
         rows = []
         for r in take.itertuples():
@@ -167,9 +175,11 @@ def previous_selection() -> list[dict]:
     return out
 
 
-def check(findings: dict) -> dict:
-    """Check nominations and explicit abstentions against the decision rule."""
-    P = pool()
+def check(findings: dict, per_list: int | None = None) -> dict:
+    """Check nominations and explicit abstentions against the decision rule. `per_list` is the number of genes per list of the rule the run was made under
+    (verify.py reads it from the run's decision_pool.json; the run of 2026-11-28 has four); by default the live rule."""
+    n_rule = per_list or PER_LIST
+    P = pool(n_rule)
     allowed = {k: {g["gene"] for g in rows} for k, rows in P.items()}
     clin = _clinical_genes()
     targets = findings.get("targets", [])
@@ -231,7 +241,7 @@ def check(findings: dict) -> dict:
     for k, n in per.items():
         if not allowed[k]:
             continue
-        req = min(PER_LIST, len(allowed[k]))
+        req = min(n_rule, len(allowed[k]))
         slots_total += req
         ab_k = abstained_per[k]
         if n > req:
@@ -246,7 +256,7 @@ def check(findings: dict) -> dict:
     abstention_rate = round(abstained_slots / slots_total, 4) if slots_total else 0.0
     conditional_coverage = round(valid_targets / non_abstained, 4) if non_abstained > 0 else None
     return {
-        "rule": RULE_TEXT,
+        "rule": rule_text(n_rule),
         "chosen": len(targets),
         "per_list": per,
         "abstained_slots": abstained_slots,
@@ -268,10 +278,11 @@ def write(run_dir: Path) -> Path:
     return out
 
 
-def view(findings: dict, verdicts: dict | None = None) -> dict:
+def view(findings: dict, verdicts: dict | None = None, per_list: int | None = None) -> dict:
     """The decision for the report: per list, the chosen genes with their dossier and the reviewer's verdict,
-    explicit abstentions, and the pool genes not chosen."""
-    P = pool()
+    explicit abstentions, and the pool genes not chosen. `per_list`: the rule the run was made under (default: the live rule)."""
+    n = per_list or PER_LIST
+    P = pool(n)
     verdicts = verdicts or {}
     chosen = {t["gene"]: t for t in findings.get("targets", []) if t.get("list")}
     abstentions = findings.get("abstentions", []) if isinstance(findings.get("abstentions"), list) else []
@@ -288,8 +299,8 @@ def view(findings: dict, verdicts: dict | None = None) -> dict:
                                  for t in picks],
                        "abstentions": ab_k,
                        "not_chosen": [r for r in rows if r["gene"] not in chosen]})
-    slots_total = sum(min(PER_LIST, len(v)) for v in P.values() if v)
-    return {"rule": RULE_TEXT, "blocks": blocks, "previous": previous_selection(),
+    slots_total = sum(min(n, len(v)) for v in P.values() if v)
+    return {"rule": rule_text(n), "per_list": n, "blocks": blocks, "previous": previous_selection(),
             "n": len(chosen), "abstained": abstained_slots,
             "abstention_rate": round(abstained_slots / slots_total, 4) if slots_total else 0.0,
             "pool": sum(len(v) for v in P.values())}

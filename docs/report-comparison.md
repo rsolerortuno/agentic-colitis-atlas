@@ -95,7 +95,7 @@ All five colitis list tabs share one design, absent in ccRCC:
 
 ## 6. The orchestrator and the reviewer (colitis only)
 
-- The **decision pool** is fixed by the data before the orchestrator reads it: group A of each list. The orchestrator (a language model) chooses **four genes per list, 16 in all**; a program checks the rule (four per list, from the pool, no gene with a drug tried or approved in UC or IBD).
+- The **decision pool** is fixed by the data before the orchestrator reads it: group A of each list. The orchestrator (a language model) chose **four genes per list, 16 in all**, in the published run (the rule is five per list since 2026-12-26); a program checks the rule the run was made under (per list, from the pool, no gene with a drug tried or approved in UC or IBD).
 - The tab shows, per list: four numbered cards (group, direction, cell family, "also a biomarker", reviewer verdict tag support, concerns or against; lights; numbers; "Why the orchestrator chose it" as a cited statement; the proposed first experiment; collapsible key papers; a **reviewer box** with a summary and reasons, each either a judgement or a fact with a PubMed id and the copied abstract sentence); the genes **not chosen**; and a table of **genes of the earlier selection that left**.
 - A "How the decision was made and checked" box, the 16 targets **pre-registered** with predicted directions (hash in the Methods tab), and the methodological evaluations of Blocks 9 and 9.1 (temporal hold-out, fault injection, blinding), also in the Methods tab.
 - ccRCC has none of this: the orchestrator writes ten free-form cards in the overview and a table "orchestrator decisions against the numeric rank" in Validation; no pool, no four-per-list rule, no reviewer, no pre-registration.
@@ -203,7 +203,7 @@ The two atlases now have the same agentic layer, slot by slot, in a contract tha
 | MCP servers / tools | 5 / 42 | 5 / 48 |
 | Commands | team, single agent, and the two k = 20 | the same four |
 | Steps of the team command with their own function | 14 | 13 (no first-pass capture) |
-| Orchestrator decision | 4 genes per list, 16 in all | 5 genes per list, 20 in all (k = 20 is the size of the lists) |
+| Orchestrator decision | 5 genes per list since 2026-12-26, 20 in all (the published report, of 2026-11-28, has 4 per list, 16 in all) | 5 genes per list, 20 in all (k = 20 is the size of the lists) |
 
 What section 12 lists as missing for ccRCC is therefore **built and tested, not measured**: the ccRCC orchestrator decision, the claim reader and the expert reviewer have not been run on ccRCC, and the report of 2026-11-03 predates them (its decision tab still says so; it changes by itself, with no new text, when a run has a decision). Their measurement, and that of the tool audits on ccRCC, belong to the Block 18 repetition on this structure. Still different, each with its reason on the parity page: the literature classifier (it would change the definition of the ccRCC literature light, a new analysis that needs its own pre-registration), the pooled meta-analysis (ccRCC reports each replication cohort on its own), the pathway-level response analysis, the target-safety records and PubTator relations (absent from the kidney graph), the first-pass capture, and the colitis-only tools that describe a tumour or an inflamed mucosa (copy number, mutations, DepMap, PRISM, subtypes, neutrophils).
 

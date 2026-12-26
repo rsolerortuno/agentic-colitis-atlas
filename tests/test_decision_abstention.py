@@ -8,7 +8,13 @@ from ucatlas import decision, verify
 from ucatlas.graph import GraphStore, evidence_id
 
 
-def _fake_pool():
+@pytest.fixture(autouse=True)
+def _four_slots_per_list(monkeypatch):
+    """These tests were written for the rule of the run of 2026-11-28, four genes per list (decision.FROZEN_PER_LIST); the live rule has its own test at the end."""
+    monkeypatch.setattr(decision, "PER_LIST", decision.FROZEN_PER_LIST)
+
+
+def _fake_pool(per_list=None):
     return {
         "first_in_class": [{"gene": f"FIC{i}"} for i in range(1, 6)],
         "known": [{"gene": f"KWN{i}"} for i in range(1, 6)],
@@ -118,7 +124,7 @@ def test_abstention_with_invalid_evidence_id_flagged_in_verify_final(tmp_path, m
     monkeypatch.setattr(verify, "GraphStore", lambda: st)
     monkeypatch.setattr("ucatlas.graph.GraphStore", lambda: st)
     monkeypatch.setattr(verify, "resolve_gene", lambda g: g)
-    monkeypatch.setattr(decision, "pool", lambda: {"first_in_class": [{"gene": "FIC1"}], "known": [], "repurposing": [], "genetic": []})
+    monkeypatch.setattr(decision, "pool", lambda per_list=None: {"first_in_class": [{"gene": "FIC1"}], "known": [], "repurposing": [], "genetic": []})
     monkeypatch.setattr(decision, "_clinical_genes", lambda: set())
 
     findings_path = tmp_path / "findings.json"
@@ -138,3 +144,20 @@ def test_abstention_with_invalid_evidence_id_flagged_in_verify_final(tmp_path, m
     assert rep["unsupported"] == 1
     assert rep["detail"][0]["location"] == "abstentions[0]"
     assert rep["decision"]["abstention_rate"] == 1.0
+
+
+def test_the_live_rule_asks_for_five_per_list_and_a_run_keeps_the_rule_it_was_made_under(monkeypatch):
+    monkeypatch.setattr(decision, "PER_LIST", 5)
+    monkeypatch.setattr(decision, "pool", _fake_pool)
+    monkeypatch.setattr(decision, "_clinical_genes", lambda: set())
+    lists = [("first_in_class", "FIC"), ("known", "KWN"), ("repurposing", "REP"), ("genetic", "GEN")]
+    five = [_mk_target(f"{prefix}{i}", lst) for lst, prefix in lists for i in range(1, 6)]
+    four = [t for t in five if not t["gene"].endswith("5")]
+    live = decision.check({"targets": five})
+    assert live["problems"] == [] and live["chosen"] == 20 and live["slots_total"] == 20
+    assert "first_in_class: 4 genes chosen + 0 abstained = 4, 5 slots required" in decision.check({"targets": four})["problems"]
+    old = decision.check({"targets": four}, per_list=4)         # the run of 2026-11-28 is checked against the rule it records
+    assert old["problems"] == [] and old["slots_total"] == 16 and "up to 4 genes" in old["rule"]
+    assert decision.check({"targets": five}, per_list=4)["problems"], "five genes are too many under the rule of four"
+    assert "up to 5 genes" in decision.RULE_TEXT and decision.rule_text(4) != decision.rule_text(5)
+    assert decision.view({"targets": five}, per_list=4)["per_list"] == 4 and decision.view({"targets": five})["per_list"] == 5

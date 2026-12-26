@@ -17,7 +17,7 @@ from .literature_entities import resolve_gene
 
 def front_page_rule() -> bool:
     """B15: the k = 20 benchmark runs list 20 targets on the front page, as the archived k = 14 runs of 2026-11-10 did, instead of the decision of
-    decision.py (four per list, with the clinical genes left out). The launcher sets ATLAS_TARGET_RULE=front_page; the published run never does."""
+    decision.py (the rule of the run, five per list since 2026-12-26, with the clinical genes left out). The launcher sets ATLAS_TARGET_RULE=front_page; the published run never does."""
     import os
     return os.environ.get("ATLAS_TARGET_RULE") == "front_page"
 
@@ -162,10 +162,14 @@ def verify_final(path: Path) -> dict:
     for d in earlier:
         if not d.get("kept", False):
             unsupported.append({"location": f"dropped earlier ({d.get('where')})", **d})
-    # The orchestrator's decision must follow its fixed rule (decision.py): up to four genes per list of
+    # The orchestrator's decision must follow its fixed rule (decision.py): up to PER_LIST genes per list of
     # targets with no therapy in UC, or explicit insufficient_evidence abstentions, none with a UC/IBD drug.
+    # A run is checked against the rule it was made under, which decision.write() recorded in its decision_pool.json
+    # (the published run of 2026-11-28 has four per list; runs since 2026-12-26 have five).
     from . import decision
-    fp = decision.check(findings) if (findings.get("targets") or findings.get("abstentions")) and not front_page_rule() else None
+    pool_file = path.parent / "decision_pool.json"
+    per_list = json.loads(pool_file.read_text(encoding="utf-8")).get("per_list") if pool_file.exists() else None
+    fp = decision.check(findings, per_list=per_list) if (findings.get("targets") or findings.get("abstentions")) and not front_page_rule() else None
     if fp:
         for p in fp["problems"]:
             unsupported.append({"location": "targets", "decision_rule": p})

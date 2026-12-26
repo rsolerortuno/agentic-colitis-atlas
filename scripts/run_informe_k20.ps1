@@ -1,13 +1,16 @@
-# B15: one benchmark run of the agent arms at k = 20 (evals/history.md, "B15 pre-registration: the agent arms of colitis at k = 20").
+# One run of Block 18 v2 on colitis: an agent arm at k = 20 (B15, evals/history.md "B15 pre-registration: the agent arms of colitis at k = 20") or the complete /informe run (X6 of the
+# B18 v2 pre-registration: the first run of the decision at five genes per list).
 # Headless, with the Claude Code subscription login, one run at a time (never two claude -p at once):
 #   scripts/run_informe_k20.ps1 -Run 2026-12-24_k20team1 -Mode team
 #   scripts/run_informe_k20.ps1 -Run 2026-12-24_k20single -Mode single
+#   scripts/run_informe_k20.ps1 -Run 2026-12-26_v2decision1 -Mode full       # the whole /informe with the decision, the reading checks and the expert review, no render step
 # ATLAS_RUN_DIR isolates the run in runs/<Run> (the MCP servers of .mcp.json and the scripts read it), so the published run, runs/.current and the published report are not touched.
 param(
   [Parameter(Mandatory = $true)][ValidatePattern('^\d{4}-\d{2}-\d{2}_[A-Za-z0-9]+$')][string]$Run,
-  [ValidateSet('team', 'single')][string]$Mode = 'team',
+  [ValidateSet('team', 'single', 'full')][string]$Mode = 'team',
   [string]$Model = 'claude-opus-5-5',          # the pre-registered orchestrator; amendment 1 of the pre-registration changes it for the four runs
-  [double]$MaxBudgetUsd = 0                    # --max-budget-usd of the call; 0 = the cap of the B18 v2 pre-registration (team 15, single 10)
+  [double]$MaxBudgetUsd = 0,                   # --max-budget-usd of the call; 0 = the cap of the B18 v2 pre-registration (team 15, single 10, full 60)
+  [string]$Prompt = ''                         # test only: replaces the command with a prompt (a smoke test of the permissions); the run is not a run of the design
 )
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path -Parent $PSScriptRoot)
@@ -23,19 +26,37 @@ $runDir = Join-Path "runs" $Run
 if (Test-Path $runDir) { throw "$runDir already exists: a run folder is never reused" }
 New-Item -ItemType Directory -Path $runDir | Out-Null
 $env:ATLAS_RUN_DIR = $Run
-$env:ATLAS_TARGET_RULE = "front_page"     # verify.py final does not apply the decision rule of decision.py to the 20 targets of the front page
-# integrate.py rewrites the analysis_ranking records of the shared graph (same ids, new date), so the graph file would no longer have the audited SHA-256: the isolation by ATLAS_RUN_DIR
-# covers the run folder and the MCP servers, not that file. The launcher puts the exact bytes back when the run ends.
+if ($Mode -eq "full") { Remove-Item Env:ATLAS_TARGET_RULE -ErrorAction SilentlyContinue }    # the decision rule of decision.py applies to a complete run
+else { $env:ATLAS_TARGET_RULE = "front_page" }                                               # verify.py final does not apply the decision rule of decision.py to the 20 targets of the front page
+# integrate.py rewrites the analysis_ranking records of the shared graph (same ids, new date) and the PubMed quote registry adds records, so the graph file would no longer have the audited SHA-256:
+# the isolation by ATLAS_RUN_DIR covers the run folder and the MCP servers, not that file. The launcher puts the exact bytes back when the run ends.
 $graph = Join-Path (Get-Location) "data/graph/kg.sqlite"
 $graphBefore = (Get-FileHash $graph -Algorithm SHA256).Hash
 $graphCopy = "$graph.before_$Run"
 Copy-Item $graph $graphCopy
+# step 6 of /informe runs the sabotage test and the summary of the reading checks, which write published result files: the version of the run is kept under the run's name
+# (evals/block13/<Run>_<file>) and the published file is put back, or removed when it did not exist
+$protect = @("evals/verifier_sabotage.json", "evals/claim_check.json")
+$saved = @{}
+if ($Mode -eq "full") {
+  foreach ($f in $protect) {
+    $p = Join-Path (Get-Location) $f
+    if (Test-Path $p) { $saved[$f] = "$p.before_$Run"; Copy-Item $p $saved[$f] } else { $saved[$f] = $null }
+  }
+}
 $tools = "mcp__expression-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,mcp__pathway-mcp,Bash(uv run python scripts/*),PowerShell(uv run python scripts/*),Read,Write,Edit"
 # Amendment 1 of the Block 18 v2 pre-registration (evals/history.md): the orchestrator wants to check that its run folder is isolated and was refused the shell commands that read
 # ATLAS_RUN_DIR / CCRCC_RUN_DIR, runs/.current and git (two runs stopped for it before any specialist output). Read-only checks are now allowed; nothing else changes.
 $checks = "Bash(echo *),Bash(cat runs/*),Bash(ls *),Bash(head *),Bash(git status*),Bash(git branch*),Bash(date*),PowerShell(Write-Output *),PowerShell(Get-Content runs/*),PowerShell(Get-ChildItem *),PowerShell(Select-Object *)"
 $tools = "$tools,$checks"
-if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task"; $cap = 15 } else { $cmd = "/informe_single_k20"; $allowed = $tools; $cap = 10 }
+$modules = "Bash(uv run python -m ucatlas.*),PowerShell(uv run python -m ucatlas.*)"
+if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task"; $cap = 15 }
+elseif ($Mode -eq "single") { $cmd = "/informe_single_k20"; $allowed = $tools; $cap = 10 }
+else {
+  $cmd = "/informe Do not run step 7 (rendering): the published report must not be overwritten; after step 6 reply with the run folder path."
+  $allowed = "$tools,$modules,Agent,Task"; $cap = 60
+}
+if ($Prompt -ne "") { $cmd = $Prompt; $allowed = "$tools,$modules,Agent,Task" }
 if ($MaxBudgetUsd -gt 0) { $cap = $MaxBudgetUsd }
 & $claude -p $cmd --model $Model --mcp-config .mcp.json --allowedTools $allowed --max-budget-usd $cap --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
 $code = $LASTEXITCODE
@@ -43,4 +64,14 @@ Copy-Item -Force $graphCopy $graph
 Remove-Item $graphCopy
 if ((Get-FileHash $graph -Algorithm SHA256).Hash -ne $graphBefore) { throw "the graph file was not restored" }
 "graph restored: $graphBefore"
+if ($Mode -eq "full") {
+  foreach ($f in $protect) {
+    $p = Join-Path (Get-Location) $f
+    $leaf = Split-Path $f -Leaf
+    $changed = $false
+    if (Test-Path $p) { $changed = ($null -eq $saved[$f]) -or ((Get-FileHash $p -Algorithm SHA256).Hash -ne (Get-FileHash $saved[$f] -Algorithm SHA256).Hash) }
+    if ($changed) { Copy-Item -Force $p (Join-Path (Get-Location) "evals/block13/${Run}_$leaf"); "the $leaf of the run is in evals/block13/${Run}_$leaf" }
+    if ($null -ne $saved[$f]) { Copy-Item -Force $saved[$f] $p; Remove-Item $saved[$f] } elseif (Test-Path $p) { Remove-Item $p }
+  }
+}
 "exit=$code"

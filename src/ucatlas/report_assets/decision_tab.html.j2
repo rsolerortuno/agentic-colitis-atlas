@@ -41,7 +41,7 @@
 <div class="howbox"><h4>How the decision was made and checked</h4><ul>
 <li><strong>The pool</strong> is fixed by the data before the orchestrator reads it: group A of each list, the genes that stay among the list's first ten under every way of scoring.</li>
 <li><strong>The choice</strong> is the orchestrator's (a language model). Its reasons follow five fixed questions (direction, cell, drug route, safety, first experiment) and every claim cites a record; the reading check and the verifier test them like every other sentence of the atlas.</li>
-<li><strong>The rule</strong> (four per list, from the pool, no gene with a drug tried or approved in UC or IBD) is checked by a program{% if verification and verification.decision %}: {{ verification.decision.problems | length }} problems in this run{% endif %}.</li>
+<li><strong>The rule</strong> ({{ DEC.per_list_word }} per list, from the pool, no gene with a drug tried or approved in UC or IBD) is checked by a program{% if verification and verification.decision %}: {{ verification.decision.problems | length }} problems in this run{% endif %}.</li>
 <li><strong>The reviewer</strong> is a language model reading as an IBD clinician. Every fact it adds must cite a peer-reviewed paper with a sentence copied from its abstract, checked against PubMed; uncited reasons are discarded. How often it catches errors planted on purpose is measured on the Agent benchmark tab.</li></ul></div>
 <div class="note"><strong>How to read this.</strong> These are hypotheses from public data, ranked by evidence and argued by agents; none has been tested as a UC therapy. A green light means a test was met, not that blocking the gene will help patients.</div>
 </section>

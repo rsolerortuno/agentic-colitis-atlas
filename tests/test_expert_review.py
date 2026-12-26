@@ -5,14 +5,15 @@ from ucatlas import expert_review as X
 from ucatlas import decision, pubmed_quotes as P
 
 
-def _pool():
+def _pool(per_list=None):
     return {"first_in_class": [{"gene": g} for g in ("A1", "A2", "A3", "A4", "A5")],
             "known": [{"gene": g} for g in ("K1", "K2", "K3", "K4")],
             "repurposing": [{"gene": g} for g in ("R1", "R2", "R3", "R4")],
             "genetic": [{"gene": g} for g in ("G1", "G2", "G3", "G4")]}
 
 
-def test_decision_rule_needs_four_per_list_from_the_pool_and_no_clinic_gene(monkeypatch):
+def test_decision_rule_needs_four_per_list_from_the_pool_and_no_clinic_gene(monkeypatch):     # the rule of the run of 2026-11-28
+    monkeypatch.setattr(decision, "PER_LIST", decision.FROZEN_PER_LIST)
     monkeypatch.setattr(decision, "pool", _pool)
     monkeypatch.setattr(decision, "_clinical_genes", lambda: {"K4"})
     ok = [{"gene": g, "list": k, "evidence_ids": ["e"]} for k, rows in _pool().items() for g in [r["gene"] for r in rows][:4]]

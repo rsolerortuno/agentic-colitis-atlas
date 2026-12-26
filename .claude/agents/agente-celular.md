@@ -86,7 +86,7 @@ as a fact.
 
 ## The decision pool
 
-The analysis ends with a decision: four targets to test first from each of four lists of genes that no drug treats in
+The analysis ends with a decision: five targets to test first from each of four lists of genes that no drug treats in
 UC (first-in-class, well known with no drug, repurposing, genetics first). Your prompt gives the path of
 `RUN/decision_pool.json`: the candidates of each list (group A) with their dossier. Besides your usual analysis, look
 up each pool gene your tools cover and report what your data say about it (findings on genes your tools do not

@@ -93,7 +93,7 @@ For a first-pass evaluation, set ATLAS_EVAL_TASKS before starting (see docs/firs
    - `integration` (2 paragraphs): agreements and disagreements between the streams.
    - `decision` (one paragraph per list, four paragraphs, each with `"list": "<list key>"`): which genes of the
      list's pool you did not choose and why, one clause per gene, citing that gene's records.
-   - `targets` is the decision: exactly four genes from each list of `RUN/decision_pool.json` (16 entries, with
+   - `targets` is the decision: exactly five genes from each list of `RUN/decision_pool.json` (20 entries, with
      `list` set to the list's key), in your order of priority inside each list. Read each pool gene's dossier and
      the specialists' findings on it. The `rationale` of each gene answers, in this order and citing records:
      direction (inhibit, or activate/restore: for a gene to activate or restore, say how a drug could do it, or that

@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .decision import LISTS, PER_LIST, RULE_TEXT, TITLE
+from .decision import FROZEN_PER_LIST, LISTS, TITLE, rule_text
 from .paths import ROOT, RUNS
 
 PREREG_SCHEMA_VERSION = "1.0"
@@ -132,6 +132,7 @@ def build_preregistration(run_name: str = "2026-11-28", *, runs_dir: Path = RUNS
     rdir = runs_dir / run_name
     findings = json.loads((rdir / "findings.json").read_text(encoding="utf-8"))
     pool_doc = json.loads((rdir / "decision_pool.json").read_text(encoding="utf-8"))
+    per_list = int(pool_doc.get("per_list", FROZEN_PER_LIST))      # the rule the run was made under (2026-11-28: four)
     verif_path = rdir / "verification_final.json"
     verif = json.loads(verif_path.read_text(encoding="utf-8")) if verif_path.exists() else {}
 
@@ -158,8 +159,8 @@ def build_preregistration(run_name: str = "2026-11-28", *, runs_dir: Path = RUNS
         "mondo_id": "MONDO:0005101",
         "source_run": run_name,
         "frozen_date": run_name,
-        "selection_rule": RULE_TEXT,
-        "per_list": PER_LIST,
+        "selection_rule": rule_text(per_list),
+        "per_list": per_list,
         "n_targets": len(frozen_targets),
         "verifier_status_at_freeze": {
             "statements": verif.get("statements"),

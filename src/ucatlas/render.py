@@ -23,7 +23,7 @@ from .graph import GraphStore, evidence_id, load_coverage_declarations
 from .paths import PROCESSED, RAW, REPORTS, ROOT
 from .report_help import HELP
 from .report_block13 import fragile_estimates, flag_fragile, k20_view, parity_html, splicing_view, surface_view
-from .report_text import NAV, NAV_TEXT, PLAIN, QUESTIONS
+from .report_text import NAV, NAV_TEXT, PLAIN, QUESTIONS, WORDS, fill
 
 ASSETS = Path(__file__).parent / "report_assets"
 COHORT = {"GSE193677": "MSCCR (RNA-seq)", "GSE206285": "UNIFI", "GSE92415": "PURSUIT", "GSE16879": "GSE16879",
@@ -904,7 +904,11 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     vf = findings_path.parent / "expert_verdicts.json"
     vjson = json.loads(vf.read_text(encoding="utf-8")) if vf.exists() else {}
     verdicts = vjson.get("verdicts", {})
-    DEC = decision_view(f, verdicts)
+    from .decision import FROZEN_PER_LIST
+    pool_f = findings_path.parent / "decision_pool.json"
+    RUN_PER_LIST = int(json.loads(pool_f.read_text(encoding="utf-8")).get("per_list", FROZEN_PER_LIST)) if pool_f.exists() else None   # the rule the run was made under
+    DEC = decision_view(f, verdicts, per_list=RUN_PER_LIST)
+    DEC["per_list_word"] = WORDS.get(DEC["per_list"], str(DEC["per_list"]))
     DEC["reviewer"] = vjson.get("reviewer")
     dec_dossiers = [c["dossier"] for B in DEC["blocks"] for c in B["cards"] if c["dossier"]]
     dec_reasons = [r for B in DEC["blocks"] for c in B["cards"] if c["verdict"] for r in c["verdict"]["reasons"]
@@ -928,7 +932,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
                                     "unaltered": ex["unaltered"]["items"],
                                     "objections_unaltered": ex["unaltered"]["objections"]}
     from . import decision as _decision
-    SF, SP = surface_view(_decision.pool()), splicing_view()
+    SF, SP = surface_view(_decision.pool(RUN_PER_LIST)), splicing_view()
     # table evidence must be numbered too
     coverage_decls = list(load_coverage_declarations().values())
     extra_ids = [d["evidence_id"] for d in coverage_decls]
@@ -957,8 +961,8 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         parts = [f'<a class="cite" href="#{anchor(i)}" title="{html.escape(i)}">{number[i]}</a>' for i in ev_ids if i in number]
         return "<sup>[" + ",".join(parts) + "]</sup>" if parts else ""
 
-    env.globals["H"] = HELP
-    env.globals["PLAIN"] = PLAIN
+    env.globals["H"] = fill(HELP, DEC["per_list"])
+    env.globals["PLAIN"] = fill(PLAIN, DEC["per_list"])
     env.globals["QUESTIONS"] = QUESTIONS
     env.filters["cite"] = cite
     env.filters["statement_html"] = lambda st: statement_html(st, records)
@@ -982,7 +986,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         benchmark_table=html_table(evals),
         coverage_decls=coverage_decls, SF=SF, SP=SP, parity_html=parity_html(),
         block9_evals=block9_evals,
-        f=f, top25=ranking[:25], drugind=drugind, top_reading=top_reading, sw=sw, evidence=ev_views, figs=figs, nav=NAV, nav_text=NAV_TEXT, kpis=kpis,
+        f=f, top25=ranking[:25], drugind=drugind, top_reading=top_reading, sw=sw, evidence=ev_views, figs=figs, nav=NAV, nav_text=fill(NAV_TEXT, DEC["per_list"]), kpis=kpis,
         badges=badges(f, cell), DEC=DEC, previous_run=PREVIOUS_RUN, expert=expert, architecture_svg=architecture_svg, CL=CL, cell=cell, third=third, SL=SL, GT=GT,
         score_sens=layers.get("score_sensitivity", {}), negctl=layers.get("negative_control", {}), G=G, S=S, D=D, T=T, layers=layers, extra=extra, replication=rep,
         cohort_names={**COHORT, "GSE109142": "PROTECT", "GSE117993": "RISK"},

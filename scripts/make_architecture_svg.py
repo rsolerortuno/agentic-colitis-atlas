@@ -34,7 +34,7 @@ ATLASES = {
                   ("Human genetics", "Open Targets · Mendelian randomisation · DNA-sequence effects"), ("Disease activity", "genes that follow severity"),
                   ("Pathways · signalling · treatment", "circuits and response to four biologics"), ("Literature", "checked word for word"),
                   ("Drugs · structure · safety · mouse", "tractability and colitis models")],
-        "streams": "six streams", "lists": "five lists", "decision": "4 genes per list, from group A",
+        "streams": "six streams", "lists": "five lists", "decision": "5 genes per list, from group A",
         "heldout": "Held-out validation: Spearman rho 0.83 and 0.77 in two colitis cohorts",
         "verifier": "none of 140 statements flagged; a reading check found 6 of 677 claims unsupported",
         "built_not_run": False,
