@@ -111,5 +111,17 @@ def novel_targets(n: int = 20) -> list[dict]:
     return [r for g in d["gene"] if (r := _record("discovery_profile", g))]
 
 
+@mcp.tool()
+def structure_pockets(gene: str) -> dict:
+    """AlphaFold model quality and the best cavities of the predicted monomer of a gene's protein: model version, mean
+    pLDDT, fraction of confident residues, number of cavities and, for the three best, volume, depth, mean pLDDT of the
+    lining residues and a pocket score in [0, 1]; plus how well the detected cavities cover the experimental ligand-contact
+    residues of PDBe-KB (ligand_site_recall). Only the candidates and ten UC small-molecule targets used as controls have a
+    record (87 proteins). A pocket is the shape of a predicted monomer: it is not a binding prediction, a degron or a drug.
+    Cite the evidence_id."""
+    g = canonical_gene(gene)
+    return _record("protein_structure", g) or clean({"gene": g, "message": "no structural analysis for this gene (only candidates and control targets were modelled)"})
+
+
 if __name__ == "__main__":
     mcp.run()
