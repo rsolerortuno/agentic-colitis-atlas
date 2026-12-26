@@ -351,7 +351,7 @@ Block 13 (2026-12-24) crossed the two atlases: each received the layers the othe
 
 - **Corrected control 2 of the proteome layer.** The original control (at least 3 of ALB, APOA1, TNNT2, MYH7 tissue-enriched; 2 of 4) stays "not met": ALB and APOA1 are plasma proteins. A corrected control with tissue-restricted, non-plasma proteins (CPS1, CYP2E1, SFTPB, TNNT2; 4 of 4) was pre-registered in `evals/history.md` before it was computed, appears as row 2b of the surface tab and is labelled as designed after the failure, not independent.
 - **Reproducibility of v4.** `python -m ucatlas.reproducibility` exits 0 (v3 inventory plus `reproducibility/inputs_v4.json`), and both v4 graphs rebuild byte for byte from a fixed build date (`scripts/rebuild_graph_v4.py`; `V4_BUILD_DATE`).
-- **ccRCC report parity.** The ccRCC report now has the same menu and tabs as this one (`docs/report-comparison.md`, section 12, with the measured differences that remain: no orchestrator or reviewer for the ccRCC decision pool, no literature classifier, fewer figures).
+- **ccRCC report parity.** The ccRCC report now has the same menu and tabs as this one (`docs/report-comparison.md`, sections 12 and 13, with the measured differences that remain: the ccRCC orchestrator, claim reader and reviewer are built as steps of its command but have not been run, no literature classifier, fewer figures).
 - **Registry and licence.** The app registry lists the ccRCC atlas as redistributable (CC BY 4.0 for original outputs; third-party sources keep their terms).
 
 ### Block 15: the splicing rule, the k = 20 agent runs, a review of the methods and clean-up (2026-12-24)

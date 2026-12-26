@@ -192,3 +192,17 @@ What is still different, and why:
 - **Figures (46 against 52).** The remaining gap is in Cells (Xenium and neutrophil panels), Genetics (the replication against an independent second outcome GWAS: none exists for ccRCC, because the public all-renal-cell-carcinoma GWAS, GCST90320057, contains the ccRCC cases and is used in B15 only for the plasma control), Literature and Response (four biologic arms against two trials).
 - **Calibration of the lights is small** (8 of the 75 clinical targets pass the candidate filters), and the surface layer has no pre-registered controls: its two checks are post hoc.
 - The README architecture picture is the one of the earlier release (13 tabs); it is shown unchanged.
+
+## 13. Status after the agentic parity pass (2026-12-26)
+
+The two atlases now have the same agentic layer, slot by slot, in a contract that a test checks against the code of each repository ([agentic-layer-parity.md](agentic-layer-parity.md)): six specialist agents (the pathway specialist is new in ccRCC), five MCP servers, the team command with the decision pool, the specialists' reading check, the expert review and the narrative reading check, the claim reader, the PubMed quote registry, the decision rule in the final verification, the k = 20 commands, and the two tool audits (fault injection and epistemic blinding).
+
+| Agentic layer | Colitis | ccRCC |
+|---|---|---|
+| Specialist agents / support roles | 6 / 4 (relation extractor, claim reader, expert reviewer, literature classifier) | 6 / 3 (no literature classifier) |
+| MCP servers / tools | 5 / 42 | 5 / 48 |
+| Commands | team, single agent, and the two k = 20 | the same four |
+| Steps of the team command with their own function | 14 | 13 (no first-pass capture) |
+| Orchestrator decision | 4 genes per list, 16 in all | 5 genes per list, 20 in all (k = 20 is the size of the lists) |
+
+What section 12 lists as missing for ccRCC is therefore **built and tested, not measured**: the ccRCC orchestrator decision, the claim reader and the expert reviewer have not been run on ccRCC, and the report of 2026-11-03 predates them (its decision tab still says so; it changes by itself, with no new text, when a run has a decision). Their measurement, and that of the tool audits on ccRCC, belong to the Block 18 repetition on this structure. Still different, each with its reason on the parity page: the literature classifier (it would change the definition of the ccRCC literature light, a new analysis that needs its own pre-registration), the pooled meta-analysis (ccRCC reports each replication cohort on its own), the pathway-level response analysis, the target-safety records and PubTator relations (absent from the kidney graph), the first-pass capture, and the colitis-only tools that describe a tumour or an inflamed mucosa (copy number, mutations, DepMap, PRISM, subtypes, neutrophils).
