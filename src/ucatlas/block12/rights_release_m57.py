@@ -50,7 +50,7 @@ def audit_licences_and_rights() -> dict[str, Any]:
             "sha": _git_sha(UC_ROOT),
             "license_file_present": uc_lic is not None,
             "detected_grants": "MIT (code, Copyright (c) 2026 Rafael Soler) + CC BY 4.0 (original report/docs/runs, explicitly excluding third-party images, verbatim article extracts, AlphaGenome Atlas scores, and direct AlphaGenome API outputs)",
-            "github_noassertion_note": "Dual MIT + CC BY 4.0 wording in LICENSE causes GitHub licensee to display NOASSERTION; this does NOT mean absence of a licence.",
+            "github_noassertion_note": "Until 2026-12-26 the dual MIT + CC BY 4.0 wording in LICENSE made GitHub licensee display NOASSERTION; LICENSE is now the plain MIT text and the CC BY 4.0 terms are in the licence section of THIRD_PARTY_NOTICES.md. NOASSERTION never meant absence of a licence.",
             "third_party_notices_present": (UC_ROOT / "THIRD_PARTY_NOTICES.md").exists(),
         },
         "ccrcc_repo": {

@@ -61,4 +61,4 @@ Python calculates the statistics and renders the report. Six specialist agents u
 
 **Research limits.** The 16 candidates await experimental validation. The 28 November 2026 report is newer than the 11 November input manifest. Full reproduction of that report remains unconfirmed.
 
-[Publication status](docs/publication-status.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Kidney cancer atlas](https://github.com/rsolerortuno/agentic-kidney-atlas)
+[Publication status](docs/publication-status.md) · [Licence: MIT for code](LICENSE), [CC BY 4.0 for reports and documents](THIRD_PARTY_NOTICES.md#licence-of-the-original-material) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Kidney cancer atlas](https://github.com/rsolerortuno/agentic-kidney-atlas)
