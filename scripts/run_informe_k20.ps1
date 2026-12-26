@@ -31,6 +31,10 @@ $graphBefore = (Get-FileHash $graph -Algorithm SHA256).Hash
 $graphCopy = "$graph.before_$Run"
 Copy-Item $graph $graphCopy
 $tools = "mcp__expression-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,mcp__pathway-mcp,Bash(uv run python scripts/*),PowerShell(uv run python scripts/*),Read,Write,Edit"
+# Amendment 1 of the Block 18 v2 pre-registration (evals/history.md): the orchestrator wants to check that its run folder is isolated and was refused the shell commands that read
+# ATLAS_RUN_DIR / CCRCC_RUN_DIR, runs/.current and git (two runs stopped for it before any specialist output). Read-only checks are now allowed; nothing else changes.
+$checks = "Bash(echo *),Bash(cat runs/*),Bash(ls *),Bash(head *),Bash(git status*),Bash(git branch*),Bash(date*),PowerShell(Write-Output *),PowerShell(Get-Content runs/*),PowerShell(Get-ChildItem *),PowerShell(Select-Object *)"
+$tools = "$tools,$checks"
 if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task"; $cap = 15 } else { $cmd = "/informe_single_k20"; $allowed = $tools; $cap = 10 }
 if ($MaxBudgetUsd -gt 0) { $cap = $MaxBudgetUsd }
 & $claude -p $cmd --model $Model --mcp-config .mcp.json --allowedTools $allowed --max-budget-usd $cap --output-format json | Out-File -Encoding utf8 (Join-Path $runDir "session.json")
