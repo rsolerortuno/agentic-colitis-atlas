@@ -1,0 +1,323 @@
+{
+ "agent": "agente-celular",
+ "findings": [
+  {
+   "gene": "SERPINB5",
+   "role": "target",
+   "key": true,
+   "statement": "SERPINB5 is made by epithelial transit-amplifying and cycling cells in Smillie 2019, and the attribution replicates: epithelium is also dominant in Garrido-Trigo 2023, Gubatan 2026 and GSE282122. The bulk rise is intrinsic, with an adjusted inflamed versus control log2FC of [gene=SERPINB5; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=2.109], so this is a change inside the tissue and not cell influx; this is the strongest cell-context case in the decision pool.",
+   "evidence_ids": [
+    "EV:composition_effect:8e8276a3179a",
+    "EV:sc_summary:8e8276a3179a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:8e8276a3179a",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "2.109",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "REG1B",
+   "role": "target_and_biomarker",
+   "key": false,
+   "statement": "REG1B is epithelial (transit-amplifying, cycling and immature goblet cells) and the lineage is dominant in all three other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122). The bulk change is intrinsic and keeps a fraction of [gene=REG1B; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.556] after composition adjustment, so it is a tissue change in regenerating crypt epithelium and a plausible biomarker.",
+   "evidence_ids": [
+    "EV:composition_effect:75d5350d923d",
+    "EV:sc_summary:75d5350d923d"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:75d5350d923d",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.556",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CFB",
+   "role": "target",
+   "key": true,
+   "statement": "CFB has no single clean producer: epithelium is dominant in Smillie 2019 and agrees in Gubatan 2026 and GSE282122, but Garrido-Trigo 2023 calls it stromal and inflammatory fibroblasts are among its top clusters. The bulk rise is intrinsic with a retained fraction of [gene=CFB; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.548]; neutrophils make little of it, so it is not an influx marker.",
+   "evidence_ids": [
+    "EV:composition_effect:d0a797252888",
+    "EV:sc_summary:d0a797252888"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:d0a797252888",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.548",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "LILRA1",
+   "role": "composition",
+   "key": true,
+   "statement": "LILRA1 looks like a marker of myeloid and neutrophil influx rather than a tissue change: the bulk rise loses significance after adjustment (adjusted padj [gene=LILRA1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.105]) and neutrophils make a share of [gene=LILRA1; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.502] of its inflamed transcripts in Gubatan 2026. Without neutrophils it sits in macrophages and dendritic cells in Smillie 2019. Caveat: adjustment can over-correct for activated resident cells, so this is not proof of pure influx.",
+   "evidence_ids": [
+    "EV:composition_effect:d3bb818acc2e",
+    "EV:sc_summary:d3bb818acc2e"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:d3bb818acc2e",
+     "field": [
+      "adjusted_padj"
+     ],
+     "display": "0.105",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_summary:d3bb818acc2e",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.502",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "LY96",
+   "role": "composition",
+   "key": true,
+   "statement": "LY96 does not support a tissue-intrinsic target in mucosal cells: the bulk change is composition-driven (adjusted padj [gene=LY96; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.278]), it is mostly plasma cells in Smillie 2019, and neutrophils make a share of [gene=LY96; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.689] of its inflamed transcripts in Gubatan 2026, which calls it myeloid, so the producing cell is not unique.",
+   "evidence_ids": [
+    "EV:composition_effect:2934bc5c46fd",
+    "EV:sc_summary:2934bc5c46fd"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:2934bc5c46fd",
+     "field": [
+      "adjusted_padj"
+     ],
+     "display": "0.278",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_summary:2934bc5c46fd",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.689",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "INHBA",
+   "role": "mechanism",
+   "key": true,
+   "statement": "The cell attribution of INHBA does not replicate: Smillie 2019 gives stromal as dominant but with only a share of [gene=INHBA; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.503] of transcripts, and Garrido-Trigo 2023, Gubatan 2026 and GSE282122 all call it myeloid (none of the three agree). Macrophages and inflammatory fibroblasts share its expression, and the composition analysis labels the bulk change partly composition, so the target cell is ambiguous.",
+   "evidence_ids": [
+    "EV:sc_summary:7c68a6ae5c9a",
+    "EV:composition_effect:7c68a6ae5c9a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:7c68a6ae5c9a",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.503",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "SELP",
+   "role": "target_and_biomarker",
+   "key": false,
+   "statement": "SELP is cleanly endothelial: post-capillary venules make the largest share of its inflamed transcripts, and the stromal lineage is dominant in all three other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122). The bulk rise is only partly composition, with a retained fraction of [gene=SELP; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.246], and it is still significant after adjustment.",
+   "evidence_ids": [
+    "EV:composition_effect:aa9a1b387402",
+    "EV:sc_summary:aa9a1b387402"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:aa9a1b387402",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.246",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CXCL1",
+   "role": "biomarker",
+   "key": false,
+   "statement": "CXCL1 is largely a neutrophil-influx and activation signal in bulk: only a retained fraction of [gene=CXCL1; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.134] survives adjustment, and neutrophils make a share of [gene=CXCL1; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.509] of its inflamed transcripts in Gubatan 2026. In Smillie 2019 it is mainly inflammatory fibroblasts; Gubatan 2026 calls it myeloid, while Garrido-Trigo 2023 and GSE282122 agree with stromal.",
+   "evidence_ids": [
+    "EV:composition_effect:b36f0e2e423a",
+    "EV:sc_summary:b36f0e2e423a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:b36f0e2e423a",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.134",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_summary:b36f0e2e423a",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.509",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "key": false,
+   "statement": "In Smillie 2019 inflammatory fibroblasts make a share of [gene=CHI3L1; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.share=0.652] of CHI3L1 transcripts; stromal is replicated in Garrido-Trigo 2023 and GSE282122, but Gubatan 2026 calls it myeloid with neutrophils contributing a large share. The bulk change is partly composition with a retained fraction of [gene=CHI3L1; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.366] yet stays significant, so it is both a fibroblast-state marker and a partly intrinsic change.",
+   "evidence_ids": [
+    "EV:sc_summary:b3f7b3e784f8",
+    "EV:composition_effect:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:b3f7b3e784f8",
+     "field": [
+      "top_clusters_inflamed",
+      0,
+      "share"
+     ],
+     "display": "0.652",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:b3f7b3e784f8",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.366",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CHRDL2",
+   "role": "target",
+   "key": false,
+   "statement": "CHRDL2 is stromal (inflammatory fibroblasts first) and the lineage agrees in all three other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122), with a small neutrophil contribution. The bulk rise is partly composition (retained fraction [gene=CHRDL2; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.276]) but remains significant after adjustment; it is well replicated, though expressed in a small share of fibroblasts.",
+   "evidence_ids": [
+    "EV:composition_effect:c77baf64a62b",
+    "EV:sc_summary:c77baf64a62b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:c77baf64a62b",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.276",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CPXM1",
+   "role": "target",
+   "key": false,
+   "statement": "CPXM1 is stromal (inflammatory and WNT2B-positive fibroblasts); replication holds in Garrido-Trigo 2023 and GSE282122, while Gubatan 2026 calls it epithelial. The bulk rise stays significant after adjustment (adjusted log2FC [gene=CPXM1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.057]), a tissue change partly independent of composition.",
+   "evidence_ids": [
+    "EV:composition_effect:79bd85b07bd0",
+    "EV:sc_summary:79bd85b07bd0"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:79bd85b07bd0",
+     "field": [
+      "adjusted_log2fc"
+     ],
+     "display": "1.057",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "PCDH17",
+   "role": "composition",
+   "key": false,
+   "statement": "PCDH17 keeps only a retained fraction of [gene=PCDH17; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.098] of its bulk rise after adjustment (still nominally significant, partly composition), so most of the bulk signal may reflect vessel content rather than a change per cell; adjustment may over-correct.",
+   "evidence_ids": [
+    "EV:composition_effect:abe6315cb430"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:abe6315cb430",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.098",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CYP4X1",
+   "role": "target",
+   "key": false,
+   "statement": "CYP4X1 is an intrinsic change with a retained fraction of [gene=CYP4X1; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.525], so it is a tissue change and not influx; its rise may be a crypt repair programme, which would argue against inhibiting it.",
+   "evidence_ids": [
+    "EV:composition_effect:71f501753be5"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:71f501753be5",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.525",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CEBPB",
+   "role": "mechanism",
+   "key": false,
+   "statement": "CEBPB is a diffuse transcription factor: myeloid is nominally dominant in Smillie 2019 but with a low share, plasma cells and fibroblasts also express it, GSE282122 calls it stromal, and neutrophils make a share of [gene=CEBPB; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.698] of its inflamed transcripts in Gubatan 2026. The single-cell attribution only weakly supports a dendritic-cell origin.",
+   "evidence_ids": [
+    "EV:sc_summary:542343dc839a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:542343dc839a",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.698",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "Lineage shares compare cell types, not tissue abundance; dissociation protocols enrich some fractions.",
+  "Composition adjustment can over-correct when resident cells become activated, so a loss of significance is not proof of pure influx, and a retained signal is strong evidence of a tissue change.",
+  "Not examined with my tools in this run: CEACAM4, LAIR2, LYPD5, SGIP1, FIBIN, XKR9, FJX1, OLFML2B, SDR16C5, KLK10, MMP10, CXCL3, PDPN, GUCY1A3, TUFM, RORC, CFAP90, FIGNL1; spatial and pocket tools were not used.",
+  "Neutrophils are absent from Smillie 2019 and GSE282122, so neutrophil-dominant attributions rest on Gubatan 2026 alone and cannot replicate.",
+  "Drug availability and safety statements come from the pool dossier, not from my tools."
+ ]
+}

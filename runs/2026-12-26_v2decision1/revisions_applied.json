@@ -1,0 +1,20 @@
+{
+ "agent_file": "agent_applied.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 5,
+   "statement": "OSM is higher in ustekinumab non-responders (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000264]) while the UNIFI placebo arm does not reach significance (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.116]); the drug-vs-placebo interaction is not significant and no other drug arm survives correction, so ustekinumab specificity is not established.",
+   "claims": [
+    {
+     "claim": "no other drug arm survives correction",
+     "verdict": "contradicted",
+     "quote": "\"corticosteroids (PROTECT)\": {\"diff_nr_minus_r\": 0.78, \"padj\": 0.0382",
+     "evidence_id": "EV:treatment_response:59a56a600884",
+     "reason": "Corticosteroid arm has padj 0.0382, significant."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": []
+}

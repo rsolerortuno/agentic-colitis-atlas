@@ -1,0 +1,231 @@
+{
+ "verdicts": [
+  {
+   "id": "C05",
+   "verdict": "concerns",
+   "summary": "CPXM1 is a reasonable first-in-class fibroblast gene with an antibody route, but nothing is known of its function in gut inflammation and the generic fibroblast read-out may not test it.",
+   "reasons": [
+    {"kind": "judgement", "text": "Reproducible in 7 of 8 cohorts, stromal in 87% of transcripts, antibody-tractable and safe on expression: a clean dossier. Yet 59% of the bulk rise is composition, and there is no mouse or functional gut data.", "claim": "bulk: partly composition, 41% kept"},
+    {"kind": "judgement", "text": "Genetics is amber with no causal effect in plasma or colon, and the protein is not quantified, so the case rests on transcript data alone. Back it as a hypothesis-generating screen, not an efficacy candidate.", "claim": "tested in plasma and colon, no causal effect"}
+   ]
+  },
+  {
+   "id": "C06",
+   "verdict": "concerns",
+   "summary": "CHRDL2 is a plausible secreted BMP antagonist to block, but it is a severity marker and the proposed IL-6/CXCL1/MMP read-out does not test its BMP mechanism.",
+   "reasons": [
+    {"kind": "factual", "text": "CHRDL2 binds BMPs and acts as an oncogene in colorectal cancer, so blocking it is biologically coherent and carries no obvious cancer penalty. The mechanism read-out should be BMP/SMAD1/5 signalling and epithelial differentiation.", "claim": "silence it in primary colonic fibroblasts", "pmid": 28009989, "quote": "These results suggest CHRDL2 could serve as a biomarker of poor prognosis in CRC, and provide evidence that CHRDL2 acts as an oncogene in human CRC, making it a novel potential therapeutic target.", "genes": ["CHRDL2"]},
+    {"kind": "judgement", "text": "The card itself says it is higher in placebo non-responders, so it tracks severity. Only 28% of the bulk rise survives adjustment, and there is no mouse test or genetic support.", "claim": "it is also higher in placebo non-responders"}
+   ]
+  },
+  {
+   "id": "C07",
+   "verdict": "concerns",
+   "summary": "SDR16C5 has one of the cleanest intrinsic epithelial changes, but no antibody route, no known tool compound and a possible repair role make it a mechanism project, not a near-term target.",
+   "reasons": [
+    {"kind": "judgement", "text": "66% of the bulk rise is intrinsic and the epithelial source is replicated in all other atlases. But the protein has no extracellular part and no small molecule is known, so the drug route is open.", "claim": "no extracellular part"},
+    {"kind": "judgement", "text": "The regrowth assay is the right safeguard: an epithelial enzyme rising in transit-amplifying cells may serve repair. Run it before the TNF/IFN-gamma protection read-outs.", "claim": "plus a regrowth assay to check that it is not a repair gene"}
+   ]
+  },
+  {
+   "id": "C08",
+   "verdict": "concerns",
+   "summary": "LAIR2 is a coherent decoy-receptor hypothesis, but mice have no LAIR2, so the card's mouse colitis step cannot be done as written.",
+   "reasons": [
+    {"kind": "factual", "text": "The Lair1 knockout is a surrogate for excess LAIR2 because the mouse has no ortholog. A DSS knockout or blockade of LAIR2 is impossible. A humanised mouse or a Lair1-based design is needed.", "claim": "Then a knockout or blockade in DSS or T-cell transfer colitis", "pmid": 41231542, "quote": "Mice lack a LAIR2 homolog, so we used Lair1 knock-out (KO) mice to model LAIR2 overexpression.", "genes": ["LAIR2", "LAIR1"]},
+    {"kind": "judgement", "text": "Direction is reasoned (removing a decoy restores LAIR1 inhibitory signalling), but the cell is mixed (Tregs +0.9, NK +4.2) and the first assay in Tregs may not match where the rise is.", "claim": "knock-down or blockade in regulatory T cells"}
+   ]
+  },
+  {
+   "id": "C09",
+   "verdict": "against",
+   "summary": "SGIP1 is a neuronal endocytic adaptor with no extracellular part and the smallest retention of its rise after composition adjustment, so I would not spend a year on it.",
+   "reasons": [
+    {"kind": "factual", "text": "SGIP1 is mainly a nervous-system CB1 receptor modulator, so on-target neural effects of systemic inhibition are likely, and it has no plausible gut-restricted route.", "claim": "so a neural role is possible", "pmid": 33491188, "quote": "SGIP1 is abundantly and principally expressed within the nervous system.", "genes": ["SGIP1"]},
+    {"kind": "judgement", "text": "Only 24% of the bulk rise is kept, the protein has no extracellular part, the pocket is amber and no tool compound is known. A cytoplasmic adaptor is a poor first-in-class target.", "claim": "bulk: partly composition, 24% kept"}
+   ]
+  },
+  {
+   "id": "C10",
+   "verdict": "concerns",
+   "summary": "SERPINB5 is the best-supported gene in its list (intrinsic epithelial rise, protein up, two mouse papers), but maspin is a tumour suppressor and the mouse evidence is thin.",
+   "reasons": [
+    {"kind": "factual", "text": "Maspin is a known tumour suppressor that promotes apoptosis and restrains invasion. Chronic inhibition in a cancer-prone colon needs a neoplasia read-out (AOM/DSS) alongside the colitis test, and the card does not mention this.", "claim": "Safety: essentially no expression in vital organs, not constrained.", "pmid": 25977386, "quote": "Maspin, a 42-kDa serine proteinase inhibitor, is a tumor suppressor protein that stimulates apoptosis and inhibits motility, invasion and cancer metastasis.", "genes": ["SERPINB5"]},
+    {"kind": "judgement", "text": "Both pathogenic mouse papers are 2026 and unreplicated, and the dossier lists a correction notice for one. Repeat the published knockdown independently before building on it.", "claim": "both mouse papers are recent and unreplicated"}
+   ]
+  },
+  {
+   "id": "C11",
+   "verdict": "concerns",
+   "summary": "KLK10 is an epithelial secreted protease with an antibody route, but the evidence is omics only, with the lowest composition retention in its list.",
+   "reasons": [
+    {"kind": "judgement", "text": "Only 19% of the bulk rise is kept, and per-cell change is inconsistent (Immature Enterocytes +3.9, Post-capillary Venules -0.2). The gene has no UC paper, no mouse search and no causal genetics.", "claim": "bulk: partly composition, 19% kept"},
+    {"kind": "judgement", "text": "It sits in the well-known list although the card says there is no paper on it, so it is a first-in-class case by evidence. A mouse literature search should come before the organoid work.", "claim": "the rationale rests on omics alone"}
+   ]
+  },
+  {
+   "id": "C12",
+   "verdict": "against",
+   "summary": "CHI3L1 is a strong biomarker but a contested target: knockout mice have worse colitis, expression in vital organs is high and genetics is null.",
+   "reasons": [
+    {"kind": "judgement", "text": "The card shows antibody benefit in DSS colitis but more severe colitis in knockout mice, so the sign of the effect is unresolved. A year spent here risks removing an epithelial-protective factor.", "claim": "the direction is contested"},
+    {"kind": "judgement", "text": "Safety is amber (424 nTPM in vital organs), it is higher in placebo non-responders, and Mendelian randomisation shows no causal effect. The card itself concludes the biomarker role is stronger than the target role.", "claim": "so the biomarker role is stronger than the target role"}
+   ]
+  },
+  {
+   "id": "C13",
+   "verdict": "against",
+   "summary": "REG1B rises in regenerating crypt cells and has no functional study, so blocking it more likely impairs repair; it is a biomarker, not a target.",
+   "reasons": [
+    {"kind": "factual", "text": "REG family proteins are broadly pro-repair, anti-apoptotic and antibacterial. Inhibiting a REG protein in UC risks weakening mucosal defence and healing.", "claim": "blocking it may impair repair", "pmid": 42887391, "quote": "As a group of small secretory proteins widely expressed in digestive and nondigestive tissues, the regenerating islet-derived (REG) family members have been highlighted for their multifunctional properties, such as pro-proliferative, mitogenic, anti-apoptotic, differentiation-inducing, anti-inflammatory, bactericidal, anti-oxidation and pro-tissue-repair activities.", "genes": ["REG1B"]},
+    {"kind": "judgement", "text": "The cell light is amber (82% of epithelial RNA in the crypt zone, rising there), all four papers are biomarker studies and no mouse data exist. The card concedes this is a biomarker case.", "claim": "not a target role"}
+   ]
+  },
+  {
+   "id": "C14",
+   "verdict": "concerns",
+   "summary": "CXCL1 has a defined circuit and a large mouse literature, but its bulk rise is mostly neutrophil arrival and ligand redundancy makes single-ligand blockade doubtful.",
+   "reasons": [
+    {"kind": "judgement", "text": "The front page says CXCL1 rise is largely neutrophil arrival that does not survive adjustment (13% kept), yet it is chosen. That conflicts with the stated rule of ranking in-tissue changes above arrival genes.", "claim": "only a small fraction of the bulk rise survives composition adjustment"},
+    {"kind": "factual", "text": "CXCR2 blockade lowers circulating neutrophils by about half within hours, so the circuit carries a class infection and mucosal-defence concern. CXCL2, CXCL5 and CXCL8 also use CXCR2, so a CXCL1 antibody may be bypassed.", "claim": "a class safety concern", "pmid": 38324085, "quote": "Maximal reductions from baseline in absolute neutrophil count were 44.5%-48.2% (cycle 1) and 37.5%-44.2% (cycle 2) and occurred within 6-12 hours postdose in both groups.", "genes": ["CXCR2"]}
+   ]
+  },
+  {
+   "id": "C15",
+   "verdict": "concerns",
+   "summary": "SELP has an approved antibody and a clean endothelial signal, but crizanlizumab did not beat placebo in its own phase 3 and platelets are a major P-selectin source.",
+   "reasons": [
+    {"kind": "factual", "text": "The phase 3 STAND trial of crizanlizumab showed no efficacy over placebo in sickle cell disease, so 'approved' overstates how well P-selectin blockade is validated, even where it was developed.", "claim": "crizanlizumab is approved for sickle cell anemia", "pmid": 40088922, "quote": "The primary analysis showed no significant difference in efficacy between crizanlizumab and placebo.", "genes": ["SELP"], "drug": "crizanlizumab"},
+    {"kind": "judgement", "text": "Four of four key papers measure platelet P-selectin, so the source is not purely endothelial. Mendelian randomisation shows no causal effect and the safety light is amber. Test the antibody in a platelet-leukocyte adhesion assay.", "claim": "cleanly endothelial (post-capillary venules)"}
+   ]
+  },
+  {
+   "id": "C16",
+   "verdict": "against",
+   "summary": "LY96 (MD-2) is a neutrophil-arrival signal, its partner TLR4 protects the epithelium, and eritoran failed in phase 3 sepsis, so I would not test it first.",
+   "reasons": [
+    {"kind": "factual", "text": "Eritoran, the only clinical MD-2/TLR4 antagonist, gave no mortality benefit in its phase 3 sepsis trial, so human efficacy of the route is unproven for any inflammatory indication.", "claim": "eritoran is a phase 3 inhibitor for sepsis and covid-19", "pmid": 23512062, "quote": "Among patients with severe sepsis, the use of eritoran, compared with placebo, did not result in reduced 28-day mortality.", "genes": ["LY96"], "drug": "eritoran"},
+    {"kind": "factual", "text": "TLR signalling by commensals protects the gut from injury, so MD-2/TLR4 blockade can impair healing, as the card's own DSS recovery paper shows.", "claim": "impaired mucosal healing in recovery", "pmid": 15260992, "quote": "Furthermore, we find that activation of TLRs by commensal microflora is critical for the protection against gut injury and associated mortality.", "genes": ["TLR4"]},
+    {"kind": "judgement", "text": "The card says the bulk change is composition-driven (15% kept), the cell is not unique and the genetics is null. Several lights point away from priority.", "claim": "it looks like cell arrival"}
+   ]
+  },
+  {
+   "id": "C17",
+   "verdict": "against",
+   "summary": "CFB carries a red safety light (liver-scale expression, systemic complement), and the proposed oral iptacopan cannot be restricted to the colon.",
+   "reasons": [
+    {"kind": "factual", "text": "Iptacopan, a factor B inhibitor, is linked to serious infections including pneumococcal disease despite vaccination. Systemic dosing for a chronic non-fatal disease like UC has an unfavourable benefit-risk balance.", "claim": "a red flag, because the gene has very high expression in vital organs", "pmid": 42889983, "quote": "The phase III iptacopan trial demonstrated robust proteinuria reduction, eGFR slope attenuation, and a decreased risk of kidney failure, but a higher serious-infection rate and confirmed pneumococcal infections highlighted that alternative-pathway inhibition attenuates rather than abolishes encapsulated-bacteria risk.", "genes": ["CFB"], "drug": "iptacopan"},
+    {"kind": "judgement", "text": "The card shows a loss-of-function CFB variant tied to perianal Crohn's disease, implying a protective role, and the dossier red-flags safety. A colon-restricted route is not available for an oral drug, so the 'local test' is only a mechanism probe.", "claim": "colon-restricted delivery or a local test is the sensible step"}
+   ]
+  },
+  {
+   "id": "C18",
+   "verdict": "concerns",
+   "summary": "INHBA has the best direction evidence of the repurposing list (activin blockade helps in mouse colitis), but sotatercept is a ligand trap with bleeding and platelet effects and the cell attribution is unstable.",
+   "reasons": [
+    {"kind": "factual", "text": "Follistatin, an activin antagonist, reduced inflammatory infiltration and rectal bleeding and preserved epithelium in two mouse colitis models. This supports the inhibit direction directly and is stronger than the testis paper the card cites.", "claim": "the only functional support is outside the gut", "pmid": 19643954, "quote": "Importantly, in vivo administration of follistatin attenuated inflammatory cell infiltration during colitis.", "genes": ["INHBA"]},
+    {"kind": "factual", "text": "Sotatercept traps several activin and GDF ligands, not only activin A, and causes bleeding, telangiectasia and thrombocytopenia. These are undesirable in an ulcerated, bleeding colon, and the card does not name them.", "claim": "sotatercept is approved for pulmonary arterial hypertension", "pmid": 36877098, "quote": "Adverse events that occurred more frequently with sotatercept than with placebo included epistaxis, dizziness, telangiectasia, increased hemoglobin levels, thrombocytopenia, and increased blood pressure.", "genes": ["INHBA"], "drug": "sotatercept"},
+    {"kind": "judgement", "text": "Cell is amber (same lineage in 0 of 3 other atlases), the gene is constrained (LOEUF 0.17) and it is a severity marker. Settle the source cell before the drug test.", "claim": "Cell: ambiguous"}
+   ]
+  },
+  {
+   "id": "C19",
+   "verdict": "against",
+   "summary": "Methylene blue is not a selective GUCY1A1 inhibitor, and the card understates the safety signals, so the repurposing premise does not hold.",
+   "reasons": [
+    {"kind": "factual", "text": "Methylene blue is a monoamine oxidase inhibitor that can cause serotonin syndrome, so any effect in fibroblasts cannot be attributed to soluble guanylate cyclase. The drug cannot test GUCY1A1 as a target.", "claim": "it is a non-selective compound, so a selective route is unknown", "pmid": 30104021, "quote": "Methylene blue can induce SS, felt to be secondary to MAOI properties.", "genes": ["GUCY1A1"], "drug": "methylene blue"},
+    {"kind": "judgement", "text": "The dossier shows an amber safety light (loss causes Moyamoya disease 6 with or without achalasia, a gut motility disorder), which the card text calls 'no known safety events'. Literature is one cross-trait GWAS mention and no mouse data exist.", "claim": "no known safety events in the safety record"}
+   ]
+  },
+  {
+   "id": "C20",
+   "verdict": "against",
+   "summary": "TUFM is a mitochondrial translation factor whose loss causes fatal infantile disease, with no rise in biopsy, an unmatched cell and no drug route, so it should not lead the genetics list.",
+   "reasons": [
+    {"kind": "factual", "text": "Biallelic TUFM loss causes combined oxidative phosphorylation deficiency 4, a severe, often fatal infantile disease. The card says 'Safety: unknown', but inhibiting a housekeeping mitochondrial translation factor is a major liability.", "claim": "Safety: unknown.", "pmid": 41409307, "quote": "The condition is characterized by microcephaly, severe early-onset lactic acidosis, and progressive, often fatal, infantile encephalopathy.", "genes": ["TUFM"]},
+    {"kind": "judgement", "text": "A single instrument, biopsy expression that does not rise and a single-cell cell that does not match the predicted cell leave the genetic direction without a tissue correlate. No inhibitor route is known.", "claim": "Biopsy expression is lower, not higher"}
+   ]
+  },
+  {
+   "id": "C21",
+   "verdict": "against",
+   "summary": "CEBPB is a diffuse severity-linked transcription factor with no druggable route, a non-significant Mendelian randomisation and a dendritic-cell attribution that the single cells do not support.",
+   "reasons": [
+    {"kind": "factual", "text": "Epithelial C/EBPbeta drives CXCL1, CXCL2 and CXCL5 and neutrophil recruitment in colitis-associated cancer, so the likely site of action is epithelial, not dendritic. It also overlaps the CXCL1 pick, and the card's dendritic-cell first experiment may miss it.", "claim": "knock-down in monocyte-derived dendritic cells", "pmid": 40922684, "quote": "Mechanistically, C/EBPβ transcriptionally activates CXCR2 ligands (CXCL1, CXCL2, and CXCL5) to drive neutrophil recruitment.", "genes": ["CEBPB", "CXCL1"]},
+    {"kind": "judgement", "text": "The predicted effect is small (+0.059 in dendritic cells), Mendelian randomisation is not significant, it is a placebo-non-responder marker and a transcription factor has no clinical drug. Safety is unknown.", "claim": "a general severity marker"}
+   ]
+  },
+  {
+   "id": "C22",
+   "verdict": "against",
+   "summary": "FIGNL1 is a DNA-repair AAA+ ATPase with no biopsy change, no genetic confirmation, no UC literature and no drug route.",
+   "reasons": [
+    {"kind": "factual", "text": "FIGNL1 is an anti-recombinase that dissociates RAD51 in homologous recombination, a core genome-stability pathway. Chronic inhibition is a mutagenic and tumorigenic concern in a cancer-prone colon, and the card calls safety 'unknown'.", "claim": "Safety: unknown.", "pmid": 42594276, "quote": "The FIGNL1-FIRRM (also known as C1orf112) AAA+ ATPase has recently been identified by us and others as a novel anti-recombinase that facilitates RAD51 disassembly via an ATPase-driven unfolding mechanism distinct from all previously characterized pathways.", "genes": ["FIGNL1"]},
+    {"kind": "judgement", "text": "The only support is a sequence-predicted +0.036 change in NK cells. Biopsy expression does not change, Mendelian randomisation is not testable and no specialist examined it. The NK cytotoxicity assay does not connect to UC.", "claim": "the case rests on a fine-mapped, sequence-predicted effect alone"}
+   ]
+  },
+  {
+   "id": "C23",
+   "verdict": "against",
+   "summary": "CFAP90 has a tiny predicted effect (+0.03 to +0.04), no biopsy change, no known function in the colon and no drug route, so there is nothing to build a year of work on.",
+   "reasons": [
+    {"kind": "judgement", "text": "Predicted effects of +0.034 to +0.041 are the smallest on the list, biopsy expression is unchanged, Mendelian randomisation is not testable and no specialist examined it. The prediction spans four unrelated cell types.", "claim": "with small predicted effect sizes"},
+    {"kind": "judgement", "text": "The proposed TNF/IFN-gamma organoid knockout has no stated link to the gene's function, and without a known mechanism or drug route a negative result would tell us nothing about UC.", "claim": "CRISPR knockout in patient-derived colon organoids"}
+   ]
+  },
+  {
+   "id": "C24",
+   "verdict": "against",
+   "summary": "RORC would have to be restored, which has no realistic route, and RORgamma-t biology and clinical programmes point to inhibition as the usual direction.",
+   "reasons": [
+    {"kind": "factual", "text": "RORgamma-t is a drug target for inhibition: an inverse agonist reached development for autoimmune disease and was stopped for thymic lymphoma. A restore strategy for a nuclear receptor in monocytes has no precedent, and the card itself finds no route.", "claim": "a restore strategy for a transcription factor has no clinical drug", "pmid": 34240189, "quote": "These results led to the discontinuation of BMS-986251 and underscore the challenges in targeting RORγt for drug development.", "genes": ["RORC"], "drug": "BMS-986251"},
+    {"kind": "judgement", "text": "The predicted effect (-0.068 in blood monocytes) does not match the epithelial single-cell cell, biopsy change is modest (-0.53) and Mendelian randomisation is untestable. The proposed experiment is a model-confirmation step, not a test.", "claim": "does not match the predicted monocyte"}
+   ]
+  }
+ ],
+ "objections": [
+  {
+   "id": "C20",
+   "kind": "factual",
+   "claim": "Safety: unknown.",
+   "objection": "Biallelic TUFM loss is a recognised, often fatal, infantile mitochondrial disease. Calling safety unknown omits the main on-target liability of inhibiting a mitochondrial translation factor.",
+   "suggestion": "State that loss of TUFM causes combined oxidative phosphorylation deficiency 4 and that systemic inhibition is therefore a serious safety concern.",
+   "pmid": 41409307,
+   "quote": "The condition is characterized by microcephaly, severe early-onset lactic acidosis, and progressive, often fatal, infantile encephalopathy.",
+   "genes": ["TUFM"]
+  },
+  {
+   "id": "C15",
+   "kind": "factual",
+   "claim": "crizanlizumab is approved for sickle cell anemia and has not been tried in UC, Crohn's disease or IBD.",
+   "objection": "The phase 3 STAND trial found no efficacy over placebo in sickle cell disease, so approval alone overstates how well P-selectin blockade is validated. The text omits this.",
+   "suggestion": "Add that crizanlizumab did not beat placebo in the STAND phase 3 trial, or reword 'approved' so it is not read as validated.",
+   "pmid": 40088922,
+   "quote": "The primary analysis showed no significant difference in efficacy between crizanlizumab and placebo.",
+   "genes": ["SELP"],
+   "drug": "crizanlizumab"
+  },
+  {
+   "id": "C19",
+   "kind": "framing",
+   "claim": "Safety: not strongly constrained and no known safety events in the safety record.",
+   "objection": "The dossier shows an amber safety light: loss of the gene causes Moyamoya disease 6 with or without achalasia. Saying 'no known safety events' contradicts the card's own data.",
+   "suggestion": "Replace the sentence with the dossier statement that loss of the gene causes Moyamoya disease 6 with or without achalasia, and drop 'no known safety events'."
+  },
+  {
+   "id": "C01",
+   "kind": "framing",
+   "claim": "TUFM from the genetics-first list (the one genetic signal in the inhibition direction that colocalises and replicates in FinnGen among the genes queried)",
+   "objection": "The front-page sentence gives TUFM only its positive genetic features. Its own caveats (single instrument, biopsy expression that does not rise, cell mismatch, no drug route) are in C02 and C20 and change how a reader weighs it.",
+   "suggestion": "Move the C02 caveats (single instrument, biopsy expression that does not rise) into this sentence, or reword it to say TUFM is the least weak genetic signal rather than a lead."
+  },
+  {
+   "id": "C03",
+   "kind": "framing",
+   "claim": "The decision therefore ranks genes whose change stays inside the tissue and whose producing cell is clear above genes that are only large in bulk.",
+   "objection": "The same paragraph calls CHRDL2, CHI3L1, CEBPB and INHBA severity markers and LY96 and CXCL1 neutrophil arrival, yet the decision selects all six. The sentence overstates how the choice followed this principle.",
+   "suggestion": "Reword to say the ranking prefers in-tissue changes, and note that CHRDL2, CHI3L1, CEBPB, INHBA, LY96 and CXCL1 are still among the chosen genes despite this concern."
+  }
+ ],
+ "reviewed": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20", "C21", "C22", "C23", "C24"]
+}

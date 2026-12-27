@@ -1,0 +1,1286 @@
+{
+ "question": "What are the candidate therapeutic targets and biomarkers in ulcerative colitis, and how strong is the evidence for each?",
+ "decision_question": "From the four lists of targets with no drug tested or approved in UC or Crohn's disease, which should be tested first?",
+ "what_you_read": "An ulcerative colitis evidence atlas: the summary of its findings (front page) and the orchestrator's decision: five targets to test first from each list of targets with no therapy in UC. Each decision card shows the list, the gene's dossier from the atlas data and the orchestrator's rationale.",
+ "selection_rule": "The orchestrator chooses up to 5 genes from group A of each list of targets with no therapy in UC (first-in-class, well known with no drug, repurposing, genetics first): group A holds the genes that stay among the list's first ten under every way of scoring. When evidence is insufficient to fill a slot, the orchestrator may record an explicit 'insufficient_evidence' abstention with a documented reason. No chosen gene has a drug tried or approved in UC or IBD. Each choice is explained by its direction, cell, drug route, safety and first experiment, and an LLM-assisted reviewer gives a verdict on each, with PubMed citations for every fact it adds.",
+ "blocks": [
+  {
+   "title": "First-in-class shortlist",
+   "note": "Genes that rise in UC as a change of the tissue, with few UC papers and no clinical drug for any disease."
+  },
+  {
+   "title": "Well known in UC, no drug yet",
+   "note": "Established UC biology (more than 15 UC papers) that no drug reaches."
+  },
+  {
+   "title": "Repurposing: an inhibitor for another disease",
+   "note": "An inhibitor exists in the clinic for another disease; never tried in UC, Crohn's disease or IBD."
+  },
+  {
+   "title": "Genetics first",
+   "note": "Inherited UC risk variants: the gene, cell and direction predicted from DNA sequence (AlphaGenome), checked against the rest of the atlas."
+  }
+ ],
+ "items": [
+  {
+   "id": "C01",
+   "kind": "summary paragraph",
+   "text": "The atlas recommends testing, in each of the four lists of targets with no therapy in UC, the following gene first: CPXM1 from the first-in-class list (a stromal fibroblast change that stays after composition adjustment and has the most drug-specific baseline pattern among the genes queried), SERPINB5 from the well-known list (an epithelial change inside the tissue with two recent mouse colitis papers pointing to a pathogenic role), SELP from the repurposing list (a clean endothelial source and an approved antibody for another disease) and TUFM from the genetics-first list (the one genetic signal in the inhibition direction that colocalises and replicates in FinnGen among the genes queried). The order inside each list and the reasons for the other four genes of each list are in the decision cards."
+  },
+  {
+   "id": "C02",
+   "kind": "summary paragraph",
+   "text": "Human genetics is thin for most of the pool. Genetically higher plasma CD274, a top-ranked gene outside the pool, lowers UC risk, so the genetic direction argues against blocking it. Among the pool genes, SELP and CHI3L1 show no causal effect in plasma Mendelian randomisation, CEBPB is not confirmed by the gut single-cell Mendelian randomisation, and most first-in-class genes have no genetic instrument, which is not evidence against them. A genetic hypothesis is therefore a reason to test a gene first only for TUFM, and TUFM rests on a single instrument and a biopsy expression that does not rise."
+  },
+  {
+   "id": "C03",
+   "kind": "summary paragraph",
+   "text": "Many of the strongest bulk signals are severity or influx markers, not targets. CHRDL2, CHI3L1, CEBPB and INHBA are higher in non-responders to ustekinumab and also in placebo non-responders, so they track disease severity and not a drug mechanism, and the bulk rise of LILRA1, LY96 and CXCL1 is largely neutrophil and myeloid arrival that does not survive the composition adjustment. The decision therefore ranks genes whose change stays inside the tissue and whose producing cell is clear above genes that are only large in bulk."
+  },
+  {
+   "id": "C04",
+   "kind": "summary paragraph",
+   "text": "These are hypotheses from public data. No gene was tested in an experiment here, most pool genes have no mouse colitis test and almost no UC literature, the cell attribution depends on four single-cell atlases of which only one contains neutrophils, and the composition adjustment can over-correct for activated resident cells. A reader should treat the order as a plan for the first experiments, each of which is written in the decision card, and not as evidence of efficacy."
+  },
+  {
+   "id": "C05",
+   "kind": "decision card",
+   "list": "First-in-class shortlist",
+   "gene": "CPXM1",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "stromal",
+    "meta_log2fc": 1.9,
+    "uc_papers": 5,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 7/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 41% kept; per cell: +3.4 log2 (WNT2B+ Fos-lo 1 +3.6, WNT2B+ Fos-hi +3.1, WNT2B+ Fos-lo 2 +3.7)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "stromal 87% of transcripts; same lineage in 2 of 3 other atlases (Garrido-Trigo 2023, GSE282122)"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in plasma and colon, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "antibody route: secreted; pocket 0.76"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 9 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "amber",
+      "detail": "only 1 expression, 1 list mention"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "never tested in mouse colitis"
+     }
+    },
+    "proposed_experiment": "silencing in primary colonic fibroblasts from inflamed UC stimulated with OSM and IL-1β (read-outs: IL-6, CXCL1, MMP release; neutrophil attraction in co-culture) [fibroblasts, 84% of its RNA, mainly Inflammatory Fibroblasts and WNT2B+ Fos-lo 1]; a blocking antibody can be tested directly. Then a knockout or blockade in DSS or T-cell transfer colitis (never tested in mouse colitis).",
+    "key_papers": [
+     {
+      "pmid": "37645250",
+      "year": 2023,
+      "kind": "expression",
+      "direction": "neutral",
+      "summary": "CPXM1 was among the proteins secreted at different levels by IFN-gamma-stimulated human intestinal endothelial cells, with its role in IBD described as little known."
+     }
+    ]
+   },
+   "text": "Direction: inhibit, because it rises in UC mucosa and is downward in no cohort. Cell: stromal (inflammatory and WNT2B-positive fibroblasts), replicated in two other atlases, and a tissue change because the adjusted rise stays significant. Drug route: a secreted protein that is antibody-tractable; no drug exists. Safety: low maximum expression in vital organs, but it has never been tested in mouse colitis, so on-target harm is unknown. It is also the most drug-specific baseline pattern among the genes queried, though the effect is small. First experiment: silence it in primary colonic fibroblasts from inflamed UC stimulated with OSM and IL-1 beta (read-outs IL-6, CXCL1 and MMP release, neutrophil attraction in co-culture), and test a blocking antibody directly."
+  },
+  {
+   "id": "C06",
+   "kind": "decision card",
+   "list": "First-in-class shortlist",
+   "gene": "CHRDL2",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "stromal",
+    "meta_log2fc": 2.29,
+    "uc_papers": 14,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 7/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 28% kept; per cell: +2.5 log2 (WNT2B+ Fos-lo 1 +2.7, WNT2B+ Fos-hi +3.1, Plasma +0.1)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "stromal 94% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122); in situ Smooth muscle"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in plasma, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "antibody route: secreted; pocket 0.50"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 43 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "grey",
+      "detail": "only named in lists or reviews (1 paper): nothing specific"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "never tested in mouse colitis"
+     }
+    },
+    "proposed_experiment": "silencing in primary colonic fibroblasts from inflamed UC stimulated with OSM and IL-1β (read-outs: IL-6, CXCL1, MMP release; neutrophil attraction in co-culture) [fibroblasts, 86% of its RNA, mainly Inflammatory Fibroblasts and WNT2B+ Fos-lo 1]; a blocking antibody can be tested directly. Then a knockout or blockade in DSS or T-cell transfer colitis (never tested in mouse colitis).",
+    "key_papers": []
+   },
+   "text": "Direction: inhibit, because it rises in UC and is downward in no cohort, although the size varies a lot between cohorts. Cell: stromal (inflammatory fibroblasts first), replicated in all three other atlases, and still significant after composition adjustment. Drug route: secreted, so an antibody route; no drug exists. Safety: low maximum expression in vital organs, no mouse colitis test. Caution: it is also higher in placebo non-responders, so it marks severity and not a drug mechanism. First experiment: silence it in primary colonic fibroblasts from inflamed UC with OSM and IL-1 beta and read IL-6, CXCL1 and MMP release; then a blocking antibody."
+  },
+  {
+   "id": "C07",
+   "kind": "decision card",
+   "list": "First-in-class shortlist",
+   "gene": "SDR16C5",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "epithelial",
+    "meta_log2fc": 1.14,
+    "uc_papers": 8,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 7/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: intrinsic, 66% kept; per cell: +2.8 log2 (TA 1 +2.8, Cycling TA +2.6, Immature Goblet +2.9)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "epithelial 92% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122)"
+     },
+     "genetics": {
+      "light": "grey",
+      "detail": "no genetic instrument in plasma or colon tissue"
+     },
+     "druggable": {
+      "light": "amber",
+      "detail": "no extracellular part; pocket 0.89"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 27 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "grey",
+      "detail": "only named in lists or reviews (1 paper): nothing specific"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "never tested in mouse colitis"
+     }
+    },
+    "proposed_experiment": "knock-down or CRISPR knockout in patient-derived colon organoids stimulated with TNF and IFN-γ (read-outs: barrier integrity, chemokine release, epithelial death) [epithelium, 88% of its RNA, mainly TA 1 and Cycling TA]; small-molecule tool compounds may exist (Open Targets ligand or pocket evidence). Then a knockout or blockade in DSS or T-cell transfer colitis (never tested in mouse colitis).",
+    "key_papers": []
+   },
+   "text": "Direction: inhibit, because it rises in UC. Cell: epithelial, and the lineage is replicated in all three other atlases; the bulk rise is mostly intrinsic, so it is a tissue change and not cell arrival. Drug route: the protein has no extracellular part, so an antibody is not an option and a small molecule would be needed, with none known. Safety: low maximum expression in vital organs; never tested in mouse colitis and nothing in the UC literature. First experiment: CRISPR knockout or knock-down in patient-derived colon organoids stimulated with TNF and IFN-gamma (barrier integrity, chemokine release, epithelial death), plus a regrowth assay to check that it is not a repair gene."
+  },
+  {
+   "id": "C08",
+   "kind": "decision card",
+   "list": "First-in-class shortlist",
+   "gene": "LAIR2",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "T/NK",
+    "meta_log2fc": 1.48,
+    "uc_papers": 11,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 8/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 33% kept; per cell: +1.8 log2 (Tregs +0.9, CD8+ LP +3.2, NKs +4.2)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "T/NK 89% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122)"
+     },
+     "genetics": {
+      "light": "grey",
+      "detail": "no genetic instrument in plasma or colon tissue"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "antibody route: secreted; pocket 0.59"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 1 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "grey",
+      "detail": "only named in lists or reviews (4 papers): nothing specific (outside IBD: pathogenic in mouse (PMID 41231542))"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "never tested in mouse colitis"
+     }
+    },
+    "proposed_experiment": "knock-down or blockade in regulatory T cells (read-outs: suppression assay, FOXP3 stability, IL-10) [regulatory T cells, 48% of its RNA, mainly Tregs]. Also in T and NK cells (41% of its RNA, mainly CD8+ LP and NKs) with the matching system; a blocking antibody can be tested directly. Then a knockout or blockade in DSS or T-cell transfer colitis (never tested in mouse colitis).",
+    "key_papers": [
+     {
+      "pmid": "41231542",
+      "year": 2025,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "Lair1 knockout mice, used to model LAIR2 decoy overexpression, had exaggerated inflammation and tissue damage in skin infection, suggesting LAIR2 is pro-inflammatory; no UC data."
+     }
+    ]
+   },
+   "text": "Direction: inhibit, because it rises in UC in every cohort. Cell: T and NK cells (regulatory T cells among them), replicated in all three other atlases, with a partly intrinsic tissue change. Drug route: a secreted protein, so an antibody route; no drug exists. Safety: very low maximum expression in vital organs. The only functional paper is outside IBD: Lair1 knockout mice modelling LAIR2 decoy overexpression had exaggerated inflammation in skin infection, which suggests LAIR2 is pro-inflammatory; there is no gut or UC data. First experiment: knock-down or blockade in regulatory T cells (suppression assay, FOXP3 stability, IL-10), then in T and NK cells."
+  },
+  {
+   "id": "C09",
+   "kind": "decision card",
+   "list": "First-in-class shortlist",
+   "gene": "SGIP1",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "stromal",
+    "meta_log2fc": 1.41,
+    "uc_papers": 10,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 8/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 24% kept; per cell: +2.4 log2 (WNT2B+ Fos-lo 2 +2.0, WNT2B+ Fos-lo 1 +2.2, Pericytes +3.3)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "stromal 92% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122)"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in colon, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "amber",
+      "detail": "no extracellular part; pocket 0.60"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 20 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "amber",
+      "detail": "only 2 list mention, 1 genetic"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "never tested in mouse colitis"
+     }
+    },
+    "proposed_experiment": "silencing in primary colonic fibroblasts from inflamed UC stimulated with OSM and IL-1β (read-outs: IL-6, CXCL1, MMP release; neutrophil attraction in co-culture) [fibroblasts, 76% of its RNA, mainly Inflammatory Fibroblasts and WNT2B+ Fos-lo 2]; small-molecule tool compounds may exist (Open Targets ligand or pocket evidence). Then a knockout or blockade in DSS or T-cell transfer colitis (never tested in mouse colitis).",
+    "key_papers": [
+     {
+      "pmid": "42221328",
+      "year": 2026,
+      "kind": "genetic",
+      "direction": "neutral",
+      "summary": "An IBS risk locus carries a cis-eQTL for SGIP1 in brain and colon; the paper notes SGIP1 is reported upregulated in Crohn's mucosa."
+     }
+    ]
+   },
+   "text": "Direction: inhibit, because it rises in UC in every cohort. Cell: stromal (inflammatory fibroblasts and WNT2B-positive fibroblasts, pericytes), replicated in all three other atlases, and a partly intrinsic tissue change. Drug route: no extracellular part, so no antibody; small-molecule tool compounds may exist but none is known to me from a record. Safety: low maximum expression in vital organs; one IBS risk locus carries a cis-eQTL for it in brain and colon, and it is reported higher in Crohn's mucosa, so a neural role is possible. First experiment: silence it in primary colonic fibroblasts from inflamed UC with OSM and IL-1 beta (IL-6, CXCL1, MMP release, neutrophil attraction in co-culture)."
+  },
+  {
+   "id": "C10",
+   "kind": "decision card",
+   "list": "Well known in UC, no drug yet",
+   "gene": "SERPINB5",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "epithelial",
+    "meta_log2fc": 3.01,
+    "uc_papers": 47,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 8/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "green",
+      "detail": "log2 ratio 0.32, padj 4.0e-02"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: intrinsic, 68% kept; per cell: +4.7 log2 (TA 1 +4.9, Cycling TA +4.2, TA 2 +4.9)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "epithelial 95% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122); in situ Epithelial"
+     },
+     "genetics": {
+      "light": "grey",
+      "detail": "no genetic instrument in plasma or colon tissue"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "antibody route: secreted; Open Targets: High-Quality Pocket; pocket 0.61"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 0 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "green",
+      "detail": "2 functional studies with a pathogenic role"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "tested in mouse colitis: pathogenic (PMID 41485180); pathogenic (PMID 42735487)"
+     }
+    },
+    "proposed_experiment": "knock-down or CRISPR knockout in patient-derived colon organoids stimulated with TNF and IFN-γ (read-outs: barrier integrity, chemokine release, epithelial death) [epithelium, 94% of its RNA, mainly TA 1 and Cycling TA]; a blocking antibody can be tested directly. Published lead: SerpinB5 is raised in UC and its knockdown reduced inflammation, apoptosis and M1 polarisation in cells and DSS colitis mice (PMID 41485180). Mouse colitis data exist (2 papers): check them first.",
+    "key_papers": [
+     {
+      "pmid": "20363977",
+      "year": 2010,
+      "kind": "functional",
+      "direction": "unclear",
+      "summary": "Maspin is a candidate autoantigen that activated T cells from psoriasis patients; no UC or colitis result."
+     },
+     {
+      "pmid": "41485180",
+      "year": 2026,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "SerpinB5 is raised in UC and its knockdown reduced inflammation, apoptosis and M1 polarisation in cells and DSS colitis mice."
+     },
+     {
+      "pmid": "41961123",
+      "year": 2026,
+      "kind": "functional",
+      "direction": "unclear",
+      "summary": "Correction notice for the SerpinB5 UC paper with no abstract or new data."
+     },
+     {
+      "pmid": "42735487",
+      "year": 2026,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "SERPINB5 knockdown mimicked trichostatin A and protected mice and Caco-2 cells from colitis by destabilising MMP9, so SERPINB5 is pathogenic."
+     }
+    ]
+   },
+   "text": "Direction: inhibit, because it rises in every cohort and two mouse colitis papers report a pathogenic role (knockdown reduced inflammation and apoptosis; knockdown protected mice by destabilising MMP9). Cell: epithelial transit-amplifying and cycling cells, replicated in all three other atlases, and an intrinsic tissue change, not cell arrival; the protein rises in the same direction in proteomics. Drug route: a blocking antibody can be tested, Open Targets lists a pocket; no drug exists. Safety: essentially no expression in vital organs, not constrained. Weak points: both mouse papers are recent and unreplicated, and it is not a placebo severity marker. First experiment: knock-down or CRISPR knockout in patient-derived colon organoids stimulated with TNF and IFN-gamma (barrier integrity, chemokine release, epithelial death), then repeat the published DSS colitis knockdown."
+  },
+  {
+   "id": "C11",
+   "kind": "decision card",
+   "list": "Well known in UC, no drug yet",
+   "gene": "KLK10",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "epithelial",
+    "meta_log2fc": 3.06,
+    "uc_papers": 28,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 8/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 19% kept; per cell: +2.0 log2 (Immature Enterocytes 2 +3.9, Post-capillary Venules -0.2, WNT2B+ Fos-lo 2 +0.2)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "epithelial 76% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122); in situ Epithelial"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in plasma, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "antibody route: secreted"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 3 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "grey",
+      "detail": "no paper about the gene in UC or IBD"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "not searched"
+     }
+    },
+    "proposed_experiment": "knock-down or CRISPR knockout in patient-derived colon organoids stimulated with TNF and IFN-γ (read-outs: barrier integrity, chemokine release, epithelial death) [epithelium, 76% of its RNA, mainly Enterocytes and Immature Enterocytes 2]; a blocking antibody can be tested directly.",
+    "key_papers": []
+   },
+   "text": "Direction: inhibit, because it rises in every cohort. Cell: epithelial, replicated in all three other atlases; the bulk rise is only partly composition. Drug route: a secreted protein that is antibody-tractable; no drug exists. Safety: very low maximum expression in vital organs, plasma Mendelian randomisation shows no causal effect, and it has not been searched in mouse colitis. There is no paper about the gene in UC or IBD, so the rationale rests on omics alone. First experiment: knock-down or CRISPR knockout in patient-derived colon organoids stimulated with TNF and IFN-gamma, and a blocking antibody tested directly."
+  },
+  {
+   "id": "C12",
+   "kind": "decision card",
+   "list": "Well known in UC, no drug yet",
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "stromal",
+    "meta_log2fc": 4.91,
+    "uc_papers": 355,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 8/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "green",
+      "detail": "log2 ratio 0.61, padj 1.3e-04"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 37% kept; per cell: +4.1 log2 (WNT2B+ Fos-lo 1 +4.4, WNT2B+ Fos-lo 2 +4.2, WNT2B+ Fos-hi +3.3)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "stromal 94% of transcripts; same lineage in 2 of 3 other atlases (Garrido-Trigo 2023, GSE282122); in situ Plasma"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in plasma and colon, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "antibody route: secreted; Open Targets: High-Quality Pocket; pocket 0.89; weak: Structure with Ligand"
+     },
+     "safety": {
+      "light": "amber",
+      "detail": "vital organs 424 nTPM"
+     },
+     "literature": {
+      "light": "amber",
+      "detail": "functional studies in both directions (3 pathogenic, 1 protective) (outside IBD: pathogenic in mouse (PMID 19414556); outside IBD: pathogenic in cells (PMID 22056877); outside IBD: pathogenic in mouse (PMID 25511377))"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "tested in mouse colitis: pathogenic (PMID 16472595); protective (PMID 26431492)"
+     }
+    },
+    "proposed_experiment": "silencing in primary colonic fibroblasts from inflamed UC stimulated with OSM and IL-1β (read-outs: IL-6, CXCL1, MMP release; neutrophil attraction in co-culture) [fibroblasts, 93% of its RNA, mainly Inflammatory Fibroblasts and WNT2B+ Fos-lo 1]; a blocking antibody can be tested directly. Published lead: Chi3l1 knockout mice develop more severe colitis but less colitis-associated cancer, so it protects epithelium yet promotes tumor growth (PMID 26431492). Mouse colitis data exist (8 papers): check them first.",
+    "key_papers": [
+     {
+      "pmid": "16472595",
+      "year": 2006,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "CHI3L1 is induced in inflamed mucosa including UC, and anti-CHI3L1 antibody reduced bacterial invasion and DSS colitis."
+     },
+     {
+      "pmid": "26431492",
+      "year": 2015,
+      "kind": "functional",
+      "direction": "protective",
+      "summary": "Chi3l1 knockout mice develop more severe colitis but less colitis-associated cancer, so it protects epithelium yet promotes tumor growth."
+     },
+     {
+      "pmid": "21546314",
+      "year": 2011,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "Mutating the chitin-binding motif of CHI3L1 in colonic epithelial cells reduces Akt activation and IL-8 and TNF-alpha secretion."
+     },
+     {
+      "pmid": "18490894",
+      "year": 2008,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "CHI3L1 enhances bacterial adhesion to colonic epithelial cells; blocking or silencing it reduces adhesion."
+     }
+    ]
+   },
+   "text": "Direction: inhibit, but the direction is contested: an anti-CHI3L1 antibody reduced DSS colitis, yet Chi3l1 knockout mice had more severe colitis. Cell: stromal (inflammatory fibroblasts), replicated in two other atlases while Gubatan 2026 calls it myeloid; the bulk change is partly composition but stays significant, and it is higher in placebo non-responders, so it behaves as a severity marker. Drug route: antibody to a secreted protein; velpatasvir binding to recombinant CHI3L1 was confirmed in vitro at micromolar affinity, a tool-compound lead only. Safety: high maximum expression in vital organs, a flag. Plasma and colon Mendelian randomisation show no causal effect, so the biomarker role is stronger than the target role. First experiment: silence it in primary colonic fibroblasts from inflamed UC with OSM and IL-1 beta, and test a blocking antibody; read the DSS colitis direction against the knockout data first."
+  },
+  {
+   "id": "C13",
+   "kind": "decision card",
+   "list": "Well known in UC, no drug yet",
+   "gene": "REG1B",
+   "role": "target_and_biomarker",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "epithelial",
+    "meta_log2fc": 3.96,
+    "uc_papers": 89,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 7/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: intrinsic, 56% kept; per cell: +4.7 log2 (TA 1 +3.7, Cycling TA +5.3, Immature Goblet +6.1)"
+     },
+     "cell": {
+      "light": "amber",
+      "detail": "epithelial 88% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122); 82% of epithelial RNA in the crypt zone, rising there: possible repair programme; in situ Epithelial"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in plasma, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "antibody route: secreted"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 5 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "amber",
+      "detail": "only 4 expression, 4 biomarker, 3 list mention"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "not searched"
+     }
+    },
+    "proposed_experiment": "knock-down or CRISPR knockout in patient-derived colon organoids stimulated with TNF and IFN-γ (read-outs: barrier integrity, chemokine release, epithelial death), with a wound-healing or organoid regrowth assay, since the gene rises in regenerating crypt cells [epithelium, 86% of its RNA, mainly TA 1 and Cycling TA]; a blocking antibody can be tested directly.",
+    "key_papers": [
+     {
+      "pmid": "34731452",
+      "year": 2022,
+      "kind": "biomarker",
+      "direction": "neutral",
+      "summary": "REG1B is one of five genes in a logistic regression diagnostic model for UC built from biopsy transcriptomes."
+     },
+     {
+      "pmid": "41387681",
+      "year": 2025,
+      "kind": "biomarker",
+      "direction": "neutral",
+      "summary": "Plasma REG1B was one of nine proteins in a model predicting incident Crohn's disease years before diagnosis."
+     },
+     {
+      "pmid": "40242727",
+      "year": 2025,
+      "kind": "biomarker",
+      "direction": "neutral",
+      "summary": "REG1B was one of five machine-learning-derived diagnostic hub genes for Crohn's disease with kidney stone disease, with high expression in goblet cells."
+     },
+     {
+      "pmid": NaN,
+      "year": 2026,
+      "kind": "biomarker",
+      "direction": "neutral",
+      "summary": "REG1B was among the genes with highest predictive importance for relapse after anti-TNF withdrawal in a UC biopsy machine learning model."
+     }
+    ]
+   },
+   "text": "Direction: inhibit is the stated hypothesis, but the gene rises in regenerating crypt cells, so blocking it may impair repair. Cell: epithelial (transit-amplifying, cycling and immature goblet cells), replicated in all three other atlases, and an intrinsic tissue change. Drug route: a secreted protein, so an antibody route; no drug exists. Safety: low maximum expression in vital organs; no mouse colitis search and no functional study. The literature supports a biomarker role (a diagnostic model, plasma pre-diagnosis Crohn's model, relapse after anti-TNF withdrawal), not a target role. First experiment: knock-down in patient-derived colon organoids stimulated with TNF and IFN-gamma with a wound-healing or regrowth assay, since a repair role would argue against inhibiting it."
+  },
+  {
+   "id": "C14",
+   "kind": "decision card",
+   "list": "Well known in UC, no drug yet",
+   "gene": "CXCL1",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "neutrophil",
+    "meta_log2fc": 3.69,
+    "uc_papers": 2854,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 8/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "neutrophils make 51% of its transcripts (Gubatan 2026); per neutrophil, inflamed vs uninflamed UC: +1.1 log2 (Neutrophil OSM +0.9, Neutrophil +1.8, Neutrophil CXCR4 +1.1); weighted with its other cells: +1.9 log2; bulk: partly composition, 13% kept (not scored: the adjustment removes the neutrophil influx these genes are about); in the atlas without neutrophils (Smillie 2019): +2.7 log2 (Macrophages +0.8, WNT2B+ Fos-hi -0.0, Enterocytes +7.7)"
+     },
+     "cell": {
+      "light": "amber",
+      "detail": "neutrophil 51% of transcripts (Gubatan 2026, the only atlas with neutrophils; cannot replicate); without neutrophils: stromal 58% in Smillie 2019; same lineage in 2 of 3 other atlases (Garrido-Trigo 2023, GSE282122); in situ Epithelial"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in plasma, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "antibody route: secreted; pocket 0.54"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 47 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "amber",
+      "detail": "only 4 expression, 3 list mention (outside IBD: pathogenic in mouse (PMID 28455419); outside IBD: pathogenic in mouse (PMID 19702783))"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "69 mouse colitis papers"
+     }
+    },
+    "proposed_experiment": "blocking antibody or knock-down in blood neutrophils (read-outs: migration towards CXCL8, activation markers, degranulation and NET formation; co-culture with colon organoids for epithelial damage) [neutrophils, 51% of its RNA, mainly Neutrophil OSM and Neutrophil]. In the atlas without neutrophils (Smillie 2019) it is mostly in fibroblasts (58% of the RNA there, mainly Inflammatory Fibroblasts and WNT2B+ Fos-hi): check that system too; a blocking antibody can be tested directly. Mouse colitis data exist (69 papers): check them first.",
+    "key_papers": [
+     {
+      "pmid": "22957064",
+      "year": 2012,
+      "kind": "expression",
+      "direction": "neutral",
+      "summary": "Cxcl1 intestinal expression rises with DSS dose in mouse colitis, alongside other cytokines; the paper's focus is fecal lipocalin 2."
+     },
+     {
+      "pmid": "33323397",
+      "year": 2021,
+      "kind": "expression",
+      "direction": "neutral",
+      "summary": "In mice with colitis or PSC, leaky gut raises hepatocyte CXCL1, recruiting MDSCs that promote cholangiocarcinoma."
+     },
+     {
+      "pmid": "16888083",
+      "year": 2006,
+      "kind": "expression",
+      "direction": "neutral",
+      "summary": "Depleting intestinal macrophages and dendritic cells worsens DSS colitis and raises CXCL1 mRNA with neutrophil influx."
+     },
+     {
+      "pmid": "21411735",
+      "year": 2011,
+      "kind": "expression",
+      "direction": "neutral",
+      "summary": "Nod1-deficient mice infected with C. difficile make less CXCL1 and recruit fewer neutrophils; CXCL1 itself was not perturbed."
+     }
+    ]
+   },
+   "text": "Direction: inhibit, because it rises in every cohort and sits in the CXCL1 to CXCR2 neutrophil-recruitment circuit. Cell: neutrophils make about half of its inflamed transcripts in Gubatan 2026 while fibroblasts make it in Smillie 2019, and only a small fraction of the bulk rise survives composition adjustment, so most of the signal is neutrophil arrival. Drug route: an antibody to the secreted chemokine; the receptor CXCR2 already has an antagonist that lowered neutrophil counts in a COPD proof-of-concept trial, with discontinuations for low counts, a class safety concern. Safety: low maximum expression in vital organs; mouse colitis literature is large. First experiment: a blocking antibody in a neutrophil migration assay towards inflamed-fibroblast supernatant with co-culture on colon organoids for epithelial damage."
+  },
+  {
+   "id": "C15",
+   "kind": "decision card",
+   "list": "Repurposing: an inhibitor for another disease",
+   "gene": "SELP",
+   "role": "target_and_biomarker",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "endothelial",
+    "meta_log2fc": 2.11,
+    "uc_papers": 110,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 8/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 25% kept; per cell: +1.7 log2 (Post-capillary Venules +1.8, Plasma +0.4, Endothelial +0.5)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "stromal 86% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122); in situ Endothelial"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in plasma, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "inhibitor approved (Crizanlizumab) for sickle cell anemia; never tried in UC, Crohn's disease or IBD"
+     },
+     "safety": {
+      "light": "amber",
+      "detail": "known safety events"
+     },
+     "literature": {
+      "light": "amber",
+      "detail": "only 6 expression, 1 biomarker (outside IBD: pathogenic in mouse (PMID 37064877); outside IBD: pathogenic in cells (PMID 39665236))"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "not searched"
+     }
+    },
+    "proposed_experiment": "Test Crizanlizumab (approved) in the cell system that makes the gene [endothelium, 84% of its RNA, mainly Post-capillary Venules and Endothelial]; read-outs: ICAM1 and VCAM1, leukocyte adhesion and transmigration, permeability. Then on explants of inflamed UC mucosa, and compare its dose with the one used in its approved or trial indication.",
+    "inhibitor": {
+     "stage": "APPROVAL",
+     "drugs": [
+      "Crizanlizumab"
+     ],
+     "made_for_cancer": false
+    },
+    "key_papers": [
+     {
+      "pmid": "16868799",
+      "year": 2006,
+      "kind": "biomarker",
+      "direction": "neutral",
+      "summary": "Activated platelets (CD62-P positive) falling after the first leukocytapheresis session may predict response in severe UC."
+     },
+     {
+      "pmid": "15475744",
+      "year": 2004,
+      "kind": "expression",
+      "direction": "neutral",
+      "summary": "Platelet P-selectin expression was measured as an activation marker alongside platelet-leukocyte aggregates, which were higher in IBD blood and lowered by thiopurines."
+     },
+     {
+      "pmid": "7535284",
+      "year": 1995,
+      "kind": "expression",
+      "direction": "neutral",
+      "summary": "Endothelial P-selectin immunoreactivity was about 3.7-fold higher in inflamed Crohn's and UC gut than in normal gut, with no difference between the two diseases."
+     },
+     {
+      "pmid": "16941615",
+      "year": 2006,
+      "kind": "expression",
+      "direction": "neutral",
+      "summary": "Platelet CD62P expression was higher in active and inactive UC patients than in controls, alongside platelet-leukocyte complexes."
+     }
+    ]
+   },
+   "text": "Direction: inhibit, because it rises in every cohort and is local to inflamed mucosa. Cell: cleanly endothelial (post-capillary venules), replicated in all three other atlases, and it stays significant after composition adjustment; it pairs with SELPLG on neutrophils only in inflamed mucosa, a recruitment circuit. Drug route: crizanlizumab is approved for sickle cell anemia and has not been tried in UC, Crohn's disease or IBD. Safety: the safety record lists a known safety event; plasma Mendelian randomisation shows no causal effect, so genetics gives no reason to prioritise it. The literature is descriptive expression only. First experiment: test crizanlizumab on intestinal microvascular endothelial cells stimulated with TNF and IL-1 beta (ICAM1 and VCAM1, leukocyte adhesion and transmigration, permeability), then on inflamed UC mucosa explants, and compare its dose with the approved indication."
+  },
+  {
+   "id": "C16",
+   "kind": "decision card",
+   "list": "Repurposing: an inhibitor for another disease",
+   "gene": "LY96",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "neutrophil",
+    "meta_log2fc": 1.16,
+    "uc_papers": 86,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 7/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "neutrophils make 69% of its transcripts (Gubatan 2026); per neutrophil, inflamed vs uninflamed UC: +1.0 log2 (Neutrophil +1.7, Neutrophil OSM +0.5, Neutrophil CXCR4 +1.4); weighted with its other cells: +1.2 log2; bulk: composition, 15% kept (not scored: the adjustment removes the neutrophil influx these genes are about); in the atlas without neutrophils (Smillie 2019): +1.8 log2 (Plasma +2.3, Macrophages +0.6, Follicular +0.8)"
+     },
+     "cell": {
+      "light": "amber",
+      "detail": "neutrophil 69% of transcripts (Gubatan 2026, the only atlas with neutrophils; cannot replicate); without neutrophils: plasma 61% in Smillie 2019; same lineage in 2 of 3 other atlases (Garrido-Trigo 2023, GSE282122)"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in plasma, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "amber",
+      "detail": "inhibitor phase 3 (Eritoran Tetrasodium, Eritoran) for sepsis; covid-19; never tried in UC, Crohn's disease or IBD"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 21 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "green",
+      "detail": "2 functional studies with a pathogenic role (outside IBD: pathogenic in cells (PMID 11466383); outside IBD: pathogenic in cells (PMID 23952219))"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "tested in mouse colitis: pathogenic (PMID 21674704); pathogenic (PMID 29180692)"
+     }
+    },
+    "proposed_experiment": "Test Eritoran Tetrasodium, Eritoran (phase 3) in the cell system that makes the gene [neutrophils, 69% of its RNA, mainly Neutrophil and Neutrophil OSM]; read-outs: migration towards CXCL8, activation markers, degranulation and NET formation; co-culture with colon organoids for epithelial damage. Then on explants of inflamed UC mucosa, and compare its dose with the one used in its approved or trial indication.",
+    "inhibitor": {
+     "stage": "PHASE_3",
+     "drugs": [
+      "Eritoran Tetrasodium",
+      "Eritoran"
+     ],
+     "made_for_cancer": false
+    },
+    "key_papers": [
+     {
+      "pmid": "21674704",
+      "year": 2011,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "An antibody blocking the TLR4/MD-2 complex reduced colitis-associated neoplasia in mice, supporting that TLR4/MD-2 signalling promotes disease."
+     },
+     {
+      "pmid": "19359427",
+      "year": 2009,
+      "kind": "functional",
+      "direction": "unclear",
+      "summary": "An antibody against the TLR4/MD-2 complex lessened DSS colitis early but impaired mucosal healing during recovery, so the net effect is mixed."
+     },
+     {
+      "pmid": "23776545",
+      "year": 2013,
+      "kind": "functional",
+      "direction": "unclear",
+      "summary": "A small-molecule TLR4 inhibitor predicted to bind the MD-2 pocket reduced inflammation in endotoxemia and necrotizing enterocolitis models, but MD-2 itself was not directly perturbed."
+     },
+     {
+      "pmid": "29180692",
+      "year": 2017,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "Baicalein, which binds MD-2 and blocks MD-2/TLR4 complex formation, alleviated TNBS colitis in mice, suggesting MD-2 inhibition is beneficial."
+     }
+    ]
+   },
+   "text": "Direction: inhibit MD-2, the TLR4 partner. Cell: not unique; neutrophils make most of its inflamed transcripts in Gubatan 2026 and plasma cells in Smillie 2019, and the bulk change is composition-driven, so it looks like cell arrival. Drug route: eritoran is a phase 3 inhibitor for sepsis and covid-19 and has never been tried in UC, Crohn's disease or IBD; an antibody against the TLR4/MD-2 complex and baicalein lessened colitis in mice. Safety: the anti-TLR4/MD-2 antibody lessened DSS colitis early but impaired mucosal healing in recovery, so the net effect is mixed. Neither plasma nor gut single-cell Mendelian randomisation supports it. First experiment: test eritoran on blood neutrophils (migration towards CXCL8, activation, degranulation, NET formation) and on LPS-stimulated macrophages, then on inflamed UC explants."
+  },
+  {
+   "id": "C17",
+   "kind": "decision card",
+   "list": "Repurposing: an inhibitor for another disease",
+   "gene": "CFB",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "epithelial",
+    "meta_log2fc": 2.24,
+    "uc_papers": 329,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 7/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "green",
+      "detail": "log2 ratio 0.24, padj 2.4e-02"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: intrinsic, 55% kept; per cell: +2.2 log2 (TA 1 +1.5, Enterocytes +3.7, Cycling TA +1.9)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "epithelial 61% of transcripts; same lineage in 2 of 3 other atlases (Gubatan 2026, GSE282122); in situ Epithelial"
+     },
+     "genetics": {
+      "light": "grey",
+      "detail": "no genetic instrument in plasma or colon tissue"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "inhibitor approved (Iptacopan) for iga glomerulonephritis; paroxysmal nocturnal haemoglobinuria; paroxysmal nocturnal hemoglobinuria; never tried in UC, Crohn's disease or IBD"
+     },
+     "safety": {
+      "light": "red",
+      "detail": "vital organs 2371 nTPM; loss causes Complement factor B deficiency (not stated)"
+     },
+     "literature": {
+      "light": "amber",
+      "detail": "only 5 genetic, 2 expression (outside IBD: pathogenic in mouse (PMID 24154627))"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "not searched"
+     }
+    },
+    "proposed_experiment": "Test Iptacopan (approved) in the cell system that makes the gene [epithelium, 61% of its RNA, mainly TA 1 and Enterocytes]; read-outs: barrier integrity, chemokine release, epithelial death. Then on explants of inflamed UC mucosa, and compare its dose with the one used in its approved or trial indication.",
+    "inhibitor": {
+     "stage": "APPROVAL",
+     "drugs": [
+      "Iptacopan"
+     ],
+     "made_for_cancer": false
+    },
+    "key_papers": [
+     {
+      "pmid": "24837172",
+      "year": 2015,
+      "kind": "genetic",
+      "direction": "neutral",
+      "summary": "A north Indian UC GWAS found an HLA-independent SNP signal at the CFB locus among novel risk loci, with no direction stated."
+     },
+     {
+      "pmid": "31857673",
+      "year": 2020,
+      "kind": "genetic",
+      "direction": "neutral",
+      "summary": "The IBD-associated CFB SNP rs4151657 is also associated with IgA nephropathy and with higher serum CFB and C3a levels; the study is in IgAN, not UC."
+     },
+     {
+      "pmid": "37080587",
+      "year": 2023,
+      "kind": "genetic",
+      "direction": "protective",
+      "summary": "A CFB coding variant (G252S) associated with perianal Crohn's disease is loss-of-function, impairing cleavage, complement activation and phagocytosis, implying CFB function is protective."
+     },
+     {
+      "pmid": "28774272",
+      "year": 2017,
+      "kind": "genetic",
+      "direction": "neutral",
+      "summary": "The CFB R32Q variant has a derived allele protective against age-related macular degeneration, flagged as a candidate protective variant; UC is not studied for CFB."
+     }
+    ]
+   },
+   "text": "Direction: inhibit, because it rises in most cohorts and the protein also rises, but a loss-of-function coding variant associated with perianal Crohn's disease implies CFB function may be protective. Cell: no single clean producer (epithelium in Smillie 2019 and two other atlases, stromal in Garrido-Trigo 2023); the bulk rise is intrinsic, not cell arrival. Drug route: iptacopan is approved for IgA glomerulonephritis and paroxysmal nocturnal haemoglobinuria and has not been tried in UC, Crohn's disease or IBD. Safety: a red flag, because the gene has very high expression in vital organs and loss causes complement factor B deficiency, so a colon-restricted delivery or a local test is the sensible step. First experiment: test iptacopan in epithelial organoids stimulated with TNF and IFN-gamma (barrier integrity, chemokine release, epithelial death), then on inflamed UC explants, and compare its dose with the approved indication."
+  },
+  {
+   "id": "C18",
+   "kind": "decision card",
+   "list": "Repurposing: an inhibitor for another disease",
+   "gene": "INHBA",
+   "role": "target_and_biomarker",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "stromal",
+    "meta_log2fc": 2.62,
+    "uc_papers": 112,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 7/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 31% kept; per cell: +1.9 log2 (Macrophages +2.0, Plasma +0.6, Inflammatory Monocytes +3.3)"
+     },
+     "cell": {
+      "light": "amber",
+      "detail": "stromal 50% of transcripts; same lineage in 0 of 3 other atlases; in situ Smooth muscle"
+     },
+     "genetics": {
+      "light": "grey",
+      "detail": "no genetic instrument in plasma or colon tissue"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "inhibitor approved (Sotatercept) for hypertension, pulmonary; pulmonary arterial hypertension; never tried in UC, Crohn's disease or IBD"
+     },
+     "safety": {
+      "light": "amber",
+      "detail": "constrained (LOEUF 0.17)"
+     },
+     "literature": {
+      "light": "green",
+      "detail": "1 functional study with a pathogenic role (outside IBD: pathogenic in mouse (PMID 36434305))"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "never tested in mouse colitis"
+     }
+    },
+    "proposed_experiment": "Test Sotatercept (approved) in the cell system that makes the gene [fibroblasts, 49% of its RNA, mainly Inflammatory Fibroblasts and WNT5B+ 1]; read-outs: IL-6, CXCL1, MMP release; neutrophil attraction in co-culture. Then on explants of inflamed UC mucosa, and compare its dose with the one used in its approved or trial indication.",
+    "inhibitor": {
+     "stage": "APPROVAL",
+     "drugs": [
+      "Sotatercept"
+     ],
+     "made_for_cancer": false
+    },
+    "key_papers": [
+     {
+      "pmid": NaN,
+      "year": 2025,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "Inhba (activin A) is a JunB target and recombinant activin A restored IL-17A and Rorc during pathogenic Th17 differentiation, suggesting it supports Th17 pathogenicity."
+     },
+     {
+      "pmid": "37928018",
+      "year": 2023,
+      "kind": "biomarker",
+      "direction": "neutral",
+      "summary": "INHBA was overexpressed in baseline mucosal biopsies of UC patients who failed anti-TNF therapy and is part of a five-mRNA panel predicting non-response."
+     },
+     {
+      "pmid": "38401525",
+      "year": 2024,
+      "kind": "biomarker",
+      "direction": "neutral",
+      "summary": "INHBA was among 13 candidate blood predictors of anti-TNF response in paediatric IBD but was not among the four validated significant genes."
+     },
+     {
+      "pmid": "36434305",
+      "year": 2022,
+      "kind": "functional",
+      "direction": "pathogenic",
+      "summary": "Activin A (INHBA-encoded) and CCR2 drive macrophage-mediated testicular fibrosis in mouse orchitis, and the activin A antagonist follistatin reduced damage; not an intestinal model."
+     }
+    ]
+   },
+   "text": "Direction: inhibit activin A, because INHBA rises in every cohort measured. Cell: ambiguous, because the stromal call of Smillie 2019 does not replicate (the other three atlases call it myeloid), and the bulk change is partly composition. Drug route: sotatercept is approved for pulmonary arterial hypertension and has not been tried in UC, Crohn's disease or IBD. Safety: strongly constrained against loss of function, a flag. It is a severity marker (higher in placebo non-responders) and a candidate predictor of anti-TNF non-response, and the only functional support is outside the gut. First experiment: test sotatercept on inflammatory fibroblasts stimulated with OSM and IL-1 beta (IL-6, CXCL1, MMP release, neutrophil attraction), then on inflamed UC explants, and compare its dose with the approved indication."
+  },
+  {
+   "id": "C19",
+   "kind": "decision card",
+   "list": "Repurposing: an inhibitor for another disease",
+   "gene": "GUCY1A1",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "stromal",
+    "meta_log2fc": 1.45,
+    "uc_papers": 9,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 7/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 25% kept; per cell: +2.2 log2 (WNT2B+ Fos-lo 1 +2.9, WNT2B+ Fos-hi +1.5, WNT2B+ Fos-lo 2 +2.0)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "stromal 88% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122)"
+     },
+     "genetics": {
+      "light": "grey",
+      "detail": "no genetic instrument in plasma or colon tissue"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "inhibitor approved (Methylthioninium Chloride) for colorectal neoplasms; methemoglobinemia; never tried in UC, Crohn's disease or IBD"
+     },
+     "safety": {
+      "light": "amber",
+      "detail": "loss causes Moyamoya disease 6 with or without achalasia (not stated)"
+     },
+     "literature": {
+      "light": "amber",
+      "detail": "only 1 genetic"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "not searched"
+     }
+    },
+    "proposed_experiment": "Test Methylthioninium Chloride (approved) in the cell system that makes the gene [fibroblasts, 72% of its RNA, mainly Inflammatory Fibroblasts and WNT2B+ Fos-lo 1]; read-outs: IL-6, CXCL1, MMP release; neutrophil attraction in co-culture. Then on explants of inflamed UC mucosa, and compare its dose with the one used in its approved or trial indication.",
+    "inhibitor": {
+     "stage": "APPROVAL",
+     "drugs": [
+      "Methylthioninium Chloride"
+     ],
+     "made_for_cancer": false
+    },
+    "key_papers": [
+     {
+      "pmid": "28586827",
+      "year": 2017,
+      "kind": "genetic",
+      "direction": "neutral",
+      "summary": "Cross-trait GWAS of Parkinson disease and autoimmune diseases including UC places GUCY1A3 among novel shared loci; no UC-specific effect or direction."
+     }
+    ]
+   },
+   "text": "Direction: inhibit, because it rises in most cohorts. Cell: stromal, replicated in all three other atlases, and the bulk rise is partly intrinsic. Drug route: methylthioninium chloride is approved as an inhibitor (colorectal neoplasms, methemoglobinemia) and has not been tried in UC, Crohn's disease or IBD; it is a non-selective compound, so a selective route is unknown. Safety: not strongly constrained and no known safety events in the safety record. The literature is one cross-trait GWAS mention with no UC-specific direction, and no specialist queried the gene, so the case rests on the dossier alone. First experiment: test methylthioninium chloride on inflammatory fibroblasts stimulated with OSM and IL-1 beta, then on inflamed UC explants, and compare its dose with the approved indication."
+  },
+  {
+   "id": "C20",
+   "kind": "decision card",
+   "list": "Genetics first",
+   "gene": "TUFM",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit",
+    "risk_allele": "raises",
+    "tier": "confident",
+    "predicted_effect": "blood neutrophil +0.327; colon monocyte +0.100; colon macrophage +0.093; colon dendritic cell +0.085",
+    "mendelian_randomisation": "agrees",
+    "biopsy_change": "no change",
+    "cell_in_single_cells": "epithelial",
+    "cell_matches_prediction": false,
+    "drug": "no clinical drug"
+   },
+   "text": "Direction: inhibit, because genetically higher sigmoid colon expression raises UC risk, with a signal that colocalises with an IBD GWAS signal and replicates in FinnGen; the risk allele is predicted to raise expression in blood neutrophils and colon monocytes, macrophages and dendritic cells. Cell: the single-cell cell is epithelial and does not match the predicted cell, so the producing cell is unclear. Biopsy expression is lower, not higher, so this is not a tissue-rise target. Drug route: no clinical drug and no known route; I cannot say how it would be inhibited. Safety: unknown. The result rests on a single instrument, so only the Steiger direction check could be run. First experiment: knock-down in blood neutrophils and monocyte-derived macrophages, with the colon eQTL cell type, to see whether lowering it reduces inflammatory read-outs."
+  },
+  {
+   "id": "C21",
+   "kind": "decision card",
+   "list": "Genetics first",
+   "gene": "CEBPB",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit",
+    "risk_allele": "raises",
+    "tier": "confident",
+    "predicted_effect": "colon dendritic cell +0.059",
+    "mendelian_randomisation": "not significant or not testable",
+    "biopsy_change": "+1.27 log2FC, same direction",
+    "cell_in_single_cells": "myeloid",
+    "cell_matches_prediction": true,
+    "drug": "no clinical drug"
+   },
+   "text": "Direction: inhibit, because the fine-mapped risk allele raises expression in colon dendritic cells, biopsy expression rises in every cohort and the regulon is more active in every cohort. Cell: diffuse; myeloid is nominally dominant in Smillie 2019 with a low share, and neutrophils make a large share of its transcripts in Gubatan 2026, so the single-cell attribution only weakly supports a dendritic-cell origin. Drug route: a transcription factor with no clinical drug and no known route. Safety: unknown, and it is a general severity marker (higher in placebo non-responders). The gut single-cell Mendelian randomisation is not significant and does not replicate. First experiment: knock-down in monocyte-derived dendritic cells stimulated with LPS and read IL-1 beta, IL-23 and TNF release."
+  },
+  {
+   "id": "C22",
+   "kind": "decision card",
+   "list": "Genetics first",
+   "gene": "FIGNL1",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit",
+    "risk_allele": "raises",
+    "tier": "confident",
+    "predicted_effect": "colon NK cell +0.036",
+    "mendelian_randomisation": "not significant or not testable",
+    "biopsy_change": "no change",
+    "cell_in_single_cells": "T/NK",
+    "cell_matches_prediction": true,
+    "drug": "no clinical drug"
+   },
+   "text": "Direction: inhibit, because the risk allele is predicted to raise expression in colon NK cells; the single-cell cell is T and NK, which matches the prediction. Biopsy expression does not change, and Mendelian randomisation is not significant or not testable. Drug route: no clinical drug and no known route. Safety: unknown. No specialist examined it, so the case rests on a fine-mapped, sequence-predicted effect alone. First experiment: knock-down in primary NK cells and read cytotoxicity and cytokine release."
+  },
+  {
+   "id": "C23",
+   "kind": "decision card",
+   "list": "Genetics first",
+   "gene": "CFAP90",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit",
+    "risk_allele": "raises",
+    "tier": "confident",
+    "predicted_effect": "colon goblet cell +0.041; blood regulatory T cell +0.039; blood neutrophil +0.039; colon enterocyte +0.034",
+    "mendelian_randomisation": "not significant or not testable",
+    "biopsy_change": "no change",
+    "cell_in_single_cells": "epithelial",
+    "cell_matches_prediction": true,
+    "drug": "no clinical drug"
+   },
+   "text": "Direction: inhibit, because the risk allele is predicted to raise expression in colon goblet cells, blood regulatory T cells and neutrophils and colon enterocytes; the single-cell cell is epithelial, which matches the prediction. Biopsy expression does not change, and Mendelian randomisation is not significant or not testable. Drug route: no clinical drug and no known route. Safety: unknown. No specialist examined it, so the case rests on a fine-mapped, sequence-predicted effect alone, with small predicted effect sizes. First experiment: CRISPR knockout in patient-derived colon organoids stimulated with TNF and IFN-gamma (barrier integrity, chemokine release, epithelial death)."
+  },
+  {
+   "id": "C24",
+   "kind": "decision card",
+   "list": "Genetics first",
+   "gene": "RORC",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "activate or restore",
+    "risk_allele": "lowers",
+    "tier": "confident",
+    "predicted_effect": "blood monocytes -0.068",
+    "mendelian_randomisation": "not significant or not testable",
+    "biopsy_change": "-0.53 log2FC, same direction",
+    "cell_in_single_cells": "epithelial",
+    "cell_matches_prediction": false,
+    "drug": "no clinical drug"
+   },
+   "text": "Direction: activate or restore, because the risk allele is predicted to lower expression in blood monocytes and biopsy expression is modestly lower in UC, in the same direction. How a drug could do it: no route is known to me from a record, and a restore strategy for a transcription factor has no clinical drug. Cell: epithelial in single cells, which does not match the predicted monocyte; the regulon activity is higher in most cohorts, which does not by itself show that restoring RORC would help. Safety: unknown. Mendelian randomisation was not testable. First experiment: test whether raising RORC expression in primary human monocytes or colon organoids changes inflammatory read-outs, and first confirm the direction in a model."
+  }
+ ]
+}

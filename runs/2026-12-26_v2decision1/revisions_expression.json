@@ -1,0 +1,112 @@
+{
+ "agent_file": "agent_expression.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 2,
+   "statement": "PCDH17 has the most uniform signal I looked at: pooled log2FC [gene=PCDH17; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.625], significant upward in every cohort, with only moderate heterogeneity. The pool dossier says the composition adjustment keeps only a small part of the bulk change, so part of the rise may reflect more vessels in inflamed tissue.",
+   "claims": [
+    {
+     "claim": "The pool dossier says the composition adjustment keeps only a small part of the bulk change",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record mentions composition adjustment."
+    }
+   ]
+  },
+  {
+   "finding": 3,
+   "statement": "SERPINB5 is up in every cohort (pooled log2FC [gene=SERPINB5; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.0075]). The paired inflamed vs non-inflamed change is [gene=SERPINB5; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=2.0451], so it marks local inflammation. The independent proteomics study sees the same direction at protein level (log2 ratio [gene=SERPINB5; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.322]), a much smaller change that the authors did not call significant. It is epithelial, so it is not an infiltrate artefact.",
+   "claims": [
+    {
+     "claim": "It is epithelial",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record gives cell source."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "CHI3L1 has one of the largest pooled increases, log2FC [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9126], up in every cohort. The protein also rises in the independent proteomics (log2 ratio [gene=CHI3L1; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.607]), though the authors did not call it significant. This is a strong biomarker; as a target it is weakened by mouse knockout evidence in both directions (pool dossier).",
+   "claims": [
+    {
+     "claim": "mouse knockout evidence in both directions (pool dossier)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Cited records contain no mouse knockout data."
+    },
+    {
+     "claim": "one of the largest pooled increases",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No comparison with other genes in cited records."
+    }
+   ]
+  },
+  {
+   "finding": 5,
+   "statement": "MMP10 is up in every cohort, pooled log2FC [gene=MMP10; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.9133], but heterogeneity is extreme, so the size differs a lot between cohorts. Mouse colitis evidence for MMP10 goes in both directions (pool dossier), which argues for a biomarker role over a target role.",
+   "claims": [
+    {
+     "claim": "Mouse colitis evidence for MMP10 goes in both directions (pool dossier)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Cited record is expression only."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "INHBA is up in UC, pooled log2FC [gene=INHBA; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.6188], significant upward in every cohort that measures it (one cohort lacks it, so the pooled estimate rests on fewer cohorts). The pool dossier notes the gene is constrained and that the cell source is mixed (stromal and macrophages), so immune-cell contribution is a caveat.",
+   "claims": [
+    {
+     "claim": "one cohort lacks it, so the pooled estimate rests on fewer cohorts",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record shows 7 cohorts but does not say one is missing."
+    },
+    {
+     "claim": "the gene is constrained and the cell source is mixed (stromal and macrophages)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record on constraint or cell source."
+    }
+   ]
+  },
+  {
+   "finding": 10,
+   "statement": "TUFM expression in UC biopsies is lower, not higher: pooled log2FC [gene=TUFM; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-0.3127], significant downward in several cohorts and upward in none. The genetic prediction concerns blood neutrophils and colon myeloid cells while the pool lists an epithelial source, so the expression data give no support for it as a tissue target. It is a mitochondrial translation factor, so inhibiting it likely carries a safety cost (interpretation).",
+   "claims": [
+    {
+     "claim": "The genetic prediction concerns blood neutrophils and colon myeloid cells while the pool lists an epithelial source",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only expression_meta cited; no genetic or cell-source data."
+    }
+   ]
+  },
+  {
+   "finding": 11,
+   "statement": "CEBPB is up in every cohort, pooled log2FC [gene=CEBPB; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.2673], consistent with the genetic direction. The paired inflamed vs non-inflamed change is [gene=CEBPB; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=0.5093], so it tracks local inflammation and may come largely from infiltrating myeloid cells (a caveat for the cell-context specialist). It is a transcription factor, so a direct drug route is hard.",
+   "claims": [
+    {
+     "claim": "consistent with the genetic direction",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No genetic record cited."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": []
+}

@@ -1,0 +1,79 @@
+{
+ "agent_file": "agent_external.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 0,
+   "statement": "Plasma CD274 (PD-L1) is the clearest genetically supported candidate in the convergence top ranks: genetically higher protein lowers UC risk, it colocalises with an IBD GWAS signal and replicates in FinnGen. The odds ratio per SD is [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.595]. Because beta is below zero, inhibiting it would be the wrong direction, so it is a risk-if-blocked gene even though its biopsy expression rises.",
+   "claims": [
+    {
+     "claim": "its biopsy expression rises",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No expression record cited for CD274."
+    }
+   ]
+  },
+  {
+   "finding": 3,
+   "statement": "The TUFM colon MR rests on a single instrument (Wald ratio), so Egger and weighted median could not be run; only the Steiger direction check was available and it passed. Together with no clinical drug and a mitochondrial translation function, druggability and safety are open questions.",
+   "claims": [
+    {
+     "claim": "a mitochondrial translation function",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record describes TUFM function."
+    }
+   ]
+  },
+  {
+   "finding": 6,
+   "statement": "Repurposing pool gene CFB: Open Targets records an approved inhibitor for other diseases and none tried in UC or IBD, with antibody and small-molecule tractability and complement Reactome pathways. Its maximum expression in vital organs is high, at [gene=CFB; type=discovery_profile; source=ANALYSIS:discovery; vital_max_ntpm=2370.8], so systemic inhibition carries a safety flag. There is no MR instrument, and the safety record shows it is not strongly constrained.",
+   "claims": [
+    {
+     "claim": "with complement Reactome pathways",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No pathway record cited."
+    }
+   ]
+  },
+  {
+   "finding": 10,
+   "statement": "CHI3L1 is strongly and reproducibly raised in biopsies and is a stromal biomarker, but human genetics does not back it as a driver: plasma MR is not significant, with odds ratio per SD [gene=CHI3L1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.903], and the colon eQTL MR is also not significant. Mouse colitis papers exist, and the pool dossier records one pathogenic and one protective result, so the direction is uncertain.",
+   "claims": [
+    {
+     "claim": "the pool dossier records one pathogenic and one protective result",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record gives mgi_direction null and titles only; no pathogenic/protective tally."
+    }
+   ]
+  },
+  {
+   "finding": 12,
+   "statement": "First-in-class pool gene CPXM1: it rises in biopsies (log2FC [gene=CPXM1; type=discovery_profile; source=ANALYSIS:discovery; meta_log2fc=1.90]) in stromal cells and is antibody-tractable, but the shortlist literature record is thin, the plasma and colon MR show no causal effect, and it has never been tested in mouse colitis. It is an expression-led candidate with no genetic support.",
+   "claims": [
+    {
+     "claim": "the plasma and colon MR show no causal effect",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No MR record cited for CPXM1."
+    },
+    {
+     "claim": "it has never been tested in mouse colitis",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No mouse colitis record cited."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": []
+}

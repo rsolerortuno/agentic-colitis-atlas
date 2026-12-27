@@ -1,0 +1,439 @@
+{
+ "agent": "agente-aplicado",
+ "findings": [
+  {
+   "gene": null,
+   "role": "mechanism",
+   "statement": "TNFa pathway activity at baseline is higher in non-responders than responders in the ustekinumab arm (t = [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.t_nr_vs_r=4.79]) and also in the UNIFI placebo arm (t = [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (UNIFI).t_nr_vs_r=3.5]); this is a general severity signal, not specific to one drug.",
+   "evidence_ids": [
+    "EV:response_pathway:fc27db5790e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:response_pathway:fc27db5790e8",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "t_nr_vs_r"
+     ],
+     "display": "4.79",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:response_pathway:fc27db5790e8",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "t_nr_vs_r"
+     ],
+     "display": "3.5",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": null,
+   "role": "mechanism",
+   "statement": "JAK-STAT pathway activity is higher in ustekinumab non-responders (t = [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.t_nr_vs_r=2.87]); in the UNIFI placebo arm it does not survive correction (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0543]), so it is only weakly drug-specific.",
+   "evidence_ids": [
+    "EV:response_pathway:c77a5b95ab65"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:response_pathway:c77a5b95ab65",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "t_nr_vs_r"
+     ],
+     "display": "2.87",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:response_pathway:c77a5b95ab65",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0543",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "INHBA",
+   "role": "treatment",
+   "statement": "INHBA at baseline is higher in ustekinumab non-responders (difference [gene=INHBA; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.diff_nr_minus_r=0.825]), but it also separates UNIFI placebo non-responders (BH padj [gene=INHBA; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0108]) and correlates with faecal calprotectin in PROTECT (rho [gene=INHBA; type=treatment_response; source=ANALYSIS:treatment; faecal_calprotectin_rho_protect=0.305]); it marks severity, not a drug mechanism.",
+   "evidence_ids": [
+    "EV:treatment_response:7c68a6ae5c9a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:7c68a6ae5c9a",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "diff_nr_minus_r"
+     ],
+     "display": "0.825",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:7c68a6ae5c9a",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0108",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:7c68a6ae5c9a",
+     "field": [
+      "faecal_calprotectin_rho_protect"
+     ],
+     "display": "0.305",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "INHBA",
+   "role": "mechanism",
+   "statement": "In the adalimumab single-cell atlas (GSE282122) no cell state differs at baseline between remitters and non-remitters for INHBA; after treatment it is higher in C1Qhi_IL1Bhi macrophages (BH padj [gene=INHBA; type=antitnf_singlecell; source=DATASET:GSE282122; after_vs_before_treatment.1.padj=0.0138]), so a baseline anti-TNF stratifier is not supported (small cohort).",
+   "evidence_ids": [
+    "EV:antitnf_singlecell:7c68a6ae5c9a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:antitnf_singlecell:7c68a6ae5c9a",
+     "field": [
+      "after_vs_before_treatment",
+      1,
+      "padj"
+     ],
+     "display": "0.0138",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "biomarker",
+   "statement": "CHI3L1 is higher at baseline in ustekinumab non-responders (BH padj [gene=CHI3L1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00971]) and also in UNIFI placebo non-responders (BH padj [gene=CHI3L1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0203]); it behaves as a severity marker.",
+   "evidence_ids": [
+    "EV:treatment_response:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:b3f7b3e784f8",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.00971",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:b3f7b3e784f8",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0203",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "OSM",
+   "role": "treatment",
+   "statement": "OSM is higher in ustekinumab non-responders (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000264]) while the UNIFI placebo arm does not reach significance (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.116]); the drug-vs-placebo interaction is not significant, and the golimumab, infliximab and vedolizumab arms do not survive correction, so ustekinumab specificity is not established.",
+   "evidence_ids": [
+    "EV:treatment_response:59a56a600884"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:59a56a600884",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.0000264",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:59a56a600884",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.116",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "treatment",
+   "statement": "CXCR2 is higher in ustekinumab non-responders (BH padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=9.69e-6]) but also in UNIFI placebo non-responders (BH padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0126]), pointing to severity rather than a drug mechanism; it does not separate golimumab, infliximab or vedolizumab after correction.",
+   "evidence_ids": [
+    "EV:treatment_response:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:1fce9fb2531f",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "9.69e-6",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:1fce9fb2531f",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0126",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "TREM1",
+   "role": "treatment",
+   "statement": "TREM1 is higher in ustekinumab non-responders and also in UNIFI placebo non-responders (BH padj [gene=TREM1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0234]), consistent with a severity marker.",
+   "evidence_ids": [
+    "EV:treatment_response:cf67e67b4e3b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:cf67e67b4e3b",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0234",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CPXM1",
+   "role": "discovery",
+   "statement": "CPXM1 (first-in-class pool) rises in UC with a meta-analysis log2FC of [gene=CPXM1; type=discovery_profile; source=ANALYSIS:discovery; meta_log2fc=1.90]; at baseline it is weakly higher in ustekinumab non-responders (BH padj [gene=CPXM1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0232]) while the UNIFI placebo arm is not significant (BH padj [gene=CPXM1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.101]), a more drug-specific pattern than the other genes I could query, though the effect is small.",
+   "evidence_ids": [
+    "EV:discovery_profile:79bd85b07bd0",
+    "EV:treatment_response:79bd85b07bd0"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery_profile:79bd85b07bd0",
+     "field": [
+      "meta_log2fc"
+     ],
+     "display": "1.90",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:79bd85b07bd0",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.0232",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:79bd85b07bd0",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.101",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CHRDL2",
+   "role": "discovery",
+   "statement": "CHRDL2 (first-in-class pool) is higher in ustekinumab non-responders (BH padj [gene=CHRDL2; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00817]) but also in UNIFI placebo non-responders (BH padj [gene=CHRDL2; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00403]), so it marks severity.",
+   "evidence_ids": [
+    "EV:treatment_response:c77baf64a62b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:c77baf64a62b",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.00817",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:c77baf64a62b",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.00403",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "LILRA1",
+   "role": "discovery",
+   "statement": "LILRA1 (first-in-class pool) keeps only a small retained fraction of its bulk increase after composition adjustment ([gene=LILRA1; type=discovery_profile; source=ANALYSIS:discovery; retained=0.13]), so the signal likely reflects infiltrating immune cells rather than a change of the tissue itself; a weak candidate to test first.",
+   "evidence_ids": [
+    "EV:discovery_profile:d3bb818acc2e"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery_profile:d3bb818acc2e",
+     "field": [
+      "retained"
+     ],
+     "display": "0.13",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "SERPINB5",
+   "role": "discovery",
+   "statement": "SERPINB5 (known pool) is higher in ustekinumab non-responders (BH padj [gene=SERPINB5; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0253]) and does not separate UNIFI placebo non-responders (BH padj [gene=SERPINB5; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.463]), so unlike most genes it is not a placebo severity marker.",
+   "evidence_ids": [
+    "EV:treatment_response:8e8276a3179a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:8e8276a3179a",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.0253",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:8e8276a3179a",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.463",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CEBPB",
+   "role": "discovery",
+   "statement": "CEBPB (genetics-first pool) is higher in ustekinumab non-responders (BH padj [gene=CEBPB; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000513]) but also in UNIFI placebo non-responders (BH padj [gene=CEBPB; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0296]); the baseline association is general severity.",
+   "evidence_ids": [
+    "EV:treatment_response:542343dc839a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:542343dc839a",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.0000513",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:542343dc839a",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0296",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CFB",
+   "role": "discovery",
+   "statement": "CFB (repurposing pool) has very high vital-organ RNA (maximum [gene=CFB; type=discovery_profile; source=ANALYSIS:discovery; vital_max_ntpm=2370.8] nTPM), a safety concern for systemic inhibition.",
+   "evidence_ids": [
+    "EV:discovery_profile:d0a797252888"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery_profile:d0a797252888",
+     "field": [
+      "vital_max_ntpm"
+     ],
+     "display": "2370.8",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "MMP10",
+   "role": "treatment",
+   "statement": "MMP10 (known pool) is higher in PROTECT corticosteroid non-responders (BH padj [gene=MMP10; type=treatment_response; source=ANALYSIS:treatment; arms.corticosteroids (PROTECT).padj=0.0168]); it is not significant in the UNIFI placebo arm after correction.",
+   "evidence_ids": [
+    "EV:treatment_response:43ccd4c18cba"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:43ccd4c18cba",
+     "field": [
+      "arms",
+      "corticosteroids (PROTECT)",
+      "padj"
+     ],
+     "display": "0.0168",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Associations only; none of the drug-vs-placebo interaction tests is significant after correction.",
+  "Golimumab, infliximab, vedolizumab, etrolizumab and ACT1 arms are small and mostly not significant after BH correction.",
+  "Pool genes queried in the treatment arms: CHRDL2, CPXM1, INHBA, MMP10, SERPINB5, CEBPB; the others were not queried.",
+  "The single-cell anti-TNF atlas has few remitters: leads only."
+ ]
+}
