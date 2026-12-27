@@ -51,8 +51,10 @@ $tools = "mcp__expression-mcp,mcp__kg-mcp,mcp__external-mcp,mcp__cell-mcp,mcp__p
 $checks = "Bash(echo *),Bash(cat runs/*),Bash(ls *),Bash(head *),Bash(git status*),Bash(git branch*),Bash(date*),PowerShell(Write-Output *),PowerShell(Get-Content runs/*),PowerShell(Get-ChildItem *),PowerShell(Select-Object *)"
 $tools = "$tools,$checks"
 $modules = "Bash(uv run python -m ucatlas.*),PowerShell(uv run python -m ucatlas.*)"
-if ($Mode -eq "team") { $cmd = "/informe_k20"; $allowed = "$tools,Agent,Task"; $cap = 15 }
-elseif ($Mode -eq "single") { $cmd = "/informe_single_k20"; $allowed = $tools; $cap = 10 }
+# Amendment 5 of the Block 18 v2 pre-registration: the orchestrator is told, after the command, what the command already says about its run folder, so that it does not stop to check it
+$context = " Launcher context, not a change of the instructions: ATLAS_RUN_DIR is already set to $Run, the folder runs/$Run exists, ATLAS_TARGET_RULE is front_page and the launcher restores the graph file when the run ends; start with step 1."
+if ($Mode -eq "team") { $cmd = "/informe_k20$context"; $allowed = "$tools,Agent,Task"; $cap = 15 }
+elseif ($Mode -eq "single") { $cmd = "/informe_single_k20$context"; $allowed = $tools; $cap = 10 }
 else {
   $cmd = "/informe Do not run step 7 (rendering): the published report must not be overwritten; after step 6 reply with the run folder path."
   $allowed = "$tools,$modules,Agent,Task"; $cap = 60

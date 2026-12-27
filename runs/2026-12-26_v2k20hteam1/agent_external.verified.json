@@ -1,0 +1,390 @@
+{
+ "agent": "agente-externo",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "Navarixin (also coded MK-7123) lowered absolute neutrophil counts dose-dependently in a chronic obstructive pulmonary disease trial, and higher doses led to discontinuations. CXCR2 is not strongly constrained (LOEUF [gene=CXCR2; type=target_safety; source=DATASET:SAFETY; loeuf=1.154]) and its target safety record lists no known safety events.",
+   "evidence_ids": [
+    "EV:drug_literature:98efb743d8b2",
+    "EV:drug_literature:a2bfb9f668cb",
+    "EV:target_safety:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:target_safety:1fce9fb2531f",
+     "field": [
+      "loeuf"
+     ],
+     "display": "1.154",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 has an Open Targets genetic association component of [gene=CXCR2; type=open_targets_association; source=Open Targets Platform; genetic_association=0.8171] and an overall UC association score of [gene=CXCR2; type=open_targets_association; source=Open Targets Platform; score=0.5345]. It has been tested in mouse colitis in many papers, although MGI records no single-gene colitis phenotype.",
+   "evidence_ids": [
+    "EV:open_targets_assoc:7d06375723b1",
+    "EV:mouse_colitis_literature:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:open_targets_assoc:7d06375723b1",
+     "field": [
+      "genetic_association"
+     ],
+     "display": "0.8171",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:7d06375723b1",
+     "field": [
+      "score"
+     ],
+     "display": "0.5345",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CD274",
+   "role": "target",
+   "statement": "Higher genetically predicted plasma PD-L1 lowers UC risk: odds ratio per SD [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.595], with a colocalisation H4 of [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; colocalisation_h4=0.985] against an IBD GWAS signal, and it replicates in FinnGen [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; finngen_odds_ratio_per_sd=0.734]. Mucosal CD274 is up, with meta log2fc [gene=CD274; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.94]. The genetics argue that PD-L1 blockade would plausibly raise UC risk; this is an interpretation, not a tested result.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:822a01cbf7e8",
+    "EV:expression_meta:822a01cbf7e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.595",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+     "field": [
+      "colocalisation_h4"
+     ],
+     "display": "0.985",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+     "field": [
+      "finngen_odds_ratio_per_sd"
+     ],
+     "display": "0.734",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:expression_meta:822a01cbf7e8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.94",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CD274",
+   "role": "target",
+   "statement": "Atezolizumab, an anti-PD-L1 antibody, is listed in Open Targets as a clinical PD-L1 drug, and a urothelial carcinoma phase three trial of it is recorded in the literature; that trial is not in ulcerative colitis.",
+   "evidence_ids": [
+    "EV:open_targets_drug:7c257bb58d6f",
+    "EV:drug_literature:00c349430682"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "TNFRSF6B",
+   "role": "target_and_biomarker",
+   "statement": "Higher genetically predicted plasma TNFRSF6B lowers UC risk: odds ratio per SD [gene=TNFRSF6B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.581], replicating in FinnGen [gene=TNFRSF6B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; finngen_odds_ratio_per_sd=0.523]. Mucosal expression is up, with meta log2fc [gene=TNFRSF6B; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.20], so blood and mucosa point in opposite directions; the mucosal rise may be compensatory (interpretation).",
+   "evidence_ids": [
+    "EV:mendelian_randomization:ff22b91be3bc",
+    "EV:expression_meta:ff22b91be3bc"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:ff22b91be3bc",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.581",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:ff22b91be3bc",
+     "field": [
+      "finngen_odds_ratio_per_sd"
+     ],
+     "display": "0.523",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:expression_meta:ff22b91be3bc",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.20",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IL12B",
+   "role": "target",
+   "statement": "Higher genetically predicted plasma IL12B raises UC risk: odds ratio per SD [gene=IL12B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=1.539], and its Open Targets UC association score is [gene=IL12B; type=open_targets_association; source=Open Targets Platform; score=0.7424]. Its genetic signal is shared with psoriasis and mouth ulcers, so on-target safety should be watched.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:9dfc6633064a",
+    "EV:open_targets_assoc:93c96b29b09a",
+    "EV:target_safety:9dfc6633064a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:9dfc6633064a",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.539",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:93c96b29b09a",
+     "field": [
+      "score"
+     ],
+     "display": "0.7424",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "OSMR",
+   "role": "target",
+   "statement": "Higher genetically predicted plasma OSMR lowers UC risk: odds ratio per SD [gene=OSMR; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.878], with q [gene=OSMR; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; q=0.0441], and it replicates in FinnGen [gene=OSMR; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; finngen_odds_ratio_per_sd=0.886]. It does not colocalise with an IBD GWAS signal. Blocking the oncostatin M receptor would therefore run against the genetic direction; this is an interpretation.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:9dbbfc64540a",
+    "EV:target_safety:9dbbfc64540a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:9dbbfc64540a",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.878",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:9dbbfc64540a",
+     "field": [
+      "q"
+     ],
+     "display": "0.0441",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:9dbbfc64540a",
+     "field": [
+      "finngen_odds_ratio_per_sd"
+     ],
+     "display": "0.886",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL5",
+   "role": "target",
+   "statement": "Higher genetically predicted plasma CXCL5 lowers UC risk: odds ratio per SD [gene=CXCL5; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.634], replicating in FinnGen [gene=CXCL5; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; finngen_odds_ratio_per_sd=0.789]. The chemokine is up in the mucosa, so circulating and mucosal CXCL5 point in opposite directions; this is an interpretation.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:f16933725bec",
+    "EV:expression_meta:f16933725bec"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:f16933725bec",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.634",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:f16933725bec",
+     "field": [
+      "finngen_odds_ratio_per_sd"
+     ],
+     "display": "0.789",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IDO1",
+   "role": "target",
+   "statement": "IDO1 is strongly up in the mucosa, with meta log2fc [gene=IDO1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.10], but has no significant genetic support: plasma MR odds ratio per SD [gene=IDO1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=1.137] with p [gene=IDO1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.111], and the colon-tissue eQTL odds ratio per SD is [gene=IDO1; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; odds_ratio_per_sd=1.051]. The plasma association does not replicate in FinnGen. Two clinical-stage IDO1 inhibitors are listed in Open Targets.",
+   "evidence_ids": [
+    "EV:expression_meta:2b76723dce27",
+    "EV:mendelian_randomization:2b76723dce27",
+    "EV:mendelian_randomization_gut:228b44455afc",
+    "EV:open_targets_drug:c3b7dc4c3af0",
+    "EV:open_targets_drug:5b23b2c524fb"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:2b76723dce27",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.10",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:2b76723dce27",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.137",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:2b76723dce27",
+     "field": [
+      "p"
+     ],
+     "display": "0.111",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization_gut:228b44455afc",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.051",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "JAK2",
+   "role": "target",
+   "statement": "JAK2 has an Open Targets UC association score of [gene=JAK2; type=open_targets_association; source=Open Targets Platform; score=0.7318], but its mucosal change is small, with meta log2fc [gene=JAK2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=0.83]. A JAK2 inhibitor is recorded in Open Targets, and JAK2 has an extensive mouse colitis literature.",
+   "evidence_ids": [
+    "EV:open_targets_assoc:3c2fb97467a0",
+    "EV:expression_meta:c36b80d82ff8",
+    "EV:open_targets_drug:0ab40df0a337",
+    "EV:mouse_colitis_literature:c36b80d82ff8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:open_targets_assoc:3c2fb97467a0",
+     "field": [
+      "score"
+     ],
+     "display": "0.7318",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:expression_meta:c36b80d82ff8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.83",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "biomarker",
+   "statement": "CHI3L1 is up in UC biopsies, with meta log2fc [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.91], and has an Open Targets association score of [gene=CHI3L1; type=open_targets_association; source=Open Targets Platform; score=0.1136] with no genetic instrument, so it reads as a mucosal biomarker candidate rather than a causal target.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:open_targets_assoc:e7ff84f71f32"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.91",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:e7ff84f71f32",
+     "field": [
+      "score"
+     ],
+     "display": "0.1136",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IRF8",
+   "role": "mechanism",
+   "statement": "Higher colon-tissue IRF8 expression raises UC risk: odds ratio per SD [gene=IRF8; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; odds_ratio_per_sd=1.937], from a single gut eQTL instrument, colocalising with an IBD GWAS signal. It is a mechanism candidate in the gut layer rather than a drug target.",
+   "evidence_ids": [
+    "EV:mendelian_randomization_gut:2750f88547e4"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization_gut:2750f88547e4",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.937",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "FCGR2B",
+   "role": "mechanism",
+   "statement": "Higher genetically predicted plasma FCGR2B raises UC risk: odds ratio per SD [gene=FCGR2B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=1.565], colocalising with an IBD GWAS signal, on two instruments.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:68277f7b69bc"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:68277f7b69bc",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.565",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision pool file RUN/decision_pool.json was not found at the path given (runs/2026-12-26_v2k20hteam1 holds no such file), so no pool-specific findings were written; the genes covered are the convergence top 40 and the Open Targets UC top targets.",
+  "A gene with no MR record (for example CXCR2, CXCR1, most of the mucosal chemokines) was not tested, which is not evidence against it.",
+  "Several MR estimates rest on one to three instruments (IRF8, FCGR2B, CD274, CXCL5); IL10 has a single instrument and is not used as a finding.",
+  "Plasma MR and colon-tissue eQTL are different layers; blood and mucosa disagree for TNFRSF6B and CXCL5, and the mucosal biopsy expression is not cell-type resolved.",
+  "Drug stages come from Open Targets records; a drug is named only where a drug-literature record names it. No UC trial of a CXCR1/2 antagonist or of an IDO1 inhibitor was found in these records.",
+  "The convergence ranking is a deterministic score; no claim is made here about rank order beyond the cited rank_context records.",
+  "Open Targets association scores and MR direction are associations, and the pleiotropic traits listed in target safety (for example psoriasis for IL12B, body weight for OSMR) are flags, not contraindications."
+ ]
+}

@@ -1,0 +1,163 @@
+{"agent": "agente-celular",
+ "findings": [
+   {"gene": "CXCR2", "role": "composition",
+    "statement": "CXCR2 is mainly a neutrophil transcript: neutrophils carry most of its transcripts in inflamed UC mucosa (Gubatan 2026) [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965]. Its bulk change falls after composition adjustment from the unadjusted value, retaining only a small fraction of the change (verdict partly_composition), so most of the bulk increase is the arrival of neutrophils rather than a change inside the tissue [gene=CXCR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=2.5984] [gene=CXCR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4409] [gene=CXCR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.17]. The lineage attribution does not replicate: Smillie 2019 gives T/NK and GSE282122 gives T/NK, while Garrido-Trigo 2023 and Gubatan 2026 give myeloid, so only one of the three other atlases agrees. Open Targets lists a CXCR2 inhibitor at phase II in UC, and a phase II COPD trial of a CXCR2 antagonist reported a dose-dependent fall in absolute neutrophil count, with discontinuations at higher doses; this is a safety signal for neutrophil depletion. The AlphaFold monomer has a best cavity with pocket score 0.9297; this is the predicted shape of the protein, not a binding prediction [gene=CXCR2; type=protein_structure; source=DATASET:ALPHAFOLD; best_pocket_score=0.9297].",
+    "evidence_ids": ["EV:sc_summary:1fce9fb2531f", "EV:composition_effect:1fce9fb2531f", "EV:spatial_summary:1fce9fb2531f", "EV:spatial_visium_cell:1fce9fb2531f", "EV:clinical_indications:1fce9fb2531f", "EV:drug_literature:98efb743d8b2", "EV:protein_structure:1fce9fb2531f"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:1fce9fb2531f", "field": ["neutrophil_share_inflamed"], "display": "0.965", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:1fce9fb2531f", "field": ["unadjusted_log2fc"], "display": "2.5984", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:1fce9fb2531f", "field": ["adjusted_log2fc"], "display": "0.4409", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:1fce9fb2531f", "field": ["retained_fraction"], "display": "0.17", "unit": "native"},
+      {"evidence_id": "EV:protein_structure:1fce9fb2531f", "field": ["best_pocket_score"], "display": "0.9297", "unit": "native"}
+    ],
+    "key": true},
+
+   {"gene": "CD274", "role": "target",
+    "statement": "CD274 (PD-L1) is a myeloid transcript in inflamed mucosa, with the myeloid lineage dominant at its transcripts [gene=CD274; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.347]. The myeloid lineage also dominates in Garrido-Trigo 2023 and Gubatan 2026, while GSE282122 gives T/NK, so it replicates in two of the three other atlases. Its bulk change falls after composition adjustment from the unadjusted value (verdict partly_composition), so part of the increase is a change in the tissue and part is cell influx [gene=CD274; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=1.2953] [gene=CD274; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4978].",
+    "evidence_ids": ["EV:sc_summary:822a01cbf7e8", "EV:composition_effect:822a01cbf7e8", "EV:spatial_visium_cell:822a01cbf7e8"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:822a01cbf7e8", "field": ["dominant_lineage_share"], "display": "0.347", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:822a01cbf7e8", "field": ["unadjusted_log2fc"], "display": "1.2953", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:822a01cbf7e8", "field": ["adjusted_log2fc"], "display": "0.4978", "unit": "native"}
+    ],
+    "key": false},
+
+   {"gene": "IDO1", "role": "target",
+    "statement": "IDO1 is a myeloid transcript in Smillie 2019, with the myeloid lineage dominant at its transcripts [gene=IDO1; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.598]. The lineage replicates in two of the three other atlases (Garrido-Trigo 2023 and GSE282122 myeloid; Gubatan 2026 epithelial). The increase is consistent across the eight cohorts, all significantly up [gene=IDO1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.1017]. After composition adjustment the change is reduced from the unadjusted value (verdict partly_composition), so a substantial part survives as a tissue change [gene=IDO1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8505] [gene=IDO1; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=2.3668]. Open Targets records IDO1 inhibitors only in other diseases, with no UC trial record; the AlphaFold pocket is a predicted shape only.",
+    "evidence_ids": ["EV:sc_summary:2b76723dce27", "EV:composition_effect:2b76723dce27", "EV:expression_meta:2b76723dce27", "EV:spatial_visium_cell:2b76723dce27", "EV:spatial_summary:2b76723dce27", "EV:clinical_indications:2b76723dce27", "EV:protein_structure:2b76723dce27"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:2b76723dce27", "field": ["dominant_lineage_share"], "display": "0.598", "unit": "native"},
+      {"evidence_id": "EV:expression_meta:2b76723dce27", "field": ["log2fc"], "display": "3.1017", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:2b76723dce27", "field": ["unadjusted_log2fc"], "display": "2.3668", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:2b76723dce27", "field": ["adjusted_log2fc"], "display": "0.8505", "unit": "native"}
+    ],
+    "key": false},
+
+   {"gene": "MMP1", "role": "mechanism",
+    "statement": "MMP1 is a stromal transcript, produced mainly by inflammatory fibroblasts, which are its top cluster in inflamed mucosa [gene=MMP1; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.share=0.531]. The stromal lineage replicates in all three other atlases. Its bulk change falls after composition adjustment from the unadjusted value (partly_composition), so a large part is a change in the fibroblasts themselves [gene=MMP1; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=2.8862] [gene=MMP1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.2636]. The Visium deconvolution also names inflammatory fibroblasts as the composition-corrected source, which makes MMP1 a marker of the fibroblast state rather than of immune influx.",
+    "evidence_ids": ["EV:sc_summary:221893f3b477", "EV:composition_effect:221893f3b477", "EV:spatial_visium_cell:221893f3b477"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:221893f3b477", "field": ["top_clusters_inflamed", 0, "share"], "display": "0.531", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:221893f3b477", "field": ["unadjusted_log2fc"], "display": "2.8862", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:221893f3b477", "field": ["adjusted_log2fc"], "display": "1.2636", "unit": "native"}
+    ],
+    "key": false},
+
+   {"gene": "CHI3L1", "role": "biomarker",
+    "statement": "CHI3L1 is a fibroblast transcript: inflammatory fibroblasts are its top cluster in inflamed mucosa [gene=CHI3L1; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.share=0.652]. The stromal lineage replicates in two of the three other atlases (Garrido-Trigo 2023 and GSE282122); Gubatan 2026 gives myeloid. Its bulk change falls after composition adjustment from the unadjusted value (partly_composition), so much of the fibroblast change is intrinsic to the tissue [gene=CHI3L1; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=3.8187] [gene=CHI3L1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3967]. It has no drug record; the AlphaFold pocket is a predicted shape only [gene=CHI3L1; type=protein_structure; source=DATASET:ALPHAFOLD; best_pocket_score=0.8949].",
+    "evidence_ids": ["EV:sc_summary:b3f7b3e784f8", "EV:composition_effect:b3f7b3e784f8", "EV:spatial_visium_cell:b3f7b3e784f8", "EV:protein_structure:b3f7b3e784f8"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:b3f7b3e784f8", "field": ["top_clusters_inflamed", 0, "share"], "display": "0.652", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:b3f7b3e784f8", "field": ["unadjusted_log2fc"], "display": "3.8187", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:b3f7b3e784f8", "field": ["adjusted_log2fc"], "display": "1.3967", "unit": "native"},
+      {"evidence_id": "EV:protein_structure:b3f7b3e784f8", "field": ["best_pocket_score"], "display": "0.8949", "unit": "native"}
+    ],
+    "key": false},
+
+   {"gene": "DUOX2", "role": "target",
+    "statement": "DUOX2 is an epithelial transcript, with the epithelial lineage holding most of its transcripts in inflamed mucosa, and it replicates in all three other atlases [gene=DUOX2; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.947]. It is among the strongest increases, and all eight cohorts are significantly up [gene=DUOX2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.3033]. The change survives composition adjustment, with the verdict partly_composition and not composition [gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3161] [gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=3.3155]. Xenium places most of its transcripts in epithelial cells in inflamed sections, and the Visium composition-corrected source is epithelial, with an in-situ contribution of [gene=DUOX2; type=spatial_visium_cell; source=DATASET:GSE189184; in_situ_contribution=0.818]. This is the clearest intrinsic epithelial signal among the candidates. The AlphaFold model has no ligand records, so no pocket is interpreted.",
+    "evidence_ids": ["EV:sc_summary:69eb34ed119c", "EV:expression_meta:69eb34ed119c", "EV:composition_effect:69eb34ed119c", "EV:spatial_visium_cell:69eb34ed119c", "EV:spatial_summary:69eb34ed119c"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:69eb34ed119c", "field": ["dominant_lineage_share"], "display": "0.947", "unit": "native"},
+      {"evidence_id": "EV:expression_meta:69eb34ed119c", "field": ["log2fc"], "display": "4.3033", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:69eb34ed119c", "field": ["unadjusted_log2fc"], "display": "3.3155", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:69eb34ed119c", "field": ["adjusted_log2fc"], "display": "1.3161", "unit": "native"},
+      {"evidence_id": "EV:spatial_visium_cell:69eb34ed119c", "field": ["in_situ_contribution"], "display": "0.818", "unit": "native"}
+    ],
+    "key": true},
+
+   {"gene": "INHBA", "role": "target",
+    "statement": "INHBA does not replicate at lineage level: Smillie 2019 places it in stromal cells (dominant share of its transcripts [gene=INHBA; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.503]), but none of the three other atlases agrees, since Garrido-Trigo 2023, Gubatan 2026 and GSE282122 all give myeloid. Macrophages hold the largest single cluster share in Smillie 2019 [gene=INHBA; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.share=0.339]. After adjustment the bulk change is smaller than the unadjusted one [gene=INHBA; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=2.2727] [gene=INHBA; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.6949], so a tissue change is present but its cell source is uncertain; Visium places the composition-corrected source in inflammatory fibroblasts.",
+    "evidence_ids": ["EV:sc_summary:7c68a6ae5c9a", "EV:composition_effect:7c68a6ae5c9a", "EV:spatial_visium_cell:7c68a6ae5c9a"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:7c68a6ae5c9a", "field": ["dominant_lineage_share"], "display": "0.503", "unit": "native"},
+      {"evidence_id": "EV:sc_summary:7c68a6ae5c9a", "field": ["top_clusters_inflamed", 0, "share"], "display": "0.339", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:7c68a6ae5c9a", "field": ["unadjusted_log2fc"], "display": "2.2727", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:7c68a6ae5c9a", "field": ["adjusted_log2fc"], "display": "0.6949", "unit": "native"}
+    ],
+    "key": true},
+
+   {"gene": "IL1B", "role": "composition",
+    "statement": "IL1B is a myeloid transcript, with the myeloid lineage holding most of its transcripts in Smillie 2019 [gene=IL1B; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.938], and the myeloid lineage replicates in all three other atlases. Its bulk change falls after composition adjustment from the unadjusted value; the adjusted change is verdict composition and not significant, so the bulk IL1B increase in inflamed mucosa is mostly the arrival of myeloid and neutrophil cells rather than a change inside the tissue [gene=IL1B; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=1.8316] [gene=IL1B; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.2069]. This does not rule out activation of resident myeloid cells, since the adjustment can over-correct for activation.",
+    "evidence_ids": ["EV:sc_summary:8fc39aea69af", "EV:composition_effect:8fc39aea69af"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:8fc39aea69af", "field": ["dominant_lineage_share"], "display": "0.938", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:8fc39aea69af", "field": ["unadjusted_log2fc"], "display": "1.8316", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:8fc39aea69af", "field": ["adjusted_log2fc"], "display": "0.2069", "unit": "native"}
+    ],
+    "key": true},
+
+   {"gene": "IL6", "role": "composition",
+    "statement": "IL6 bulk change falls after composition adjustment from the unadjusted value, with verdict composition, so its increase in inflamed mucosa is mostly cell influx [gene=IL6; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=1.8487] [gene=IL6; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.2492]. Neutrophils carry only a small share of its transcripts in Gubatan 2026, so the cell source is not clear from the neutrophil data alone and the adjustment result is the main evidence here.",
+    "evidence_ids": ["EV:composition_effect:c3707057692b", "EV:sc_summary:c3707057692b"],
+    "numeric_claims": [
+      {"evidence_id": "EV:composition_effect:c3707057692b", "field": ["unadjusted_log2fc"], "display": "1.8487", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:c3707057692b", "field": ["adjusted_log2fc"], "display": "0.2492", "unit": "native"}
+    ],
+    "key": false},
+
+   {"gene": "CXCL8", "role": "composition",
+    "statement": "CXCL8 is mostly a myeloid transcript in Smillie 2019, and the myeloid lineage replicates in all three other atlases; neutrophils nevertheless carry most of its transcripts in inflamed mucosa [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.873]. Its bulk change falls after composition adjustment from the unadjusted value (verdict composition, not significant after adjustment), so the bulk increase is largely the influx of neutrophils and myeloid cells [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=2.2841] [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.3169].",
+    "evidence_ids": ["EV:sc_summary:1e78b2f07f0c", "EV:composition_effect:1e78b2f07f0c"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:1e78b2f07f0c", "field": ["neutrophil_share_inflamed"], "display": "0.873", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:1e78b2f07f0c", "field": ["unadjusted_log2fc"], "display": "2.2841", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:1e78b2f07f0c", "field": ["adjusted_log2fc"], "display": "0.3169", "unit": "native"}
+    ],
+    "key": false},
+
+   {"gene": "OSM", "role": "biomarker",
+    "statement": "OSM is mainly a neutrophil transcript in inflamed mucosa, with neutrophils carrying most of its transcripts [gene=OSM; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92]. Its lineage attribution does not replicate: Smillie 2019 and GSE282122 give T/NK, while Garrido-Trigo 2023 and Gubatan 2026 give myeloid, so only one of the three other atlases agrees. The bulk change falls after composition adjustment from the unadjusted value (partly_composition), so OSM is best read as a neutrophil-state marker of influx [gene=OSM; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=2.4219] [gene=OSM; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4087].",
+    "evidence_ids": ["EV:sc_summary:59a56a600884", "EV:composition_effect:59a56a600884"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:59a56a600884", "field": ["neutrophil_share_inflamed"], "display": "0.92", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:59a56a600884", "field": ["unadjusted_log2fc"], "display": "2.4219", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:59a56a600884", "field": ["adjusted_log2fc"], "display": "0.4087", "unit": "native"}
+    ],
+    "key": false},
+
+   {"gene": "TREM1", "role": "target",
+    "statement": "TREM1 is a myeloid transcript that replicates in all three other atlases, with the myeloid lineage holding most of its transcripts in Smillie 2019 [gene=TREM1; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.887]. Its bulk change falls after composition adjustment from the unadjusted value (partly_composition), so part is tissue-intrinsic and part is neutrophil and myeloid arrival [gene=TREM1; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=2.7588] [gene=TREM1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.6621]. Open Targets records a TREM1-targeted agent at phase II; no UC trial record was read for it.",
+    "evidence_ids": ["EV:sc_summary:cf67e67b4e3b", "EV:composition_effect:cf67e67b4e3b", "EV:open_targets_drug:a6e14813a452"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:cf67e67b4e3b", "field": ["dominant_lineage_share"], "display": "0.887", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:cf67e67b4e3b", "field": ["unadjusted_log2fc"], "display": "2.7588", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:cf67e67b4e3b", "field": ["adjusted_log2fc"], "display": "0.6621", "unit": "native"}
+    ],
+    "key": false},
+
+   {"gene": "AQP9", "role": "biomarker",
+    "statement": "AQP9 is mostly a neutrophil transcript in inflamed tissue: in Visium, neutrophils explain most of the in-situ signal and are the composition-corrected source [gene=AQP9; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92]. The bulk change falls after composition adjustment from the unadjusted value (partly_composition), so AQP9 is mainly an influx marker with a smaller tissue component [gene=AQP9; type=composition_effect; source=ANALYSIS:composition; layer=rna; unadjusted_log2fc=3.2745] [gene=AQP9; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8551].",
+    "evidence_ids": ["EV:sc_summary:324a25b2f283", "EV:composition_effect:324a25b2f283", "EV:spatial_visium_cell:324a25b2f283"],
+    "numeric_claims": [
+      {"evidence_id": "EV:sc_summary:324a25b2f283", "field": ["neutrophil_share_inflamed"], "display": "0.92", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:324a25b2f283", "field": ["unadjusted_log2fc"], "display": "3.2745", "unit": "native"},
+      {"evidence_id": "EV:composition_effect:324a25b2f283", "field": ["adjusted_log2fc"], "display": "0.8551", "unit": "native"}
+    ],
+    "key": false},
+
+   {"gene": "IL23R", "role": "target",
+    "statement": "IL23R, a genetics-first candidate, is not raised in UC mucosa: its pooled bulk change across the eight cohorts is slightly negative [gene=IL23R; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-0.385]. Open Targets gives it a strong genetic association. Tissue expression therefore does not support an IL23R-directed hypothesis in inflamed mucosa, and the genetic evidence is the main support in these data.",
+    "evidence_ids": ["EV:expression_meta:b99a8d0e6d89", "EV:open_targets_assoc:4c94f023aa82"],
+    "numeric_claims": [
+      {"evidence_id": "EV:expression_meta:b99a8d0e6d89", "field": ["log2fc"], "display": "-0.385", "unit": "native"}
+    ],
+    "key": true},
+
+   {"gene": "JAK2", "role": "target",
+    "statement": "JAK2 has a modest bulk increase in UC mucosa [gene=JAK2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=0.833], with a strong genetic association in Open Targets. Neutrophils carry a sizeable share of its transcripts in Gubatan 2026, so part of the bulk signal may be neutrophil arrival. The cell-level composition result for JAK2 was not computed here.",
+    "evidence_ids": ["EV:expression_meta:c36b80d82ff8", "EV:open_targets_assoc:3c2fb97467a0", "EV:sc_summary:c36b80d82ff8"],
+    "numeric_claims": [
+      {"evidence_id": "EV:expression_meta:c36b80d82ff8", "field": ["log2fc"], "display": "0.833", "unit": "native"}
+    ],
+    "key": false}
+ ],
+ "caveats": [
+   "The decision pool file could not be read at the path given (runs/2026-12-26_v2k20hteam1/decision_pool.json); the pool genes covered here are those met in the convergence ranking and the gene-level checks (IL23R, JAK2, OSM, TREM1, and TNFSF15, JAK1, S1PR1 and ITGB7, which were outside the stored top and have no finding). Pool-level judgments should be checked against the pool file.",
+   "Smillie 2019 captured no neutrophils, so lineage attribution for neutrophil-driven genes (CXCR2, CXCL8, OSM, AQP9) relies on the Gubatan 2026 neutrophil shares; the Smillie lineage for those genes reflects which non-neutrophil cells are present.",
+   "Composition adjustment can over-correct when resident cells activate, because lineage scores rise with activation. A partly_composition or composition verdict therefore does not prove pure influx, and a retained change (DUOX2, CHI3L1, MMP1) is strong evidence of a tissue change, not proof of a specific cause.",
+   "Lineage replication uses the rule of at least two of the three other atlases agreeing with the Smillie lineage; CXCR2, INHBA and OSM fail this rule, while CD274, IDO1, MMP1, CHI3L1, DUOX2, IL1B, CXCL8, TREM1 and AQP9 pass it.",
+   "CosMx single-cell detection was at background for the candidates checked, so no CosMx lineage claim is made; DUOX2 was not on the CosMx panels. Xenium, Visium and the single-cell summary are the basis here, and Visium spot co-variation is weaker evidence than single-cell data.",
+   "AlphaFold pockets describe the predicted monomer shape only; none is a binding prediction or evidence that a drug exists. Drug stages come from Open Targets clinical precedence; no drug is named here without a supporting literature record.",
+   "Shares compare cell types, not tissue abundance; dissociation protocols can enrich some fractions."
+ ]}
