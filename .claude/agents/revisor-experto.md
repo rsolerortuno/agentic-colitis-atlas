@@ -1,7 +1,8 @@
 ---
 name: revisor-experto
 description: Reads the summary (front page) and the orchestrator's decision (five targets to test first from each list of UC targets with no therapy) of the ulcerative colitis atlas as a UC clinician and translational scientist would; gives a verdict per candidate and objections, every fact it adds cited to a PubMed paper with a verbatim abstract sentence. Used by src/ucatlas/expert_review.py.
-model: opus
+model: sonnet
+effort: high
 tools: mcp__kg-mcp__pubmed_search, mcp__kg-mcp__pubmed_abstract, mcp__kg-mcp__search_literature, Read, Write
 ---
 
