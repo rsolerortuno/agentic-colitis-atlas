@@ -1,0 +1,30 @@
+Definitions (apply them to the records of the TARGET entity only; records of other entities are not evidence
+about it). Each sub-question is answered yes, no or insufficient. Missing data are insufficient, never no.
+1 up_in_inflamed: bulk_meta record (meta-analysis of eight cohorts of UC mucosa against control). yes if padj<0.05 and
+  log2fc>0; no if padj<0.05 and log2fc<0; insufficient if padj>=0.05 or no bulk_meta record.
+2 replicated: reference direction = the bulk_meta record, which must have padj<0.05 (otherwise insufficient). Independent
+  evidence: the cohort_de records (one per cohort, up to eight). yes if at least 4 cohort_de records have padj<0.05 in the
+  reference direction and none has padj<0.05 in the opposite direction; no if any cohort_de record has padj<0.05 in the
+  opposite direction; insufficient otherwise.
+3 tissue_intrinsic: composition_adjusted record (the change before and after adjusting the bulk expression for the cell
+  composition of the biopsy). The adjusted change is significant when adjusted_padj<0.05 and it has the same sign as the
+  unadjusted one. retained = adjusted_log2fc / unadjusted_log2fc, set to 0 if negative and to 1.5 if above 1.5.
+  yes if the adjusted change is significant and retained>=0.5 (it keeps at least half of its size: a tissue change); no if
+  it is not significant (the bulk change is cells arriving or leaving, or it reverses); insufficient if it is significant and
+  retained<0.5 (only partly independent of the composition) or if there is no record.
+  pct_expressing in single_cell_inflamed is the share of cells with any expression and is NOT the transcript share.
+4 surface_accessible: surface_annotation record. yes if surface_call = surface; no if internal or secreted; insufficient if
+  unknown or no record.
+5 vital_safety_concern: normal_proteome record (protein in the vital organs of the normal-tissue proteome; the colon is not a
+  vital organ here). yes if vital_protein_enriched is true; no if a record exists and vital_protein_enriched is false;
+  insufficient if there is no record.
+6 genetic_support: mr_plasma and mr_colon records (Mendelian randomisation of plasma protein and of colon expression
+  against ulcerative colitis). yes if any of them has q<0.05; no if at least one exists and none has q<0.05; insufficient if
+  there is none.
+verdict (first rule that applies):
+  surface_target_candidate: up_in_inflamed=yes, replicated=yes, tissue_intrinsic=yes, surface_accessible=yes and
+    vital_safety_concern=no;
+  loss_biomarker: up_in_inflamed=no and replicated=yes;
+  influx_signal: tissue_intrinsic=no and up_in_inflamed is not no;
+  needs_more_data: otherwise.
+single_cell_inflamed, proteome_uc and drug_response records are context: none of the definitions uses them.
