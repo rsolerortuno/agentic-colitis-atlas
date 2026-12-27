@@ -54,3 +54,9 @@ def test_the_command_line_arguments_reach_main_and_none_means_b15():
     assert a["runs"] == {"team": ["x1", "x2"], "single": ["s"]} and a["out_path"] == A.ROOT / "evals" / "block13" / "y.json"
     assert (a["milestone"], a["preregistered"], a["today"]) == ("M", "p", "2026-12-26")
     assert A.parse_args(["--single", "s"])["runs"] == {"team": [], "single": ["s"]}
+
+
+def test_a_team_arm_with_subagents_as_strong_as_the_single_agent_is_a_separate_arm():
+    a = A.parse_args(["--team", "h1", "h2", "--single", "s", "--team-equal-power", "e1", "e2", "e3"])
+    assert a["runs"] == {"team": ["h1", "h2"], "single": ["s"], "team_equal_power": ["e1", "e2", "e3"]}
+    assert A.parse_args(["--team-equal-power", "e1"])["runs"] == {"team": [], "single": [], "team_equal_power": ["e1"]}

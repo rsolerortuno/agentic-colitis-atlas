@@ -119,6 +119,16 @@ def main(runs: dict | None = None, out_path: Path | None = None, preregistered: 
     if team:
         hits = [out["runs"][n]["clinical_hits"]["k"] for n in team]
         out["team_mean_clinical_hits"] = {"mean": round(float(np.mean(hits)), 2), "per_run": hits, "k": [out["runs"][n]["k"] for n in team]}
+    for arm in runs:      # a team arm other than "team" (team_equal_power, docs/model-tiers.md): the same two summaries under its own names, never pooled with the team arm
+        if arm in ("team", "single"):
+            continue
+        names = [n for n in runs[arm] if n in lists]
+        if len(names) >= 2:
+            pj = [exact_jaccard_detail(lists[a], lists[b])["jaccard_exact"] for a, b in combinations(names, 2)]
+            out[f"{arm}_pairwise_jaccard"] = {"pairs": len(pj), "mean": round(float(np.mean(pj)), 4), "range": [round(min(pj), 4), round(max(pj), 4)]}
+        if names:
+            hits = [out["runs"][n]["clinical_hits"]["k"] for n in names]
+            out[f"{arm}_mean_clinical_hits"] = {"mean": round(float(np.mean(hits)), 2), "per_run": hits, "k": [out["runs"][n]["k"] for n in names]}
     costs = [r["session"]["cost_usd"] for r in out["runs"].values() if r.get("session", {}).get("status") == "ok"]
     out["total_cost_usd"] = round(float(sum(costs)), 2)
     out_path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -130,12 +140,15 @@ def parse_args(argv: list[str] | None = None) -> dict:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--team", nargs="*", default=None, help="run folder names of the team arm, in runs/")
     ap.add_argument("--single", nargs="*", default=None, help="run folder names of the single-agent arm, in runs/")
+    ap.add_argument("--team-equal-power", nargs="*", default=None, help="run folder names of the team arm whose subagents are as strong as the single agent, reported apart")
     ap.add_argument("--out", type=Path, default=None, help="the JSON file to write")
     ap.add_argument("--preregistered", default=None, help="where the design was written before the first run")
     ap.add_argument("--milestone", default=None)
     ap.add_argument("--date", default=None, help="the date written in the file (default: today)")
     a = ap.parse_args(argv)
-    runs = None if a.team is None and a.single is None else {"team": a.team or [], "single": a.single or []}
+    runs = None if a.team is None and a.single is None and a.team_equal_power is None else {"team": a.team or [], "single": a.single or []}
+    if a.team_equal_power:
+        runs["team_equal_power"] = a.team_equal_power
     out = a.out if a.out is None or a.out.is_absolute() else ROOT / a.out
     return {"runs": runs, "out_path": out, "preregistered": a.preregistered, "milestone": a.milestone, "today": a.date}
 

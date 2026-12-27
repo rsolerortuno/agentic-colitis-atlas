@@ -8,7 +8,7 @@
 param(
   [Parameter(Mandatory = $true)][ValidatePattern('^\d{4}-\d{2}-\d{2}_[A-Za-z0-9]+$')][string]$Run,
   [ValidateSet('team', 'single', 'full')][string]$Mode = 'team',
-  [string]$Model = 'claude-opus-5-5',          # the pre-registered orchestrator; amendment 1 of the pre-registration changes it for the four runs
+  [string]$Model = 'claude-sonnet-5-5',          # the strong tier (docs/model-tiers.json): the orchestrator, the single agent and the complete run; Opus 5.5 and 5.6 are stopped by the safeguards
   [double]$MaxBudgetUsd = 0,                   # --max-budget-usd of the call; 0 = the cap of the B18 v2 pre-registration (team 15, single 10, full 60)
   [string]$SubagentModel = 'claude-haiku-5-5',   # -Mode team: the model every subagent is forced to (amendment 3: less powerful than the single agent); 'inherit' = the earlier variant
   [string]$Prompt = ''                         # test only: replaces the command with a prompt (a smoke test of the permissions); the run is not a run of the design
