@@ -1,0 +1,198 @@
+{
+ "agent": "agente-externo",
+ "findings": [
+  {
+   "gene": "CD274",
+   "role": "target",
+   "statement": "In plasma MR, genetically higher PD-L1 lowers UC risk (OR per SD [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.595]), it colocalises with an IBD GWAS signal and replicates in FinnGen, but the heterogeneity test is nominally significant (p [gene=CD274; type=mr_sensitivity; source=DATASET:MR_UKBPPP_UC; layer=plasma_protein; heterogeneity_p=0.0259]). Because CD274 is up in UC biopsies while higher protein is protective, inhibiting it (checkpoint antibodies exist) is the wrong direction: this is a genetics-versus-expression conflict, and it is a negative result for treating CD274 as an inhibition target.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:822a01cbf7e8",
+    "EV:mr_sensitivity:27fd0fb9cfeb",
+    "EV:target_safety:822a01cbf7e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.595",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mr_sensitivity:27fd0fb9cfeb",
+     "field": [
+      "heterogeneity_p"
+     ],
+     "display": "0.0259",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "TUFM",
+   "role": "target",
+   "statement": "TUFM is the best genetically supported pool gene: in colon tissue eQTL MR higher expression raises UC risk (OR per SD [gene=TUFM; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; odds_ratio_per_sd=1.191]), it colocalises with an IBD GWAS signal and replicates in FinnGen; the gut cell-type layer agrees, strongest in IgG/IgA plasma B cells (OR [gene=TUFM; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=gut_cell; odds_ratio_per_sd=1.356]). Plasma was not tested (no pQTL), the fine-mapped variant signal predicts the effect mainly in blood neutrophil, and the biopsies show no change in TUFM, so the cell and tissue evidence does not match the genetics. A single instrument limits the sensitivity checks (Steiger direction correct, Egger and weighted median not possible). It is a mitochondrial translation factor with no clinical drug.",
+   "evidence_ids": [
+    "EV:mendelian_randomization_gut:889be2060c1c",
+    "EV:mendelian_randomization_gut:3a9c7ad63d29",
+    "EV:genetic_target:f61ba7796bc7",
+    "EV:mr_sensitivity:889be2060c1c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization_gut:889be2060c1c",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.191",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization_gut:3a9c7ad63d29",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.356",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "SELP",
+   "role": "target",
+   "statement": "SELP (repurposing pool) has no plasma MR support: the estimate is null and does not replicate in FinnGen (OR per SD [gene=SELP; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.931]). The record shows an approved inhibitor in another disease and none in UC or IBD; the human genetics do not back a causal role of circulating P-selectin in UC, which weakens it as a first test.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:aa9a1b387402",
+    "EV:clinical_indications:aa9a1b387402"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:aa9a1b387402",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.931",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "LY96",
+   "role": "target",
+   "statement": "LY96 (MD-2; repurposing pool) is not supported by MR: plasma estimate not significant (OR per SD [gene=LY96; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.816]) and the gut single-cell test in non-classical monocytes is also not significant and does not replicate. The inhibitor in the record reached phase 3 for other indications only; mouse colitis papers exist but are blockade-of-TLR4/MD-2 studies.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:2934bc5c46fd",
+    "EV:mendelian_randomization_gut:f0902a5c63bb",
+    "EV:discovery_profile:2934bc5c46fd"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:2934bc5c46fd",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "0.816",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CFB",
+   "role": "target",
+   "statement": "CFB (repurposing pool) has an approved inhibitor for IgA glomerulonephritis and paroxysmal nocturnal haemoglobinuria and none tried in UC, Crohn's or IBD; it has no cis-pQTL or eQTL instrument, so MR is not available. The dossier flags safety red (high expression in vital organs and a Mendelian complement deficiency), and a CFB coding variant linked to perianal Crohn's is loss-of-function, which suggests CFB may protect, so inhibition has a direction risk.",
+   "evidence_ids": [
+    "EV:clinical_indications:d0a797252888",
+    "EV:discovery_profile:d0a797252888"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "statement": "CHI3L1 is one of the strongest biopsy changes (log2FC [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.913]), but plasma and colon MR found no causal effect, and mouse results conflict: an anti-CHI3L1 antibody reduced DSS colitis whereas knockout mice develop more severe colitis. Strong biomarker, uncertain target direction.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:mouse_colitis_literature:b3f7b3e784f8",
+    "EV:known_literature:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.913",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "SERPINB5",
+   "role": "target",
+   "statement": "SERPINB5 is the best-supported known-list gene on mouse data: two recent papers report that knockdown protects from DSS or other colitis, pointing to inhibition; the mouse literature search returns a colitis paper and no MGI knockout phenotype. It has no MR instrument (not tested), and the support comes from a single research line, so independent replication is needed.",
+   "evidence_ids": [
+    "EV:mouse_colitis_literature:8e8276a3179a",
+    "EV:known_literature:8e8276a3179a",
+    "EV:discovery_profile:8e8276a3179a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CEBPB",
+   "role": "mechanism",
+   "statement": "CEBPB (genetics-first pool): the gut single-cell eQTL MR in crypt progenitor enterocytes is not significant after correction and does not replicate in FinnGen, so it adds no support to the sequence-predicted risk signal; no clinical drug is listed.",
+   "evidence_ids": [
+    "EV:mendelian_randomization_gut:314b0e9f3c03",
+    "EV:genetic_target:542343dc839a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "RORC",
+   "role": "mechanism",
+   "statement": "RORC (genetics-first pool): the risk allele is predicted to lower expression, so the hypothesis is to restore or activate it, and MR is not significant or not testable; biopsies show a decrease in the same direction. A restoring strategy has no clinical drug in the record, and Th17 biology makes agonism a safety question.",
+   "evidence_ids": [
+    "EV:genetic_target:0f6f1dd80011"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CPXM1",
+   "role": "target",
+   "statement": "CPXM1 (first-in-class pool) rises in UC and is stromal, a secreted protein with antibody route, but plasma and colon tests show no causal effect and only one expression paper exists; the evidence is expression only.",
+   "evidence_ids": [
+    "EV:discovery_profile:79bd85b07bd0",
+    "EV:shortlist_literature:79bd85b07bd0"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "MMP10",
+   "role": "target_and_biomarker",
+   "statement": "MMP10 (known pool) is strongly up in UC biopsies, but plasma MR shows no causal effect and mouse studies conflict (knockout mice have worse DSS colitis); the dossier flags known safety events. It is better as a biomarker than as an inhibition target.",
+   "evidence_ids": [
+    "EV:discovery_profile:43ccd4c18cba",
+    "EV:known_literature:43ccd4c18cba"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Many pool genes have no cis-pQTL or eQTL instrument; this is not evidence against them.",
+  "Pool dossier statements (lights, key papers) come from the decision pool records and were not re-derived.",
+  "No MR is available for the first-in-class pool except CPXM1 (null), so those genes rest on expression and tractability only.",
+  "Drug names are limited to those with a drug_literature record; CFB and INHBA approved inhibitors are described without name for that reason."
+ ]
+}
