@@ -1,0 +1,84 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "biomarker",
+   "statement": "CXCR2 is not a clean marker of tissue-resident cells. In the Smillie atlas its dominant lineage is T/NK, with share [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.564], and that lineage is not replicated across the other atlases (Garrido-Trigo myeloid, Gubatan myeloid, GSE282122 T/NK). Neutrophils make [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965] of CXCR2 transcripts in inflamed mucosa in the Gubatan data. A CXCR2 signal may therefore reflect infiltrating neutrophils and immune cells rather than a change in the tissue itself.",
+   "evidence_ids": [
+    "EV:sc_summary:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:1fce9fb2531f",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.564",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_summary:1fce9fb2531f",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.965",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "Open Targets lists CXCR2 antagonists at UC phase 2 (clinical-precedence record). Navarixin, also coded SCH-527123 and MK-7123, was tested in a phase 2 COPD trial, where it caused a dose-dependent decrease in absolute neutrophil count and reduced inflammatory markers, with discontinuations at higher doses for low neutrophil counts. Neutropenia is therefore the main on-target safety issue to weigh.",
+   "evidence_ids": [
+    "EV:clinical_indications:1fce9fb2531f",
+    "EV:drug_literature:98efb743d8b2",
+    "EV:drug_literature:a2bfb9f668cb"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CXCL8",
+   "role": "target",
+   "statement": "Anti-IL-8 antibodies exist but are not in UC. ABX-IL8 is listed at phase 2 in Open Targets, and its trial paper is in psoriasis and rheumatoid arthritis. HuMax-IL8 (BMS-986253) was tested in a phase 1 solid-tumour trial. Genetic support for CXCL8 in UC is weak: its Open Targets UC association ranks [gene=CXCL8; type=rank_context; source=ANALYSIS:rank_context; rank=716] of [gene=CXCL8; type=rank_context; source=ANALYSIS:rank_context; of=1991].",
+   "evidence_ids": [
+    "EV:open_targets_drug:505c7fa32e1a",
+    "EV:drug_literature:dc763a7e3bdd",
+    "EV:drug_literature:260761a5c983",
+    "EV:rank_context:48c9b85a8390"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:rank_context:48c9b85a8390",
+     "field": [
+      "rank"
+     ],
+     "display": "716",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:rank_context:48c9b85a8390",
+     "field": [
+      "of"
+     ],
+     "display": "1991",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision pool file RUN/decision_pool.json was not found at runs/2026-12-26_v2k20hteam2b/decision_pool.json, so pool-specific findings are limited to the genes I looked up (CXCR2, CXCL8, IL1B, CD274); other pool genes are not covered here.",
+  "Pathway and TF activities are decoupler scores from target genes across eight cohorts; they show direction and consistency, not the cell type responsible.",
+  "The communication output is ligand-receptor co-expression in the Gubatan single-cell data, not evidence of signalling. The returned top pairs for CXCL8 and CXCR2 had neutrophil or endothelial receivers only; no fibroblast receiver appeared in them, so the example of a neutrophil cytokine acting on inflammatory fibroblasts is not supported by these records.",
+  "CXCR2 meta-analysis heterogeneity is high (I2 0.966), so the pooled effect should be read with the per-cohort spread.",
+  "The Smillie lineage call for CXCR2 is not replicated across the other atlases, and Smillie captured no neutrophils; neutrophil attribution rests on the Gubatan data.",
+  "Drug stages come from Open Targets clinical-precedence records and drug-literature sentences; the trial sentences cited are from other diseases (COPD, type 1 diabetes, psoriasis, rheumatoid arthritis, cardiovascular disease, solid tumours), not UC.",
+  "Drug-target status of TNF, IL-23, JAK-STAT and integrin agents was not verified with records from my tools, so no drug-approval claims are made for them.",
+  "IDO1 is a high-ranking convergence gene, but no drug-literature record was returned, so it is not included as a finding."
+ ]
+}

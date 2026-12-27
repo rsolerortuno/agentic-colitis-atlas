@@ -1,0 +1,199 @@
+{
+ "agent": "agente-literatura",
+ "findings": [
+  {
+   "gene": "CHI3L1",
+   "role": "biomarker",
+   "statement": "A UC study reports that CHI3L1 was significantly upregulated in UC patients and strongly correlated with NLRP3 inflammasome expression, and another that CHI3L1 promotes macrophage pyroptosis in UC via the BCAT1/NF-kappaB axis; CHI3L1 knockdown and inhibitor treatment attenuated pyroptosis and ameliorated colitis in mice. Its pooled log2FC is [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.91], it ranks [gene=CHI3L1; type=rank_context; source=ANALYSIS:rank_context; rank=4] among the genes up in UC by pooled log2FC, but its Open Targets UC association ranks [gene=CHI3L1; type=rank_context; source=ANALYSIS:rank_context; rank=684] of [gene=CHI3L1; type=rank_context; source=ANALYSIS:rank_context; of=1991] genes in the graph, so the support is expression and mechanism rather than genetics.",
+   "evidence_ids": [
+    "EV:literature:2fc20563c788",
+    "EV:literature:b362caea066b",
+    "EV:chunk:77b2351a08f4",
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:rank_context:97d86c4763a6",
+    "EV:rank_context:a4ba1402828f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.91",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:rank_context:97d86c4763a6",
+     "field": [
+      "rank"
+     ],
+     "display": "4",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:rank_context:a4ba1402828f",
+     "field": [
+      "rank"
+     ],
+     "display": "684",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:rank_context:a4ba1402828f",
+     "field": [
+      "of"
+     ],
+     "display": "1991",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "DUOX2",
+   "role": "biomarker",
+   "statement": "DUOX2 was among the proteins most highly elevated in inflamed UC biopsies relative to healthy controls, and a biomarker study lists DUOX2 among eight genes (with S100A8, IL-1B, CXCL1, TCN1, MMP10, GREM1 and SLC6A14) identified as credible potential UC biomarkers. A further UC record reports that TLXDS alleviates UC by inhibiting DUOX2 overexpression. Pooled log2FC is [gene=DUOX2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.30]; no approved or clinical-stage drug for DUOX2 appears in the records.",
+   "evidence_ids": [
+    "EV:literature:4720b127faf8",
+    "EV:literature:fe80697a88f3",
+    "EV:literature:8e1cd17f4bc3",
+    "EV:expression_meta:69eb34ed119c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:69eb34ed119c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.30",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "S100A8",
+   "role": "biomarker",
+   "statement": "S100A8 is listed among credible potential UC biomarkers in a biomarker study, and in a separate UC study endoscopic disease was associated with expression of calprotectin (S100A8 and S100A9). No drug record targeting S100A8 appears in the records.",
+   "evidence_ids": [
+    "EV:literature:aa6bd1636886",
+    "EV:literature:84b4bf458a59",
+    "EV:literature:347e445b0c25"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "LCN2",
+   "role": "biomarker",
+   "statement": "A UC study proposes LCN2 as a potential diagnostic biomarker for UC-associated carcinogenesis related to disease duration, and reports that LCN2 expression was higher in short-duration UC than in long-duration UC, and higher in both than in normal tissue. Its pooled log2FC is [gene=LCN2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.86].",
+   "evidence_ids": [
+    "EV:literature:6fb1ac12a544",
+    "EV:literature:d51c8c1b2104",
+    "EV:expression_meta:ffec80190172"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:ffec80190172",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.86",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "MMP10",
+   "role": "biomarker",
+   "statement": "MMP10 was up-regulated in preclinical UC compared with controls in a proteomic study, and was up in active UC versus remission UC, CD and control groups in another study. A further UC record lists MMP10 among eight candidate UC biomarkers. No drug record targets MMP10 in the records.",
+   "evidence_ids": [
+    "EV:literature:12aa37a7bfcb",
+    "EV:literature:7d54a0fc31f0",
+    "EV:literature:b862a1588f55"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "IL1B",
+   "role": "target_and_biomarker",
+   "statement": "IL1B is named among credible potential UC biomarkers, and in tofacitinib-treated patients the non-responders showed a significant increase in macrophages and fibroblasts with upregulation of IL1B, IL6, CXCL1, CXCL8 and S100A9 compared with baseline, whereas tofacitinib is described as approved for moderate-to-severe UC. Open Targets records an IL-1B-targeting antibody at phase two in UC; the stage is supported by that record only.",
+   "evidence_ids": [
+    "EV:literature:1fd9be308744",
+    "EV:literature:262711d3dcf3",
+    "EV:clinical_indications:8fc39aea69af"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "IL6",
+   "role": "target",
+   "statement": "IL6 is up in all eight cohorts (pooled log2FC [gene=IL6; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.10]), yet the only IL6 literature relation in the graph is that ADH1C overexpression decreased production of IL-6 and IL-8. Open Targets lists IL-6-targeting antibodies at approval stage, but no UC-specific IL-6 trial or drug-literature record is present in this corpus.",
+   "evidence_ids": [
+    "EV:literature:6a4f84a92ec8",
+    "EV:expression_meta:c3707057692b",
+    "EV:open_targets_drug:f9312de8b9ea"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:c3707057692b",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.10",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "SERPINB5",
+   "role": "mechanism",
+   "statement": "A study reports that SERPINB5 binds MMP9 and stabilises it against ubiquitin-proteasome degradation, promoting MMP9 activity, and another reports SerpinB5 expression increased in UC patients, in TNF-alpha-treated colonic epithelial cells and in a mouse UC model. SerpinB5 positively mediated the NF-kappaB pathway by regulating FBXO32.",
+   "evidence_ids": [
+    "EV:literature:c79545e287b8",
+    "EV:literature:b324d5280bd3",
+    "EV:literature:1741cd200f2a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "REG3A",
+   "role": "biomarker",
+   "statement": "Fecal REG3A is reported as a promising biomarker for assessing disease activity in UC, with fecal levels increasing stepwise with UC clinical severity. Literature for REG3A in this corpus is limited to this fecal biomarker study and a mouse organoid study showing Reg3a promotes wound healing.",
+   "evidence_ids": [
+    "EV:literature:0da48f2a1c5c",
+    "EV:literature:da021dce4fda",
+    "EV:chunk:ca3bd651db57"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CXCL1",
+   "role": "biomarker",
+   "statement": "CXCL1 is among the five pivotal genes in a UC machine-learning study, whose combined diagnostic model performed well, and CXCL1 is listed among the credible potential UC biomarkers in a biomarker study with S100A8, IL-1B and DUOX2. CXCL1 was also overexpressed in pancolitis in one study.",
+   "evidence_ids": [
+    "EV:literature:e542795d63c8",
+    "EV:literature:39f80ba0f2a4",
+    "EV:literature:0a8bb8c4711b"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision pool file (decision_pool.json) was not found in the run folder runs/2026-12-26_v2k20hteam2b, so pool genes were not looked up individually; findings cover the convergence top ranks instead.",
+  "Literature is thin and mostly from single or machine-extracted sentences; many UC biomarker claims come from bioinformatic signatures rather than validated cohorts.",
+  "CXCR2, CXCR1 and CD274 have no direct UC literature relation in the graph (CXCR2 support comes from PubTator3, machine-extracted, plus drug-trial and genetic records); no UC clinical trial of a CXCR1/2 inhibitor is in the records.",
+  "IDO1 support in UC is from a mouse DSS study and a single human correlation; Open Targets lists IDO1 inhibitors for neoplasm only.",
+  "CHI3L1 has strong expression and mechanistic UC support but weak Open Targets genetic and association support.",
+  "JAK2 (high Open Targets association and genetic support) and TREM1 have no literature relation in this graph; not interpreted here.",
+  "MMP1 has a diagnostic record in UC-associated colorectal cancer (not UC activity) and a transcript record tied to a treatment trial; neither was carried into a finding because the drug stage and numeric values were not verified for this report.",
+  "Numbers are native meta-analysis log2FC values from the expression meta-analysis; they are not paired or replicated estimates in the literature."
+ ]
+}

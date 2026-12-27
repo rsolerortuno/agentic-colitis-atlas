@@ -1,0 +1,139 @@
+{
+  "agent": "agente-literatura",
+  "findings": [
+    {
+      "gene": "CXCR2",
+      "role": "target",
+      "statement": "CXCR2 is up in UC in the eight-cohort random-effects meta-analysis, with a pooled log2FC of [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.84], and in the GSE206285 UC vs control contrast with a log2FC of [gene=CXCR2; type=omics_de; source=DATASET:GSE206285; layer=rna; cohort=GSE206285; contrast=uc_vs_control; log2fc=1.78]. This is an expression-based signal; the graph holds no published biomarker or therapy study for CXCR2 in UC.",
+      "evidence_ids": ["EV:expression_meta:1fce9fb2531f", "EV:omics_de:002d3e0f3170"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:1fce9fb2531f", "field": ["log2fc"], "display": "2.84", "unit": "native"},
+        {"evidence_id": "EV:omics_de:002d3e0f3170", "field": ["log2fc"], "display": "1.78", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCR2",
+      "role": "target",
+      "statement": "Sentence-level literature that names CXCR2 in UC describes CXCR1 and CXCR2 as potential neutrophil extracellular trap-related treatment targets from Mendelian randomization, colocalization and transcriptomic analysis, and a CXCL5/CXCR2 axis linked to neutrophilic inflammation in UC. These are bioinformatic or genetic-association studies, not clinical trials.",
+      "evidence_ids": ["EV:chunk:ccd7cc761771", "EV:chunk:b8b6878cc4d7"],
+      "key": false
+    },
+    {
+      "gene": "CXCR2",
+      "role": "target",
+      "statement": "In a randomised placebo-controlled trial in type 1 diabetes islet transplantation, the CXCR1/2 inhibitor reparixin did not improve insulin secretion, and the authors state the data do not support a role of CXCR1/2 inhibition in preventing islet inflammation-mediated damage. This is a negative result for the CXCR1/2 antagonist class, but in a non-UC setting.",
+      "evidence_ids": ["EV:drug_literature:9a2d73f56b2d"],
+      "key": true
+    },
+    {
+      "gene": "CXCR2",
+      "role": "target",
+      "statement": "Open Targets lists reparixin against CXCR2 at clinical stage PHASE_3 and navarixin at PHASE_2; the drug-literature records name reparixin only in the type 1 diabetes trial and navarixin only through its MeSH and code synonyms, so no CXCR2 antagonist is tied to a UC trial in this corpus.",
+      "evidence_ids": ["EV:open_targets_drug:b6ab97730b13", "EV:drug_literature:9a2d73f56b2d", "EV:open_targets_drug:d584726e0cd6", "EV:drug_literature:a2bfb9f668cb"],
+      "key": false
+    },
+    {
+      "gene": "CD274",
+      "role": "biomarker",
+      "statement": "CD274 (PD-L1) is higher in inflamed UC mucosa than in control, with a log2FC of [gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=1.30], but it is not changed in non-inflamed UC mucosa vs control, with a log2FC of [gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.20], which is not significant. The signal follows inflammation rather than being a constant feature of UC tissue, and the graph holds no CD274 literature_relation record.",
+      "evidence_ids": ["EV:omics_de:930b07699a22", "EV:omics_de:377b9fd05677", "EV:omics_de:09e4e771389c"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:930b07699a22", "field": ["log2fc"], "display": "1.30", "unit": "native"},
+        {"evidence_id": "EV:omics_de:377b9fd05677", "field": ["log2fc"], "display": "0.20", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "CD274",
+      "role": "target",
+      "statement": "CD274 is among the genes significant in plasma pQTL Mendelian randomization for UC, ranked [gene=CD274; type=rank_context; source=ANALYSIS:rank_context; rank=7] of [gene=CD274; type=rank_context; source=ANALYSIS:rank_context; of=64] by p, and it colocalises with the UC signal. This is a genetic-association result, not a clinical or literature finding.",
+      "evidence_ids": ["EV:rank_context:82a157cdbb9c"],
+      "numeric_claims": [
+        {"evidence_id": "EV:rank_context:82a157cdbb9c", "field": ["rank"], "display": "7", "unit": "native"},
+        {"evidence_id": "EV:rank_context:82a157cdbb9c", "field": ["of"], "display": "64", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "CHI3L1",
+      "role": "biomarker",
+      "statement": "CHI3L1 is up in UC in the meta-analysis, with a log2FC of [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.91]. One study reports CHI3L1 was significantly upregulated in UC patients and strongly correlated with NLRP3 inflammasome expression, and another that CHI3L1 promotes macrophage pyroptosis in UC via the BCAT1/NF-kappaB axis.",
+      "evidence_ids": ["EV:expression_meta:b3f7b3e784f8", "EV:literature:2fc20563c788", "EV:literature:b362caea066b", "EV:literature:111b19cdfe29"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:b3f7b3e784f8", "field": ["log2fc"], "display": "4.91", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "IDO1",
+      "role": "mechanism",
+      "statement": "IDO1 is up in UC in the meta-analysis, with a log2FC of [gene=IDO1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.10], and in GSE92415 UC vs control with a log2FC of [gene=IDO1; type=omics_de; source=DATASET:GSE92415; layer=rna; cohort=GSE92415; contrast=uc_vs_control; log2fc=3.06]. A study reports IDO1 drives M1 macrophage polarization via the GRP78-XBP1 pathway, and in DSS-treated mice 1-methyl-DL-tryptophan inhibited IDO1 and ameliorated disease severity. Open Targets lists IDO1-targeting compounds up to PHASE_3.",
+      "evidence_ids": ["EV:expression_meta:2b76723dce27", "EV:omics_de:0e60f59f6847", "EV:literature:d1d97e1a9042", "EV:literature:bf184fc9a3bd", "EV:literature:f2ede5da8622", "EV:open_targets_drug:c3b7dc4c3af0"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:2b76723dce27", "field": ["log2fc"], "display": "3.10", "unit": "native"},
+        {"evidence_id": "EV:omics_de:0e60f59f6847", "field": ["log2fc"], "display": "3.06", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "CXCL8",
+      "role": "target_and_biomarker",
+      "statement": "A study states the CXCL8-CXCR1/2 axis participates in UC pathogenesis through PI3k/Akt, MAPK and NF-kappaB signalling, and in a blood RNA-seq validation CXCL8 was among the best-performing diagnostic genes together with ITGA5. Adakitug (HuMax-IL8, an anti-IL-8 antibody) is listed at PHASE_2 in Open Targets, and a phase I solid-tumour trial reported serum IL-8 was significantly reduced on treatment; no UC trial of it is in the corpus.",
+      "evidence_ids": ["EV:literature:c7d52659876e", "EV:literature:91f0ff7ebee0", "EV:open_targets_drug:7543f707f78c", "EV:drug_literature:f95932947cf8", "EV:drug_literature:260761a5c983"],
+      "key": false
+    },
+    {
+      "gene": "IL1B",
+      "role": "target_and_biomarker",
+      "statement": "A UC study names IL-1B among the potential biomarkers it considers credible for diagnosis and therapy of UC. In tofacitinib non-responders, IL1B, IL6, CXCL1, CXCL8 and S100A9 were upregulated after treatment compared with baseline, which points to a non-response inflammatory signature. Canakinumab is listed at APPROVAL in Open Targets, but its trial in the corpus is the atherosclerosis CANTOS study, not UC.",
+      "evidence_ids": ["EV:literature:1fd9be308744", "EV:literature:262711d3dcf3", "EV:open_targets_drug:9a19832a780e", "EV:drug_literature:ea1b833cdd7a"],
+      "key": true
+    },
+    {
+      "gene": "MMP1",
+      "role": "biomarker",
+      "statement": "A study reports MMP1 had strong diagnostic potential, in a cohort whose outcome was UC-associated colorectal cancer, and that it was positively associated with macrophage infiltration. In a mirikizumab trial analysis, transcripts modified by mirikizumab correlated with UC disease activity indices and included MMP1, MMP3, S100A8 and IL1B.",
+      "evidence_ids": ["EV:literature:b7cef02b17a6", "EV:literature:e23d2f8cb981", "EV:literature:8a5730511173"],
+      "key": false
+    },
+    {
+      "gene": "CXCL1",
+      "role": "biomarker",
+      "statement": "CXCL1 is named as a potential UC biomarker in several studies, including one that lists S100A8, IL-1B, CXCL1, TCN1, MMP10, GREM1, DUOX2 and SLC6A14 as credible diagnostic and therapeutic biomarkers. CXCL1 was also among the genes overexpressed in both regions of pancolitis.",
+      "evidence_ids": ["EV:literature:e542795d63c8", "EV:literature:09c00158dd8e", "EV:literature:39f80ba0f2a4", "EV:literature:0a8bb8c4711b"],
+      "key": false
+    },
+    {
+      "gene": "AQP9",
+      "role": "mechanism",
+      "statement": "AQP9 is predominantly expressed in neutrophils and upregulated in colon tissue of mice with UC; a study reports AQP9 promotes neutrophil extracellular trap formation by regulating JAK2-STAT3 pathway-mediated pyroptosis, aggravating intestinal epithelial injury in UC. The mechanistic evidence is from mouse and cell models.",
+      "evidence_ids": ["EV:literature:25b19ac1c291", "EV:literature:edbfbecae6d9", "EV:literature:e9b54fc0ddf1"],
+      "key": false
+    },
+    {
+      "gene": "DUOX2",
+      "role": "target_and_biomarker",
+      "statement": "In a proteomic comparison, the proteins most highly elevated in inflamed UC biopsies relative to healthy controls included dual oxidase 2 (DUOX2), alongside HLA-DRA, CD74 and lipocalin-2. Another study reports the compound TLXDS alleviates UC by inhibiting DUOX2 overexpression and suggests DUOX2 may be a key therapeutic target for TLXDS.",
+      "evidence_ids": ["EV:literature:4720b127faf8", "EV:literature:8e1cd17f4bc3", "EV:literature:29fe59966e76", "EV:literature:fe80697a88f3"],
+      "key": false
+    },
+    {
+      "gene": "IL6",
+      "role": "target",
+      "statement": "In an Il6-/- mouse study, physiological IL-6 deficiency promoted the development of colitis. This suggests that simple IL-6 blockade may not be a safe UC strategy, which runs against IL-6 as a therapeutic target; this is an interpretation of one mouse study, and no IL-6 drug record in the corpus names a UC trial.",
+      "evidence_ids": ["EV:chunk:01c6af7151c0", "EV:chunk:edde64864791"],
+      "key": true
+    }
+  ],
+  "caveats": [
+    "No decision_pool.json was found in the run folder, so pool genes were assessed only where they fall in the convergence top 40; no separate pool-gene verdicts are given.",
+    "The graph holds no literature_relation record for CXCR2, CD274 or JAK2, although these genes rank high in the convergence ranking; the CXCR2 literature is limited to sentence chunks, and PubTator3 (machine-extracted, not verbatim-checked) lists CXCR2 relations in UC or IBD contexts.",
+    "The drug-literature records for CXCR2, CXCL8 and IL1B come from non-UC indications (COPD, type 1 diabetes, islet transplantation, atherosclerosis, solid tumours, psoriasis and rheumatoid arthritis); no UC trial of these agents was found in the corpus.",
+    "Open Targets clinical stages are database listings, not verified trial results; drug names are cited only where a drug-literature or literature sentence names them.",
+    "IDO1 and 1-methyl-DL-tryptophan evidence comes from DSS mouse models; the AQP9, CHI3L1 pyroptosis and IL-6 deficiency findings are also from mouse or cell models.",
+    "Several biomarker statements (CXCL1, MMP1, DUOX2, S100A8-type panels) derive from bioinformatic signatures or machine-learning hub-gene panels rather than validated clinical cohorts.",
+    "CXCR2 scores highly on the convergence ranking mainly through expression, replication and tractability; its pooled fold change sits only in the middle of the up-regulated set (rank_context record), so a high convergence score does not mean a large effect size.",
+    "CD274 is up only in inflamed mucosa, so its value as a constitutive target in UC is weaker than its convergence score suggests."
+  ]
+}

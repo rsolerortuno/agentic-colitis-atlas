@@ -1,0 +1,163 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "role": "pathway",
+   "statement": "NF-kB activity is increased in all eight cohorts, with a Welch t of 18.79 in GSE206285 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE206285.t=18.79]. TNF-alpha pathway activity is also increased in all eight cohorts, with t 17.49 in GSE193677 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE193677.t=17.49]. These are decoupler activity scores inferred from target genes; they do not say which cell type drives the signal.",
+   "evidence_ids": ["EV:pathway_activity:83609ee9d45c", "EV:pathway_activity:354d06d55f30"],
+   "numeric_claims": [
+    {"evidence_id": "EV:pathway_activity:83609ee9d45c", "field": ["per_cohort", "GSE206285", "t"], "display": "18.79", "unit": "native"},
+    {"evidence_id": "EV:pathway_activity:354d06d55f30", "field": ["per_cohort", "GSE193677", "t"], "display": "17.49", "unit": "native"}
+   ],
+   "key": true
+  },
+  {
+   "role": "pathway",
+   "statement": "JAK-STAT pathway activity is increased in all eight cohorts, with t 15.68 in GSE193677 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE193677.t=15.68]. The STAT3 regulon, read from its target genes, is also increased, with t 24.0 in GSE206285 [type=tf_activity; source=ANALYSIS:pathways; per_cohort.GSE206285.t=24.0]. Whether this axis is drug-targeted is not verified by these tools.",
+   "evidence_ids": ["EV:pathway_activity:857e4a238866", "EV:tf_activity:3872bb7e4170"],
+   "numeric_claims": [
+    {"evidence_id": "EV:pathway_activity:857e4a238866", "field": ["per_cohort", "GSE193677", "t"], "display": "15.68", "unit": "native"},
+    {"evidence_id": "EV:tf_activity:3872bb7e4170", "field": ["per_cohort", "GSE206285", "t"], "display": "24.0", "unit": "native"}
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "TGF-beta pathway activity is increased in all eight cohorts, with t 25.17 in GSE206285 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE206285.t=25.17]. This suggests a stromal or fibrotic component, which was not tested here.",
+   "evidence_ids": ["EV:pathway_activity:c1edd8eab753"],
+   "numeric_claims": [
+    {"evidence_id": "EV:pathway_activity:c1edd8eab753", "field": ["per_cohort", "GSE206285", "t"], "display": "25.17", "unit": "native"}
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "Androgen activity is the one pathway that goes down: it is decreased in four cohorts and increased in only one, with t -10.8 in GSE109142 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE109142.t=-10.8]. This is a negative signal for androgen-pathway involvement in inflamed mucosa.",
+   "evidence_ids": ["EV:pathway_activity:26c4b49f5c57"],
+   "numeric_claims": [
+    {"evidence_id": "EV:pathway_activity:26c4b49f5c57", "field": ["per_cohort", "GSE109142", "t"], "display": "-10.8", "unit": "native"}
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "Several candidate pathways do not replicate. p53 is not significantly changed in GSE193677 (padj 0.379 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE193677.padj=0.379]). TRAIL is not significant in GSE165512 (padj 0.117 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE165512.padj=0.117]). IRF1 is increased in seven cohorts but not significant in GSE165512 (padj 0.0901 [type=tf_activity; source=ANALYSIS:pathways; per_cohort.GSE165512.padj=0.0901]).",
+   "evidence_ids": ["EV:pathway_activity:f22c2605df7f", "EV:pathway_activity:4c9c67fc6d7b", "EV:tf_activity:b5a5181e1f53"],
+   "numeric_claims": [
+    {"evidence_id": "EV:pathway_activity:f22c2605df7f", "field": ["per_cohort", "GSE193677", "padj"], "display": "0.379", "unit": "native"},
+    {"evidence_id": "EV:pathway_activity:4c9c67fc6d7b", "field": ["per_cohort", "GSE165512", "padj"], "display": "0.117", "unit": "native"},
+    {"evidence_id": "EV:tf_activity:b5a5181e1f53", "field": ["per_cohort", "GSE165512", "padj"], "display": "0.0901", "unit": "native"}
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 is increased in UC in the eight-cohort meta-analysis, with log2FC [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381]. Heterogeneity across cohorts is high, with I2 [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; i2=0.966]. Within patients, inflamed versus non-inflamed log2FC is [gene=CXCR2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.6972]. It ranks 68 of 5901 genes up in the meta-analysis [gene=CXCR2; type=rank_context; source=ANALYSIS:rank_context; rank=68] [gene=CXCR2; type=rank_context; source=ANALYSIS:rank_context; of=5901].",
+   "evidence_ids": ["EV:expression_meta:1fce9fb2531f", "EV:omics_de:8110a38ac4fd", "EV:rank_context:69a4791233c3"],
+   "numeric_claims": [
+    {"evidence_id": "EV:expression_meta:1fce9fb2531f", "field": ["log2fc"], "display": "2.8381", "unit": "native"},
+    {"evidence_id": "EV:expression_meta:1fce9fb2531f", "field": ["i2"], "display": "0.966", "unit": "native"},
+    {"evidence_id": "EV:omics_de:8110a38ac4fd", "field": ["log2fc"], "display": "1.6972", "unit": "native"},
+    {"evidence_id": "EV:rank_context:69a4791233c3", "field": ["rank"], "display": "68", "unit": "native"},
+    {"evidence_id": "EV:rank_context:69a4791233c3", "field": ["of"], "display": "5901", "unit": "native"}
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "mechanism",
+   "statement": "In the Gubatan single-cell data, CXCL8 from the neutrophil CXCR4 state to CXCR2 on other neutrophils has a log2 change of [type=cell_communication; source=ANALYSIS:communication; log2_change=2.755] in inflamed versus uninflamed mucosa. The neutrophil OSM state also sends CXCL8 to CXCR2 on neutrophils. This is co-expression of ligand and receptor, not proof of signalling, and the receiver is neutrophils rather than fibroblasts.",
+   "evidence_ids": ["EV:communication:b9127b21b2b8", "EV:communication:80361c96921e"],
+   "numeric_claims": [
+    {"evidence_id": "EV:communication:b9127b21b2b8", "field": ["log2_change"], "display": "2.755", "unit": "native"}
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "biomarker",
+   "statement": "CXCR2 is not a clean marker of tissue-resident cells. In the Smillie atlas its dominant lineage is T/NK, with share [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.564], and that lineage is not replicated across the other atlases (Garrido-Trigo myeloid, Gubatan myeloid, GSE282122 T/NK). Neutrophils make [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965] of CXCR2 transcripts in inflamed mucosa in the Gubatan data. A CXCR2 signal may therefore reflect infiltrating neutrophils and immune cells rather than a change in the tissue itself.",
+   "evidence_ids": ["EV:sc_summary:1fce9fb2531f"],
+   "numeric_claims": [
+    {"evidence_id": "EV:sc_summary:1fce9fb2531f", "field": ["dominant_lineage_share"], "display": "0.564", "unit": "native"},
+    {"evidence_id": "EV:sc_summary:1fce9fb2531f", "field": ["neutrophil_share_inflamed"], "display": "0.965", "unit": "native"}
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "Open Targets lists CXCR2 antagonists at UC phase 2 (clinical-precedence record). Navarixin, also coded SCH-527123 and MK-7123, was tested in a phase 2 COPD trial, where it caused a dose-dependent decrease in absolute neutrophil count and reduced inflammatory markers, with discontinuations at higher doses for low neutrophil counts. Neutropenia is therefore the main on-target safety issue to weigh.",
+   "evidence_ids": ["EV:clinical_indications:1fce9fb2531f", "EV:drug_literature:98efb743d8b2", "EV:drug_literature:a2bfb9f668cb"],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "Reparixin, a CXCR1/2 inhibitor listed at phase 3 in Open Targets, did not reproduce a benefit outside UC: in a phase 3 islet-transplantation trial in type 1 diabetes, the investigators concluded that the islet data do not support a role of CXCR1/2 inhibition in preventing islet inflammation-mediated damage. This is a negative result for the CXCR1/2 class, not a UC trial.",
+   "evidence_ids": ["EV:open_targets_drug:b6ab97730b13", "EV:drug_literature:9a2d73f56b2d"],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "CXCL8",
+   "role": "target",
+   "statement": "CXCL8 (IL-8) is increased in UC in the eight-cohort meta-analysis, with log2FC [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.687], ranking 24 of 5901 genes up [gene=CXCL8; type=rank_context; source=ANALYSIS:rank_context; rank=24]. In GSE193677 inflamed versus control, log2FC is [gene=CXCL8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=2.2841]. Neutrophils make [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.873] of its inflamed transcripts, and macrophages are a leading source in the Smillie atlas. Neutrophil-to-ACKR1 endothelial co-expression has a log2 change of [type=cell_communication; source=ANALYSIS:communication; log2_change=1.991].",
+   "evidence_ids": ["EV:expression_meta:1e78b2f07f0c", "EV:rank_context:1dbeb2630c19", "EV:omics_de:98abf339e651", "EV:sc_summary:1e78b2f07f0c", "EV:communication:0ffcbaeb8af1"],
+   "numeric_claims": [
+    {"evidence_id": "EV:expression_meta:1e78b2f07f0c", "field": ["log2fc"], "display": "3.687", "unit": "native"},
+    {"evidence_id": "EV:rank_context:1dbeb2630c19", "field": ["rank"], "display": "24", "unit": "native"},
+    {"evidence_id": "EV:omics_de:98abf339e651", "field": ["log2fc"], "display": "2.2841", "unit": "native"},
+    {"evidence_id": "EV:sc_summary:1e78b2f07f0c", "field": ["neutrophil_share_inflamed"], "display": "0.873", "unit": "native"},
+    {"evidence_id": "EV:communication:0ffcbaeb8af1", "field": ["log2_change"], "display": "1.991", "unit": "native"}
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCL8",
+   "role": "target",
+   "statement": "Anti-IL-8 antibodies exist but are not in UC. ABX-IL8 is listed at phase 2 in Open Targets, and its trial paper is in psoriasis and rheumatoid arthritis. HuMax-IL8 (BMS-986253) was tested in a phase 1 solid-tumour trial. Genetic support for CXCL8 in UC is weak: its Open Targets UC association ranks [gene=CXCL8; type=rank_context; source=ANALYSIS:rank_context; rank=716] of [gene=CXCL8; type=rank_context; source=ANALYSIS:rank_context; of=1991].",
+   "evidence_ids": ["EV:open_targets_drug:505c7fa32e1a", "EV:drug_literature:dc763a7e3bdd", "EV:drug_literature:260761a5c983", "EV:rank_context:48c9b85a8390"],
+   "numeric_claims": [
+    {"evidence_id": "EV:rank_context:48c9b85a8390", "field": ["rank"], "display": "716", "unit": "native"},
+    {"evidence_id": "EV:rank_context:48c9b85a8390", "field": ["of"], "display": "1991", "unit": "native"}
+   ],
+   "key": false
+  },
+  {
+   "gene": "IL1B",
+   "role": "target",
+   "statement": "IL1B is increased in UC in the eight-cohort meta-analysis, with log2FC [gene=IL1B; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.854] and rank 66 of 5901 genes up [gene=IL1B; type=rank_context; source=ANALYSIS:rank_context; rank=66]. A canakinumab trial in cardiovascular disease found a higher rate of fatal infection than placebo, a safety signal to weigh for any IL-1 blockade. An anti-IL-1beta antibody is listed at UC phase 2 in the clinical-precedence record.",
+   "evidence_ids": ["EV:expression_meta:8fc39aea69af", "EV:rank_context:c6e56922f502", "EV:drug_literature:ea1b833cdd7a", "EV:clinical_indications:8fc39aea69af"],
+   "numeric_claims": [
+    {"evidence_id": "EV:expression_meta:8fc39aea69af", "field": ["log2fc"], "display": "2.854", "unit": "native"},
+    {"evidence_id": "EV:rank_context:c6e56922f502", "field": ["rank"], "display": "66", "unit": "native"}
+   ],
+   "key": false
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "statement": "CD274 (PD-L1) is increased in UC, with log2FC [gene=CD274; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.937]. In plasma protein Mendelian randomisation for UC it ranks 7 of 64 significant genes and colocalises [gene=CD274; type=rank_context; source=ANALYSIS:rank_context; rank=7] [gene=CD274; type=rank_context; source=ANALYSIS:rank_context; of=64]. This genetic support is suggestive, not proof of a causal role.",
+   "evidence_ids": ["EV:expression_meta:822a01cbf7e8", "EV:rank_context:82a157cdbb9c"],
+   "numeric_claims": [
+    {"evidence_id": "EV:expression_meta:822a01cbf7e8", "field": ["log2fc"], "display": "1.937", "unit": "native"},
+    {"evidence_id": "EV:rank_context:82a157cdbb9c", "field": ["rank"], "display": "7", "unit": "native"},
+    {"evidence_id": "EV:rank_context:82a157cdbb9c", "field": ["of"], "display": "64", "unit": "native"}
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision pool file RUN/decision_pool.json was not found at runs/2026-12-26_v2k20hteam2b/decision_pool.json, so pool-specific findings are limited to the genes I looked up (CXCR2, CXCL8, IL1B, CD274); other pool genes are not covered here.",
+  "Pathway and TF activities are decoupler scores from target genes across eight cohorts; they show direction and consistency, not the cell type responsible.",
+  "The communication output is ligand-receptor co-expression in the Gubatan single-cell data, not evidence of signalling. The returned top pairs for CXCL8 and CXCR2 had neutrophil or endothelial receivers only; no fibroblast receiver appeared in them, so the example of a neutrophil cytokine acting on inflammatory fibroblasts is not supported by these records.",
+  "CXCR2 meta-analysis heterogeneity is high (I2 0.966), so the pooled effect should be read with the per-cohort spread.",
+  "The Smillie lineage call for CXCR2 is not replicated across the other atlases, and Smillie captured no neutrophils; neutrophil attribution rests on the Gubatan data.",
+  "Drug stages come from Open Targets clinical-precedence records and drug-literature sentences; the trial sentences cited are from other diseases (COPD, type 1 diabetes, psoriasis, rheumatoid arthritis, cardiovascular disease, solid tumours), not UC.",
+  "Drug-target status of TNF, IL-23, JAK-STAT and integrin agents was not verified with records from my tools, so no drug-approval claims are made for them.",
+  "IDO1 is a high-ranking convergence gene, but no drug-literature record was returned, so it is not included as a finding."
+ ]
+}
