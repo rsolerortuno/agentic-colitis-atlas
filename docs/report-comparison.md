@@ -188,7 +188,7 @@ How the ccRCC tabs map to the colitis ones: Omics became **Expression** (with th
 What is still different, and why:
 
 - **No language-model orchestrator or reviewer for ccRCC.** The decision tab takes five genes per list by a fixed rule (k = 20) and says so on the page; the written reasons, the reviewer verdicts and the pre-registration of the chosen genes (17 "how to read" boxes and nine collapsible key-paper blocks in colitis) need agent runs that have a cost and were not made.
-- **No literature classifier for ccRCC.** The literature light counts verbatim-validated relations; there is no gene-by-gene table of what the papers say.
+- **The literature classifier of ccRCC is built (Block 18 v2, L1) and is not in the published report.** The literature light of ccRCC still counts verbatim-validated relations (the lists and pools of B14 are unchanged); the classifier adds a gene-by-gene table of what the papers say, in the dossiers of the decision, and its result is in `evals/block13/b18v2_list_literature_ccrcc.json` of the ccRCC repository once it has been run.
 - **Figures (46 against 52).** The remaining gap is in Cells (Xenium and neutrophil panels), Genetics (the replication against an independent second outcome GWAS: none exists for ccRCC, because the public all-renal-cell-carcinoma GWAS, GCST90320057, contains the ccRCC cases and is used in B15 only for the plasma control), Literature and Response (four biologic arms against two trials).
 - **Calibration of the lights is small** (8 of the 75 clinical targets pass the candidate filters), and the surface layer has no pre-registered controls: its two checks are post hoc.
 - The README architecture picture is the one of the earlier release (13 tabs); it is shown unchanged.
@@ -199,7 +199,7 @@ The two atlases now have the same agentic layer, slot by slot, in a contract tha
 
 | Agentic layer | Colitis | ccRCC |
 |---|---|---|
-| Specialist agents / support roles | 6 / 4 (relation extractor, claim reader, expert reviewer, literature classifier) | 6 / 3 (no literature classifier) |
+| Specialist agents / support roles | 6 / 4 (relation extractor, claim reader, expert reviewer, literature classifier) | 6 / 4 (the same four roles) |
 | MCP servers / tools | 5 / 42 | 5 / 48 |
 | Commands | team, single agent, and the two k = 20 | the same four |
 | Steps of the team command with their own function | 14 | 13 (no first-pass capture) |
