@@ -132,7 +132,7 @@ HELP: dict[str, dict[str, str]] = {
                          "The score only orders the table; the filters decide the status."),
     "safety": _h("Off-target risk of novel genes.", "Right of the dotted line: expressed above 50 nTPM in a vital organ.",
                  "RNA in normal tissue, not protein."),
-    "decision": _h("The orchestrator's choice of four targets per list, with its reasons and the reviewer's verdict.",
+    "decision": _h("The orchestrator's choice of @PER_LIST@ targets per list, with its reasons and the reviewer's verdict.",
                    "Read the lights and values first, then the reasons and the verdict. Not chosen genes and their reason are under each list.",
                    "A language model chose and reviewed; every claim cites a record and passed the automatic checks, which test evidence, not efficacy."),
     "shortlist": _h("The first-in-class genes checked against nine questions a laboratory would ask before testing them.",

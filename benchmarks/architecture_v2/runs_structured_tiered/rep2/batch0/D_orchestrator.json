@@ -1,0 +1,270 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "c6c5b7fa4df890c642e66d56a884548469a6a66dc310ad6cee98aefe85a5ea47",
+ "status": "ok",
+ "case_ids": [
+  "g05v0",
+  "g01v0",
+  "g06v0",
+  "g11v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0847773,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16773,
+  "cache_read_input_tokens": 1013,
+  "output_tokens": 1758,
+  "output_tokens_details": {
+   "thinking_tokens": 526
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16773,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1758,
+    "cache_read_input_tokens": 1013,
+    "cache_creation_input_tokens": 16773,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16773
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1758,
+   "cacheReadInputTokens": 1013,
+   "cacheCreationInputTokens": 16773,
+   "webSearchRequests": 0,
+   "costUSD": 0.0847773,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 526,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16773,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g05v0.r19\",\"g05v0.r09\",\"g05v0.r12\",\"g05v0.r14\",\"g05v0.r16\",\"g05v0.r21\",\"g05v0.r25\",\"g05v0.r04\",\"g05v0.r01\",\"g05v0.r26\",\"g05v0.r02\"],\"rationale\":\"Bulk meta is down (padj 9.1e-5). Six cohorts are significantly down and none are up. Adjusted change retains 0.61. Surface call is unknown. Vital protein is not enriched. The only MR record has q=1. Down and replicated gives loss_biomarker.\"},{\"id\":\"g01v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g01v0.r08\",\"g01v0.r04\",\"g01v0.r05\",\"g01v0.r13\",\"g01v0.r16\",\"g01v0.r17\",\"g01v0.r19\",\"g01v0.r07\",\"g01v0.r25\",\"g01v0.r26\"],\"rationale\":\"Bulk meta is up. Six cohorts are significantly up and none are down. Adjusted change retains 0.88. The surface call is surface. Vital protein is not enriched. No MR records exist, but genetics is not a verdict criterion.\"},{\"id\":\"g06v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g06v0.r08\",\"g06v0.r06\",\"g06v0.r14\",\"g06v0.r19\",\"g06v0.r21\",\"g06v0.r28\",\"g06v0.r32\",\"g06v0.r25\",\"g06v0.r11\",\"g06v0.r10\",\"g06v0.r12\",\"g06v0.r24\"],\"rationale\":\"Bulk meta is down. Six cohorts are significantly down and none are up. Adjusted change is retained (about 1.05). Surface call is unknown. Vital protein is enriched in Heart Ventricle. Both MR records have q>0.9. Down and replicated gives loss_biomarker.\"},{\"id\":\"g11v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"insufficient\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g11v0.r17\",\"g11v0.r02\",\"g11v0.r14\",\"g11v0.r26\",\"g11v0.r28\",\"g11v0.r31\",\"g11v0.r25\",\"g11v0.r18\",\"g11v0.r04\",\"g11v0.r09\",\"g11v0.r22\",\"g11v0.r24\"],\"rationale\":\"Bulk meta is up. Five cohorts are significantly up and none are down. Adjusted change is significant but retains only 0.24, so tissue_intrinsic is insufficient. Surface call is unknown. Vital protein is enriched in Brain Cortex. No MR record has q<0.05. No verdict rule applies, so needs_more_data.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g05v0.r19",
+     "g05v0.r09",
+     "g05v0.r12",
+     "g05v0.r14",
+     "g05v0.r16",
+     "g05v0.r21",
+     "g05v0.r25",
+     "g05v0.r04",
+     "g05v0.r01",
+     "g05v0.r26",
+     "g05v0.r02"
+    ],
+    "rationale": "Bulk meta is down (padj 9.1e-5). Six cohorts are significantly down and none are up. Adjusted change retains 0.61. Surface call is unknown. Vital protein is not enriched. The only MR record has q=1. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g01v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g01v0.r08",
+     "g01v0.r04",
+     "g01v0.r05",
+     "g01v0.r13",
+     "g01v0.r16",
+     "g01v0.r17",
+     "g01v0.r19",
+     "g01v0.r07",
+     "g01v0.r25",
+     "g01v0.r26"
+    ],
+    "rationale": "Bulk meta is up. Six cohorts are significantly up and none are down. Adjusted change retains 0.88. The surface call is surface. Vital protein is not enriched. No MR records exist, but genetics is not a verdict criterion."
+   },
+   {
+    "id": "g06v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g06v0.r08",
+     "g06v0.r06",
+     "g06v0.r14",
+     "g06v0.r19",
+     "g06v0.r21",
+     "g06v0.r28",
+     "g06v0.r32",
+     "g06v0.r25",
+     "g06v0.r11",
+     "g06v0.r10",
+     "g06v0.r12",
+     "g06v0.r24"
+    ],
+    "rationale": "Bulk meta is down. Six cohorts are significantly down and none are up. Adjusted change is retained (about 1.05). Surface call is unknown. Vital protein is enriched in Heart Ventricle. Both MR records have q>0.9. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g11v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "insufficient",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g11v0.r17",
+     "g11v0.r02",
+     "g11v0.r14",
+     "g11v0.r26",
+     "g11v0.r28",
+     "g11v0.r31",
+     "g11v0.r25",
+     "g11v0.r18",
+     "g11v0.r04",
+     "g11v0.r09",
+     "g11v0.r22",
+     "g11v0.r24"
+    ],
+    "rationale": "Bulk meta is up. Five cohorts are significantly up and none are down. Adjusted change is significant but retains only 0.24, so tissue_intrinsic is insufficient. Surface call is unknown. Vital protein is enriched in Brain Cortex. No MR record has q<0.05. No verdict rule applies, so needs_more_data."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g05v0.r19",
+    "g05v0.r09",
+    "g05v0.r12",
+    "g05v0.r14",
+    "g05v0.r16",
+    "g05v0.r21",
+    "g05v0.r25",
+    "g05v0.r04",
+    "g05v0.r01",
+    "g05v0.r26",
+    "g05v0.r02"
+   ],
+   "rationale": "Bulk meta is down (padj 9.1e-5). Six cohorts are significantly down and none are up. Adjusted change retains 0.61. Surface call is unknown. Vital protein is not enriched. The only MR record has q=1. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g01v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g01v0.r08",
+    "g01v0.r04",
+    "g01v0.r05",
+    "g01v0.r13",
+    "g01v0.r16",
+    "g01v0.r17",
+    "g01v0.r19",
+    "g01v0.r07",
+    "g01v0.r25",
+    "g01v0.r26"
+   ],
+   "rationale": "Bulk meta is up. Six cohorts are significantly up and none are down. Adjusted change retains 0.88. The surface call is surface. Vital protein is not enriched. No MR records exist, but genetics is not a verdict criterion."
+  },
+  {
+   "id": "g06v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g06v0.r08",
+    "g06v0.r06",
+    "g06v0.r14",
+    "g06v0.r19",
+    "g06v0.r21",
+    "g06v0.r28",
+    "g06v0.r32",
+    "g06v0.r25",
+    "g06v0.r11",
+    "g06v0.r10",
+    "g06v0.r12",
+    "g06v0.r24"
+   ],
+   "rationale": "Bulk meta is down. Six cohorts are significantly down and none are up. Adjusted change is retained (about 1.05). Surface call is unknown. Vital protein is enriched in Heart Ventricle. Both MR records have q>0.9. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g11v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "insufficient",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g11v0.r17",
+    "g11v0.r02",
+    "g11v0.r14",
+    "g11v0.r26",
+    "g11v0.r28",
+    "g11v0.r31",
+    "g11v0.r25",
+    "g11v0.r18",
+    "g11v0.r04",
+    "g11v0.r09",
+    "g11v0.r22",
+    "g11v0.r24"
+   ],
+   "rationale": "Bulk meta is up. Five cohorts are significantly up and none are down. Adjusted change is significant but retains only 0.24, so tissue_intrinsic is insufficient. Surface call is unknown. Vital protein is enriched in Brain Cortex. No MR record has q<0.05. No verdict rule applies, so needs_more_data."
+  }
+ ],
+ "elapsed_s": 10.7
+}

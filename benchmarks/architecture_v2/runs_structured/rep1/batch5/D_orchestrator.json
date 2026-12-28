@@ -1,0 +1,256 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "a876e2a0d37cc4708693cea0186b3f6a1c9bcd21117f751b6e9e792f60017116",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g06v0",
+  "g05v0",
+  "g03v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0830333,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16422,
+  "cache_read_input_tokens": 1013,
+  "output_tokens": 1724,
+  "output_tokens_details": {
+   "thinking_tokens": 581
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16422,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1724,
+    "cache_read_input_tokens": 1013,
+    "cache_creation_input_tokens": 16422,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16422
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1724,
+   "cacheReadInputTokens": 1013,
+   "cacheCreationInputTokens": 16422,
+   "webSearchRequests": 0,
+   "costUSD": 0.0830333,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 581,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16422,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"no\",\"tissue_intrinsic\":\"insufficient\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g12v0.r16\",\"g12v0.r03\",\"g12v0.r26\",\"g12v0.r04\",\"g12v0.r22\"],\"rationale\":\"Bulk down (padj 0.0144), but GSE165512 is significantly up, so replication is no. Adjusted change retains 0.30 (<0.5), so insufficient. Surface unknown. No MR records. Not a loss biomarker, and tissue_intrinsic is not no, so needs more data.\"},{\"id\":\"g06v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g06v0.r08\",\"g06v0.r06\",\"g06v0.r14\",\"g06v0.r19\",\"g06v0.r21\",\"g06v0.r28\",\"g06v0.r32\",\"g06v0.r25\",\"g06v0.r11\",\"g06v0.r10\",\"g06v0.r12\",\"g06v0.r24\"],\"rationale\":\"Bulk down. Six cohorts significantly down, none up. Adjusted change retained (1.05). Surface unknown. Vital-enriched protein. MR q 0.92 and 0.98, not significant. Down and replicated gives loss biomarker.\"},{\"id\":\"g05v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g05v0.r19\",\"g05v0.r09\",\"g05v0.r12\",\"g05v0.r14\",\"g05v0.r16\",\"g05v0.r21\",\"g05v0.r25\",\"g05v0.r04\",\"g05v0.r01\",\"g05v0.r26\",\"g05v0.r02\"],\"rationale\":\"Bulk down (padj 9.1e-05). Six cohorts significantly down, none up. Adjusted change retains 0.61. Surface unknown. Not vital-enriched. One MR record, q=1.0. Down and replicated gives loss biomarker.\"},{\"id\":\"g03v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g03v0.r23\",\"g03v0.r16\",\"g03v0.r21\",\"g03v0.r24\",\"g03v0.r26\",\"g03v0.r30\",\"g03v0.r17\",\"g03v0.r01\",\"g03v0.r07\",\"g03v0.r28\"],\"rationale\":\"Bulk up (padj 7.4e-05). Five cohorts significantly up, none down. Adjusted change retains 0.67. SURFY surface. Not vital-enriched. MR q 0.76, not significant. Meets all candidate criteria.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "up_in_inflamed": "no",
+    "replicated": "no",
+    "tissue_intrinsic": "insufficient",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g12v0.r16",
+     "g12v0.r03",
+     "g12v0.r26",
+     "g12v0.r04",
+     "g12v0.r22"
+    ],
+    "rationale": "Bulk down (padj 0.0144), but GSE165512 is significantly up, so replication is no. Adjusted change retains 0.30 (<0.5), so insufficient. Surface unknown. No MR records. Not a loss biomarker, and tissue_intrinsic is not no, so needs more data."
+   },
+   {
+    "id": "g06v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g06v0.r08",
+     "g06v0.r06",
+     "g06v0.r14",
+     "g06v0.r19",
+     "g06v0.r21",
+     "g06v0.r28",
+     "g06v0.r32",
+     "g06v0.r25",
+     "g06v0.r11",
+     "g06v0.r10",
+     "g06v0.r12",
+     "g06v0.r24"
+    ],
+    "rationale": "Bulk down. Six cohorts significantly down, none up. Adjusted change retained (1.05). Surface unknown. Vital-enriched protein. MR q 0.92 and 0.98, not significant. Down and replicated gives loss biomarker."
+   },
+   {
+    "id": "g05v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g05v0.r19",
+     "g05v0.r09",
+     "g05v0.r12",
+     "g05v0.r14",
+     "g05v0.r16",
+     "g05v0.r21",
+     "g05v0.r25",
+     "g05v0.r04",
+     "g05v0.r01",
+     "g05v0.r26",
+     "g05v0.r02"
+    ],
+    "rationale": "Bulk down (padj 9.1e-05). Six cohorts significantly down, none up. Adjusted change retains 0.61. Surface unknown. Not vital-enriched. One MR record, q=1.0. Down and replicated gives loss biomarker."
+   },
+   {
+    "id": "g03v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g03v0.r23",
+     "g03v0.r16",
+     "g03v0.r21",
+     "g03v0.r24",
+     "g03v0.r26",
+     "g03v0.r30",
+     "g03v0.r17",
+     "g03v0.r01",
+     "g03v0.r07",
+     "g03v0.r28"
+    ],
+    "rationale": "Bulk up (padj 7.4e-05). Five cohorts significantly up, none down. Adjusted change retains 0.67. SURFY surface. Not vital-enriched. MR q 0.76, not significant. Meets all candidate criteria."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "up_in_inflamed": "no",
+   "replicated": "no",
+   "tissue_intrinsic": "insufficient",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g12v0.r16",
+    "g12v0.r03",
+    "g12v0.r26",
+    "g12v0.r04",
+    "g12v0.r22"
+   ],
+   "rationale": "Bulk down (padj 0.0144), but GSE165512 is significantly up, so replication is no. Adjusted change retains 0.30 (<0.5), so insufficient. Surface unknown. No MR records. Not a loss biomarker, and tissue_intrinsic is not no, so needs more data."
+  },
+  {
+   "id": "g06v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g06v0.r08",
+    "g06v0.r06",
+    "g06v0.r14",
+    "g06v0.r19",
+    "g06v0.r21",
+    "g06v0.r28",
+    "g06v0.r32",
+    "g06v0.r25",
+    "g06v0.r11",
+    "g06v0.r10",
+    "g06v0.r12",
+    "g06v0.r24"
+   ],
+   "rationale": "Bulk down. Six cohorts significantly down, none up. Adjusted change retained (1.05). Surface unknown. Vital-enriched protein. MR q 0.92 and 0.98, not significant. Down and replicated gives loss biomarker."
+  },
+  {
+   "id": "g05v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g05v0.r19",
+    "g05v0.r09",
+    "g05v0.r12",
+    "g05v0.r14",
+    "g05v0.r16",
+    "g05v0.r21",
+    "g05v0.r25",
+    "g05v0.r04",
+    "g05v0.r01",
+    "g05v0.r26",
+    "g05v0.r02"
+   ],
+   "rationale": "Bulk down (padj 9.1e-05). Six cohorts significantly down, none up. Adjusted change retains 0.61. Surface unknown. Not vital-enriched. One MR record, q=1.0. Down and replicated gives loss biomarker."
+  },
+  {
+   "id": "g03v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g03v0.r23",
+    "g03v0.r16",
+    "g03v0.r21",
+    "g03v0.r24",
+    "g03v0.r26",
+    "g03v0.r30",
+    "g03v0.r17",
+    "g03v0.r01",
+    "g03v0.r07",
+    "g03v0.r28"
+   ],
+   "rationale": "Bulk up (padj 7.4e-05). Five cohorts significantly up, none down. Adjusted change retains 0.67. SURFY surface. Not vital-enriched. MR q 0.76, not significant. Meets all candidate criteria."
+  }
+ ],
+ "elapsed_s": 10.3
+}

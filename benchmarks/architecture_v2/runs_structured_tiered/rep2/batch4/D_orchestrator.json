@@ -1,0 +1,252 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "052875a77db46184644b88f1d90f86544dca281226b259b0b093af4c098979c7",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g08v0",
+  "g02v0",
+  "g03v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.09382130000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16289,
+  "cache_read_input_tokens": 1013,
+  "output_tokens": 2856,
+  "output_tokens_details": {
+   "thinking_tokens": 503
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16289,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2856,
+    "cache_read_input_tokens": 1013,
+    "cache_creation_input_tokens": 16289,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16289
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2856,
+   "cacheReadInputTokens": 1013,
+   "cacheCreationInputTokens": 16289,
+   "webSearchRequests": 0,
+   "costUSD": 0.09382130000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 503,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16289,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"no\",\"tissue_intrinsic\":\"insufficient\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g12v0.r16\",\"g12v0.r03\",\"g12v0.r26\",\"g12v0.r04\",\"g12v0.r22\"],\"rationale\":\"Bulk meta is down (padj 0.0144, log2fc -0.19). Cohort GSE165512 is significantly up, which is opposite to the reference, so replicated is no. Adjusted change retains 0.30, so tissue_intrinsic is insufficient. Surface call is unknown. Vital protein enrichment is false. No MR records exist for the target. No rule gives a specific verdict, so needs_more_data.\"},{\"id\":\"g08v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"insufficient\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g08v0.r08\",\"g08v0.r01\",\"g08v0.r03\",\"g08v0.r13\",\"g08v0.r17\",\"g08v0.r02\",\"g08v0.r29\",\"g08v0.r04\"],\"rationale\":\"Bulk meta is up (padj 0.0066). Four cohorts are significantly up and none is down. The composition-adjusted change is not significant (padj 0.33), so the bulk rise reflects cell influx. The surface call is internal. Vital protein enrichment is true. No MR records exist for the target.\"},{\"id\":\"g02v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g02v0.r24\",\"g02v0.r05\",\"g02v0.r07\",\"g02v0.r08\",\"g02v0.r10\",\"g02v0.r13\",\"g02v0.r29\",\"g02v0.r32\",\"g02v0.r23\",\"g02v0.r20\",\"g02v0.r14\",\"g02v0.r01\",\"g02v0.r22\"],\"rationale\":\"Bulk meta is strongly up. Seven cohorts are significantly up and none is down. The adjusted change is significant and retains 0.59. The surface call is surface (CSPA). Vital protein enrichment is false. Both MR records have q>0.05, so genetic support is no.\"},{\"id\":\"g03v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g03v0.r23\",\"g03v0.r16\",\"g03v0.r21\",\"g03v0.r24\",\"g03v0.r26\",\"g03v0.r30\",\"g03v0.r17\",\"g03v0.r01\",\"g03v0.r07\",\"g03v0.r28\"],\"rationale\":\"Bulk meta is up (padj 7.4e-05). Five cohorts are significantly up and none is down. The adjusted change is significant and retains 0.67. The surface call is surface (SURFY). Vital protein enrichment is false. The one MR record has q=0.76, so genetic support is no.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "up_in_inflamed": "no",
+    "replicated": "no",
+    "tissue_intrinsic": "insufficient",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g12v0.r16",
+     "g12v0.r03",
+     "g12v0.r26",
+     "g12v0.r04",
+     "g12v0.r22"
+    ],
+    "rationale": "Bulk meta is down (padj 0.0144, log2fc -0.19). Cohort GSE165512 is significantly up, which is opposite to the reference, so replicated is no. Adjusted change retains 0.30, so tissue_intrinsic is insufficient. Surface call is unknown. Vital protein enrichment is false. No MR records exist for the target. No rule gives a specific verdict, so needs_more_data."
+   },
+   {
+    "id": "g08v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "genetic_support": "insufficient",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g08v0.r08",
+     "g08v0.r01",
+     "g08v0.r03",
+     "g08v0.r13",
+     "g08v0.r17",
+     "g08v0.r02",
+     "g08v0.r29",
+     "g08v0.r04"
+    ],
+    "rationale": "Bulk meta is up (padj 0.0066). Four cohorts are significantly up and none is down. The composition-adjusted change is not significant (padj 0.33), so the bulk rise reflects cell influx. The surface call is internal. Vital protein enrichment is true. No MR records exist for the target."
+   },
+   {
+    "id": "g02v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g02v0.r24",
+     "g02v0.r05",
+     "g02v0.r07",
+     "g02v0.r08",
+     "g02v0.r10",
+     "g02v0.r13",
+     "g02v0.r29",
+     "g02v0.r32",
+     "g02v0.r23",
+     "g02v0.r20",
+     "g02v0.r14",
+     "g02v0.r01",
+     "g02v0.r22"
+    ],
+    "rationale": "Bulk meta is strongly up. Seven cohorts are significantly up and none is down. The adjusted change is significant and retains 0.59. The surface call is surface (CSPA). Vital protein enrichment is false. Both MR records have q>0.05, so genetic support is no."
+   },
+   {
+    "id": "g03v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g03v0.r23",
+     "g03v0.r16",
+     "g03v0.r21",
+     "g03v0.r24",
+     "g03v0.r26",
+     "g03v0.r30",
+     "g03v0.r17",
+     "g03v0.r01",
+     "g03v0.r07",
+     "g03v0.r28"
+    ],
+    "rationale": "Bulk meta is up (padj 7.4e-05). Five cohorts are significantly up and none is down. The adjusted change is significant and retains 0.67. The surface call is surface (SURFY). Vital protein enrichment is false. The one MR record has q=0.76, so genetic support is no."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "up_in_inflamed": "no",
+   "replicated": "no",
+   "tissue_intrinsic": "insufficient",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g12v0.r16",
+    "g12v0.r03",
+    "g12v0.r26",
+    "g12v0.r04",
+    "g12v0.r22"
+   ],
+   "rationale": "Bulk meta is down (padj 0.0144, log2fc -0.19). Cohort GSE165512 is significantly up, which is opposite to the reference, so replicated is no. Adjusted change retains 0.30, so tissue_intrinsic is insufficient. Surface call is unknown. Vital protein enrichment is false. No MR records exist for the target. No rule gives a specific verdict, so needs_more_data."
+  },
+  {
+   "id": "g08v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "genetic_support": "insufficient",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g08v0.r08",
+    "g08v0.r01",
+    "g08v0.r03",
+    "g08v0.r13",
+    "g08v0.r17",
+    "g08v0.r02",
+    "g08v0.r29",
+    "g08v0.r04"
+   ],
+   "rationale": "Bulk meta is up (padj 0.0066). Four cohorts are significantly up and none is down. The composition-adjusted change is not significant (padj 0.33), so the bulk rise reflects cell influx. The surface call is internal. Vital protein enrichment is true. No MR records exist for the target."
+  },
+  {
+   "id": "g02v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g02v0.r24",
+    "g02v0.r05",
+    "g02v0.r07",
+    "g02v0.r08",
+    "g02v0.r10",
+    "g02v0.r13",
+    "g02v0.r29",
+    "g02v0.r32",
+    "g02v0.r23",
+    "g02v0.r20",
+    "g02v0.r14",
+    "g02v0.r01",
+    "g02v0.r22"
+   ],
+   "rationale": "Bulk meta is strongly up. Seven cohorts are significantly up and none is down. The adjusted change is significant and retains 0.59. The surface call is surface (CSPA). Vital protein enrichment is false. Both MR records have q>0.05, so genetic support is no."
+  },
+  {
+   "id": "g03v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g03v0.r23",
+    "g03v0.r16",
+    "g03v0.r21",
+    "g03v0.r24",
+    "g03v0.r26",
+    "g03v0.r30",
+    "g03v0.r17",
+    "g03v0.r01",
+    "g03v0.r07",
+    "g03v0.r28"
+   ],
+   "rationale": "Bulk meta is up (padj 7.4e-05). Five cohorts are significantly up and none is down. The adjusted change is significant and retains 0.67. The surface call is surface (SURFY). Vital protein enrichment is false. The one MR record has q=0.76, so genetic support is no."
+  }
+ ],
+ "elapsed_s": 15.5
+}

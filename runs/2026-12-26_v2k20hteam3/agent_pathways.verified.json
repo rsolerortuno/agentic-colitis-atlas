@@ -1,0 +1,126 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "role": "pathway",
+   "statement": "NF-kB PROGENy activity is up in inflamed UC in every cohort, with a t of [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE193677.t=17.48] in GSE193677. It is a pathway-level co-activation signal, not a single-gene result.",
+   "evidence_ids": [
+    "EV:pathway_activity:83609ee9d45c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:83609ee9d45c",
+     "field": [
+      "per_cohort",
+      "GSE193677",
+      "t"
+     ],
+     "display": "17.48",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "TNFa PROGENy activity is up in inflamed UC in all cohorts ([type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8]). This matches the TNF-driven inflammatory programme, but the pathway score alone does not show which cells carry it.",
+   "evidence_ids": [
+    "EV:pathway_activity:354d06d55f30"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:354d06d55f30",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "8",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "JAK-STAT PROGENy activity is up in inflamed UC in all cohorts ([type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8]). This is a consistent pathway signal in these data; whether it is drug-targetable in UC is not assessed by these records.",
+   "evidence_ids": [
+    "EV:pathway_activity:857e4a238866"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:857e4a238866",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "8",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "mechanism",
+   "statement": "The STAT3 transcription factor's inferred target activity is up in inflamed UC, with a t of [type=tf_activity; source=ANALYSIS:pathways; per_cohort.GSE193677.t=20.6] in GSE193677. This points to a STAT3 target program that is consistent with the JAK-STAT signal, inferred from target genes and not from STAT3 mRNA.",
+   "evidence_ids": [
+    "EV:tf_activity:3872bb7e4170"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tf_activity:3872bb7e4170",
+     "field": [
+      "per_cohort",
+      "GSE193677",
+      "t"
+     ],
+     "display": "20.6",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "mechanism",
+   "statement": "The AP-1 transcription factor's inferred activity is up in inflamed UC in all cohorts ([type=tf_activity; source=ANALYSIS:pathways; cohorts_up=8]). This fits a stromal and myeloid activation programme, though AP-1 is not specific to one cell type.",
+   "evidence_ids": [
+    "EV:tf_activity:a75555334464"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tf_activity:a75555334464",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "8",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "Androgen PROGENy activity is a negative result: it is down in [type=pathway_activity; source=ANALYSIS:pathways; cohorts_down=4] cohorts and up in only one, with GSE92415 and GSE117993 not significant. It does not replicate as a consistent inflammatory pathway, so it should not be used as a UC driver signal.",
+   "evidence_ids": [
+    "EV:pathway_activity:26c4b49f5c57"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:26c4b49f5c57",
+     "field": [
+      "cohorts_down"
+     ],
+     "display": "4",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  }
+ ],
+ "caveats": [
+  "The decision pool file was not found at runs/2026-12-26_v2k20hteam3/decision_pool.json (the Read call returned File does not exist), so pool genes were not looked up beyond the convergence list; no pool-specific findings are given.",
+  "PROGENy and CollecTRI activities are inferred from bulk biopsy transcriptomes and are not cell-specific; the pathway and TF findings describe tissue-level programmes, not which cells carry them.",
+  "Gubatan 2026 ligand-receptor pairs are co-expression scores from a single dataset, not proof of signalling; log2 changes from near-zero baselines (such as the OSM pair) are unstable.",
+  "The Smillie 2019 lineage for CXCR2 is T/NK and not replicated across atlases, so CXCR2 as a neutrophil-specific target rests on one single-cell atlas.",
+  "Trail is up in only four of eight cohorts and VEGF in four of eight, and p53 shows no consistent change; these are not robust inflammatory pathways in this set.",
+  "Drug stages are from Open Targets records; no UC trial record was retrieved for CXCR2, IL1B or any other gene, and the neutropenia and infection signals come from non-UC trials.",
+  "Convergence ranks and component scores come from the latest integrate.py run and are not independent of the expression data used here."
+ ]
+}

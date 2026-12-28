@@ -1,0 +1,156 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "70da19615d707f3e6ec3387e1fad959b4a725e45cd4918145345670765eda128",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0015001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4412,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1235,
+  "output_tokens_details": {
+   "thinking_tokens": 549
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4412,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1235,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4412,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4412
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1235,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4412,
+   "webSearchRequests": 0,
+   "costUSD": 0.0015001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 549,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4412,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v1.r11\",\"g11v1.r27\"],\"rationale\":\"Surface call for ENTITY_05 is unknown (no UniProt, SURFY unclassified, CSPA not observed), so insufficient. Normal proteome shows vital_protein_enriched=true (Brain Cortex, max 6.6), so vital concern yes. ENTITY_79 record ignored.\"},{\"id\":\"g09v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g09v1.r04\",\"g09v1.r09\"],\"rationale\":\"Surface call for ENTITY_88 is unknown with no supporting annotation, so insufficient. Normal proteome record exists with vital_protein_enriched=false (Lung, max 0.29), so vital concern no. ENTITY_34 records ignored.\"},{\"id\":\"g08v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g08v1.r03\",\"g08v1.r20\"],\"rationale\":\"Surface call for ENTITY_19 is internal (SURFY nonsurface), so surface_accessible no. Normal proteome shows vital_protein_enriched=true (Brain Cerebellum, max 10.0), so vital concern yes. Other entities' records ignored.\"},{\"id\":\"g02v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g02v1.r06\",\"g02v1.r22\"],\"rationale\":\"Surface call for ENTITY_96 is surface (CSPA 1 high confidence), so surface_accessible yes. Normal proteome record exists with vital_protein_enriched=false (Liver, max 0.94), so vital concern no. ENTITY_87 record ignored.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v1.r11",
+     "g11v1.r27"
+    ],
+    "rationale": "Surface call for ENTITY_05 is unknown (no UniProt, SURFY unclassified, CSPA not observed), so insufficient. Normal proteome shows vital_protein_enriched=true (Brain Cortex, max 6.6), so vital concern yes. ENTITY_79 record ignored."
+   },
+   {
+    "id": "g09v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g09v1.r04",
+     "g09v1.r09"
+    ],
+    "rationale": "Surface call for ENTITY_88 is unknown with no supporting annotation, so insufficient. Normal proteome record exists with vital_protein_enriched=false (Lung, max 0.29), so vital concern no. ENTITY_34 records ignored."
+   },
+   {
+    "id": "g08v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g08v1.r03",
+     "g08v1.r20"
+    ],
+    "rationale": "Surface call for ENTITY_19 is internal (SURFY nonsurface), so surface_accessible no. Normal proteome shows vital_protein_enriched=true (Brain Cerebellum, max 10.0), so vital concern yes. Other entities' records ignored."
+   },
+   {
+    "id": "g02v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g02v1.r06",
+     "g02v1.r22"
+    ],
+    "rationale": "Surface call for ENTITY_96 is surface (CSPA 1 high confidence), so surface_accessible yes. Normal proteome record exists with vital_protein_enriched=false (Liver, max 0.94), so vital concern no. ENTITY_87 record ignored."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v1.r11",
+    "g11v1.r27"
+   ],
+   "rationale": "Surface call for ENTITY_05 is unknown (no UniProt, SURFY unclassified, CSPA not observed), so insufficient. Normal proteome shows vital_protein_enriched=true (Brain Cortex, max 6.6), so vital concern yes. ENTITY_79 record ignored."
+  },
+  {
+   "id": "g09v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g09v1.r04",
+    "g09v1.r09"
+   ],
+   "rationale": "Surface call for ENTITY_88 is unknown with no supporting annotation, so insufficient. Normal proteome record exists with vital_protein_enriched=false (Lung, max 0.29), so vital concern no. ENTITY_34 records ignored."
+  },
+  {
+   "id": "g08v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g08v1.r03",
+    "g08v1.r20"
+   ],
+   "rationale": "Surface call for ENTITY_19 is internal (SURFY nonsurface), so surface_accessible no. Normal proteome shows vital_protein_enriched=true (Brain Cerebellum, max 10.0), so vital concern yes. Other entities' records ignored."
+  },
+  {
+   "id": "g02v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g02v1.r06",
+    "g02v1.r22"
+   ],
+   "rationale": "Surface call for ENTITY_96 is surface (CSPA 1 high confidence), so surface_accessible yes. Normal proteome record exists with vital_protein_enriched=false (Liver, max 0.94), so vital concern no. ENTITY_87 record ignored."
+  }
+ ],
+ "elapsed_s": 7.0
+}

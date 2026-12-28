@@ -1,0 +1,144 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "ad7a19ec02b8aed84712cceb3fa57b2211d2e766077474b1e39743b52d57cb0a",
+ "status": "ok",
+ "case_ids": [
+  "g11v0",
+  "g10v0",
+  "g08v0",
+  "g07v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.028012000000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5832,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 468,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5832,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 468,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5832,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5832
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 468,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5832,
+   "webSearchRequests": 0,
+   "costUSD": 0.028012000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5832,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v0.r09\",\"g11v0.r22\",\"g11v0.r24\"],\"rationale\":\"Two mr_colon records and one mr_plasma record exist for ENTITY_47. All have q>=0.05 (1.0, 0.9043, 0.7165). No q<0.05, so no.\"},{\"id\":\"g10v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g10v0.r07\",\"g10v0.r23\"],\"rationale\":\"ENTITY_38 has one mr_colon record (q=1.0) and one mr_plasma record (q=0.6709). Neither has q<0.05, so no.\"},{\"id\":\"g08v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"ENTITY_24 has no mr_plasma or mr_colon records. It has only drug_response records, which the genetic_support definition doesn't use. Insufficient.\"},{\"id\":\"g07v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g07v0.r10\",\"g07v0.r26\"],\"rationale\":\"ENTITY_11 has two mr_colon records, with q=0.8294 and q=1.0. Neither has q<0.05, so no.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v0.r09",
+     "g11v0.r22",
+     "g11v0.r24"
+    ],
+    "rationale": "Two mr_colon records and one mr_plasma record exist for ENTITY_47. All have q>=0.05 (1.0, 0.9043, 0.7165). No q<0.05, so no."
+   },
+   {
+    "id": "g10v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g10v0.r07",
+     "g10v0.r23"
+    ],
+    "rationale": "ENTITY_38 has one mr_colon record (q=1.0) and one mr_plasma record (q=0.6709). Neither has q<0.05, so no."
+   },
+   {
+    "id": "g08v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "ENTITY_24 has no mr_plasma or mr_colon records. It has only drug_response records, which the genetic_support definition doesn't use. Insufficient."
+   },
+   {
+    "id": "g07v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g07v0.r10",
+     "g07v0.r26"
+    ],
+    "rationale": "ENTITY_11 has two mr_colon records, with q=0.8294 and q=1.0. Neither has q<0.05, so no."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v0.r09",
+    "g11v0.r22",
+    "g11v0.r24"
+   ],
+   "rationale": "Two mr_colon records and one mr_plasma record exist for ENTITY_47. All have q>=0.05 (1.0, 0.9043, 0.7165). No q<0.05, so no."
+  },
+  {
+   "id": "g10v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g10v0.r07",
+    "g10v0.r23"
+   ],
+   "rationale": "ENTITY_38 has one mr_colon record (q=1.0) and one mr_plasma record (q=0.6709). Neither has q<0.05, so no."
+  },
+  {
+   "id": "g08v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "ENTITY_24 has no mr_plasma or mr_colon records. It has only drug_response records, which the genetic_support definition doesn't use. Insufficient."
+  },
+  {
+   "id": "g07v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g07v0.r10",
+    "g07v0.r26"
+   ],
+   "rationale": "ENTITY_11 has two mr_colon records, with q=0.8294 and q=1.0. Neither has q<0.05, so no."
+  }
+ ],
+ "elapsed_s": 4.3
+}

@@ -1,0 +1,156 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "e9c940a5b8a2eabc71f831aed15e178737952a58ecc2c8524ecba44141399a6e",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g07v0",
+  "g10v0",
+  "g09v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0013235999999999999,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4017,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1040,
+  "output_tokens_details": {
+   "thinking_tokens": 403
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4017,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1040,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4017,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4017
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1040,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4017,
+   "webSearchRequests": 0,
+   "costUSD": 0.0013235999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 403,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4017,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v0.r09\",\"g04v0.r29\"],\"rationale\":\"Target ENTITY_83 surface record is 'unknown' (SURFY not classified, CSPA not observed), so surface accessibility is insufficient. Normal proteome shows vital_protein_enriched=true (Pancreas), so vital safety concern is yes. Non-target ENTITY_62 record ignored.\"},{\"id\":\"g07v0\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g07v0.r02\",\"g07v0.r17\"],\"rationale\":\"Target ENTITY_11 surface record is 'internal', so surface accessibility is no. Its normal proteome record has vital_protein_enriched=false, so vital safety concern is no. Other entities' records ignored.\"},{\"id\":\"g10v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g10v0.r16\",\"g10v0.r19\"],\"rationale\":\"Target ENTITY_38 surface record is 'unknown', so surface accessibility is insufficient. Normal proteome record exists with vital_protein_enriched=false, so vital safety concern is no.\"},{\"id\":\"g09v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g09v0.r14\",\"g09v0.r26\"],\"rationale\":\"Target ENTITY_28 surface record is 'unknown' (not classified, not observed), so surface accessibility is insufficient. Normal proteome record exists with vital_protein_enriched=false (Lung), so vital safety concern is no.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v0.r09",
+     "g04v0.r29"
+    ],
+    "rationale": "Target ENTITY_83 surface record is 'unknown' (SURFY not classified, CSPA not observed), so surface accessibility is insufficient. Normal proteome shows vital_protein_enriched=true (Pancreas), so vital safety concern is yes. Non-target ENTITY_62 record ignored."
+   },
+   {
+    "id": "g07v0",
+    "surface_accessible": "no",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g07v0.r02",
+     "g07v0.r17"
+    ],
+    "rationale": "Target ENTITY_11 surface record is 'internal', so surface accessibility is no. Its normal proteome record has vital_protein_enriched=false, so vital safety concern is no. Other entities' records ignored."
+   },
+   {
+    "id": "g10v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g10v0.r16",
+     "g10v0.r19"
+    ],
+    "rationale": "Target ENTITY_38 surface record is 'unknown', so surface accessibility is insufficient. Normal proteome record exists with vital_protein_enriched=false, so vital safety concern is no."
+   },
+   {
+    "id": "g09v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g09v0.r14",
+     "g09v0.r26"
+    ],
+    "rationale": "Target ENTITY_28 surface record is 'unknown' (not classified, not observed), so surface accessibility is insufficient. Normal proteome record exists with vital_protein_enriched=false (Lung), so vital safety concern is no."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v0.r09",
+    "g04v0.r29"
+   ],
+   "rationale": "Target ENTITY_83 surface record is 'unknown' (SURFY not classified, CSPA not observed), so surface accessibility is insufficient. Normal proteome shows vital_protein_enriched=true (Pancreas), so vital safety concern is yes. Non-target ENTITY_62 record ignored."
+  },
+  {
+   "id": "g07v0",
+   "surface_accessible": "no",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g07v0.r02",
+    "g07v0.r17"
+   ],
+   "rationale": "Target ENTITY_11 surface record is 'internal', so surface accessibility is no. Its normal proteome record has vital_protein_enriched=false, so vital safety concern is no. Other entities' records ignored."
+  },
+  {
+   "id": "g10v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g10v0.r16",
+    "g10v0.r19"
+   ],
+   "rationale": "Target ENTITY_38 surface record is 'unknown', so surface accessibility is insufficient. Normal proteome record exists with vital_protein_enriched=false, so vital safety concern is no."
+  },
+  {
+   "id": "g09v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g09v0.r14",
+    "g09v0.r26"
+   ],
+   "rationale": "Target ENTITY_28 surface record is 'unknown' (not classified, not observed), so surface accessibility is insufficient. Normal proteome record exists with vital_protein_enriched=false (Lung), so vital safety concern is no."
+  }
+ ],
+ "elapsed_s": 6.4
+}

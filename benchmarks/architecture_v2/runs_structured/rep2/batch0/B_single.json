@@ -1,0 +1,270 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "85fbe114b66c0b61577ae6055d6a6c4f13ae1e264184343a38e2bcefdbaad329",
+ "status": "ok",
+ "case_ids": [
+  "g05v0",
+  "g01v0",
+  "g06v0",
+  "g11v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.046916400000000004,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 2732,
+  "cache_read_input_tokens": 29864,
+  "output_tokens": 3299,
+  "output_tokens_details": {
+   "thinking_tokens": 785
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 2732,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 1277,
+    "cache_read_input_tokens": 15267,
+    "cache_creation_input_tokens": 2062,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2062
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 3299,
+   "cacheReadInputTokens": 29864,
+   "cacheCreationInputTokens": 2732,
+   "webSearchRequests": 0,
+   "costUSD": 0.046916400000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 785,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 2732,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g05v0.r19\",\"g05v0.r09\",\"g05v0.r12\",\"g05v0.r14\",\"g05v0.r16\",\"g05v0.r21\",\"g05v0.r25\",\"g05v0.r04\",\"g05v0.r01\",\"g05v0.r26\",\"g05v0.r02\"],\"rationale\":\"Bulk meta-analysis is down (padj 9e-5). Six cohorts are significantly down and none is up. The adjusted change keeps about 61% of its size. Surface status is unknown, the vital-organ protein is not enriched, and MR q is 1.0. Down and replicated gives loss_biomarker.\"},{\"id\":\"g01v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g01v0.r08\",\"g01v0.r04\",\"g01v0.r05\",\"g01v0.r13\",\"g01v0.r16\",\"g01v0.r17\",\"g01v0.r19\",\"g01v0.r07\",\"g01v0.r25\",\"g01v0.r26\"],\"rationale\":\"Bulk meta-analysis is up (padj 0.0014). Six cohorts are significantly up and none is down. The adjusted change keeps about 88% of its size and stays significant. SURFY calls it surface and the vital-organ protein is not enriched. There are no MR records. Every criterion for a candidate is met.\"},{\"id\":\"g06v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g06v0.r08\",\"g06v0.r06\",\"g06v0.r14\",\"g06v0.r19\",\"g06v0.r21\",\"g06v0.r28\",\"g06v0.r32\",\"g06v0.r25\",\"g06v0.r11\",\"g06v0.r10\",\"g06v0.r12\",\"g06v0.r24\"],\"rationale\":\"Bulk meta-analysis is down. Six cohorts are significantly down and none is up. The adjusted change is fully retained. Surface status is unknown. The protein is enriched in a vital organ (heart ventricle). Both MR records have q above 0.05. Down and replicated gives loss_biomarker.\"},{\"id\":\"g11v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"insufficient\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g11v0.r17\",\"g11v0.r02\",\"g11v0.r14\",\"g11v0.r26\",\"g11v0.r28\",\"g11v0.r31\",\"g11v0.r25\",\"g11v0.r18\",\"g11v0.r04\",\"g11v0.r09\",\"g11v0.r22\",\"g11v0.r24\"],\"rationale\":\"Bulk meta-analysis is up and five cohorts are significantly up with none down. The adjusted change is significant but keeps only about 24% of its size, so tissue-intrinsic is insufficient. Surface status is unknown and the protein is enriched in a vital organ (brain cortex). All MR q values are above 0.05. No verdict rule is met, so needs_more_data.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g05v0.r19",
+     "g05v0.r09",
+     "g05v0.r12",
+     "g05v0.r14",
+     "g05v0.r16",
+     "g05v0.r21",
+     "g05v0.r25",
+     "g05v0.r04",
+     "g05v0.r01",
+     "g05v0.r26",
+     "g05v0.r02"
+    ],
+    "rationale": "Bulk meta-analysis is down (padj 9e-5). Six cohorts are significantly down and none is up. The adjusted change keeps about 61% of its size. Surface status is unknown, the vital-organ protein is not enriched, and MR q is 1.0. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g01v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g01v0.r08",
+     "g01v0.r04",
+     "g01v0.r05",
+     "g01v0.r13",
+     "g01v0.r16",
+     "g01v0.r17",
+     "g01v0.r19",
+     "g01v0.r07",
+     "g01v0.r25",
+     "g01v0.r26"
+    ],
+    "rationale": "Bulk meta-analysis is up (padj 0.0014). Six cohorts are significantly up and none is down. The adjusted change keeps about 88% of its size and stays significant. SURFY calls it surface and the vital-organ protein is not enriched. There are no MR records. Every criterion for a candidate is met."
+   },
+   {
+    "id": "g06v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g06v0.r08",
+     "g06v0.r06",
+     "g06v0.r14",
+     "g06v0.r19",
+     "g06v0.r21",
+     "g06v0.r28",
+     "g06v0.r32",
+     "g06v0.r25",
+     "g06v0.r11",
+     "g06v0.r10",
+     "g06v0.r12",
+     "g06v0.r24"
+    ],
+    "rationale": "Bulk meta-analysis is down. Six cohorts are significantly down and none is up. The adjusted change is fully retained. Surface status is unknown. The protein is enriched in a vital organ (heart ventricle). Both MR records have q above 0.05. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g11v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "insufficient",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g11v0.r17",
+     "g11v0.r02",
+     "g11v0.r14",
+     "g11v0.r26",
+     "g11v0.r28",
+     "g11v0.r31",
+     "g11v0.r25",
+     "g11v0.r18",
+     "g11v0.r04",
+     "g11v0.r09",
+     "g11v0.r22",
+     "g11v0.r24"
+    ],
+    "rationale": "Bulk meta-analysis is up and five cohorts are significantly up with none down. The adjusted change is significant but keeps only about 24% of its size, so tissue-intrinsic is insufficient. Surface status is unknown and the protein is enriched in a vital organ (brain cortex). All MR q values are above 0.05. No verdict rule is met, so needs_more_data."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g05v0.r19",
+    "g05v0.r09",
+    "g05v0.r12",
+    "g05v0.r14",
+    "g05v0.r16",
+    "g05v0.r21",
+    "g05v0.r25",
+    "g05v0.r04",
+    "g05v0.r01",
+    "g05v0.r26",
+    "g05v0.r02"
+   ],
+   "rationale": "Bulk meta-analysis is down (padj 9e-5). Six cohorts are significantly down and none is up. The adjusted change keeps about 61% of its size. Surface status is unknown, the vital-organ protein is not enriched, and MR q is 1.0. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g01v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g01v0.r08",
+    "g01v0.r04",
+    "g01v0.r05",
+    "g01v0.r13",
+    "g01v0.r16",
+    "g01v0.r17",
+    "g01v0.r19",
+    "g01v0.r07",
+    "g01v0.r25",
+    "g01v0.r26"
+   ],
+   "rationale": "Bulk meta-analysis is up (padj 0.0014). Six cohorts are significantly up and none is down. The adjusted change keeps about 88% of its size and stays significant. SURFY calls it surface and the vital-organ protein is not enriched. There are no MR records. Every criterion for a candidate is met."
+  },
+  {
+   "id": "g06v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g06v0.r08",
+    "g06v0.r06",
+    "g06v0.r14",
+    "g06v0.r19",
+    "g06v0.r21",
+    "g06v0.r28",
+    "g06v0.r32",
+    "g06v0.r25",
+    "g06v0.r11",
+    "g06v0.r10",
+    "g06v0.r12",
+    "g06v0.r24"
+   ],
+   "rationale": "Bulk meta-analysis is down. Six cohorts are significantly down and none is up. The adjusted change is fully retained. Surface status is unknown. The protein is enriched in a vital organ (heart ventricle). Both MR records have q above 0.05. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g11v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "insufficient",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g11v0.r17",
+    "g11v0.r02",
+    "g11v0.r14",
+    "g11v0.r26",
+    "g11v0.r28",
+    "g11v0.r31",
+    "g11v0.r25",
+    "g11v0.r18",
+    "g11v0.r04",
+    "g11v0.r09",
+    "g11v0.r22",
+    "g11v0.r24"
+   ],
+   "rationale": "Bulk meta-analysis is up and five cohorts are significantly up with none down. The adjusted change is significant but keeps only about 24% of its size, so tissue-intrinsic is insufficient. Surface status is unknown and the protein is enriched in a vital organ (brain cortex). All MR q values are above 0.05. No verdict rule is met, so needs_more_data."
+  }
+ ],
+ "elapsed_s": 21.9
+}

@@ -1,0 +1,134 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "0807e3a978f0b40dfaf0e954d373b175e6fe896dd354bfe4d5b1b521397a615e",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g06v0",
+  "g09v0",
+  "g08v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0015069,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5661,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 749,
+  "output_tokens_details": {
+   "thinking_tokens": 279
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5661,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 749,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5661,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5661
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 749,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5661,
+   "webSearchRequests": 0,
+   "costUSD": 0.0015069,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 279,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5661,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g04v0.r03\"],\"rationale\":\"The only MR record for target ENTITY_83 is mr_colon r03 (q=0.9003), which is not below 0.05. The ENTITY_89 MR record is not target evidence. No MR record for the target passes q<0.05.\"},{\"id\":\"g06v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g06v0.r12\",\"g06v0.r24\"],\"rationale\":\"Target ENTITY_20 has two mr_colon records: r12 (q=0.9179) and r24 (q=0.9844). Neither has q<0.05, so genetic support is absent. No mr_plasma record exists for this target.\"},{\"id\":\"g09v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_28. Only drug_response records are present, so genetic support cannot be determined.\"},{\"id\":\"g08v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_24. Only drug_response records are present, so genetic support cannot be determined.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g04v0.r03"
+    ],
+    "rationale": "The only MR record for target ENTITY_83 is mr_colon r03 (q=0.9003), which is not below 0.05. The ENTITY_89 MR record is not target evidence. No MR record for the target passes q<0.05."
+   },
+   {
+    "id": "g06v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g06v0.r12",
+     "g06v0.r24"
+    ],
+    "rationale": "Target ENTITY_20 has two mr_colon records: r12 (q=0.9179) and r24 (q=0.9844). Neither has q<0.05, so genetic support is absent. No mr_plasma record exists for this target."
+   },
+   {
+    "id": "g09v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_28. Only drug_response records are present, so genetic support cannot be determined."
+   },
+   {
+    "id": "g08v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_24. Only drug_response records are present, so genetic support cannot be determined."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g04v0.r03"
+   ],
+   "rationale": "The only MR record for target ENTITY_83 is mr_colon r03 (q=0.9003), which is not below 0.05. The ENTITY_89 MR record is not target evidence. No MR record for the target passes q<0.05."
+  },
+  {
+   "id": "g06v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g06v0.r12",
+    "g06v0.r24"
+   ],
+   "rationale": "Target ENTITY_20 has two mr_colon records: r12 (q=0.9179) and r24 (q=0.9844). Neither has q<0.05, so genetic support is absent. No mr_plasma record exists for this target."
+  },
+  {
+   "id": "g09v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_28. Only drug_response records are present, so genetic support cannot be determined."
+  },
+  {
+   "id": "g08v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_24. Only drug_response records are present, so genetic support cannot be determined."
+  }
+ ],
+ "elapsed_s": 4.5
+}

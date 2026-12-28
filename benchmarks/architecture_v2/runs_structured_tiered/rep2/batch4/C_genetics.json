@@ -1,0 +1,134 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "fdfcb8caaa964171ec3ece388a6c8cfc33703b7ffdc9106128f1dc04204943c0",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g08v0",
+  "g02v0",
+  "g03v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016366000000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5917,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 906,
+  "output_tokens_details": {
+   "thinking_tokens": 393
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5917,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 906,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5917,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5917
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 906,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5917,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016366000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 393,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5917,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_02. The only mr_colon record (g12v0.r25) belongs to ENTITY_30, so it is not evidence about the target.\"},{\"id\":\"g08v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_24. Only drug_response records are present, which are not used for genetic support.\"},{\"id\":\"g02v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g02v0.r01\",\"g02v0.r22\"],\"rationale\":\"Target ENTITY_01 has mr_plasma (g02v0.r01, q=0.8281) and mr_colon (g02v0.r22, q=0.6233). Neither has q<0.05. The other mr_colon record (g02v0.r06) belongs to ENTITY_55 and was excluded.\"},{\"id\":\"g03v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v0.r28\"],\"rationale\":\"Target ENTITY_08 has one mr_colon record (g03v0.r28, Goblet MUC2+SPDEF+), q=0.7588. This is not below 0.05, and no mr_plasma record exists for the target.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_02. The only mr_colon record (g12v0.r25) belongs to ENTITY_30, so it is not evidence about the target."
+   },
+   {
+    "id": "g08v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_24. Only drug_response records are present, which are not used for genetic support."
+   },
+   {
+    "id": "g02v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g02v0.r01",
+     "g02v0.r22"
+    ],
+    "rationale": "Target ENTITY_01 has mr_plasma (g02v0.r01, q=0.8281) and mr_colon (g02v0.r22, q=0.6233). Neither has q<0.05. The other mr_colon record (g02v0.r06) belongs to ENTITY_55 and was excluded."
+   },
+   {
+    "id": "g03v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v0.r28"
+    ],
+    "rationale": "Target ENTITY_08 has one mr_colon record (g03v0.r28, Goblet MUC2+SPDEF+), q=0.7588. This is not below 0.05, and no mr_plasma record exists for the target."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_02. The only mr_colon record (g12v0.r25) belongs to ENTITY_30, so it is not evidence about the target."
+  },
+  {
+   "id": "g08v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_24. Only drug_response records are present, which are not used for genetic support."
+  },
+  {
+   "id": "g02v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g02v0.r01",
+    "g02v0.r22"
+   ],
+   "rationale": "Target ENTITY_01 has mr_plasma (g02v0.r01, q=0.8281) and mr_colon (g02v0.r22, q=0.6233). Neither has q<0.05. The other mr_colon record (g02v0.r06) belongs to ENTITY_55 and was excluded."
+  },
+  {
+   "id": "g03v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v0.r28"
+   ],
+   "rationale": "Target ENTITY_08 has one mr_colon record (g03v0.r28, Goblet MUC2+SPDEF+), q=0.7588. This is not below 0.05, and no mr_plasma record exists for the target."
+  }
+ ],
+ "elapsed_s": 5.4
+}

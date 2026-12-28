@@ -1,0 +1,272 @@
+{
+ "study_hash": "b262639e13df7056",
+ "prompt_sha256": "74bf2f2bee5ffcb900be22c6dd1c5cb016d8ea0130fc3931b22d9a422392068d",
+ "status": "ok",
+ "case_ids": [
+  "g05v0",
+  "g01v0",
+  "g06v0",
+  "g11v0",
+  "g12v0",
+  "g08v0",
+  "g02v0",
+  "g03v0",
+  "g04v0",
+  "g07v0",
+  "g10v0",
+  "g09v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.05884,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 12239,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 988,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12239,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 988,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 12239,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 12239
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 988,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 12239,
+   "webSearchRequests": 0,
+   "costUSD": 0.05884,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12239,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v0.r02\"],\"rationale\":\"Only ENTITY_42 MR record is mr_colon with q=1.0; none q<0.05. ENTITY_66 record excluded.\"},{\"id\":\"g01v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon records for ENTITY_95.\"},{\"id\":\"g06v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g06v0.r12\",\"g06v0.r24\"],\"rationale\":\"Two mr_colon records for ENTITY_20, q=0.918 and 0.984; none below 0.05.\"},{\"id\":\"g11v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v0.r09\",\"g11v0.r22\",\"g11v0.r24\"],\"rationale\":\"Two mr_colon and one mr_plasma record for ENTITY_47, all q>0.7; none significant.\"},{\"id\":\"g12v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"The only MR record belongs to ENTITY_30, not the target ENTITY_02. No target MR data.\"},{\"id\":\"g08v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No MR records for ENTITY_24.\"},{\"id\":\"g02v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g02v0.r01\",\"g02v0.r22\"],\"rationale\":\"ENTITY_01 mr_plasma q=0.83 and mr_colon q=0.62; none significant. The q=0.07 record belongs to ENTITY_55.\"},{\"id\":\"g03v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v0.r28\"],\"rationale\":\"Single mr_colon record for ENTITY_08 with q=0.759; not significant.\"},{\"id\":\"g04v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g04v0.r03\"],\"rationale\":\"ENTITY_83 mr_colon q=0.90; not significant. The other MR record is ENTITY_89.\"},{\"id\":\"g07v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g07v0.r10\",\"g07v0.r26\"],\"rationale\":\"Two mr_colon records for ENTITY_11, q=0.83 and 1.0; none significant.\"},{\"id\":\"g10v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g10v0.r07\",\"g10v0.r23\"],\"rationale\":\"ENTITY_38 mr_colon q=1.0 and mr_plasma q=0.67; none significant.\"},{\"id\":\"g09v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No MR records for ENTITY_28.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v0.r02"
+    ],
+    "rationale": "Only ENTITY_42 MR record is mr_colon with q=1.0; none q<0.05. ENTITY_66 record excluded."
+   },
+   {
+    "id": "g01v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon records for ENTITY_95."
+   },
+   {
+    "id": "g06v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g06v0.r12",
+     "g06v0.r24"
+    ],
+    "rationale": "Two mr_colon records for ENTITY_20, q=0.918 and 0.984; none below 0.05."
+   },
+   {
+    "id": "g11v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v0.r09",
+     "g11v0.r22",
+     "g11v0.r24"
+    ],
+    "rationale": "Two mr_colon and one mr_plasma record for ENTITY_47, all q>0.7; none significant."
+   },
+   {
+    "id": "g12v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "The only MR record belongs to ENTITY_30, not the target ENTITY_02. No target MR data."
+   },
+   {
+    "id": "g08v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No MR records for ENTITY_24."
+   },
+   {
+    "id": "g02v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g02v0.r01",
+     "g02v0.r22"
+    ],
+    "rationale": "ENTITY_01 mr_plasma q=0.83 and mr_colon q=0.62; none significant. The q=0.07 record belongs to ENTITY_55."
+   },
+   {
+    "id": "g03v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v0.r28"
+    ],
+    "rationale": "Single mr_colon record for ENTITY_08 with q=0.759; not significant."
+   },
+   {
+    "id": "g04v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g04v0.r03"
+    ],
+    "rationale": "ENTITY_83 mr_colon q=0.90; not significant. The other MR record is ENTITY_89."
+   },
+   {
+    "id": "g07v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g07v0.r10",
+     "g07v0.r26"
+    ],
+    "rationale": "Two mr_colon records for ENTITY_11, q=0.83 and 1.0; none significant."
+   },
+   {
+    "id": "g10v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g10v0.r07",
+     "g10v0.r23"
+    ],
+    "rationale": "ENTITY_38 mr_colon q=1.0 and mr_plasma q=0.67; none significant."
+   },
+   {
+    "id": "g09v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No MR records for ENTITY_28."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v0.r02"
+   ],
+   "rationale": "Only ENTITY_42 MR record is mr_colon with q=1.0; none q<0.05. ENTITY_66 record excluded."
+  },
+  {
+   "id": "g01v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon records for ENTITY_95."
+  },
+  {
+   "id": "g06v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g06v0.r12",
+    "g06v0.r24"
+   ],
+   "rationale": "Two mr_colon records for ENTITY_20, q=0.918 and 0.984; none below 0.05."
+  },
+  {
+   "id": "g11v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v0.r09",
+    "g11v0.r22",
+    "g11v0.r24"
+   ],
+   "rationale": "Two mr_colon and one mr_plasma record for ENTITY_47, all q>0.7; none significant."
+  },
+  {
+   "id": "g12v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "The only MR record belongs to ENTITY_30, not the target ENTITY_02. No target MR data."
+  },
+  {
+   "id": "g08v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No MR records for ENTITY_24."
+  },
+  {
+   "id": "g02v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g02v0.r01",
+    "g02v0.r22"
+   ],
+   "rationale": "ENTITY_01 mr_plasma q=0.83 and mr_colon q=0.62; none significant. The q=0.07 record belongs to ENTITY_55."
+  },
+  {
+   "id": "g03v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v0.r28"
+   ],
+   "rationale": "Single mr_colon record for ENTITY_08 with q=0.759; not significant."
+  },
+  {
+   "id": "g04v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g04v0.r03"
+   ],
+   "rationale": "ENTITY_83 mr_colon q=0.90; not significant. The other MR record is ENTITY_89."
+  },
+  {
+   "id": "g07v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g07v0.r10",
+    "g07v0.r26"
+   ],
+   "rationale": "Two mr_colon records for ENTITY_11, q=0.83 and 1.0; none significant."
+  },
+  {
+   "id": "g10v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g10v0.r07",
+    "g10v0.r23"
+   ],
+   "rationale": "ENTITY_38 mr_colon q=1.0 and mr_plasma q=0.67; none significant."
+  },
+  {
+   "id": "g09v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No MR records for ENTITY_28."
+  }
+ ],
+ "elapsed_s": 9.1
+}

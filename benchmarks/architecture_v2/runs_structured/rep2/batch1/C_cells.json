@@ -1,0 +1,140 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "08991ac60d731a43048a273e2fbe79b4770201ca7d197934029a43009e7dd2bc",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.028069999999999998,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5834,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 473,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5834,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 473,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5834,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5834
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 473,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5834,
+   "webSearchRequests": 0,
+   "costUSD": 0.028069999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5834,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g11v1.r33\"],\"rationale\":\"ENTITY_05 adjusted padj 0.4 is not significant, so the bulk change reflects cell composition, not tissue change.\"},{\"id\":\"g05v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v1.r06\"],\"rationale\":\"Adjusted padj 8.14e-09, same sign as unadjusted (negative). Retained = 0.5951/0.9727 = 0.61, which is at least 0.5.\"},{\"id\":\"g03v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v1.r18\"],\"rationale\":\"Adjusted padj 0.000835, same sign as unadjusted. Retained = 0.1772/0.2655 = 0.67, which is at least 0.5.\"},{\"id\":\"g06v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g06v1.r28\"],\"rationale\":\"Adjusted padj 2.92e-05, same sign as unadjusted. Retained = 0.1933/0.1842, which is above 1 and is capped at 1.05 or 1.5. Either way it is at least 0.5.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g11v1.r33"
+    ],
+    "rationale": "ENTITY_05 adjusted padj 0.4 is not significant, so the bulk change reflects cell composition, not tissue change."
+   },
+   {
+    "id": "g05v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v1.r06"
+    ],
+    "rationale": "Adjusted padj 8.14e-09, same sign as unadjusted (negative). Retained = 0.5951/0.9727 = 0.61, which is at least 0.5."
+   },
+   {
+    "id": "g03v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v1.r18"
+    ],
+    "rationale": "Adjusted padj 0.000835, same sign as unadjusted. Retained = 0.1772/0.2655 = 0.67, which is at least 0.5."
+   },
+   {
+    "id": "g06v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g06v1.r28"
+    ],
+    "rationale": "Adjusted padj 2.92e-05, same sign as unadjusted. Retained = 0.1933/0.1842, which is above 1 and is capped at 1.05 or 1.5. Either way it is at least 0.5."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g11v1.r33"
+   ],
+   "rationale": "ENTITY_05 adjusted padj 0.4 is not significant, so the bulk change reflects cell composition, not tissue change."
+  },
+  {
+   "id": "g05v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v1.r06"
+   ],
+   "rationale": "Adjusted padj 8.14e-09, same sign as unadjusted (negative). Retained = 0.5951/0.9727 = 0.61, which is at least 0.5."
+  },
+  {
+   "id": "g03v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v1.r18"
+   ],
+   "rationale": "Adjusted padj 0.000835, same sign as unadjusted. Retained = 0.1772/0.2655 = 0.67, which is at least 0.5."
+  },
+  {
+   "id": "g06v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g06v1.r28"
+   ],
+   "rationale": "Adjusted padj 2.92e-05, same sign as unadjusted. Retained = 0.1933/0.1842, which is above 1 and is capped at 1.05 or 1.5. Either way it is at least 0.5."
+  }
+ ],
+ "elapsed_s": 5.2
+}

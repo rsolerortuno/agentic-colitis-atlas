@@ -1,0 +1,140 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "c1d093edb4c2e37fa1a00951a587c5dbc43090b49417bc06ea902eec78cb2862",
+ "status": "ok",
+ "case_ids": [
+  "g09v0",
+  "g02v0",
+  "g04v0",
+  "g01v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016989,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5246,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1299,
+  "output_tokens_details": {
+   "thinking_tokens": 722
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5246,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1299,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5246,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5246
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1299,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5246,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016989,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 722,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5246,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g09v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g09v0.r12\"],\"rationale\":\"ENTITY_28 adjusted change is significant (padj 0.000863) but reverses sign: unadjusted +0.2057, adjusted -0.231. Under the rules a reversal means the bulk change is composition, so no.\"},{\"id\":\"g02v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g02v0.r23\"],\"rationale\":\"ENTITY_01 adjusted log2fc 1.565 is significant (padj 1.78e-31) with the same sign as unadjusted 2.675. Retained = 1.565/2.675 = 0.585, which is at least 0.5, so a tissue change.\"},{\"id\":\"g04v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v0.r25\"],\"rationale\":\"ENTITY_83 adjusted log2fc -0.3873 is significant (padj 3.43e-08) with the same sign as unadjusted -0.3727. Retained = 1.04, capped at 1.5 scale and above 0.5, so a tissue change.\"},{\"id\":\"g01v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v0.r07\"],\"rationale\":\"ENTITY_95 adjusted log2fc 0.0806 is significant (padj 0.0311) with the same sign as unadjusted 0.0911. Retained = 0.0806/0.0911 = 0.885, at least 0.5, so a tissue change.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g09v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g09v0.r12"
+    ],
+    "rationale": "ENTITY_28 adjusted change is significant (padj 0.000863) but reverses sign: unadjusted +0.2057, adjusted -0.231. Under the rules a reversal means the bulk change is composition, so no."
+   },
+   {
+    "id": "g02v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g02v0.r23"
+    ],
+    "rationale": "ENTITY_01 adjusted log2fc 1.565 is significant (padj 1.78e-31) with the same sign as unadjusted 2.675. Retained = 1.565/2.675 = 0.585, which is at least 0.5, so a tissue change."
+   },
+   {
+    "id": "g04v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v0.r25"
+    ],
+    "rationale": "ENTITY_83 adjusted log2fc -0.3873 is significant (padj 3.43e-08) with the same sign as unadjusted -0.3727. Retained = 1.04, capped at 1.5 scale and above 0.5, so a tissue change."
+   },
+   {
+    "id": "g01v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v0.r07"
+    ],
+    "rationale": "ENTITY_95 adjusted log2fc 0.0806 is significant (padj 0.0311) with the same sign as unadjusted 0.0911. Retained = 0.0806/0.0911 = 0.885, at least 0.5, so a tissue change."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g09v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g09v0.r12"
+   ],
+   "rationale": "ENTITY_28 adjusted change is significant (padj 0.000863) but reverses sign: unadjusted +0.2057, adjusted -0.231. Under the rules a reversal means the bulk change is composition, so no."
+  },
+  {
+   "id": "g02v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g02v0.r23"
+   ],
+   "rationale": "ENTITY_01 adjusted log2fc 1.565 is significant (padj 1.78e-31) with the same sign as unadjusted 2.675. Retained = 1.565/2.675 = 0.585, which is at least 0.5, so a tissue change."
+  },
+  {
+   "id": "g04v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v0.r25"
+   ],
+   "rationale": "ENTITY_83 adjusted log2fc -0.3873 is significant (padj 3.43e-08) with the same sign as unadjusted -0.3727. Retained = 1.04, capped at 1.5 scale and above 0.5, so a tissue change."
+  },
+  {
+   "id": "g01v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v0.r07"
+   ],
+   "rationale": "ENTITY_95 adjusted log2fc 0.0806 is significant (padj 0.0311) with the same sign as unadjusted 0.0911. Retained = 0.0806/0.0911 = 0.885, at least 0.5, so a tissue change."
+  }
+ ],
+ "elapsed_s": 7.2
+}

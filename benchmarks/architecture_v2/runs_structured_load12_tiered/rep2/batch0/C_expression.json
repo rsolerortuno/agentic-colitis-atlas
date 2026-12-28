@@ -1,0 +1,416 @@
+{
+ "study_hash": "e1d2b8b239cd45ff",
+ "prompt_sha256": "060f0a4b7e250ca977f6ff9eefacaf9c29c03185232d9be48ad0b925a3a98187",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1",
+  "g08v1",
+  "g10v1",
+  "g02v1",
+  "g04v1",
+  "g01v1",
+  "g09v1",
+  "g07v1",
+  "g12v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0073318,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 18483,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 7270,
+  "output_tokens_details": {
+   "thinking_tokens": 5182
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 18483,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 7270,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 18483,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 18483
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 7270,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 18483,
+   "webSearchRequests": 0,
+   "costUSD": 0.0073318,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5182,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 18483,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g11v1.r30\",\"g11v1.r09\",\"g11v1.r19\",\"g11v1.r21\",\"g11v1.r24\",\"g11v1.r29\"],\"rationale\":\"bulk_meta ENTITY_05 padj 1.88e-06, log2fc +0.71, so up. Five cohort_de records are significantly up (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415) with none significantly down, meeting the at-least-4 rule.\"},{\"id\":\"g05v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No bulk_meta record exists for ENTITY_46; bulk_meta rows belong to ENTITY_66 and ENTITY_63. Without a reference bulk_meta, both sub-questions are insufficient, although several cohort_de records point down.\"},{\"id\":\"g03v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g03v1.r17\",\"g03v1.r01\",\"g03v1.r03\",\"g03v1.r09\",\"g03v1.r10\",\"g03v1.r12\",\"g03v1.r13\",\"g03v1.r14\",\"g03v1.r29\"],\"rationale\":\"bulk_meta ENTITY_93 padj 1e-10 with log2fc -0.30, so not up. Eight cohort_de records are significantly down and none is significantly up, so replicated in the down direction.\"},{\"id\":\"g06v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No bulk_meta record exists for ENTITY_73; the only bulk_meta row is for ENTITY_97. Both sub-questions are insufficient despite several significant down cohort_de records.\"},{\"id\":\"g08v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g08v1.r04\",\"g08v1.r09\",\"g08v1.r12\",\"g08v1.r16\",\"g08v1.r18\",\"g08v1.r19\",\"g08v1.r21\",\"g08v1.r23\",\"g08v1.r24\"],\"rationale\":\"bulk_meta ENTITY_19 padj 1e-10 with log2fc -0.41, so not up. Eight cohort_de records are significantly down with none significantly up, meeting replication in the down direction.\"},{\"id\":\"g10v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g10v1.r13\",\"g10v1.r07\",\"g10v1.r15\",\"g10v1.r29\",\"g10v1.r30\",\"g10v1.r31\"],\"rationale\":\"bulk_meta ENTITY_07 padj 3.12e-06 with log2fc +0.21, so up. Five cohort_de records are significantly up (GSE193677, GSE109142, GSE92415, GSE73661, GSE206285) with none significantly down.\"},{\"id\":\"g02v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g02v1.r08\",\"g02v1.r03\",\"g02v1.r10\",\"g02v1.r14\",\"g02v1.r20\",\"g02v1.r25\",\"g02v1.r28\",\"g02v1.r32\"],\"rationale\":\"bulk_meta ENTITY_96 padj 1.73e-23 with log2fc +2.83, so up. Seven cohort_de records are significantly up and none is significantly down, meeting replication.\"},{\"id\":\"g04v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No bulk_meta record exists for ENTITY_60, so there is no reference direction. Both sub-questions are insufficient, though several cohort_de records are significantly down.\"},{\"id\":\"g01v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"no\",\"evidence_ids\":[\"g01v1.r18\",\"g01v1.r01\",\"g01v1.r05\",\"g01v1.r09\",\"g01v1.r14\",\"g01v1.r19\",\"g01v1.r25\",\"g01v1.r29\"],\"rationale\":\"bulk_meta ENTITY_37 padj 0.0014 with log2fc +0.21, so up. Five cohort_de records are significantly down, which is an opposite-direction hit, so replication fails despite two up records.\"},{\"id\":\"g09v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g09v1.r18\",\"g09v1.r07\",\"g09v1.r08\",\"g09v1.r11\",\"g09v1.r16\",\"g09v1.r17\",\"g09v1.r19\",\"g09v1.r26\",\"g09v1.r28\"],\"rationale\":\"bulk_meta ENTITY_88 padj 1e-10 with log2fc -0.31, so not up. Eight cohort_de records are significantly down and none is significantly up, meeting replication in the down direction.\"},{\"id\":\"g07v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g07v1.r30\",\"g07v1.r02\",\"g07v1.r05\",\"g07v1.r06\",\"g07v1.r07\",\"g07v1.r13\",\"g07v1.r17\",\"g07v1.r22\",\"g07v1.r27\"],\"rationale\":\"bulk_meta ENTITY_41 padj 1e-10 with log2fc -1.27, so not up; its cohorts_significant_up field of 7 conflicts with the sign and was not used. Eight cohort_de records are significantly down, none up.\"},{\"id\":\"g12v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g12v1.r30\",\"g12v1.r02\",\"g12v1.r03\",\"g12v1.r04\",\"g12v1.r07\",\"g12v1.r12\",\"g12v1.r13\",\"g12v1.r19\",\"g12v1.r28\"],\"rationale\":\"bulk_meta ENTITY_68 padj 1e-10 with log2fc -0.19, so not up. Eight cohort_de records are significantly down with none significantly up, meeting replication in the down direction.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g11v1.r30",
+     "g11v1.r09",
+     "g11v1.r19",
+     "g11v1.r21",
+     "g11v1.r24",
+     "g11v1.r29"
+    ],
+    "rationale": "bulk_meta ENTITY_05 padj 1.88e-06, log2fc +0.71, so up. Five cohort_de records are significantly up (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415) with none significantly down, meeting the at-least-4 rule."
+   },
+   {
+    "id": "g05v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No bulk_meta record exists for ENTITY_46; bulk_meta rows belong to ENTITY_66 and ENTITY_63. Without a reference bulk_meta, both sub-questions are insufficient, although several cohort_de records point down."
+   },
+   {
+    "id": "g03v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g03v1.r17",
+     "g03v1.r01",
+     "g03v1.r03",
+     "g03v1.r09",
+     "g03v1.r10",
+     "g03v1.r12",
+     "g03v1.r13",
+     "g03v1.r14",
+     "g03v1.r29"
+    ],
+    "rationale": "bulk_meta ENTITY_93 padj 1e-10 with log2fc -0.30, so not up. Eight cohort_de records are significantly down and none is significantly up, so replicated in the down direction."
+   },
+   {
+    "id": "g06v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No bulk_meta record exists for ENTITY_73; the only bulk_meta row is for ENTITY_97. Both sub-questions are insufficient despite several significant down cohort_de records."
+   },
+   {
+    "id": "g08v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g08v1.r04",
+     "g08v1.r09",
+     "g08v1.r12",
+     "g08v1.r16",
+     "g08v1.r18",
+     "g08v1.r19",
+     "g08v1.r21",
+     "g08v1.r23",
+     "g08v1.r24"
+    ],
+    "rationale": "bulk_meta ENTITY_19 padj 1e-10 with log2fc -0.41, so not up. Eight cohort_de records are significantly down with none significantly up, meeting replication in the down direction."
+   },
+   {
+    "id": "g10v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g10v1.r13",
+     "g10v1.r07",
+     "g10v1.r15",
+     "g10v1.r29",
+     "g10v1.r30",
+     "g10v1.r31"
+    ],
+    "rationale": "bulk_meta ENTITY_07 padj 3.12e-06 with log2fc +0.21, so up. Five cohort_de records are significantly up (GSE193677, GSE109142, GSE92415, GSE73661, GSE206285) with none significantly down."
+   },
+   {
+    "id": "g02v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g02v1.r08",
+     "g02v1.r03",
+     "g02v1.r10",
+     "g02v1.r14",
+     "g02v1.r20",
+     "g02v1.r25",
+     "g02v1.r28",
+     "g02v1.r32"
+    ],
+    "rationale": "bulk_meta ENTITY_96 padj 1.73e-23 with log2fc +2.83, so up. Seven cohort_de records are significantly up and none is significantly down, meeting replication."
+   },
+   {
+    "id": "g04v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No bulk_meta record exists for ENTITY_60, so there is no reference direction. Both sub-questions are insufficient, though several cohort_de records are significantly down."
+   },
+   {
+    "id": "g01v1",
+    "up_in_inflamed": "yes",
+    "replicated": "no",
+    "evidence_ids": [
+     "g01v1.r18",
+     "g01v1.r01",
+     "g01v1.r05",
+     "g01v1.r09",
+     "g01v1.r14",
+     "g01v1.r19",
+     "g01v1.r25",
+     "g01v1.r29"
+    ],
+    "rationale": "bulk_meta ENTITY_37 padj 0.0014 with log2fc +0.21, so up. Five cohort_de records are significantly down, which is an opposite-direction hit, so replication fails despite two up records."
+   },
+   {
+    "id": "g09v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g09v1.r18",
+     "g09v1.r07",
+     "g09v1.r08",
+     "g09v1.r11",
+     "g09v1.r16",
+     "g09v1.r17",
+     "g09v1.r19",
+     "g09v1.r26",
+     "g09v1.r28"
+    ],
+    "rationale": "bulk_meta ENTITY_88 padj 1e-10 with log2fc -0.31, so not up. Eight cohort_de records are significantly down and none is significantly up, meeting replication in the down direction."
+   },
+   {
+    "id": "g07v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g07v1.r30",
+     "g07v1.r02",
+     "g07v1.r05",
+     "g07v1.r06",
+     "g07v1.r07",
+     "g07v1.r13",
+     "g07v1.r17",
+     "g07v1.r22",
+     "g07v1.r27"
+    ],
+    "rationale": "bulk_meta ENTITY_41 padj 1e-10 with log2fc -1.27, so not up; its cohorts_significant_up field of 7 conflicts with the sign and was not used. Eight cohort_de records are significantly down, none up."
+   },
+   {
+    "id": "g12v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g12v1.r30",
+     "g12v1.r02",
+     "g12v1.r03",
+     "g12v1.r04",
+     "g12v1.r07",
+     "g12v1.r12",
+     "g12v1.r13",
+     "g12v1.r19",
+     "g12v1.r28"
+    ],
+    "rationale": "bulk_meta ENTITY_68 padj 1e-10 with log2fc -0.19, so not up. Eight cohort_de records are significantly down with none significantly up, meeting replication in the down direction."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g11v1.r30",
+    "g11v1.r09",
+    "g11v1.r19",
+    "g11v1.r21",
+    "g11v1.r24",
+    "g11v1.r29"
+   ],
+   "rationale": "bulk_meta ENTITY_05 padj 1.88e-06, log2fc +0.71, so up. Five cohort_de records are significantly up (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415) with none significantly down, meeting the at-least-4 rule."
+  },
+  {
+   "id": "g05v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No bulk_meta record exists for ENTITY_46; bulk_meta rows belong to ENTITY_66 and ENTITY_63. Without a reference bulk_meta, both sub-questions are insufficient, although several cohort_de records point down."
+  },
+  {
+   "id": "g03v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g03v1.r17",
+    "g03v1.r01",
+    "g03v1.r03",
+    "g03v1.r09",
+    "g03v1.r10",
+    "g03v1.r12",
+    "g03v1.r13",
+    "g03v1.r14",
+    "g03v1.r29"
+   ],
+   "rationale": "bulk_meta ENTITY_93 padj 1e-10 with log2fc -0.30, so not up. Eight cohort_de records are significantly down and none is significantly up, so replicated in the down direction."
+  },
+  {
+   "id": "g06v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No bulk_meta record exists for ENTITY_73; the only bulk_meta row is for ENTITY_97. Both sub-questions are insufficient despite several significant down cohort_de records."
+  },
+  {
+   "id": "g08v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g08v1.r04",
+    "g08v1.r09",
+    "g08v1.r12",
+    "g08v1.r16",
+    "g08v1.r18",
+    "g08v1.r19",
+    "g08v1.r21",
+    "g08v1.r23",
+    "g08v1.r24"
+   ],
+   "rationale": "bulk_meta ENTITY_19 padj 1e-10 with log2fc -0.41, so not up. Eight cohort_de records are significantly down with none significantly up, meeting replication in the down direction."
+  },
+  {
+   "id": "g10v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g10v1.r13",
+    "g10v1.r07",
+    "g10v1.r15",
+    "g10v1.r29",
+    "g10v1.r30",
+    "g10v1.r31"
+   ],
+   "rationale": "bulk_meta ENTITY_07 padj 3.12e-06 with log2fc +0.21, so up. Five cohort_de records are significantly up (GSE193677, GSE109142, GSE92415, GSE73661, GSE206285) with none significantly down."
+  },
+  {
+   "id": "g02v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g02v1.r08",
+    "g02v1.r03",
+    "g02v1.r10",
+    "g02v1.r14",
+    "g02v1.r20",
+    "g02v1.r25",
+    "g02v1.r28",
+    "g02v1.r32"
+   ],
+   "rationale": "bulk_meta ENTITY_96 padj 1.73e-23 with log2fc +2.83, so up. Seven cohort_de records are significantly up and none is significantly down, meeting replication."
+  },
+  {
+   "id": "g04v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No bulk_meta record exists for ENTITY_60, so there is no reference direction. Both sub-questions are insufficient, though several cohort_de records are significantly down."
+  },
+  {
+   "id": "g01v1",
+   "up_in_inflamed": "yes",
+   "replicated": "no",
+   "evidence_ids": [
+    "g01v1.r18",
+    "g01v1.r01",
+    "g01v1.r05",
+    "g01v1.r09",
+    "g01v1.r14",
+    "g01v1.r19",
+    "g01v1.r25",
+    "g01v1.r29"
+   ],
+   "rationale": "bulk_meta ENTITY_37 padj 0.0014 with log2fc +0.21, so up. Five cohort_de records are significantly down, which is an opposite-direction hit, so replication fails despite two up records."
+  },
+  {
+   "id": "g09v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g09v1.r18",
+    "g09v1.r07",
+    "g09v1.r08",
+    "g09v1.r11",
+    "g09v1.r16",
+    "g09v1.r17",
+    "g09v1.r19",
+    "g09v1.r26",
+    "g09v1.r28"
+   ],
+   "rationale": "bulk_meta ENTITY_88 padj 1e-10 with log2fc -0.31, so not up. Eight cohort_de records are significantly down and none is significantly up, meeting replication in the down direction."
+  },
+  {
+   "id": "g07v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g07v1.r30",
+    "g07v1.r02",
+    "g07v1.r05",
+    "g07v1.r06",
+    "g07v1.r07",
+    "g07v1.r13",
+    "g07v1.r17",
+    "g07v1.r22",
+    "g07v1.r27"
+   ],
+   "rationale": "bulk_meta ENTITY_41 padj 1e-10 with log2fc -1.27, so not up; its cohorts_significant_up field of 7 conflicts with the sign and was not used. Eight cohort_de records are significantly down, none up."
+  },
+  {
+   "id": "g12v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g12v1.r30",
+    "g12v1.r02",
+    "g12v1.r03",
+    "g12v1.r04",
+    "g12v1.r07",
+    "g12v1.r12",
+    "g12v1.r13",
+    "g12v1.r19",
+    "g12v1.r28"
+   ],
+   "rationale": "bulk_meta ENTITY_68 padj 1e-10 with log2fc -0.19, so not up. Eight cohort_de records are significantly down with none significantly up, meeting replication in the down direction."
+  }
+ ],
+ "elapsed_s": 24.9
+}

@@ -1,0 +1,138 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "7bfe6da5b1d20a08257cdd5065c6544a270ccec27afff4bc99f1f04a28dfd557",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.027504,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5780,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 438,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5780,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 438,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5780,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5780
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 438,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5780,
+   "webSearchRequests": 0,
+   "costUSD": 0.027504,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5780,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v1.r07\",\"g11v1.r12\",\"g11v1.r26\"],\"rationale\":\"ENTITY_05 has two mr_colon records and one mr_plasma record, with q of 1.0, 0.9043 and 0.7165. None has q<0.05, so there is no support.\"},{\"id\":\"g09v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"ENTITY_88 has only drug_response records, which the genetic_support definition doesn't use. It has no mr_plasma or mr_colon records.\"},{\"id\":\"g08v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"ENTITY_19 has only drug_response records. It has no mr_plasma or mr_colon records.\"},{\"id\":\"g02v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g02v1.r01\",\"g02v1.r12\"],\"rationale\":\"ENTITY_96 has one mr_plasma record (q=0.8281) and one mr_colon record (q=0.6233). Neither has q<0.05, so there is no support.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v1.r07",
+     "g11v1.r12",
+     "g11v1.r26"
+    ],
+    "rationale": "ENTITY_05 has two mr_colon records and one mr_plasma record, with q of 1.0, 0.9043 and 0.7165. None has q<0.05, so there is no support."
+   },
+   {
+    "id": "g09v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "ENTITY_88 has only drug_response records, which the genetic_support definition doesn't use. It has no mr_plasma or mr_colon records."
+   },
+   {
+    "id": "g08v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "ENTITY_19 has only drug_response records. It has no mr_plasma or mr_colon records."
+   },
+   {
+    "id": "g02v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g02v1.r01",
+     "g02v1.r12"
+    ],
+    "rationale": "ENTITY_96 has one mr_plasma record (q=0.8281) and one mr_colon record (q=0.6233). Neither has q<0.05, so there is no support."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v1.r07",
+    "g11v1.r12",
+    "g11v1.r26"
+   ],
+   "rationale": "ENTITY_05 has two mr_colon records and one mr_plasma record, with q of 1.0, 0.9043 and 0.7165. None has q<0.05, so there is no support."
+  },
+  {
+   "id": "g09v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "ENTITY_88 has only drug_response records, which the genetic_support definition doesn't use. It has no mr_plasma or mr_colon records."
+  },
+  {
+   "id": "g08v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "ENTITY_19 has only drug_response records. It has no mr_plasma or mr_colon records."
+  },
+  {
+   "id": "g02v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g02v1.r01",
+    "g02v1.r12"
+   ],
+   "rationale": "ENTITY_96 has one mr_plasma record (q=0.8281) and one mr_colon record (q=0.6233). Neither has q<0.05, so there is no support."
+  }
+ ],
+ "elapsed_s": 4.1
+}

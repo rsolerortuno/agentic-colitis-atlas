@@ -1,0 +1,324 @@
+{
+ "study_hash": "b262639e13df7056",
+ "prompt_sha256": "00d01ea68a49a85319a72c8ed7f8be8be7a6050f184620cc11b3a9df6b829617",
+ "status": "ok",
+ "case_ids": [
+  "g10v1",
+  "g04v1",
+  "g06v1",
+  "g01v1",
+  "g05v1",
+  "g07v1",
+  "g03v1",
+  "g12v1",
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.039272,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 7042,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1110,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7042,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1110,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 7042,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7042
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1110,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 7042,
+   "webSearchRequests": 0,
+   "costUSD": 0.039272,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7042,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g10v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g10v1.r03\",\"g10v1.r08\"],\"rationale\":\"Surface call unknown; normal proteome record shows vital_protein_enriched false.\"},{\"id\":\"g04v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v1.r04\",\"g04v1.r07\"],\"rationale\":\"Surface call unknown; vital protein enriched true (Pancreas).\"},{\"id\":\"g06v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g06v1.r10\",\"g06v1.r12\"],\"rationale\":\"Surface call unknown; vital protein enriched true (Heart Ventricle).\"},{\"id\":\"g01v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g01v1.r12\",\"g01v1.r24\"],\"rationale\":\"Surface call is surface; vital_protein_enriched false.\"},{\"id\":\"g05v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v1.r05\",\"g05v1.r20\"],\"rationale\":\"Surface call unknown; vital_protein_enriched false.\"},{\"id\":\"g07v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g07v1.r20\",\"g07v1.r15\"],\"rationale\":\"Internal annotation; vital_protein_enriched false.\"},{\"id\":\"g03v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g03v1.r07\",\"g03v1.r25\"],\"rationale\":\"Surface call surface; vital_protein_enriched false.\"},{\"id\":\"g12v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g12v1.r22\",\"g12v1.r08\"],\"rationale\":\"Surface call unknown; vital_protein_enriched false.\"},{\"id\":\"g11v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v1.r27\",\"g11v1.r11\"],\"rationale\":\"Surface call unknown; vital protein enriched true (Brain Cortex).\"},{\"id\":\"g09v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g09v1.r04\",\"g09v1.r09\"],\"rationale\":\"Surface call unknown; vital_protein_enriched false.\"},{\"id\":\"g08v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g08v1.r20\",\"g08v1.r03\"],\"rationale\":\"Internal annotation; vital protein enriched true (Brain Cerebellum).\"},{\"id\":\"g02v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g02v1.r22\",\"g02v1.r06\"],\"rationale\":\"Surface call surface; vital_protein_enriched false.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g10v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g10v1.r03",
+     "g10v1.r08"
+    ],
+    "rationale": "Surface call unknown; normal proteome record shows vital_protein_enriched false."
+   },
+   {
+    "id": "g04v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v1.r04",
+     "g04v1.r07"
+    ],
+    "rationale": "Surface call unknown; vital protein enriched true (Pancreas)."
+   },
+   {
+    "id": "g06v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g06v1.r10",
+     "g06v1.r12"
+    ],
+    "rationale": "Surface call unknown; vital protein enriched true (Heart Ventricle)."
+   },
+   {
+    "id": "g01v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g01v1.r12",
+     "g01v1.r24"
+    ],
+    "rationale": "Surface call is surface; vital_protein_enriched false."
+   },
+   {
+    "id": "g05v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v1.r05",
+     "g05v1.r20"
+    ],
+    "rationale": "Surface call unknown; vital_protein_enriched false."
+   },
+   {
+    "id": "g07v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g07v1.r20",
+     "g07v1.r15"
+    ],
+    "rationale": "Internal annotation; vital_protein_enriched false."
+   },
+   {
+    "id": "g03v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g03v1.r07",
+     "g03v1.r25"
+    ],
+    "rationale": "Surface call surface; vital_protein_enriched false."
+   },
+   {
+    "id": "g12v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g12v1.r22",
+     "g12v1.r08"
+    ],
+    "rationale": "Surface call unknown; vital_protein_enriched false."
+   },
+   {
+    "id": "g11v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v1.r27",
+     "g11v1.r11"
+    ],
+    "rationale": "Surface call unknown; vital protein enriched true (Brain Cortex)."
+   },
+   {
+    "id": "g09v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g09v1.r04",
+     "g09v1.r09"
+    ],
+    "rationale": "Surface call unknown; vital_protein_enriched false."
+   },
+   {
+    "id": "g08v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g08v1.r20",
+     "g08v1.r03"
+    ],
+    "rationale": "Internal annotation; vital protein enriched true (Brain Cerebellum)."
+   },
+   {
+    "id": "g02v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g02v1.r22",
+     "g02v1.r06"
+    ],
+    "rationale": "Surface call surface; vital_protein_enriched false."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g10v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g10v1.r03",
+    "g10v1.r08"
+   ],
+   "rationale": "Surface call unknown; normal proteome record shows vital_protein_enriched false."
+  },
+  {
+   "id": "g04v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v1.r04",
+    "g04v1.r07"
+   ],
+   "rationale": "Surface call unknown; vital protein enriched true (Pancreas)."
+  },
+  {
+   "id": "g06v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g06v1.r10",
+    "g06v1.r12"
+   ],
+   "rationale": "Surface call unknown; vital protein enriched true (Heart Ventricle)."
+  },
+  {
+   "id": "g01v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g01v1.r12",
+    "g01v1.r24"
+   ],
+   "rationale": "Surface call is surface; vital_protein_enriched false."
+  },
+  {
+   "id": "g05v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v1.r05",
+    "g05v1.r20"
+   ],
+   "rationale": "Surface call unknown; vital_protein_enriched false."
+  },
+  {
+   "id": "g07v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g07v1.r20",
+    "g07v1.r15"
+   ],
+   "rationale": "Internal annotation; vital_protein_enriched false."
+  },
+  {
+   "id": "g03v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g03v1.r07",
+    "g03v1.r25"
+   ],
+   "rationale": "Surface call surface; vital_protein_enriched false."
+  },
+  {
+   "id": "g12v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g12v1.r22",
+    "g12v1.r08"
+   ],
+   "rationale": "Surface call unknown; vital_protein_enriched false."
+  },
+  {
+   "id": "g11v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v1.r27",
+    "g11v1.r11"
+   ],
+   "rationale": "Surface call unknown; vital protein enriched true (Brain Cortex)."
+  },
+  {
+   "id": "g09v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g09v1.r04",
+    "g09v1.r09"
+   ],
+   "rationale": "Surface call unknown; vital_protein_enriched false."
+  },
+  {
+   "id": "g08v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g08v1.r20",
+    "g08v1.r03"
+   ],
+   "rationale": "Internal annotation; vital protein enriched true (Brain Cerebellum)."
+  },
+  {
+   "id": "g02v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g02v1.r22",
+    "g02v1.r06"
+   ],
+   "rationale": "Surface call surface; vital_protein_enriched false."
+  }
+ ],
+ "elapsed_s": 7.1
+}

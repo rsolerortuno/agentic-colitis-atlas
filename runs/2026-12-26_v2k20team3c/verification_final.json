@@ -1,0 +1,397 @@
+{
+ "file": "runs/2026-12-26_v2k20team3c/findings.json",
+ "statements": 112,
+ "unsupported": 22,
+ "interpretation": "Automatic checks detected failures",
+ "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
+ "semantic_failures": 18,
+ "stale": 0,
+ "decision": null,
+ "basis": {
+  "started_utc": "2026-12-26T21:37:48+00:00",
+  "evidence": 2498
+ },
+ "detail": [
+  {
+   "location": "dropped earlier (agent_expression.json)",
+   "text": "CXCL8 shows a strong and fully reproducible increase [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.687] in all eight cohorts, and ",
+   "gene": "CXCL8",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_expression.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CXCR1/2 inhibitors are clinical-stage in other diseases (reparixin is listed at phase 3 in Open Targets), but the trial papers returned are not in UC. The repar",
+   "gene": "CXCR2",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2",
+    "2",
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CXCL8 is strongly up-regulated in the meta-analysis [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.687]. Literature states the CXCL",
+   "gene": "CXCL8",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "IDO1 is strongly up-regulated [gene=IDO1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.102]. One study (PMID 40370742) reports IDO1 elevated i",
+   "gene": "IDO1",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "SLC26A3 is down-regulated in UC in the meta-analysis, and an ONT-RNA-seq study reported significantly lower SLC26A3 in UC patients than controls, while genes su",
+   "gene": "SLC26A3",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": "text says up, the cited literature sentence says down",
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "CXCR2 tops the convergence ranking with six evidence streams: it is up in UC in the eight-cohort meta-analysis [gene=CXCR2; type=expression_meta; source=DATASET",
+   "gene": "CXCR2",
+   "cited": 9,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1",
+    "1"
+   ],
+   "direction_contradiction": "text says down, cited omics evidence says up",
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "CXCR1, the paired IL-8 receptor, is second in the convergence ranking: up in UC [gene=CXCR1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.7183",
+   "gene": "CXCR1",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "CD274 (PD-L1) is a negative result for inhibition. It is up in UC [gene=CD274; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.9365], but plasma ",
+   "gene": "CD274",
+   "cited": 5,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.0259"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "CXCL8 is a biomarker-type signal with no genetic support: it is up in all eight cohorts [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2f",
+   "gene": "CXCL8",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_cells.json)",
+   "text": "CXCR1 behaves like CXCR2: the adjusted change keeps significance but is small, verdict partly_composition [gene=CXCR1; type=composition_effect; source=ANALYSIS:",
+   "gene": "CXCR1",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.962"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_cells.json"
+  },
+  {
+   "location": "dropped earlier (agent_cells.json)",
+   "text": "CXCL8 is made by myeloid cells in all three other atlases (replicated, 3 of 3 agree), yet in Gubatan 2026 neutrophils carry most transcripts [gene=CXCL8; type=s",
+   "gene": "CXCL8",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "3",
+    "3"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_cells.json"
+  },
+  {
+   "location": "dropped earlier (agent_cells.json)",
+   "text": "AQP9 is mostly neutrophil-derived in Gubatan 2026 [gene=AQP9; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92]; the adjusted change is re",
+   "gene": "AQP9",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": "text says down, cited omics evidence says up",
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_cells.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "WNT is increased in most cohorts [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=7], but GSE73661 shows no change (padj 0.868). TRAIL is increased ",
+   "gene": "",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.868"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "AP1 is the top transcription factor by cohort count, increased in all eight cohorts (t from 5.35 to 19.49); ATF, BATF, BCL3 and BHLHE40 activities are also incr",
+   "gene": "",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "5.35",
+    "19.49"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CXCR2 is the top-ranked gene in the convergence ranking, with expression, replication in eight cohorts, genetic association, and existing clinical-stage compoun",
+   "gene": "CXCR2",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2.838",
+    "1.84e-10",
+    "5901"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "In the Gubatan 2026 single-cell data, the CXCL8 to CXCR2 circuit is neutrophil to neutrophil: sender Neutrophil CXCR4, receiver Neutrophil, with log2 change vs ",
+   "gene": "CXCR2",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2.755",
+    "2.755"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CXCL8 is made mainly by neutrophil states in inflamed mucosa [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.873], with myeloid",
+   "gene": "CXCL8",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "7870.993"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[1]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "NFkB pathway activity is higher at baseline in non-responders to ustekinumab (t [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.t_nr_vs_r=4.",
+   "gene": "NFkB",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:eff997b3c38c"
+   ],
+   "kept": false,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "TNFa pathway activity is associated with non-response to infliximab in GSE16879 (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.infliximab.padj",
+   "gene": "TNFa",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:fc27db5790e8"
+   ],
+   "kept": false,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "JAK-STAT activity is higher in ustekinumab non-responders (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0124]) but not in ",
+   "gene": "JAK-STAT",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:c77a5b95ab65"
+   ],
+   "kept": false,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "TGFb pathway activity is higher in non-responders to ustekinumab, infliximab (GSE16879) and PROTECT corticosteroids after BH correction, and also in the UNIFI p",
+   "gene": "TGFb",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:4331af1da225"
+   ],
+   "kept": false,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "In the adalimumab single-cell atlas (GSE282122) CXCL8 shows no baseline difference between remission and non-remission, and after treatment it falls in cycling ",
+   "gene": "CXCL8",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "6",
+    "14"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  }
+ ]
+}

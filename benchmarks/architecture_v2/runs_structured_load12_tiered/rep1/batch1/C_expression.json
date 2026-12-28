@@ -1,0 +1,432 @@
+{
+ "study_hash": "e1d2b8b239cd45ff",
+ "prompt_sha256": "be125de0a3ddd687b25fde6e4cd590fb590996206761189ac5db48fcb73c41ba",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g06v0",
+  "g05v0",
+  "g03v0",
+  "g11v0",
+  "g10v0",
+  "g08v0",
+  "g07v0",
+  "g09v0",
+  "g02v0",
+  "g04v0",
+  "g01v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0069259000000000005,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 19386,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 6097,
+  "output_tokens_details": {
+   "thinking_tokens": 3983
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 19386,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 6097,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 19386,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 19386
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 6097,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 19386,
+   "webSearchRequests": 0,
+   "costUSD": 0.0069259000000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3983,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 19386,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"no\",\"evidence_ids\":[\"g12v0.r16\",\"g12v0.r03\",\"g12v0.r09\",\"g12v0.r11\",\"g12v0.r14\",\"g12v0.r21\",\"g12v0.r23\"],\"rationale\":\"Bulk_meta for ENTITY_02 has padj 0.0144 and log2fc -0.19, so down. Reference direction is down, but cohort GSE165512 (r03) shows padj 0.0404 in the opposite up direction, so replication fails despite five down-direction cohorts.\"},{\"id\":\"g06v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g06v0.r08\",\"g06v0.r06\",\"g06v0.r14\",\"g06v0.r19\",\"g06v0.r21\",\"g06v0.r28\",\"g06v0.r32\"],\"rationale\":\"Bulk_meta for ENTITY_20 has padj 0.00074 and log2fc -0.43, so down. Six cohort_de records for ENTITY_20 are significantly down, with none significantly up.\"},{\"id\":\"g05v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g05v0.r19\",\"g05v0.r09\",\"g05v0.r12\",\"g05v0.r14\",\"g05v0.r16\",\"g05v0.r21\",\"g05v0.r25\"],\"rationale\":\"Bulk_meta for ENTITY_42 has padj 9.1e-05 and log2fc -0.67, so down. Six cohort_de records for ENTITY_42 are significantly down, none significantly up.\"},{\"id\":\"g03v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g03v0.r23\",\"g03v0.r16\",\"g03v0.r21\",\"g03v0.r24\",\"g03v0.r26\",\"g03v0.r30\"],\"rationale\":\"Bulk_meta for ENTITY_08 has padj 7.4e-05 and log2fc 0.30, so up. Five cohort_de records for ENTITY_08 are significantly up, with none significantly down.\"},{\"id\":\"g11v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g11v0.r17\",\"g11v0.r02\",\"g11v0.r14\",\"g11v0.r26\",\"g11v0.r28\",\"g11v0.r31\"],\"rationale\":\"Bulk_meta for ENTITY_47 has padj 1.9e-06 and log2fc 0.71, so up. Five cohort_de records for ENTITY_47 are significantly up, with none significantly down.\"},{\"id\":\"g10v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g10v0.r24\",\"g10v0.r06\",\"g10v0.r11\",\"g10v0.r20\",\"g10v0.r30\",\"g10v0.r31\"],\"rationale\":\"Bulk_meta for ENTITY_38 has padj 3.1e-06 and log2fc 0.21, so up. Five cohort_de records for ENTITY_38 are significantly up, with none significantly down.\"},{\"id\":\"g08v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g08v0.r08\",\"g08v0.r01\",\"g08v0.r03\",\"g08v0.r13\",\"g08v0.r17\"],\"rationale\":\"Bulk_meta for ENTITY_24 has padj 0.0066 and log2fc 0.41, so up. Exactly four cohort_de records for ENTITY_24 are significantly up, meeting the threshold, with none significantly down.\"},{\"id\":\"g07v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g07v0.r09\",\"g07v0.r07\",\"g07v0.r11\",\"g07v0.r16\",\"g07v0.r24\",\"g07v0.r29\",\"g07v0.r30\",\"g07v0.r32\"],\"rationale\":\"Bulk_meta for ENTITY_11 has padj 4e-07 and log2fc 1.27, so up. Seven cohort_de records for ENTITY_11 are significantly up, with none significantly down.\"},{\"id\":\"g09v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g09v0.r28\",\"g09v0.r01\",\"g09v0.r07\",\"g09v0.r13\",\"g09v0.r17\",\"g09v0.r24\"],\"rationale\":\"Bulk_meta for ENTITY_28 has padj 0.0019 and log2fc 0.31, so up. Five cohort_de records for ENTITY_28 are significantly up, with none significantly down.\"},{\"id\":\"g02v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g02v0.r24\",\"g02v0.r05\",\"g02v0.r07\",\"g02v0.r08\",\"g02v0.r10\",\"g02v0.r13\",\"g02v0.r29\",\"g02v0.r32\"],\"rationale\":\"Bulk_meta for ENTITY_01 has padj 1.7e-23 and log2fc 2.83, so up. Seven cohort_de records for ENTITY_01 are significantly up, with none significantly down.\"},{\"id\":\"g04v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g04v0.r30\",\"g04v0.r12\",\"g04v0.r18\",\"g04v0.r23\",\"g04v0.r28\"],\"rationale\":\"Bulk_meta for ENTITY_83 has padj 0.0035 and log2fc -0.32, so down. Exactly four cohort_de records for ENTITY_83 are significantly down, meeting the threshold, with none significantly up.\"},{\"id\":\"g01v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g01v0.r08\",\"g01v0.r04\",\"g01v0.r05\",\"g01v0.r13\",\"g01v0.r16\",\"g01v0.r17\",\"g01v0.r19\"],\"rationale\":\"Bulk_meta for ENTITY_95 has padj 0.0014 and log2fc 0.21, so up. Six cohort_de records for ENTITY_95 are significantly up, with none significantly down.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "up_in_inflamed": "no",
+    "replicated": "no",
+    "evidence_ids": [
+     "g12v0.r16",
+     "g12v0.r03",
+     "g12v0.r09",
+     "g12v0.r11",
+     "g12v0.r14",
+     "g12v0.r21",
+     "g12v0.r23"
+    ],
+    "rationale": "Bulk_meta for ENTITY_02 has padj 0.0144 and log2fc -0.19, so down. Reference direction is down, but cohort GSE165512 (r03) shows padj 0.0404 in the opposite up direction, so replication fails despite five down-direction cohorts."
+   },
+   {
+    "id": "g06v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g06v0.r08",
+     "g06v0.r06",
+     "g06v0.r14",
+     "g06v0.r19",
+     "g06v0.r21",
+     "g06v0.r28",
+     "g06v0.r32"
+    ],
+    "rationale": "Bulk_meta for ENTITY_20 has padj 0.00074 and log2fc -0.43, so down. Six cohort_de records for ENTITY_20 are significantly down, with none significantly up."
+   },
+   {
+    "id": "g05v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g05v0.r19",
+     "g05v0.r09",
+     "g05v0.r12",
+     "g05v0.r14",
+     "g05v0.r16",
+     "g05v0.r21",
+     "g05v0.r25"
+    ],
+    "rationale": "Bulk_meta for ENTITY_42 has padj 9.1e-05 and log2fc -0.67, so down. Six cohort_de records for ENTITY_42 are significantly down, none significantly up."
+   },
+   {
+    "id": "g03v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g03v0.r23",
+     "g03v0.r16",
+     "g03v0.r21",
+     "g03v0.r24",
+     "g03v0.r26",
+     "g03v0.r30"
+    ],
+    "rationale": "Bulk_meta for ENTITY_08 has padj 7.4e-05 and log2fc 0.30, so up. Five cohort_de records for ENTITY_08 are significantly up, with none significantly down."
+   },
+   {
+    "id": "g11v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g11v0.r17",
+     "g11v0.r02",
+     "g11v0.r14",
+     "g11v0.r26",
+     "g11v0.r28",
+     "g11v0.r31"
+    ],
+    "rationale": "Bulk_meta for ENTITY_47 has padj 1.9e-06 and log2fc 0.71, so up. Five cohort_de records for ENTITY_47 are significantly up, with none significantly down."
+   },
+   {
+    "id": "g10v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g10v0.r24",
+     "g10v0.r06",
+     "g10v0.r11",
+     "g10v0.r20",
+     "g10v0.r30",
+     "g10v0.r31"
+    ],
+    "rationale": "Bulk_meta for ENTITY_38 has padj 3.1e-06 and log2fc 0.21, so up. Five cohort_de records for ENTITY_38 are significantly up, with none significantly down."
+   },
+   {
+    "id": "g08v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g08v0.r08",
+     "g08v0.r01",
+     "g08v0.r03",
+     "g08v0.r13",
+     "g08v0.r17"
+    ],
+    "rationale": "Bulk_meta for ENTITY_24 has padj 0.0066 and log2fc 0.41, so up. Exactly four cohort_de records for ENTITY_24 are significantly up, meeting the threshold, with none significantly down."
+   },
+   {
+    "id": "g07v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g07v0.r09",
+     "g07v0.r07",
+     "g07v0.r11",
+     "g07v0.r16",
+     "g07v0.r24",
+     "g07v0.r29",
+     "g07v0.r30",
+     "g07v0.r32"
+    ],
+    "rationale": "Bulk_meta for ENTITY_11 has padj 4e-07 and log2fc 1.27, so up. Seven cohort_de records for ENTITY_11 are significantly up, with none significantly down."
+   },
+   {
+    "id": "g09v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g09v0.r28",
+     "g09v0.r01",
+     "g09v0.r07",
+     "g09v0.r13",
+     "g09v0.r17",
+     "g09v0.r24"
+    ],
+    "rationale": "Bulk_meta for ENTITY_28 has padj 0.0019 and log2fc 0.31, so up. Five cohort_de records for ENTITY_28 are significantly up, with none significantly down."
+   },
+   {
+    "id": "g02v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g02v0.r24",
+     "g02v0.r05",
+     "g02v0.r07",
+     "g02v0.r08",
+     "g02v0.r10",
+     "g02v0.r13",
+     "g02v0.r29",
+     "g02v0.r32"
+    ],
+    "rationale": "Bulk_meta for ENTITY_01 has padj 1.7e-23 and log2fc 2.83, so up. Seven cohort_de records for ENTITY_01 are significantly up, with none significantly down."
+   },
+   {
+    "id": "g04v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g04v0.r30",
+     "g04v0.r12",
+     "g04v0.r18",
+     "g04v0.r23",
+     "g04v0.r28"
+    ],
+    "rationale": "Bulk_meta for ENTITY_83 has padj 0.0035 and log2fc -0.32, so down. Exactly four cohort_de records for ENTITY_83 are significantly down, meeting the threshold, with none significantly up."
+   },
+   {
+    "id": "g01v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g01v0.r08",
+     "g01v0.r04",
+     "g01v0.r05",
+     "g01v0.r13",
+     "g01v0.r16",
+     "g01v0.r17",
+     "g01v0.r19"
+    ],
+    "rationale": "Bulk_meta for ENTITY_95 has padj 0.0014 and log2fc 0.21, so up. Six cohort_de records for ENTITY_95 are significantly up, with none significantly down."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "up_in_inflamed": "no",
+   "replicated": "no",
+   "evidence_ids": [
+    "g12v0.r16",
+    "g12v0.r03",
+    "g12v0.r09",
+    "g12v0.r11",
+    "g12v0.r14",
+    "g12v0.r21",
+    "g12v0.r23"
+   ],
+   "rationale": "Bulk_meta for ENTITY_02 has padj 0.0144 and log2fc -0.19, so down. Reference direction is down, but cohort GSE165512 (r03) shows padj 0.0404 in the opposite up direction, so replication fails despite five down-direction cohorts."
+  },
+  {
+   "id": "g06v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g06v0.r08",
+    "g06v0.r06",
+    "g06v0.r14",
+    "g06v0.r19",
+    "g06v0.r21",
+    "g06v0.r28",
+    "g06v0.r32"
+   ],
+   "rationale": "Bulk_meta for ENTITY_20 has padj 0.00074 and log2fc -0.43, so down. Six cohort_de records for ENTITY_20 are significantly down, with none significantly up."
+  },
+  {
+   "id": "g05v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g05v0.r19",
+    "g05v0.r09",
+    "g05v0.r12",
+    "g05v0.r14",
+    "g05v0.r16",
+    "g05v0.r21",
+    "g05v0.r25"
+   ],
+   "rationale": "Bulk_meta for ENTITY_42 has padj 9.1e-05 and log2fc -0.67, so down. Six cohort_de records for ENTITY_42 are significantly down, none significantly up."
+  },
+  {
+   "id": "g03v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g03v0.r23",
+    "g03v0.r16",
+    "g03v0.r21",
+    "g03v0.r24",
+    "g03v0.r26",
+    "g03v0.r30"
+   ],
+   "rationale": "Bulk_meta for ENTITY_08 has padj 7.4e-05 and log2fc 0.30, so up. Five cohort_de records for ENTITY_08 are significantly up, with none significantly down."
+  },
+  {
+   "id": "g11v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g11v0.r17",
+    "g11v0.r02",
+    "g11v0.r14",
+    "g11v0.r26",
+    "g11v0.r28",
+    "g11v0.r31"
+   ],
+   "rationale": "Bulk_meta for ENTITY_47 has padj 1.9e-06 and log2fc 0.71, so up. Five cohort_de records for ENTITY_47 are significantly up, with none significantly down."
+  },
+  {
+   "id": "g10v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g10v0.r24",
+    "g10v0.r06",
+    "g10v0.r11",
+    "g10v0.r20",
+    "g10v0.r30",
+    "g10v0.r31"
+   ],
+   "rationale": "Bulk_meta for ENTITY_38 has padj 3.1e-06 and log2fc 0.21, so up. Five cohort_de records for ENTITY_38 are significantly up, with none significantly down."
+  },
+  {
+   "id": "g08v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g08v0.r08",
+    "g08v0.r01",
+    "g08v0.r03",
+    "g08v0.r13",
+    "g08v0.r17"
+   ],
+   "rationale": "Bulk_meta for ENTITY_24 has padj 0.0066 and log2fc 0.41, so up. Exactly four cohort_de records for ENTITY_24 are significantly up, meeting the threshold, with none significantly down."
+  },
+  {
+   "id": "g07v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g07v0.r09",
+    "g07v0.r07",
+    "g07v0.r11",
+    "g07v0.r16",
+    "g07v0.r24",
+    "g07v0.r29",
+    "g07v0.r30",
+    "g07v0.r32"
+   ],
+   "rationale": "Bulk_meta for ENTITY_11 has padj 4e-07 and log2fc 1.27, so up. Seven cohort_de records for ENTITY_11 are significantly up, with none significantly down."
+  },
+  {
+   "id": "g09v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g09v0.r28",
+    "g09v0.r01",
+    "g09v0.r07",
+    "g09v0.r13",
+    "g09v0.r17",
+    "g09v0.r24"
+   ],
+   "rationale": "Bulk_meta for ENTITY_28 has padj 0.0019 and log2fc 0.31, so up. Five cohort_de records for ENTITY_28 are significantly up, with none significantly down."
+  },
+  {
+   "id": "g02v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g02v0.r24",
+    "g02v0.r05",
+    "g02v0.r07",
+    "g02v0.r08",
+    "g02v0.r10",
+    "g02v0.r13",
+    "g02v0.r29",
+    "g02v0.r32"
+   ],
+   "rationale": "Bulk_meta for ENTITY_01 has padj 1.7e-23 and log2fc 2.83, so up. Seven cohort_de records for ENTITY_01 are significantly up, with none significantly down."
+  },
+  {
+   "id": "g04v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g04v0.r30",
+    "g04v0.r12",
+    "g04v0.r18",
+    "g04v0.r23",
+    "g04v0.r28"
+   ],
+   "rationale": "Bulk_meta for ENTITY_83 has padj 0.0035 and log2fc -0.32, so down. Exactly four cohort_de records for ENTITY_83 are significantly down, meeting the threshold, with none significantly up."
+  },
+  {
+   "id": "g01v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g01v0.r08",
+    "g01v0.r04",
+    "g01v0.r05",
+    "g01v0.r13",
+    "g01v0.r16",
+    "g01v0.r17",
+    "g01v0.r19"
+   ],
+   "rationale": "Bulk_meta for ENTITY_95 has padj 0.0014 and log2fc 0.21, so up. Six cohort_de records for ENTITY_95 are significantly up, with none significantly down."
+  }
+ ],
+ "elapsed_s": 21.1
+}

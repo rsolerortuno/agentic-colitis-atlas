@@ -1,0 +1,148 @@
+{
+  "agent": "agente-expresion",
+  "findings": [
+    {
+      "gene": "CXCR2",
+      "role": "target",
+      "statement": "CXCR2 is the leading convergent target: up in all eight cohorts with a pooled change of [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.84], larger in inflamed than in non-inflamed mucosa of the same patient ([gene=CXCR2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=2.60] inflamed versus control; [gene=CXCR2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.64] non-inflamed versus control; [gene=CXCR2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.70] paired), and the change holds after adjustment for colon segment, age and sex ([gene=CXCR2; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=2.55]). Open Targets records a UC phase II stage for a CXCR2 antagonist (navarixin), and a peer-reviewed phase 2 COPD trial of the same drug reports that a dose-dependent fall in neutrophil count led to discontinuations at higher doses. Because CXCR2 is a neutrophil-axis receptor, part of the bulk signal may reflect infiltrating neutrophils (interpretation; the cell-context specialist must check); CXCR2 protein was not quantified in the proteomics study.",
+      "evidence_ids": ["EV:expression_meta:1fce9fb2531f", "EV:omics_de:7952e2d09dbe", "EV:omics_de:cae5dacd356b", "EV:omics_de:8110a38ac4fd", "EV:expression_adjusted:1fce9fb2531f", "EV:clinical_indications:1fce9fb2531f", "EV:drug_literature:a2bfb9f668cb", "EV:drug_literature:98efb743d8b2"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:1fce9fb2531f", "field": ["log2fc"], "display": "2.84", "unit": "native"},
+        {"evidence_id": "EV:omics_de:7952e2d09dbe", "field": ["log2fc"], "display": "2.60", "unit": "native"},
+        {"evidence_id": "EV:omics_de:cae5dacd356b", "field": ["log2fc"], "display": "0.64", "unit": "native"},
+        {"evidence_id": "EV:omics_de:8110a38ac4fd", "field": ["log2fc"], "display": "1.70", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:1fce9fb2531f", "field": ["adjusted_log2fc"], "display": "2.55", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCR1",
+      "role": "target",
+      "statement": "CXCR1 is up in inflamed MSCCR mucosa ([gene=CXCR1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=2.92] inflamed versus control; [gene=CXCR1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=2.19] paired), but its replication is weaker than CXCR2: in the adult colon cohort GSE165512 the change is not significant ([gene=CXCR1; type=omics_de; source=DATASET:GSE165512; layer=rna; cohort=GSE165512; contrast=uc_vs_control; padj=0.143]). Open Targets records a UC phase II stage for the same CXCR1/2 antagonist class (navarixin, named in a peer-reviewed drug record).",
+      "evidence_ids": ["EV:omics_de:d41631c49e9b", "EV:omics_de:74eeadd28f95", "EV:omics_de:6635c8082e80", "EV:clinical_indications:450a602fd6f8", "EV:drug_literature:a2bfb9f668cb"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:d41631c49e9b", "field": ["log2fc"], "display": "2.92", "unit": "native"},
+        {"evidence_id": "EV:omics_de:74eeadd28f95", "field": ["log2fc"], "display": "2.19", "unit": "native"},
+        {"evidence_id": "EV:omics_de:6635c8082e80", "field": ["padj"], "display": "0.143", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "CHI3L1",
+      "role": "biomarker",
+      "statement": "CHI3L1 ranks [gene=CHI3L1; type=rank_context; source=ANALYSIS:rank_context; rank=4] of [gene=CHI3L1; type=rank_context; source=ANALYSIS:rank_context; of=5901] genes up in the meta-analysis, with a pooled change of [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.91] and a change that is local to inflamed mucosa ([gene=CHI3L1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=3.82] inflamed versus control; [gene=CHI3L1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.84] non-inflamed versus control); it holds after adjustment ([gene=CHI3L1; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=3.73]). The protein signal is much smaller and not called significant by the authors of the independent proteomics study ([gene=CHI3L1; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.61]), so the RNA magnitude may overstate protein change. A peer-reviewed sentence links CHI3L1 to macrophage pyroptosis in UC through NF-kappaB signalling.",
+      "evidence_ids": ["EV:rank_context:97d86c4763a6", "EV:expression_meta:b3f7b3e784f8", "EV:omics_de:8bf471549447", "EV:omics_de:2665381e34cc", "EV:expression_adjusted:b3f7b3e784f8", "EV:proteomics_de:b3f7b3e784f8", "EV:literature:b362caea066b", "EV:normal_tissue_proteome:b3f7b3e784f8"],
+      "numeric_claims": [
+        {"evidence_id": "EV:rank_context:97d86c4763a6", "field": ["rank"], "display": "4", "unit": "native"},
+        {"evidence_id": "EV:rank_context:97d86c4763a6", "field": ["of"], "display": "5901", "unit": "native"},
+        {"evidence_id": "EV:expression_meta:b3f7b3e784f8", "field": ["log2fc"], "display": "4.91", "unit": "native"},
+        {"evidence_id": "EV:omics_de:8bf471549447", "field": ["log2fc"], "display": "3.82", "unit": "native"},
+        {"evidence_id": "EV:omics_de:2665381e34cc", "field": ["log2fc"], "display": "0.84", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:b3f7b3e784f8", "field": ["adjusted_log2fc"], "display": "3.73", "unit": "native"},
+        {"evidence_id": "EV:proteomics_de:b3f7b3e784f8", "field": ["log2_ratio"], "display": "0.61", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "IDO1",
+      "role": "target",
+      "statement": "IDO1 ranks [gene=IDO1; type=rank_context; source=ANALYSIS:rank_context; rank=47] of [gene=IDO1; type=rank_context; source=ANALYSIS:rank_context; of=5901] genes up in the meta-analysis, with a pooled change of [gene=IDO1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.10]; the change is mainly local to inflamed mucosa ([gene=IDO1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=2.37] inflamed; [gene=IDO1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.54] non-inflamed; [gene=IDO1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.68] paired) and holds after adjustment ([gene=IDO1; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=2.39]). Safety: the GTEx proteome shows IDO1 enriched in lung ([gene=IDO1; type=normal_tissue_proteome; source=DATASET:GTEX_PROTEOME; highest_tissue_specificity_score=7.18]) and detected in seven vital organs. Open Targets lists no UC trial for IDO1.",
+      "evidence_ids": ["EV:rank_context:6d64bb03f968", "EV:expression_meta:2b76723dce27", "EV:omics_de:b6db57a2526c", "EV:omics_de:0d29bc1e7f4b", "EV:omics_de:20abb3e3bcb9", "EV:expression_adjusted:2b76723dce27", "EV:normal_tissue_proteome:2b76723dce27", "EV:clinical_indications:2b76723dce27"],
+      "numeric_claims": [
+        {"evidence_id": "EV:rank_context:6d64bb03f968", "field": ["rank"], "display": "47", "unit": "native"},
+        {"evidence_id": "EV:rank_context:6d64bb03f968", "field": ["of"], "display": "5901", "unit": "native"},
+        {"evidence_id": "EV:expression_meta:2b76723dce27", "field": ["log2fc"], "display": "3.10", "unit": "native"},
+        {"evidence_id": "EV:omics_de:b6db57a2526c", "field": ["log2fc"], "display": "2.37", "unit": "native"},
+        {"evidence_id": "EV:omics_de:0d29bc1e7f4b", "field": ["log2fc"], "display": "0.54", "unit": "native"},
+        {"evidence_id": "EV:omics_de:20abb3e3bcb9", "field": ["log2fc"], "display": "1.68", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:2b76723dce27", "field": ["adjusted_log2fc"], "display": "2.39", "unit": "native"},
+        {"evidence_id": "EV:normal_tissue_proteome:2b76723dce27", "field": ["highest_tissue_specificity_score"], "display": "7.18", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "CD274",
+      "role": "target",
+      "statement": "CD274 is up in all eight cohorts with a pooled change of [gene=CD274; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.94]; the change is clearly local to inflamed mucosa ([gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=1.30] inflamed; [gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.20] non-inflamed; [gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.00] paired) and holds after adjustment ([gene=CD274; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=1.31]). Open Targets lists anti-PD-L1 drugs only in other cancers, none in UC. Immune and myeloid cells express this checkpoint, so the bulk change may partly reflect composition (interpretation); its tissue distribution is broad (not tissue-enriched; highest specificity [gene=CD274; type=normal_tissue_proteome; source=DATASET:GTEX_PROTEOME; highest_tissue_specificity_score=2.48]).",
+      "evidence_ids": ["EV:expression_meta:822a01cbf7e8", "EV:omics_de:930b07699a22", "EV:omics_de:377b9fd05677", "EV:omics_de:09e4e771389c", "EV:expression_adjusted:822a01cbf7e8", "EV:clinical_indications:822a01cbf7e8", "EV:normal_tissue_proteome:822a01cbf7e8"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:822a01cbf7e8", "field": ["log2fc"], "display": "1.94", "unit": "native"},
+        {"evidence_id": "EV:omics_de:930b07699a22", "field": ["log2fc"], "display": "1.30", "unit": "native"},
+        {"evidence_id": "EV:omics_de:377b9fd05677", "field": ["log2fc"], "display": "0.20", "unit": "native"},
+        {"evidence_id": "EV:omics_de:09e4e771389c", "field": ["log2fc"], "display": "1.00", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:822a01cbf7e8", "field": ["adjusted_log2fc"], "display": "1.31", "unit": "native"},
+        {"evidence_id": "EV:normal_tissue_proteome:822a01cbf7e8", "field": ["highest_tissue_specificity_score"], "display": "2.48", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "MMP3",
+      "role": "target_and_biomarker",
+      "statement": "MMP3 is among the strongest meta-analysis increases, ranking [gene=MMP3; type=rank_context; source=ANALYSIS:rank_context; rank=5] of 5901 genes up in UC with a pooled change of [gene=MMP3; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.82], and the increase is confirmed at protein level in an independent proteomics study ([gene=MMP3; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.81], significant by the authors). Its protein is not tissue-enriched in vital organs ([gene=MMP3; type=normal_tissue_proteome; source=DATASET:GTEX_PROTEOME; highest_tissue_specificity_score=0.74]), but it is detected in thirteen vital organs, so systemic off-target exposure would need review.",
+      "evidence_ids": ["EV:rank_context:1816bc98952a", "EV:expression_meta:de1e9e07b063", "EV:proteomics_de:de1e9e07b063", "EV:normal_tissue_proteome:de1e9e07b063"],
+      "numeric_claims": [
+        {"evidence_id": "EV:rank_context:1816bc98952a", "field": ["rank"], "display": "5", "unit": "native"},
+        {"evidence_id": "EV:expression_meta:de1e9e07b063", "field": ["log2fc"], "display": "4.82", "unit": "native"},
+        {"evidence_id": "EV:proteomics_de:de1e9e07b063", "field": ["log2_ratio"], "display": "0.81", "unit": "native"},
+        {"evidence_id": "EV:normal_tissue_proteome:de1e9e07b063", "field": ["highest_tissue_specificity_score"], "display": "0.74", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "AQP8",
+      "role": "biomarker",
+      "statement": "AQP8 is the clearest loss marker: down in all eight cohorts with a pooled change of [gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.76], concentrated in inflamed mucosa ([gene=AQP8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=-2.88] paired; [gene=AQP8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=-0.50] non-inflamed versus control), holds after adjustment ([gene=AQP8; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=-3.78]), and is confirmed as lower protein in an independent proteomics study ([gene=AQP8; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=-1.40]). Its UniProt function is a water and hydrogen peroxide channel at the apical and basolateral membrane, so it is a loss-of-epithelium biomarker, not a drug target.",
+      "evidence_ids": ["EV:expression_meta:752c95b3a829", "EV:proteomics_de:752c95b3a829", "EV:omics_de:ac935cf7a28f", "EV:omics_de:0fe701f62acf", "EV:expression_adjusted:752c95b3a829", "EV:uniprot:e4c0e2e0b779"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:752c95b3a829", "field": ["log2fc"], "display": "-5.76", "unit": "native"},
+        {"evidence_id": "EV:omics_de:ac935cf7a28f", "field": ["log2fc"], "display": "-2.88", "unit": "native"},
+        {"evidence_id": "EV:omics_de:0fe701f62acf", "field": ["log2fc"], "display": "-0.50", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:752c95b3a829", "field": ["adjusted_log2fc"], "display": "-3.78", "unit": "native"},
+        {"evidence_id": "EV:proteomics_de:752c95b3a829", "field": ["log2_ratio"], "display": "-1.40", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "TREM1",
+      "role": "target",
+      "statement": "TREM1 is up in all eight cohorts with a pooled change of [gene=TREM1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.89], but heterogeneity across cohorts is high ([gene=TREM1; type=expression_meta; source=DATASET:META; layer=rna; i2=0.965]). The TREM-1 inhibitor nangibotide has been tested in septic shock in a phase IIb trial and in a phase 2a trial, and no UC trial record was retrieved for it.",
+      "evidence_ids": ["EV:expression_meta:cf67e67b4e3b", "EV:drug_literature:fd862a0c1d11", "EV:drug_literature:62ab8da86fa0"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:cf67e67b4e3b", "field": ["log2fc"], "display": "2.89", "unit": "native"},
+        {"evidence_id": "EV:expression_meta:cf67e67b4e3b", "field": ["i2"], "display": "0.965", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "CLDN8",
+      "role": "biomarker",
+      "statement": "CLDN8 is lost in UC: down in all eight cohorts with a pooled change of [gene=CLDN8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.45]. It encodes a tight-junction claudin, so its loss marks epithelial barrier damage and is a biomarker rather than a target.",
+      "evidence_ids": ["EV:expression_meta:88cd7649bfb6", "EV:uniprot:37f090708ab4"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:88cd7649bfb6", "field": ["log2fc"], "display": "-4.45", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "HMGCS2",
+      "role": "biomarker",
+      "statement": "HMGCS2 is down in all eight cohorts with a pooled change of [gene=HMGCS2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.04], consistent with loss of epithelial metabolic genes in inflamed colon. This is a biomarker of mucosal state, not a target candidate on these data.",
+      "evidence_ids": ["EV:expression_meta:f0b27322cee4"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:f0b27322cee4", "field": ["log2fc"], "display": "-4.04", "unit": "native"}
+      ],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "The decision pool file (decision_pool.json) could not be read at the path given in the run folder, so no pool-specific findings are reported; the pool genes were not checked against this file.",
+    "Expression ranks and pooled values come from the eight-cohort random-effects meta-analysis; microarray fold changes (UNIFI, PURSUIT, Leuven) are compressed relative to RNA-seq and are compared by direction and significance only.",
+    "The neutrophil- and myeloid-expressed genes (CXCR2, CXCR1, CD274) may partly reflect infiltrating immune cells rather than a change within epithelium; the cell-context specialist's composition-adjusted analysis is needed before any target claim.",
+    "CXCR1 replication is weaker than CXCR2 (not significant in the adult colon cohort GSE165512).",
+    "CHI3L1 RNA change is much larger than its protein change in the independent Schniers proteomics study; its protein-level signal is modest.",
+    "Proteomics support is available only for CHI3L1, MMP3 and AQP8 among these genes; CXCR2 protein was not quantified, and CXCR1, IDO1, CD274, TREM1, CLDN8 and HMGCS2 were not checked at protein level here.",
+    "Drug statements rely on Open Targets clinical-precedence records (stage) and on peer-reviewed trial records (drug naming); none of the drugs is tested in UC in the records retrieved, except the UC phase II stage recorded for CXCR2 and CXCR1 antagonists.",
+    "Safety statements come from the GTEx normal-tissue proteome, which does not count the colon; detection in vital organs is not proof of harm and absence from the table is not proof of absence.",
+    "The scope of this run is the expression evidence only; literature and genetics streams were used only through the convergence ranking and the cited records."
+  ]
+}

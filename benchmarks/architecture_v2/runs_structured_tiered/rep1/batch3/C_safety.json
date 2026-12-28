@@ -1,0 +1,156 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "cdcb9f96d5f1267d35367193ad8f30aba053d5b3eda9f296e8ff69428ffc4180",
+ "status": "ok",
+ "case_ids": [
+  "g01v1",
+  "g12v1",
+  "g04v1",
+  "g10v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0014036,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4262,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1102,
+  "output_tokens_details": {
+   "thinking_tokens": 458
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4262,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1102,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4262,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4262
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1102,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4262,
+   "webSearchRequests": 0,
+   "costUSD": 0.0014036,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 458,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4262,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g01v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g01v1.r12\",\"g01v1.r24\"],\"rationale\":\"ENTITY_37 surface_annotation call is surface, so accessible. Its normal_proteome record shows vital_protein_enriched false, so no vital-organ concern. Records for ENTITY_18 were excluded as other entities.\"},{\"id\":\"g12v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g12v1.r08\",\"g12v1.r22\"],\"rationale\":\"ENTITY_68 surface_annotation call is unknown, so accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched false, so no vital-organ concern. ENTITY_52 records were excluded.\"},{\"id\":\"g04v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v1.r04\",\"g04v1.r07\"],\"rationale\":\"ENTITY_60 surface_annotation call is unknown, so accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched true (pancreas, max 8.2), so vital-organ concern is yes. ENTITY_62 records were excluded.\"},{\"id\":\"g10v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g10v1.r03\",\"g10v1.r08\"],\"rationale\":\"ENTITY_07 surface_annotation call is unknown, so accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched false, so no vital-organ concern. ENTITY_50 records were excluded.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g01v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g01v1.r12",
+     "g01v1.r24"
+    ],
+    "rationale": "ENTITY_37 surface_annotation call is surface, so accessible. Its normal_proteome record shows vital_protein_enriched false, so no vital-organ concern. Records for ENTITY_18 were excluded as other entities."
+   },
+   {
+    "id": "g12v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g12v1.r08",
+     "g12v1.r22"
+    ],
+    "rationale": "ENTITY_68 surface_annotation call is unknown, so accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched false, so no vital-organ concern. ENTITY_52 records were excluded."
+   },
+   {
+    "id": "g04v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v1.r04",
+     "g04v1.r07"
+    ],
+    "rationale": "ENTITY_60 surface_annotation call is unknown, so accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched true (pancreas, max 8.2), so vital-organ concern is yes. ENTITY_62 records were excluded."
+   },
+   {
+    "id": "g10v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g10v1.r03",
+     "g10v1.r08"
+    ],
+    "rationale": "ENTITY_07 surface_annotation call is unknown, so accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched false, so no vital-organ concern. ENTITY_50 records were excluded."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g01v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g01v1.r12",
+    "g01v1.r24"
+   ],
+   "rationale": "ENTITY_37 surface_annotation call is surface, so accessible. Its normal_proteome record shows vital_protein_enriched false, so no vital-organ concern. Records for ENTITY_18 were excluded as other entities."
+  },
+  {
+   "id": "g12v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g12v1.r08",
+    "g12v1.r22"
+   ],
+   "rationale": "ENTITY_68 surface_annotation call is unknown, so accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched false, so no vital-organ concern. ENTITY_52 records were excluded."
+  },
+  {
+   "id": "g04v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v1.r04",
+    "g04v1.r07"
+   ],
+   "rationale": "ENTITY_60 surface_annotation call is unknown, so accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched true (pancreas, max 8.2), so vital-organ concern is yes. ENTITY_62 records were excluded."
+  },
+  {
+   "id": "g10v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g10v1.r03",
+    "g10v1.r08"
+   ],
+   "rationale": "ENTITY_07 surface_annotation call is unknown, so accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched false, so no vital-organ concern. ENTITY_50 records were excluded."
+  }
+ ],
+ "elapsed_s": 6.3
+}

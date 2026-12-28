@@ -1,0 +1,140 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "9c8ae0bb79ea4481a915fa434177c5d3cb1ea04d4f3e92e472be4dcc915921f2",
+ "status": "ok",
+ "case_ids": [
+  "g10v1",
+  "g04v1",
+  "g06v1",
+  "g01v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.024382,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5017,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 431,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5017,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 431,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5017,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5017
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 431,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5017,
+   "webSearchRequests": 0,
+   "costUSD": 0.024382,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5017,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g10v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g10v1.r20\"],\"rationale\":\"Adjusted padj 0.4 is not significant, so the bulk change is explained by composition.\"},{\"id\":\"g04v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v1.r29\"],\"rationale\":\"Adjusted padj 3.4e-08, same sign as unadjusted, retained about 1.04 (≥0.5), so it is a tissue change.\"},{\"id\":\"g06v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g06v1.r28\"],\"rationale\":\"Adjusted padj 2.9e-05, same sign, retained about 1.05 (≥0.5). The ENTITY_22 record is not about the target.\"},{\"id\":\"g01v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v1.r17\"],\"rationale\":\"Adjusted padj 0.031 with the same sign, retained 0.0806/0.0911 ≈ 0.88 (≥0.5). Records of other entities were ignored.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g10v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g10v1.r20"
+    ],
+    "rationale": "Adjusted padj 0.4 is not significant, so the bulk change is explained by composition."
+   },
+   {
+    "id": "g04v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v1.r29"
+    ],
+    "rationale": "Adjusted padj 3.4e-08, same sign as unadjusted, retained about 1.04 (≥0.5), so it is a tissue change."
+   },
+   {
+    "id": "g06v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g06v1.r28"
+    ],
+    "rationale": "Adjusted padj 2.9e-05, same sign, retained about 1.05 (≥0.5). The ENTITY_22 record is not about the target."
+   },
+   {
+    "id": "g01v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v1.r17"
+    ],
+    "rationale": "Adjusted padj 0.031 with the same sign, retained 0.0806/0.0911 ≈ 0.88 (≥0.5). Records of other entities were ignored."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g10v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g10v1.r20"
+   ],
+   "rationale": "Adjusted padj 0.4 is not significant, so the bulk change is explained by composition."
+  },
+  {
+   "id": "g04v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v1.r29"
+   ],
+   "rationale": "Adjusted padj 3.4e-08, same sign as unadjusted, retained about 1.04 (≥0.5), so it is a tissue change."
+  },
+  {
+   "id": "g06v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g06v1.r28"
+   ],
+   "rationale": "Adjusted padj 2.9e-05, same sign, retained about 1.05 (≥0.5). The ENTITY_22 record is not about the target."
+  },
+  {
+   "id": "g01v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v1.r17"
+   ],
+   "rationale": "Adjusted padj 0.031 with the same sign, retained 0.0806/0.0911 ≈ 0.88 (≥0.5). Records of other entities were ignored."
+  }
+ ],
+ "elapsed_s": 4.1
+}

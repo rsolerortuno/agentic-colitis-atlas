@@ -1,0 +1,186 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "2486dc095bdb10817d8e1a26de4cf40d0f1842eb4b16f36fdd2def820af8d7c5",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g07v1",
+  "g06v1",
+  "g09v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.042612000000000004,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8127,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1010,
+  "output_tokens_details": {
+   "thinking_tokens": 326
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8127,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1010,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8127,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8127
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1010,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 8127,
+   "webSearchRequests": 0,
+   "costUSD": 0.042612000000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 326,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8127,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g11v1.r30\",\"g11v1.r09\",\"g11v1.r19\",\"g11v1.r21\",\"g11v1.r24\",\"g11v1.r29\"],\"rationale\":\"Bulk meta log2fc 0.71, padj 1.9e-6, so up. Five cohorts (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415) are significantly up. None is significantly down.\"},{\"id\":\"g07v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g07v1.r30\",\"g07v1.r02\",\"g07v1.r05\",\"g07v1.r06\",\"g07v1.r07\",\"g07v1.r13\",\"g07v1.r17\",\"g07v1.r22\",\"g07v1.r27\"],\"rationale\":\"Bulk meta log2fc -1.27, padj 1e-10, so down. Eight cohorts are significantly down. None is significantly up.\"},{\"id\":\"g06v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"ENTITY_73 has no bulk_meta record. The only bulk_meta record is for ENTITY_97, a different entity. Without a reference direction, both answers are insufficient.\"},{\"id\":\"g09v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g09v1.r18\",\"g09v1.r07\",\"g09v1.r08\",\"g09v1.r11\",\"g09v1.r16\",\"g09v1.r17\",\"g09v1.r19\",\"g09v1.r26\",\"g09v1.r28\"],\"rationale\":\"Bulk meta log2fc -0.31, padj 1e-10, so down. Seven cohort records (padj 1e-5) are significantly down, which meets the threshold of four. None is significantly up.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g11v1.r30",
+     "g11v1.r09",
+     "g11v1.r19",
+     "g11v1.r21",
+     "g11v1.r24",
+     "g11v1.r29"
+    ],
+    "rationale": "Bulk meta log2fc 0.71, padj 1.9e-6, so up. Five cohorts (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415) are significantly up. None is significantly down."
+   },
+   {
+    "id": "g07v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g07v1.r30",
+     "g07v1.r02",
+     "g07v1.r05",
+     "g07v1.r06",
+     "g07v1.r07",
+     "g07v1.r13",
+     "g07v1.r17",
+     "g07v1.r22",
+     "g07v1.r27"
+    ],
+    "rationale": "Bulk meta log2fc -1.27, padj 1e-10, so down. Eight cohorts are significantly down. None is significantly up."
+   },
+   {
+    "id": "g06v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "ENTITY_73 has no bulk_meta record. The only bulk_meta record is for ENTITY_97, a different entity. Without a reference direction, both answers are insufficient."
+   },
+   {
+    "id": "g09v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g09v1.r18",
+     "g09v1.r07",
+     "g09v1.r08",
+     "g09v1.r11",
+     "g09v1.r16",
+     "g09v1.r17",
+     "g09v1.r19",
+     "g09v1.r26",
+     "g09v1.r28"
+    ],
+    "rationale": "Bulk meta log2fc -0.31, padj 1e-10, so down. Seven cohort records (padj 1e-5) are significantly down, which meets the threshold of four. None is significantly up."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g11v1.r30",
+    "g11v1.r09",
+    "g11v1.r19",
+    "g11v1.r21",
+    "g11v1.r24",
+    "g11v1.r29"
+   ],
+   "rationale": "Bulk meta log2fc 0.71, padj 1.9e-6, so up. Five cohorts (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415) are significantly up. None is significantly down."
+  },
+  {
+   "id": "g07v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g07v1.r30",
+    "g07v1.r02",
+    "g07v1.r05",
+    "g07v1.r06",
+    "g07v1.r07",
+    "g07v1.r13",
+    "g07v1.r17",
+    "g07v1.r22",
+    "g07v1.r27"
+   ],
+   "rationale": "Bulk meta log2fc -1.27, padj 1e-10, so down. Eight cohorts are significantly down. None is significantly up."
+  },
+  {
+   "id": "g06v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "ENTITY_73 has no bulk_meta record. The only bulk_meta record is for ENTITY_97, a different entity. Without a reference direction, both answers are insufficient."
+  },
+  {
+   "id": "g09v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g09v1.r18",
+    "g09v1.r07",
+    "g09v1.r08",
+    "g09v1.r11",
+    "g09v1.r16",
+    "g09v1.r17",
+    "g09v1.r19",
+    "g09v1.r26",
+    "g09v1.r28"
+   ],
+   "rationale": "Bulk meta log2fc -0.31, padj 1e-10, so down. Seven cohort records (padj 1e-5) are significantly down, which meets the threshold of four. None is significantly up."
+  }
+ ],
+ "elapsed_s": 7.8
+}

@@ -1,0 +1,352 @@
+{
+ "file": "runs/2026-12-26_v2k20hteam1/findings.json",
+ "statements": 114,
+ "unsupported": 17,
+ "interpretation": "Automatic checks detected failures",
+ "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
+ "semantic_failures": 16,
+ "stale": 0,
+ "decision": null,
+ "basis": {
+  "started_utc": "2026-12-27T11:25:05+00:00",
+  "evidence": 2540
+ },
+ "detail": [
+  {
+   "location": "dropped earlier (agent_expression.json)",
+   "text": "CXCR2 is up in UC in all eight cohorts of the meta-analysis, pooled log2FC [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.84]. The ",
+   "gene": "CXCR2",
+   "cited": 8,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_expression.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "Reparixin, a CXCR1/CXCR2 inhibitor, is listed by Open Targets at the PHASE_3 level, but the only reparixin trial paper in the corpus is in type 1 diabetes islet",
+   "gene": "CXCR2",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1",
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "A literature sentence states that 'the CXCL8-CXCR1/2 axis participates in the pathogenesis of UC through multiple signaling pathways, including PI3k/Akt, MAPKs ",
+   "gene": "CXCL8",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "IDO1 'was significantly elevated in UC patients and correlated with M1 macrophage polarization' in human data and colitis mice, and 'IDO1 induced macrophage M1 ",
+   "gene": "IDO1",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CD274 (PD-L1) is named among hub genes in a UC bioinformatic study: 'CD274, MMP1, NCF2, PLAU can serve as hub genes associated with UC', and it is linked to mac",
+   "gene": "CD274",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:chunk:04b66c91df41",
+    "EV:literature:e23d2f8cb981"
+   ],
+   "kept": false,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "CXCR2 is significantly up in ulcerative colitis in every cohort of the eight-cohort meta-analysis, with meta log2fc [gene=CXCR2; type=expression_meta; source=DA",
+   "gene": "CXCR2",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "In a randomised placebo-controlled trial of reparixin in islet transplantation for diabetes, CXCR1/2 inhibition did not improve insulin secretion, and the autho",
+   "gene": "CXCR2",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2",
+    "2",
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_cells.json)",
+   "text": "CXCR2 is mainly a neutrophil transcript: neutrophils carry most of its transcripts in inflamed UC mucosa (Gubatan 2026) [gene=CXCR2; type=sc_summary; source=DAT",
+   "gene": "CXCR2",
+   "cited": 7,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.9297"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_cells.json"
+  },
+  {
+   "location": "dropped earlier (agent_cells.json)",
+   "text": "IDO1 is a myeloid transcript in Smillie 2019, with the myeloid lineage dominant at its transcripts [gene=IDO1; type=sc_summary; source=DATASET:SCP259; dominant_",
+   "gene": "IDO1",
+   "cited": 7,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": "text says down, cited omics evidence says up",
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_cells.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "The STAT3 regulon (CollecTRI) is inferred active in all eight cohorts, with the GSE193677 Welch t [type=tf_activity; source=ANALYSIS:pathways; per_cohort.GSE193",
+   "gene": "STAT3",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "20.6"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "The CXCR1/2 drug class has mixed clinical evidence. Reparixin is listed at stage PHASE_3 in Open Targets, and a phase 3 islet transplantation trial in type 1 di",
+   "gene": "CXCR2",
+   "cited": 5,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2",
+    "1",
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CXCL8 is increased in all eight cohorts (meta log2FC [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6868]). Two CXCL8-targeting age",
+   "gene": "CXCL8",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "In the Gubatan 2026 single-cell data the CXCL8 to CXCR2 pair from a neutrophil CXCR4 state to the Neutrophil receiver shows a co-expression log2 change of [type",
+   "gene": "CXCL8",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2.755"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "A co-expression pair from monocyte-derived macrophages to neutrophils through IL1R2 shows a log2 change of [type=cell_communication; source=ANALYSIS:communicati",
+   "gene": "IL1B",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1.168"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "CXCR2 is higher in UC mucosa in all eight cohorts, with a random-effects meta-analysis log2 fold change of [gene=CXCR2; type=expression_meta; source=DATASET:MET",
+   "gene": "CXCR2",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "The TNF-alpha pathway score is higher in non-responders to ustekinumab (t [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.t_nr_vs_r=4.79], B",
+   "gene": "TNF",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:fc27db5790e8"
+   ],
+   "kept": false,
+   "unmatched_numbers": [
+    "4.79",
+    "0.0000484",
+    "5.18",
+    "3.5",
+    "0.38",
+    "2.03",
+    "0.203"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene",
+    "numeric_claims[1]: claim must reference cited evidence for the same gene",
+    "numeric_claims[2]: claim must reference cited evidence for the same gene",
+    "numeric_claims[3]: claim must reference cited evidence for the same gene",
+    "numeric_claims[4]: claim must reference cited evidence for the same gene",
+    "numeric_claims[5]: claim must reference cited evidence for the same gene",
+    "numeric_claims[6]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "The JAK-STAT pathway score is higher in ustekinumab non-responders (t [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.t_nr_vs_r=2.87], BH pa",
+   "gene": "JAK2",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:c77a5b95ab65"
+   ],
+   "kept": false,
+   "unmatched_numbers": [
+    "2.87",
+    "0.0124",
+    "0.0543",
+    "0.571"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene",
+    "numeric_claims[1]: claim must reference cited evidence for the same gene",
+    "numeric_claims[2]: claim must reference cited evidence for the same gene",
+    "numeric_claims[3]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  }
+ ]
+}

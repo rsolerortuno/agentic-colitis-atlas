@@ -1,0 +1,52 @@
+{
+ "run": "2026-12-26_v2decision1",
+ "kept": [
+  {
+   "id": "C01",
+   "kind": "factual",
+   "claim": "the protein has an extracellular domain, so an antibody route",
+   "objection": "XKR9 is a multi-pass scramblase (eight transmembrane segments) activated by intracellular C-terminal caspase cleavage; an extracellular domain suitable for a blocking antibody is not established, and pocket 0.95 does not show antibody access.",
+   "suggestion": "State that the antibody route is unproven because the protein is a multi-pass membrane scramblase, and that a small-molecule route or genetic knockdown comes first.",
+   "pmid": 34263724,
+   "quote": "The 43 kDa monomeric membrane protein can be divided into two structurally related repeats, each containing four membrane-spanning segments and a helix that is partly inserted into the lipid bilayer.",
+   "genes": [
+    "XKR9"
+   ],
+   "location": "targets.XKR9",
+   "evidence_ids": [
+    "EV:pubmed_quote:1ac25c91c149"
+   ]
+  },
+  {
+   "id": "C01",
+   "kind": "factual",
+   "claim": "Safety: low maximum expression in vital organs; never tested in mouse colitis",
+   "objection": "The safety line omits the known function: Xkr9 exposes phosphatidylserine on apoptotic cells for macrophage engulfment, so inhibition may impair clearance of dying cells. Low organ expression alone does not cover this.",
+   "suggestion": "Add that XKR9 is a caspase-dependent phosphatidylserine scramblase and that blocking it may impair apoptotic-cell clearance in the gut.",
+   "pmid": 25231987,
+   "quote": "When Xkr8-deficient cells, which do not expose PtdSer during apoptosis, were transformed by Xkr family members, the transformants expressing Xkr4, Xkr8, or Xkr9 responded to apoptotic stimuli by exposing cell surface PtdSer and were efficiently engulfed by macrophages.",
+   "genes": [
+    "XKR9",
+    "XKR8",
+    "XKR4"
+   ],
+   "location": "targets.XKR9",
+   "evidence_ids": [
+    "EV:pubmed_quote:3a6143dc6dd2",
+    "EV:pubmed_quote:cd2fba802aa7",
+    "EV:pubmed_quote:3f891a304208"
+   ]
+  },
+  {
+   "id": "C01",
+   "kind": "framing",
+   "claim": "Direction: inhibit, because it rises in UC, although only in some cohorts.",
+   "objection": "A rise in 4 of 8 cohorts with no causal genetic effect and no protein data does not set the direction. It may be a response to epithelial apoptosis, so the card should call inhibition a hypothesis.",
+   "suggestion": "Reword: direction inhibit is provisional, based on RNA rise in 4 of 8 cohorts, with no genetic support, no protein data and no mouse test.",
+   "location": "targets.XKR9",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  }
+ ],
+ "discarded": [],
+ "instruction": "For each kept objection, correct the text at `location` in narrative.json once: a factual objection is fixed citing its evidence_ids (or by removing the claim it disputes); a framing objection only rewords, reorders or removes. Then continue with the reading check."
+}

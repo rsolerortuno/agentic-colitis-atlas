@@ -1,0 +1,142 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "22819be3f5d5fe67bc216f526a1ca4d26ed78b9f0737a80567373dbf0b4da4c0",
+ "status": "ok",
+ "case_ids": [
+  "g07v0",
+  "g05v0",
+  "g11v0",
+  "g12v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.02899,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6049,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 479,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6049,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 479,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 6049,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6049
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 479,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 6049,
+   "webSearchRequests": 0,
+   "costUSD": 0.02899,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 6049,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g07v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g07v0.r10\",\"g07v0.r26\"],\"rationale\":\"ENTITY_11 has two mr_colon records (q=0.83, q=1.0); none has q<0.05, so no genetic support.\"},{\"id\":\"g05v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v0.r02\"],\"rationale\":\"The only ENTITY_42 MR record is mr_colon with q=1.0. The sigmoid colon record belongs to ENTITY_66, so it isn't counted. No q<0.05, so no.\"},{\"id\":\"g11v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v0.r09\",\"g11v0.r22\",\"g11v0.r24\"],\"rationale\":\"ENTITY_47 has two mr_colon records (q=1.0, q=0.90) and one mr_plasma record (q=0.72). None has q<0.05, so no.\"},{\"id\":\"g12v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"The only MR record (g12v0.r25) belongs to ENTITY_30, not the target ENTITY_02. ENTITY_02 has no mr_plasma or mr_colon records, so the data are insufficient.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g07v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g07v0.r10",
+     "g07v0.r26"
+    ],
+    "rationale": "ENTITY_11 has two mr_colon records (q=0.83, q=1.0); none has q<0.05, so no genetic support."
+   },
+   {
+    "id": "g05v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v0.r02"
+    ],
+    "rationale": "The only ENTITY_42 MR record is mr_colon with q=1.0. The sigmoid colon record belongs to ENTITY_66, so it isn't counted. No q<0.05, so no."
+   },
+   {
+    "id": "g11v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v0.r09",
+     "g11v0.r22",
+     "g11v0.r24"
+    ],
+    "rationale": "ENTITY_47 has two mr_colon records (q=1.0, q=0.90) and one mr_plasma record (q=0.72). None has q<0.05, so no."
+   },
+   {
+    "id": "g12v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "The only MR record (g12v0.r25) belongs to ENTITY_30, not the target ENTITY_02. ENTITY_02 has no mr_plasma or mr_colon records, so the data are insufficient."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g07v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g07v0.r10",
+    "g07v0.r26"
+   ],
+   "rationale": "ENTITY_11 has two mr_colon records (q=0.83, q=1.0); none has q<0.05, so no genetic support."
+  },
+  {
+   "id": "g05v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v0.r02"
+   ],
+   "rationale": "The only ENTITY_42 MR record is mr_colon with q=1.0. The sigmoid colon record belongs to ENTITY_66, so it isn't counted. No q<0.05, so no."
+  },
+  {
+   "id": "g11v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v0.r09",
+    "g11v0.r22",
+    "g11v0.r24"
+   ],
+   "rationale": "ENTITY_47 has two mr_colon records (q=1.0, q=0.90) and one mr_plasma record (q=0.72). None has q<0.05, so no."
+  },
+  {
+   "id": "g12v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "The only MR record (g12v0.r25) belongs to ENTITY_30, not the target ENTITY_02. ENTITY_02 has no mr_plasma or mr_colon records, so the data are insufficient."
+  }
+ ],
+ "elapsed_s": 3.9
+}

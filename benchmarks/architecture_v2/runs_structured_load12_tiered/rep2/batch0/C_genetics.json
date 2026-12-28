@@ -1,0 +1,272 @@
+{
+ "study_hash": "e1d2b8b239cd45ff",
+ "prompt_sha256": "fe88bb496de312a5e5ebab85688e8fe26d7573aa9160e6f81697b2dfb7a1fb66",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1",
+  "g08v1",
+  "g10v1",
+  "g02v1",
+  "g04v1",
+  "g01v1",
+  "g09v1",
+  "g07v1",
+  "g12v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0034669,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 12176,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2063,
+  "output_tokens_details": {
+   "thinking_tokens": 838
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12176,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2063,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 12176,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 12176
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2063,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 12176,
+   "webSearchRequests": 0,
+   "costUSD": 0.0034669,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 838,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12176,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v1.r07\",\"g11v1.r12\",\"g11v1.r26\"],\"rationale\":\"Target ENTITY_05 has one mr_colon record per colon source and one mr_plasma record, all with q>=0.05 (0.7165 to 1.0). At least one record exists and none is significant.\"},{\"id\":\"g05v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v1.r26\"],\"rationale\":\"Target ENTITY_46 has one mr_colon record (goblet cell, q=1.0), not significant. No mr_plasma record exists for the target.\"},{\"id\":\"g03v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v1.r19\"],\"rationale\":\"Target ENTITY_93 has one mr_colon record (goblet cell, q=0.7588), not significant. No mr_plasma record exists for the target.\"},{\"id\":\"g06v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g06v1.r07\",\"g06v1.r13\"],\"rationale\":\"Target ENTITY_73 has two mr_colon records (q=0.9179 and q=0.9844), neither significant. The ENTITY_97 record is another entity and was excluded.\"},{\"id\":\"g08v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_19. Only drug_response records are present, which are context only.\"},{\"id\":\"g10v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g10v1.r06\",\"g10v1.r11\"],\"rationale\":\"Target ENTITY_07 has one mr_plasma record (q=0.6709) and one mr_colon record (q=1.0), neither significant. The ENTITY_15 record was excluded.\"},{\"id\":\"g02v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g02v1.r01\",\"g02v1.r12\"],\"rationale\":\"Target ENTITY_96 has one mr_plasma record (q=0.8281) and one mr_colon record (q=0.6233), neither significant.\"},{\"id\":\"g04v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g04v1.r02\"],\"rationale\":\"Target ENTITY_60 has one mr_colon record (OLFM4+ crypt progenitor, q=0.9003), not significant. No mr_plasma record exists for the target.\"},{\"id\":\"g01v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_37. The mr_colon records belong to ENTITY_92 and ENTITY_18, which are other entities.\"},{\"id\":\"g09v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_88. Only drug_response records are present, which are context only.\"},{\"id\":\"g07v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g07v1.r09\",\"g07v1.r26\"],\"rationale\":\"Target ENTITY_41 has two mr_colon records (q=1.0 and q=0.8294), neither significant. The ENTITY_58 record was excluded.\"},{\"id\":\"g12v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_68. Only drug_response records are present, which are context only.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v1.r07",
+     "g11v1.r12",
+     "g11v1.r26"
+    ],
+    "rationale": "Target ENTITY_05 has one mr_colon record per colon source and one mr_plasma record, all with q>=0.05 (0.7165 to 1.0). At least one record exists and none is significant."
+   },
+   {
+    "id": "g05v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v1.r26"
+    ],
+    "rationale": "Target ENTITY_46 has one mr_colon record (goblet cell, q=1.0), not significant. No mr_plasma record exists for the target."
+   },
+   {
+    "id": "g03v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v1.r19"
+    ],
+    "rationale": "Target ENTITY_93 has one mr_colon record (goblet cell, q=0.7588), not significant. No mr_plasma record exists for the target."
+   },
+   {
+    "id": "g06v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g06v1.r07",
+     "g06v1.r13"
+    ],
+    "rationale": "Target ENTITY_73 has two mr_colon records (q=0.9179 and q=0.9844), neither significant. The ENTITY_97 record is another entity and was excluded."
+   },
+   {
+    "id": "g08v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_19. Only drug_response records are present, which are context only."
+   },
+   {
+    "id": "g10v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g10v1.r06",
+     "g10v1.r11"
+    ],
+    "rationale": "Target ENTITY_07 has one mr_plasma record (q=0.6709) and one mr_colon record (q=1.0), neither significant. The ENTITY_15 record was excluded."
+   },
+   {
+    "id": "g02v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g02v1.r01",
+     "g02v1.r12"
+    ],
+    "rationale": "Target ENTITY_96 has one mr_plasma record (q=0.8281) and one mr_colon record (q=0.6233), neither significant."
+   },
+   {
+    "id": "g04v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g04v1.r02"
+    ],
+    "rationale": "Target ENTITY_60 has one mr_colon record (OLFM4+ crypt progenitor, q=0.9003), not significant. No mr_plasma record exists for the target."
+   },
+   {
+    "id": "g01v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_37. The mr_colon records belong to ENTITY_92 and ENTITY_18, which are other entities."
+   },
+   {
+    "id": "g09v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_88. Only drug_response records are present, which are context only."
+   },
+   {
+    "id": "g07v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g07v1.r09",
+     "g07v1.r26"
+    ],
+    "rationale": "Target ENTITY_41 has two mr_colon records (q=1.0 and q=0.8294), neither significant. The ENTITY_58 record was excluded."
+   },
+   {
+    "id": "g12v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_68. Only drug_response records are present, which are context only."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v1.r07",
+    "g11v1.r12",
+    "g11v1.r26"
+   ],
+   "rationale": "Target ENTITY_05 has one mr_colon record per colon source and one mr_plasma record, all with q>=0.05 (0.7165 to 1.0). At least one record exists and none is significant."
+  },
+  {
+   "id": "g05v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v1.r26"
+   ],
+   "rationale": "Target ENTITY_46 has one mr_colon record (goblet cell, q=1.0), not significant. No mr_plasma record exists for the target."
+  },
+  {
+   "id": "g03v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v1.r19"
+   ],
+   "rationale": "Target ENTITY_93 has one mr_colon record (goblet cell, q=0.7588), not significant. No mr_plasma record exists for the target."
+  },
+  {
+   "id": "g06v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g06v1.r07",
+    "g06v1.r13"
+   ],
+   "rationale": "Target ENTITY_73 has two mr_colon records (q=0.9179 and q=0.9844), neither significant. The ENTITY_97 record is another entity and was excluded."
+  },
+  {
+   "id": "g08v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_19. Only drug_response records are present, which are context only."
+  },
+  {
+   "id": "g10v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g10v1.r06",
+    "g10v1.r11"
+   ],
+   "rationale": "Target ENTITY_07 has one mr_plasma record (q=0.6709) and one mr_colon record (q=1.0), neither significant. The ENTITY_15 record was excluded."
+  },
+  {
+   "id": "g02v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g02v1.r01",
+    "g02v1.r12"
+   ],
+   "rationale": "Target ENTITY_96 has one mr_plasma record (q=0.8281) and one mr_colon record (q=0.6233), neither significant."
+  },
+  {
+   "id": "g04v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g04v1.r02"
+   ],
+   "rationale": "Target ENTITY_60 has one mr_colon record (OLFM4+ crypt progenitor, q=0.9003), not significant. No mr_plasma record exists for the target."
+  },
+  {
+   "id": "g01v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_37. The mr_colon records belong to ENTITY_92 and ENTITY_18, which are other entities."
+  },
+  {
+   "id": "g09v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_88. Only drug_response records are present, which are context only."
+  },
+  {
+   "id": "g07v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g07v1.r09",
+    "g07v1.r26"
+   ],
+   "rationale": "Target ENTITY_41 has two mr_colon records (q=1.0 and q=0.8294), neither significant. The ENTITY_58 record was excluded."
+  },
+  {
+   "id": "g12v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_68. Only drug_response records are present, which are context only."
+  }
+ ],
+ "elapsed_s": 8.7
+}

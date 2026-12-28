@@ -1,0 +1,170 @@
+{
+  "agent": "agente-expresion",
+  "findings": [
+    {
+      "gene": "CXCR2",
+      "role": "target",
+      "statement": "CXCR2, the receptor for IL-8 (a powerful neutrophil chemotactic factor, UniProt record), is up in inflamed UC mucosa in all eight cohorts. In the MSCCR discovery cohort the inflamed vs control change is [gene=CXCR2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=2.5984], the non-inflamed vs control change is [gene=CXCR2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.6399], the paired inflamed vs non-inflamed change is [gene=CXCR2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.6972], and after adjustment for colon segment, age and sex the change is [gene=CXCR2; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=2.552] and holds. Open Targets clinical precedence lists CXCR2 antagonists in UC development at phase 2 (SB-656933 and navarixin, both named in drug-literature records), but reparixin, a CXCR1/2 inhibitor, did not improve islet outcomes in a phase 3 type 1 diabetes trial, so RNA reproducibility is not evidence of efficacy.",
+      "evidence_ids": ["EV:omics_de:7952e2d09dbe", "EV:omics_de:cae5dacd356b", "EV:omics_de:8110a38ac4fd", "EV:expression_adjusted:1fce9fb2531f", "EV:expression_meta:1fce9fb2531f", "EV:omics_de:002d3e0f3170", "EV:omics_de:1fd1de79ac11", "EV:omics_de:0c7d73d2f182", "EV:omics_de:8e805f351f7a", "EV:omics_de:452347e79ddf", "EV:omics_de:1b5ba8776dc3", "EV:omics_de:a51ff376f3d0", "EV:clinical_indications:1fce9fb2531f", "EV:drug_literature:176c0adb1858", "EV:drug_literature:a2bfb9f668cb", "EV:drug_literature:9a2d73f56b2d", "EV:uniprot:c6719b228ca6"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:7952e2d09dbe", "field": ["log2fc"], "display": "2.5984", "unit": "native"},
+        {"evidence_id": "EV:omics_de:cae5dacd356b", "field": ["log2fc"], "display": "0.6399", "unit": "native"},
+        {"evidence_id": "EV:omics_de:8110a38ac4fd", "field": ["log2fc"], "display": "1.6972", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:1fce9fb2531f", "field": ["adjusted_log2fc"], "display": "2.552", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCL8",
+      "role": "biomarker",
+      "statement": "CXCL8 (IL-8) is up in inflamed mucosa in all eight cohorts and is flat in non-inflamed mucosa: inflamed vs control [gene=CXCL8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=2.2841], non-inflamed vs control [gene=CXCL8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=-0.0037], paired inflamed vs non-inflamed [gene=CXCL8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.9681], adjusted for segment, age and sex [gene=CXCL8; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=2.499]; pooled across cohorts [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6868]. Because the change is confined to inflamed mucosa, CXCL8 reads as a marker of local inflammation rather than of the disease itself. Its protein was not quantified in the independent proteomics study, and the bulk signal may partly reflect infiltrating neutrophils, which the cell-context check must resolve.",
+      "evidence_ids": ["EV:omics_de:98abf339e651", "EV:omics_de:3c17f7959c3b", "EV:omics_de:4b4308ba9576", "EV:expression_adjusted:1e78b2f07f0c", "EV:expression_meta:1e78b2f07f0c"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:98abf339e651", "field": ["log2fc"], "display": "2.2841", "unit": "native"},
+        {"evidence_id": "EV:omics_de:3c17f7959c3b", "field": ["log2fc"], "display": "-0.0037", "unit": "native"},
+        {"evidence_id": "EV:omics_de:4b4308ba9576", "field": ["log2fc"], "display": "1.9681", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:1e78b2f07f0c", "field": ["adjusted_log2fc"], "display": "2.499", "unit": "native"},
+        {"evidence_id": "EV:expression_meta:1e78b2f07f0c", "field": ["log2fc"], "display": "3.6868", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "IDO1",
+      "role": "mechanism",
+      "statement": "IDO1 is up in inflamed UC: MSCCR inflamed vs control [gene=IDO1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=2.3668], adjusted for segment, age and sex [gene=IDO1; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=2.392], pooled [gene=IDO1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.102], and protein in the independent Schniers proteomics study [gene=IDO1; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.917], which replicates the RNA change. UniProt describes IDO1 as suppressing anti-tumour immunity and promoting peripheral tolerance. The bulk signal may partly come from myeloid cells, which this agent did not separate. Open Targets lists two IDO1 inhibitors at clinical stage, but no UC trial record for them was returned, so no UC efficacy claim is made. Normal-tissue protein is detected in several vital organs and is enriched in lung.",
+      "evidence_ids": ["EV:omics_de:b6db57a2526c", "EV:proteomics_de:2b76723dce27", "EV:expression_adjusted:2b76723dce27", "EV:expression_meta:2b76723dce27", "EV:normal_tissue_proteome:2b76723dce27", "EV:open_targets_drug:c3b7dc4c3af0", "EV:uniprot:d0c8a0ca5223"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:b6db57a2526c", "field": ["log2fc"], "display": "2.3668", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:2b76723dce27", "field": ["adjusted_log2fc"], "display": "2.392", "unit": "native"},
+        {"evidence_id": "EV:expression_meta:2b76723dce27", "field": ["log2fc"], "display": "3.102", "unit": "native"},
+        {"evidence_id": "EV:proteomics_de:2b76723dce27", "field": ["log2_ratio"], "display": "0.917", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "CD274",
+      "role": "mechanism",
+      "statement": "CD274 (PD-L1) is up in inflamed UC: MSCCR inflamed vs control [gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=1.2953], non-inflamed vs control [gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.1971], paired inflamed vs non-inflamed [gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.0008], and adjusted [gene=CD274; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=1.307]. Among plasma-protein Mendelian randomisation genes significant for UC it ranks [gene=CD274; type=rank_context; source=ANALYSIS:rank_context; rank=7] of [gene=CD274; type=rank_context; source=ANALYSIS:rank_context; of=64]. Its bulk rise may reflect infiltrating immune cells, which the cell-context check must resolve. This suggests that a PD-L1 blocking strategy runs against the direction of the change (interpretation); the only PD-L1 antibody record here is atezolizumab in a urothelial-carcinoma trial.",
+      "evidence_ids": ["EV:omics_de:930b07699a22", "EV:omics_de:377b9fd05677", "EV:omics_de:09e4e771389c", "EV:expression_adjusted:822a01cbf7e8", "EV:rank_context:82a157cdbb9c", "EV:normal_tissue_proteome:822a01cbf7e8", "EV:drug_literature:00c349430682"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:930b07699a22", "field": ["log2fc"], "display": "1.2953", "unit": "native"},
+        {"evidence_id": "EV:omics_de:377b9fd05677", "field": ["log2fc"], "display": "0.1971", "unit": "native"},
+        {"evidence_id": "EV:omics_de:09e4e771389c", "field": ["log2fc"], "display": "1.0008", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:822a01cbf7e8", "field": ["adjusted_log2fc"], "display": "1.307", "unit": "native"},
+        {"evidence_id": "EV:rank_context:82a157cdbb9c", "field": ["rank"], "display": "7", "unit": "native"},
+        {"evidence_id": "EV:rank_context:82a157cdbb9c", "field": ["of"], "display": "64", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "MMP3",
+      "role": "biomarker",
+      "statement": "MMP3 is up in all eight cohorts: pooled [gene=MMP3; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.8223], inflamed vs control in MSCCR [gene=MMP3; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=3.0834], non-inflamed vs control [gene=MMP3; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.5473], paired [gene=MMP3; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=2.3368] and adjusted [gene=MMP3; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=3.107]. The protein is higher in the independent proteomics study [gene=MMP3; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.806] and the authors call it significant. The protein is detected in many vital organs and is not tissue-enriched, so a systemic target would reach non-colonic tissue (interpretation).",
+      "evidence_ids": ["EV:omics_de:4f93cf166fe2", "EV:omics_de:754990690018", "EV:omics_de:286b35705246", "EV:expression_adjusted:de1e9e07b063", "EV:proteomics_de:de1e9e07b063", "EV:expression_meta:de1e9e07b063", "EV:normal_tissue_proteome:de1e9e07b063"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:de1e9e07b063", "field": ["log2fc"], "display": "4.8223", "unit": "native"},
+        {"evidence_id": "EV:omics_de:4f93cf166fe2", "field": ["log2fc"], "display": "3.0834", "unit": "native"},
+        {"evidence_id": "EV:omics_de:754990690018", "field": ["log2fc"], "display": "0.5473", "unit": "native"},
+        {"evidence_id": "EV:omics_de:286b35705246", "field": ["log2fc"], "display": "2.3368", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:de1e9e07b063", "field": ["adjusted_log2fc"], "display": "3.107", "unit": "native"},
+        {"evidence_id": "EV:proteomics_de:de1e9e07b063", "field": ["log2_ratio"], "display": "0.806", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "CHI3L1",
+      "role": "biomarker",
+      "statement": "CHI3L1 is strongly up in inflamed mucosa [gene=CHI3L1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=3.8187] and also rises in non-inflamed mucosa [gene=CHI3L1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.8377], so the signal is not purely local; the paired change is [gene=CHI3L1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=2.6182] and the adjusted change [gene=CHI3L1; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=3.732] holds. Caveat: the protein change is modest [gene=CHI3L1; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.607] and the authors did not call it significant, so the strong RNA change is not matched by a clear protein change.",
+      "evidence_ids": ["EV:omics_de:8bf471549447", "EV:omics_de:2665381e34cc", "EV:omics_de:f4b3cf2b6b53", "EV:expression_adjusted:b3f7b3e784f8", "EV:proteomics_de:b3f7b3e784f8", "EV:expression_meta:b3f7b3e784f8"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:8bf471549447", "field": ["log2fc"], "display": "3.8187", "unit": "native"},
+        {"evidence_id": "EV:omics_de:2665381e34cc", "field": ["log2fc"], "display": "0.8377", "unit": "native"},
+        {"evidence_id": "EV:omics_de:f4b3cf2b6b53", "field": ["log2fc"], "display": "2.6182", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:b3f7b3e784f8", "field": ["adjusted_log2fc"], "display": "3.732", "unit": "native"},
+        {"evidence_id": "EV:proteomics_de:b3f7b3e784f8", "field": ["log2_ratio"], "display": "0.607", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "DUOX2",
+      "role": "biomarker",
+      "statement": "DUOX2 is up in all eight cohorts: pooled [gene=DUOX2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.3033], adjusted for segment, age and sex [gene=DUOX2; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=3.263] and holds, and its protein is higher in the independent proteomics study [gene=DUOX2; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=1.468], which replicates the RNA change. A sturdy inflammation marker; whether it contributes to disease is not tested here (interpretation).",
+      "evidence_ids": ["EV:expression_meta:69eb34ed119c", "EV:expression_adjusted:69eb34ed119c", "EV:proteomics_de:69eb34ed119c"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:69eb34ed119c", "field": ["log2fc"], "display": "4.3033", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:69eb34ed119c", "field": ["adjusted_log2fc"], "display": "3.263", "unit": "native"},
+        {"evidence_id": "EV:proteomics_de:69eb34ed119c", "field": ["log2_ratio"], "display": "1.468", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "AQP8",
+      "role": "biomarker",
+      "statement": "AQP8 is down in inflamed UC: pooled [gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633], MSCCR inflamed vs control [gene=AQP8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=-3.5975], non-inflamed vs control [gene=AQP8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=-0.5047], paired [gene=AQP8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=-2.8835] and adjusted [gene=AQP8; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=-3.78] which holds. The decrease is confirmed at protein level in the independent proteomics study [gene=AQP8; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=-1.396]. Because the loss is largely local to inflamed mucosa, AQP8 reads as a biomarker of epithelial change rather than a target (interpretation).",
+      "evidence_ids": ["EV:expression_meta:752c95b3a829", "EV:omics_de:5311350b3a3b", "EV:omics_de:0fe701f62acf", "EV:omics_de:ac935cf7a28f", "EV:expression_adjusted:752c95b3a829", "EV:proteomics_de:752c95b3a829"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:752c95b3a829", "field": ["log2fc"], "display": "-5.7633", "unit": "native"},
+        {"evidence_id": "EV:omics_de:5311350b3a3b", "field": ["log2fc"], "display": "-3.5975", "unit": "native"},
+        {"evidence_id": "EV:omics_de:0fe701f62acf", "field": ["log2fc"], "display": "-0.5047", "unit": "native"},
+        {"evidence_id": "EV:omics_de:ac935cf7a28f", "field": ["log2fc"], "display": "-2.8835", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:752c95b3a829", "field": ["adjusted_log2fc"], "display": "-3.78", "unit": "native"},
+        {"evidence_id": "EV:proteomics_de:752c95b3a829", "field": ["log2_ratio"], "display": "-1.396", "unit": "native"}
+      ],
+      "key": true
+    },
+    {
+      "gene": "CLDN8",
+      "role": "biomarker",
+      "statement": "CLDN8 is down in all eight cohorts: pooled [gene=CLDN8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.4491], and after adjustment for colon segment, age and sex the change is [gene=CLDN8; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=-4.407] and holds. Its protein was not quantified in the proteomics study, so the evidence is RNA-only; as a loss in inflamed tissue it is a biomarker candidate rather than a target (interpretation).",
+      "evidence_ids": ["EV:expression_meta:88cd7649bfb6", "EV:expression_adjusted:88cd7649bfb6"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:88cd7649bfb6", "field": ["log2fc"], "display": "-4.4491", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:88cd7649bfb6", "field": ["adjusted_log2fc"], "display": "-4.407", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "HMGCS2",
+      "role": "biomarker",
+      "statement": "HMGCS2 is down in UC: pooled [gene=HMGCS2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.039], and its protein is lower in inflamed mucosa in the independent proteomics study [gene=HMGCS2; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=-3.094], which the authors call significant and which replicates the RNA change. As a metabolic gene lost from inflamed epithelium it is a disease-activity biomarker, not a drug target (interpretation).",
+      "evidence_ids": ["EV:expression_meta:f0b27322cee4", "EV:proteomics_de:f0b27322cee4"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:f0b27322cee4", "field": ["log2fc"], "display": "-4.039", "unit": "native"},
+        {"evidence_id": "EV:proteomics_de:f0b27322cee4", "field": ["log2_ratio"], "display": "-3.094", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "IL1B",
+      "role": "mechanism",
+      "statement": "IL1B is up in inflamed mucosa [gene=IL1B; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=1.8316] but barely in non-inflamed mucosa [gene=IL1B; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.2339], which is not significant in that contrast; the paired change is [gene=IL1B; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.4881] and the adjusted change [gene=IL1B; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=1.952] holds. The bulk signal may partly come from infiltrating immune cells, so it is not yet a change inside the tissue; no protein record was returned.",
+      "evidence_ids": ["EV:omics_de:98489d330160", "EV:omics_de:78dfd85eb688", "EV:omics_de:06e958997ef2", "EV:expression_adjusted:8fc39aea69af"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:98489d330160", "field": ["log2fc"], "display": "1.8316", "unit": "native"},
+        {"evidence_id": "EV:omics_de:78dfd85eb688", "field": ["log2fc"], "display": "0.2339", "unit": "native"},
+        {"evidence_id": "EV:omics_de:06e958997ef2", "field": ["log2fc"], "display": "1.4881", "unit": "native"},
+        {"evidence_id": "EV:expression_adjusted:8fc39aea69af", "field": ["adjusted_log2fc"], "display": "1.952", "unit": "native"}
+      ],
+      "key": false
+    },
+    {
+      "gene": "TREM1",
+      "role": "mechanism",
+      "statement": "TREM1 is up in inflamed UC and significant in all eight cohorts, with MSCCR inflamed vs control at [gene=TREM1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=2.7588]. The bulk change may come from infiltrating immune cells rather than from a change inside the tissue, so a cell-context check is needed before TREM1 is read as a mucosal change. No protein record was available.",
+      "evidence_ids": ["EV:omics_de:5d632ae88b08", "EV:omics_de:3173bcf908ca", "EV:omics_de:8e57f1002bd5", "EV:omics_de:d522d18ef3ed", "EV:omics_de:923ccec25982", "EV:omics_de:fc9a5d140eb6", "EV:omics_de:f94935ead367", "EV:omics_de:a9ac90e159fb"],
+      "numeric_claims": [
+        {"evidence_id": "EV:omics_de:5d632ae88b08", "field": ["log2fc"], "display": "2.7588", "unit": "native"}
+      ],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "Composition: CXCR2, CXCL8, IL1B, TREM1, CD274 and IDO1 are immune or myeloid-linked genes; their bulk rise may reflect infiltrating neutrophils and myeloid cells. The cell-context specialist's single-cell and composition-adjusted results must decide whether each is a change inside the tissue.",
+    "Non-inflamed signal: CXCR2 (non-inflamed change present), CHI3L1 and MMP3 also change in non-inflamed mucosa, which suggests a disease-wide component; CXCL8 and AQP8 changes are largely confined to inflamed mucosa.",
+    "Protein evidence comes from one independent proteomics study (Schniers et al. 2019) of inflamed mucosa at diagnosis; CXCR2, CXCL8, IL1B, CLDN8 and TREM1 were not quantified there, and CHI3L1 was not called significant by the authors.",
+    "Adjusted analyses (colon segment, age and sex) were run on the MSCCR inflamed contrast only; other cohorts were not adjusted.",
+    "Microarray and RNA-seq fold changes are not directly comparable in size; the comparisons here use direction and significance across cohorts.",
+    "Drug statements name only compounds with a drug-literature or clinical-precedence record. No UC efficacy is claimed for any drug: the CXCR1/2 islet-transplant trial and the IDO1 record are indication-specific or database listings only.",
+    "The decision pool file RUN/decision_pool.json was not found at the expected path (runs/2026-12-26_v2k20hteam2b), so pool genes were not assessed individually beyond the convergence and top-gene lists covered here."
+  ]
+}

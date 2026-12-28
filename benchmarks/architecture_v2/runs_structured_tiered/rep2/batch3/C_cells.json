@@ -1,0 +1,140 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "974cd427d903edcb090c2523ac7886100fbf03a619f9bf33324b7b3a81767bb1",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g07v0",
+  "g10v0",
+  "g09v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016811,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5502,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1161,
+  "output_tokens_details": {
+   "thinking_tokens": 581
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5502,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1161,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5502,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5502
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1161,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5502,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016811,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 581,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5502,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v0.r25\"],\"rationale\":\"ENTITY_83 composition_adjusted record: unadjusted -0.3727, adjusted -0.3873, adjusted_padj 3.43e-08. Adjusted change is significant with same sign, retained ~1.04 (>=0.5), so it is a tissue change.\"},{\"id\":\"g07v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g07v0.r18\"],\"rationale\":\"ENTITY_11 composition_adjusted record: unadjusted 1.2361, adjusted 0.189, adjusted_padj 0.195. Adjusted change is not significant, so the bulk change is attributed to composition.\"},{\"id\":\"g10v0\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g10v0.r14\"],\"rationale\":\"ENTITY_38 composition_adjusted record: unadjusted 0.1882, adjusted 0.0773, adjusted_padj 0.0285. Significant with same sign, but retained ~0.41 (<0.5), so only partly independent of composition.\"},{\"id\":\"g09v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g09v0.r12\"],\"rationale\":\"ENTITY_28 composition_adjusted record: unadjusted 0.2057, adjusted -0.231, adjusted_padj 0.000863. The adjusted change reverses sign relative to the unadjusted one, so it does not count as significant; answer no.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v0.r25"
+    ],
+    "rationale": "ENTITY_83 composition_adjusted record: unadjusted -0.3727, adjusted -0.3873, adjusted_padj 3.43e-08. Adjusted change is significant with same sign, retained ~1.04 (>=0.5), so it is a tissue change."
+   },
+   {
+    "id": "g07v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g07v0.r18"
+    ],
+    "rationale": "ENTITY_11 composition_adjusted record: unadjusted 1.2361, adjusted 0.189, adjusted_padj 0.195. Adjusted change is not significant, so the bulk change is attributed to composition."
+   },
+   {
+    "id": "g10v0",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g10v0.r14"
+    ],
+    "rationale": "ENTITY_38 composition_adjusted record: unadjusted 0.1882, adjusted 0.0773, adjusted_padj 0.0285. Significant with same sign, but retained ~0.41 (<0.5), so only partly independent of composition."
+   },
+   {
+    "id": "g09v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g09v0.r12"
+    ],
+    "rationale": "ENTITY_28 composition_adjusted record: unadjusted 0.2057, adjusted -0.231, adjusted_padj 0.000863. The adjusted change reverses sign relative to the unadjusted one, so it does not count as significant; answer no."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v0.r25"
+   ],
+   "rationale": "ENTITY_83 composition_adjusted record: unadjusted -0.3727, adjusted -0.3873, adjusted_padj 3.43e-08. Adjusted change is significant with same sign, retained ~1.04 (>=0.5), so it is a tissue change."
+  },
+  {
+   "id": "g07v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g07v0.r18"
+   ],
+   "rationale": "ENTITY_11 composition_adjusted record: unadjusted 1.2361, adjusted 0.189, adjusted_padj 0.195. Adjusted change is not significant, so the bulk change is attributed to composition."
+  },
+  {
+   "id": "g10v0",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g10v0.r14"
+   ],
+   "rationale": "ENTITY_38 composition_adjusted record: unadjusted 0.1882, adjusted 0.0773, adjusted_padj 0.0285. Significant with same sign, but retained ~0.41 (<0.5), so only partly independent of composition."
+  },
+  {
+   "id": "g09v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g09v0.r12"
+   ],
+   "rationale": "ENTITY_28 composition_adjusted record: unadjusted 0.2057, adjusted -0.231, adjusted_padj 0.000863. The adjusted change reverses sign relative to the unadjusted one, so it does not count as significant; answer no."
+  }
+ ],
+ "elapsed_s": 6.7
+}

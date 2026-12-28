@@ -1,0 +1,129 @@
+{
+ "run": "2026-12-26_v2blind2",
+ "condition": "blinded",
+ "package": "ucatlas",
+ "model": "claude-sonnet-5-5",
+ "map": "map.json",
+ "started_utc": "2026-12-27T12:42:46+00:00",
+ "calls": [
+  {
+   "name": "agente-expresion",
+   "output": "agent_expression.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 0.8,
+   "cost_usd": 0.2482,
+   "turns": 22,
+   "minutes": 0.7,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.2482
+   },
+   "permission_denials": 0,
+   "tool_replies": 21,
+   "has_result": true
+  },
+  {
+   "name": "agente-celular",
+   "output": "agent_cells.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 0.9,
+   "cost_usd": 0.2701,
+   "turns": 27,
+   "minutes": 0.8,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.2701
+   },
+   "permission_denials": 0,
+   "tool_replies": 26,
+   "has_result": true
+  },
+  {
+   "name": "agente-vias",
+   "output": "agent_pathways.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 0.9,
+   "cost_usd": 0.2906,
+   "turns": 26,
+   "minutes": 0.9,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.2906
+   },
+   "permission_denials": 0,
+   "tool_replies": 25,
+   "has_result": true
+  },
+  {
+   "name": "agente-externo",
+   "output": "agent_external.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 0.8,
+   "cost_usd": 0.2644,
+   "turns": 21,
+   "minutes": 0.7,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.2644
+   },
+   "permission_denials": 0,
+   "tool_replies": 20,
+   "has_result": true
+  },
+  {
+   "name": "agente-aplicado",
+   "output": "agent_applied.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 1.2,
+   "cost_usd": 0.3242,
+   "turns": 47,
+   "minutes": 1.1,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.3242
+   },
+   "permission_denials": 0,
+   "tool_replies": 46,
+   "has_result": true
+  },
+  {
+   "name": "synthesis",
+   "output": "findings.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 0.6,
+   "cost_usd": 0.1637,
+   "turns": 7,
+   "minutes": 0.6,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.1637
+   },
+   "permission_denials": 0,
+   "tool_replies": 6,
+   "has_result": true
+  }
+ ],
+ "finished_utc": "2026-12-27T12:47:58+00:00",
+ "distinct_targets": 20,
+ "complete": true,
+ "total_cost_usd": 1.5612,
+ "graph_unchanged": true
+}

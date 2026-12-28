@@ -1,0 +1,113 @@
+{
+ "agent": "agente-literatura",
+ "findings": [
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "statement": "CHI3L1 is strongly supported as an up-regulated gene and is reported to be pathogenic in UC cell and mouse work (CHI3L1 promotes macrophage pyroptosis via the BCAT1/NF-kappaB axis; it was significantly upregulated in UC patients and correlated with NLRP3). The dossier also records mouse colitis evidence in both directions: an anti-CHI3L1 antibody reduced DSS colitis, but Chi3l1 knockout mice develop more severe colitis, so epithelial protection is a risk for inhibition. A velpatasvir binding study (microscale thermophoresis) exists, but it is a binding assay only and no drug is tried in UC.",
+   "evidence_ids": [
+    "EV:literature:2fc20563c788",
+    "EV:literature:b362caea066b",
+    "EV:literature:111b19cdfe29",
+    "EV:literature:8d66721bd093",
+    "EV:known_literature:b3f7b3e784f8"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "CXCL1",
+   "role": "biomarker",
+   "statement": "CXCL1 is reported in several bioinformatic diagnostic models of UC (among five pivotal genes in an interpretable machine-learning model; an activity marker for UC diagnosis; one of eight potential biomarkers in a GEO study). It has no direct perturbation study in UC in the dossier and its key mouse papers are expression-only. Its ligand role for CXCR2-driven neutrophil recruitment is described in a colitis-associated tumour paper. This is a signature-level biomarker with weak therapeutic evidence.",
+   "evidence_ids": [
+    "EV:literature:e542795d63c8",
+    "EV:literature:09c00158dd8e",
+    "EV:known_literature:b36f0e2e423a",
+    "EV:chunk:2aad6b0ab75a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CEBPB",
+   "role": "mechanism",
+   "statement": "CEBPB (genetics list) has a mechanistic link in a colitis-associated tumour paper: intestinal epithelial C/EBPbeta transcriptionally activates the CXCR2 ligands CXCL1, CXCL2 and CXCL5 to drive neutrophil recruitment, and its deficiency impaired colitis-associated tumorigenesis. This supports the inhibit direction but is tumour-focused and not a UC treatment study. The fine-mapped signal predicts raised expression in colon dendritic cells (an AlphaGenome prediction from DNA sequence, not measured), with no significant Mendelian randomisation.",
+   "evidence_ids": [
+    "EV:chunk:2aad6b0ab75a",
+    "EV:genetic_target:542343dc839a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "TUFM",
+   "role": "mechanism",
+   "statement": "TUFM (genetics list) is a pure genetics candidate: a fine-mapped UC signal predicts raised expression in blood neutrophils and Mendelian randomisation agrees, but the biopsy shows no change and the single-cell cell (epithelial) does not match the predicted cell. This corpus returned no UC literature for it, so the evidence rests on the genetic record alone.",
+   "evidence_ids": [
+    "EV:genetic_target:f61ba7796bc7"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 tops the convergence ranking and is the one gene with clinical-stage inhibitors, but the corpus holds no verbatim relation for it (zero literature relations). Literature appears only in search chunks: a Mendelian randomisation, colocalisation and transcriptomic study proposes CXCR1 and CXCR2 as neutrophil extracellular trap-related treatment targets in UC, and a CXCL5/CXCR2 axis study links it to neutrophil chemotaxis. This is a bioinformatic and genetic signature, not a clinical trial in UC, and CXCR2 is outside the decision pool because a drug has been tried in IBD.",
+   "evidence_ids": [
+    "EV:chunk:ccd7cc761771",
+    "EV:chunk:a93c0a9b8786",
+    "EV:open_targets_assoc:7d06375723b1",
+    "EV:open_targets_drug:d584726e0cd6"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CPXM1",
+   "role": "target",
+   "statement": "CPXM1 (first-in-class) has essentially no UC literature: one paper lists it among proteins secreted by IFN-gamma-stimulated human intestinal endothelial cells and describes its IBD role as little known. Its case rests on the atlas (stromal, replicated expression) and not on papers, and there is no colitis perturbation study.",
+   "evidence_ids": [
+    "EV:shortlist_literature:79bd85b07bd0"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "LAIR2",
+   "role": "target",
+   "statement": "LAIR2 (first-in-class) is named in only a few lists or reviews; the one functional paper is outside IBD (a Lair1 knockout model of LAIR2 decoy overexpression with exaggerated inflammation in skin infection, no UC data). The literature is silent on UC.",
+   "evidence_ids": [
+    "EV:shortlist_literature:d24c4db29165"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "LILRA1",
+   "role": "biomarker",
+   "statement": "LILRA1 (first-in-class) appears in one IBD exome and expression analysis as upregulated and highly enriched in non-classical monocytes, while the paper's main variant findings concern other genes. No functional or colitis study exists.",
+   "evidence_ids": [
+    "EV:shortlist_literature:d3bb818acc2e"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "LYPD5",
+   "role": "target",
+   "statement": "LYPD5 (first-in-class) has no paper about the gene in UC or IBD in the dossier, so the literature is silent and cannot support or weaken it. CHRDL2 is similar, named only in lists or reviews with nothing specific.",
+   "evidence_ids": [
+    "EV:shortlist_literature:f8e4842e4de5"
+   ],
+   "numeric_claims": [],
+   "key": true
+  }
+ ],
+ "caveats": [
+  "Most first-in-class genes (CPXM1, CHRDL2, PCDH17, LAIR2, LYPD5, LILRA1, SGIP1, FIBIN, XKR9, FJX1, OLFML2B, CEACAM4, CYP4X1, SDR16C5) have little or no UC literature; absence is not evidence against them.",
+  "Genetics-list genes RORC, CFAP90 and FIGNL1, and the known-list genes KLK10, CXCL3 and PDPN, and repurposing gene GUCY1A1, were not examined individually in this run beyond the pool dossier; no genetic-list gene other than CEBPB had a UC-specific sentence.",
+  "Mouse colitis literature is contradictory for CHI3L1 and MMP10 (both protective and pathogenic reports), and for LY96 (early benefit but possible mucosal healing impairment).",
+  "Literature relations come from an LLM extractor with verbatim validation; PubTator relations were not queried. Many biomarker claims are bioinformatic signatures from public GEO data without independent validation.",
+  "Drug names are cited from the clinical-indications records with the pool dossier's literature records; none of the pool drugs has been tried in UC per those records."
+ ]
+}

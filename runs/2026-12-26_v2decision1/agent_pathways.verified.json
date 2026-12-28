@@ -1,0 +1,233 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "role": "pathway",
+   "statement": "NFkB activity is higher in inflamed UC than control in every cohort tested [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8]. JAK-STAT, TNFa, MAPK, PI3K, TGFb, EGFR and Hypoxia also rise in every cohort, so these are the most robust pathway signals but also broad, non-specific inflammation readouts.",
+   "evidence_ids": [
+    "EV:pathway_activity:83609ee9d45c",
+    "EV:pathway_activity:857e4a238866",
+    "EV:pathway_activity:354d06d55f30",
+    "EV:pathway_activity:760b4b053494",
+    "EV:pathway_activity:3eaa6c455429",
+    "EV:pathway_activity:c1edd8eab753",
+    "EV:pathway_activity:6bce27c2d6df",
+    "EV:pathway_activity:2dff0fb8bf66"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:83609ee9d45c",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "8",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "role": "pathway",
+   "statement": "WNT is up in most cohorts but not all (cohorts_up [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=7]; GSE73661 shows no change). Androgen goes down in several cohorts and p53 shows no consistent change, so not every pathway moves with inflammation.",
+   "evidence_ids": [
+    "EV:pathway_activity:6a53d23117b3",
+    "EV:pathway_activity:26c4b49f5c57",
+    "EV:pathway_activity:f22c2605df7f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:6a53d23117b3",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "7",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "mechanism",
+   "statement": "The CEBPB regulon, a genetics-first pool gene, is more active in inflamed UC in every cohort [type=tf_activity; source=ANALYSIS:pathways; cohorts_up=8]. This supports a robust inflammatory transcriptional node, but the activity is inferred from target genes, is not specific to one cell type, and a transcription factor is a hard drug target.",
+   "evidence_ids": [
+    "EV:tf_activity:542343dc839a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tf_activity:542343dc839a",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "8",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "role": "mechanism",
+   "statement": "The RORC regulon, a genetics-first pool gene, is more active in inflamed UC in most cohorts [type=tf_activity; source=ANALYSIS:pathways; cohorts_up=7]. Target-based activity is raised, which does not by itself show that restoring RORC would help; the intervention direction needs checking before testing.",
+   "evidence_ids": [
+    "EV:tf_activity:0f6f1dd80011"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:tf_activity:0f6f1dd80011",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "7",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "role": "mechanism",
+   "statement": "In Gubatan 2026 inflamed mucosa, CXCL1 from inflammatory fibroblasts to CXCR2 on neutrophils has a log2 change versus uninflamed of [type=cell_communication; source=ANALYSIS:communication; log2_change=3.871]. The same sender also reaches ACKR1 endothelial cells, and neutrophils themselves make about half of CXCL1 transcripts in that dataset; this is co-expression, not proof of signalling.",
+   "evidence_ids": [
+    "EV:communication:6e4642a43aa7",
+    "EV:communication:80c65b5ce89d",
+    "EV:communication:32cb55a48806",
+    "EV:sc_summary:b36f0e2e423a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:communication:6e4642a43aa7",
+     "field": [
+      "log2_change"
+     ],
+     "display": "3.871",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 is the receiver of the fibroblast CXCL1 and neutrophil CXCL8 circuits in inflamed mucosa, so it acts as much as a neutrophil autocrine loop as a stromal one. It is already drug-targeted outside UC: the antagonist MK-7123 lowered neutrophil counts in a COPD proof-of-concept trial, with discontinuations for low counts at higher doses, a class safety concern.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:drug_literature:98efb743d8b2",
+    "EV:communication:32cb55a48806",
+    "EV:communication:5e24424d19bf"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "role": "mechanism",
+   "statement": "CXCL3 reaches CXCR2 on neutrophils from monocyte-derived macrophages, but the change versus uninflamed is near zero for the Neutrophil PADI4 receiver ([type=cell_communication; source=ANALYSIS:communication; log2_change=0.125]) and positive only for plain Neutrophil. The circuit is largely present in uninflamed mucosa too, which weakens it as an inflammation-specific axis.",
+   "evidence_ids": [
+    "EV:communication:2ede648e3b32",
+    "EV:communication:9cd681ec9e9a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:communication:2ede648e3b32",
+     "field": [
+      "log2_change"
+     ],
+     "display": "0.125",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "mechanism",
+   "statement": "INHBA (activin A) from inflammatory fibroblasts pairs with TGFBR3 on smooth muscle, NK and ACKR1 endothelial cells in inflamed mucosa only (score [type=cell_communication; source=ANALYSIS:communication; score_inflamed=66.463], zero in uninflamed). Scores are low and TGFBR3 is a co-receptor, so this is weak, co-expression-only support.",
+   "evidence_ids": [
+    "EV:communication:7b7ab7fd3d40",
+    "EV:communication:a1415576b6bd",
+    "EV:communication:3d75194bd8d2"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:communication:7b7ab7fd3d40",
+     "field": [
+      "score_inflamed"
+     ],
+     "display": "66.463",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "mechanism",
+   "statement": "SELP from ACKR1 endothelial cells pairs with SELPLG on neutrophil states only in inflamed mucosa (score [type=cell_communication; source=ANALYSIS:communication; score_inflamed=17.753], zero in uninflamed), a specific endothelium-to-neutrophil recruitment circuit. The score is low in absolute terms and this is co-expression, not signalling.",
+   "evidence_ids": [
+    "EV:communication:56866c920a31"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:communication:56866c920a31",
+     "field": [
+      "score_inflamed"
+     ],
+     "display": "17.753",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target",
+   "statement": "My communication query for CHI3L1 returned no ligand-receptor pair (my interpretation: there is no defined sender-receiver circuit for it in this dataset). Its support rests on bulk expression and its fibroblast origin, not on a defined cell-cell signal.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:discovery_profile:b3f7b3e784f8"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "LY96",
+   "role": "target",
+   "statement": "My communication query for LY96 (MD-2) returned no ligand-receptor pair (my interpretation: the single-cell data cannot place it in a specific circuit). Its case therefore rests on other evidence in the pool dossier rather than on my pathway and circuit data.",
+   "evidence_ids": [
+    "EV:discovery_profile:2934bc5c46fd"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "role": "mechanism",
+   "statement": "The neutrophil OSM to IL6ST on LP fibroblast circuit is not stronger in inflamed mucosa (log2 change [type=cell_communication; source=ANALYSIS:communication; log2_change=-0.709]), so a neutrophil OSM signal to fibroblasts is present at baseline in uninflamed samples too. This is a negative result for the idea that the circuit rises with inflammation, apart from the Neutrophil PADI4 state where it appears only in inflamed tissue.",
+   "evidence_ids": [
+    "EV:communication:df2dc588b586",
+    "EV:communication:4d0d45341a1c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:communication:df2dc588b586",
+     "field": [
+      "log2_change"
+     ],
+     "display": "-0.709",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "PCDH17",
+   "role": "target",
+   "statement": "PCDH17 is up in all eight cohorts in the pool dossier, but I did not test it in the communication data; my pathway data neither support nor weaken it. The same applies to CPXM1, CHRDL2, LAIR2, LYPD5, LILRA1 and FIBIN: unchecked here.",
+   "evidence_ids": [
+    "EV:discovery_profile:abe6315cb430"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "PROGENy and CollecTRI activities are inferred from bulk biopsy transcriptomes; they mix tissue composition (immune influx) with intrinsic change, and many pathways rise together in inflamed mucosa.",
+  "Ligand-receptor scores are co-expression in one single-cell dataset (Gubatan 2026), not proof of signalling, and neutrophil-related circuits cannot be replicated in other atlases.",
+  "I queried communication only for CXCL1, CXCL3, CXCR2, OSM, INHBA, SELP, CHI3L1 and LY96; most first-in-class and genetics-first pool genes were not examined in detail, so no support or refutation from my tools should be inferred for them.",
+  "Drug-stage claims rely on the drug_literature record for CXCR2 only; other drugs are not named here."
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "agent": "agente-expresion",
+ "findings": [
+  {
+   "gene": "CPXM1",
+   "role": "target",
+   "statement": "CPXM1 rises in UC biopsies with a pooled log2FC of [gene=CPXM1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.8968], and the rise is significant in most cohorts and in none of them downwards. It is larger in inflamed mucosa than in non-inflamed mucosa of the same patient (paired inflamed vs non-inflamed log2FC [gene=CPXM1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.44]), but it is also raised in non-inflamed mucosa versus control, so it tracks both the disease and local inflammation.",
+   "evidence_ids": [
+    "EV:expression_meta:79bd85b07bd0",
+    "EV:omics_de:f62a592eb4eb",
+    "EV:omics_de:325aefdda7e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:79bd85b07bd0",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.8968",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:f62a592eb4eb",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.44",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CHRDL2",
+   "role": "target",
+   "statement": "CHRDL2 is up in UC with pooled log2FC [gene=CHRDL2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.288], significant upward in most cohorts and downward in none. Heterogeneity between cohorts is very high, so the size is uncertain although the direction is consistent.",
+   "evidence_ids": [
+    "EV:expression_meta:c77baf64a62b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:c77baf64a62b",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.288",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "PCDH17",
+   "role": "target_and_biomarker",
+   "statement": "PCDH17 is up in UC with pooled log2FC [gene=PCDH17; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.625], significant upward in every cohort, with only moderate heterogeneity between cohorts. The direction is therefore the most consistent of the genes I queried.",
+   "evidence_ids": [
+    "EV:expression_meta:abe6315cb430"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:abe6315cb430",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.625",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "SERPINB5",
+   "role": "target_and_biomarker",
+   "statement": "SERPINB5 is up in every cohort (pooled log2FC [gene=SERPINB5; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.0075]). The paired inflamed vs non-inflamed change is [gene=SERPINB5; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=2.0451], so it marks local inflammation. The independent proteomics study sees the same direction at protein level (log2 ratio [gene=SERPINB5; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.322]), a much smaller change that the authors did not call significant.",
+   "evidence_ids": [
+    "EV:expression_meta:8e8276a3179a",
+    "EV:omics_de:66ecf1e5de05",
+    "EV:proteomics_de:8e8276a3179a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:8e8276a3179a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.0075",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:66ecf1e5de05",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.0451",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:proteomics_de:8e8276a3179a",
+     "field": [
+      "log2_ratio"
+     ],
+     "display": "0.322",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "statement": "CHI3L1 is strongly up, pooled log2FC [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9126], in every cohort. The protein also rises in the independent proteomics (log2 ratio [gene=CHI3L1; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.607]), though the authors did not call it significant. My interpretation is that this makes it a strong biomarker.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:proteomics_de:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.9126",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:proteomics_de:b3f7b3e784f8",
+     "field": [
+      "log2_ratio"
+     ],
+     "display": "0.607",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "MMP10",
+   "role": "biomarker",
+   "statement": "MMP10 is up in every cohort, pooled log2FC [gene=MMP10; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.9133], but heterogeneity is extreme, so the size differs a lot between cohorts. A consistent direction with an unstable size suits a biomarker; I have no expression evidence for it as a target.",
+   "evidence_ids": [
+    "EV:expression_meta:43ccd4c18cba"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:43ccd4c18cba",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.9133",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CFB",
+   "role": "target",
+   "statement": "CFB is up in UC, pooled log2FC [gene=CFB; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.24], significant upward in most cohorts. Safety is the concern: the protein is detected in [gene=CFB; type=normal_tissue_proteome; source=DATASET:GTEX_PROTEOME; vital_organs_where_detected=14] vital organs, although it is not tissue-enriched (a plasma complement protein). Systemic complement blockade is a real risk, so a colon-restricted delivery or a local test is the sensible first step.",
+   "evidence_ids": [
+    "EV:expression_meta:d0a797252888",
+    "EV:normal_tissue_proteome:d0a797252888"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:d0a797252888",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.24",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:normal_tissue_proteome:d0a797252888",
+     "field": [
+      "vital_organs_where_detected"
+     ],
+     "display": "14",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "INHBA",
+   "role": "target",
+   "statement": "INHBA is up in UC, pooled log2FC [gene=INHBA; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.6188], significant upward in every cohort in the pooled estimate and downward in none. Its cell source was not checked by my tools, so a contribution from infiltrating immune cells remains a caveat for the cell-context specialist.",
+   "evidence_ids": [
+    "EV:expression_meta:7c68a6ae5c9a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:7c68a6ae5c9a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.6188",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "SELP",
+   "role": "biomarker",
+   "statement": "SELP is up in every cohort, pooled log2FC [gene=SELP; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.1083], with a very small padj. It is mostly local to inflamed mucosa: the change in non-inflamed mucosa vs control is only [gene=SELP; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=0.4546], so by my reading it fits an activity biomarker better than a disease-level one.",
+   "evidence_ids": [
+    "EV:expression_meta:aa9a1b387402",
+    "EV:omics_de:78a67ac61d85"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:aa9a1b387402",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.1083",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:78a67ac61d85",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.4546",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "RORC",
+   "role": "mechanism",
+   "statement": "In biopsies RORC is modestly lower in UC, pooled log2FC [gene=RORC; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-0.5311], lower in most cohorts, which argues against any need to inhibit it. The fall is not local to inflamed mucosa: the paired inflamed vs non-inflamed padj is [gene=RORC; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; padj=0.364], so it looks like a disease-level shift, not an inflammation marker. The change is small and may reflect altered immune cell mix.",
+   "evidence_ids": [
+    "EV:expression_meta:0f6f1dd80011",
+    "EV:omics_de:753b02295cb0"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:0f6f1dd80011",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-0.5311",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:753b02295cb0",
+     "field": [
+      "padj"
+     ],
+     "display": "0.364",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "TUFM",
+   "role": "mechanism",
+   "statement": "TUFM expression in UC biopsies is lower, not higher: pooled log2FC [gene=TUFM; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-0.3127], significant downward in several cohorts and upward in none. The expression data therefore give no support for lowering it in the tissue, and I have no data in this run on its cell source.",
+   "evidence_ids": [
+    "EV:expression_meta:f61ba7796bc7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:f61ba7796bc7",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-0.3127",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CEBPB",
+   "role": "mechanism",
+   "statement": "CEBPB is up in every cohort, pooled log2FC [gene=CEBPB; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.2673]. The paired inflamed vs non-inflamed change is [gene=CEBPB; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=0.5093], so it tracks local inflammation; part of the bulk signal may come from infiltrating cells, which the cell-context specialist should check.",
+   "evidence_ids": [
+    "EV:expression_meta:542343dc839a",
+    "EV:omics_de:c48cfaa6f1a7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:542343dc839a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.2673",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:c48cfaa6f1a7",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.5093",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Pool genes not individually queried (LAIR2, LYPD5, LILRA1, SGIP1, FIBIN, XKR9, FJX1, OLFML2B, CEACAM4, CYP4X1, SDR16C5, KLK10, REG1B, CXCL1, CXCL3, PDPN, GUCY1A1, LY96, CFAP90, FIGNL1) are not commented on here: their lights come from the pool dossier only.",
+  "Microarray fold changes are compressed, so pooled sizes mix scales and heterogeneity is high for most genes.",
+  "Bulk increases in immune and endothelial genes may reflect infiltrating cells; composition adjustment and cell source are for the cell-context specialist.",
+  "Proteomics (Schniers 2019) shows the same direction for SERPINB5 and CHI3L1 but the authors did not call either significant.",
+  "Genetics, mouse-colitis and drug information in the pool dossier were not re-verified by this agent and are not asserted in the findings."
+ ]
+}

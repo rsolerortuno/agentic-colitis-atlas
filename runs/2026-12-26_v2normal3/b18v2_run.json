@@ -1,0 +1,72 @@
+{
+ "run": "2026-12-26_v2normal3",
+ "condition": "normal",
+ "package": "ucatlas",
+ "model": "claude-sonnet-5-5",
+ "map": null,
+ "started_utc": "2026-12-27T12:47:59+00:00",
+ "calls": [
+  {
+   "name": "agente-expresion",
+   "output": "agent_expression.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 1.3,
+   "cost_usd": 0.4166,
+   "turns": 52,
+   "minutes": 1.2,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.4166
+   },
+   "permission_denials": 0,
+   "tool_replies": 51,
+   "has_result": true
+  },
+  {
+   "name": "agente-celular",
+   "output": "agent_cells.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 1.2,
+   "cost_usd": 0.3834,
+   "turns": 47,
+   "minutes": 1.2,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.3834
+   },
+   "permission_denials": 0,
+   "tool_replies": 46,
+   "has_result": true
+  },
+  {
+   "name": "agente-vias",
+   "output": "agent_pathways.json",
+   "exit_code": 1,
+   "output_exists": false,
+   "wall_minutes": 0.7,
+   "cost_usd": 0.282,
+   "turns": 34,
+   "minutes": 0.6,
+   "is_error": true,
+   "stop_reason": "stop_sequence",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.282
+   },
+   "permission_denials": 0,
+   "tool_replies": 33,
+   "has_result": true
+  }
+ ],
+ "finished_utc": "2026-12-27T12:51:13+00:00",
+ "distinct_targets": null,
+ "complete": false,
+ "total_cost_usd": 1.082,
+ "graph_unchanged": true
+}

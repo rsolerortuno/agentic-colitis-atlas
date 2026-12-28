@@ -1,0 +1,163 @@
+{
+ "agent": "agente-literatura",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 is higher in UC mucosa in all eight cohorts (meta-analysis log2 fold change [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.84]). Literature in this corpus places the CXCR1/CXCR2 axis in UC neutrophil extracellular trap biology and calls CXCR1 and CXCR2 'potential neutrophil extracellular trap-related treatment targets in ulcerative colitis' from Mendelian randomization, colocalization and transcriptomic analysis; this is a computational source, not a clinical trial.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:chunk:ccd7cc761771",
+    "EV:chunk:b8b6878cc4d7",
+    "EV:chunk:a93c0a9b8786",
+    "EV:open_targets_drug:b6ab97730b13"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.84",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "MMP1",
+   "role": "biomarker",
+   "statement": "In a transcript analysis of mirikizumab-treated patients, 'transcripts significantly modified by mirikizumab correlate with key UC disease activity indices (modified Mayo score, Geboes Score, Robarts Histopathology Index) and include MMP1, MMP3, S100A8, and IL1B'. A separate study reports MMP1 as a diagnostic marker with strong performance, but in a UC-associated colorectal cancer setting, and a machine-predicted MMP1 inhibitor (ilomastat) is only a docking prediction.",
+   "evidence_ids": [
+    "EV:literature:8a5730511173",
+    "EV:literature:b7cef02b17a6",
+    "EV:literature:bfc8520ae2f5"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "mechanism",
+   "statement": "CHI3L1 'was significantly upregulated in UC patients and strongly correlated with NLRP3 inflammasome expression', and 'CHI3L1 promotes macrophage pyroptosis in ulcerative colitis via the BCAT1/NF-kappaB axis'. CHI3L1 has many literature links but no drug trial record in the corpus; a velpatasvir binding measurement is a bench finding, not a UC treatment result.",
+   "evidence_ids": [
+    "EV:literature:2fc20563c788",
+    "EV:literature:b362caea066b",
+    "EV:literature:111b19cdfe29",
+    "EV:literature:f6c45de2c4dd"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "IL1B",
+   "role": "target_and_biomarker",
+   "statement": "IL-1B is one of the genes named in a UC biomarker panel ('S100A8, IL-1B, CXCL1, TCN1, MMP10, GREM1, DUOX2 and SLC6A14 have been identified as credible potential biomarkers'). In tofacitinib trial data, non-responders showed upregulation of IL1B after treatment. The only IL-1B-blocking drug paper in the corpus is the CANTOS atherosclerosis trial, in which canakinumab 'was associated with a higher incidence of fatal infection than was placebo'; no UC trial of IL-1B blockade is in the corpus.",
+   "evidence_ids": [
+    "EV:literature:1fd9be308744",
+    "EV:literature:262711d3dcf3",
+    "EV:drug_literature:ea1b833cdd7a"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "IL6",
+   "role": "mechanism",
+   "statement": "In a mouse study, 'LysM-Cre+Mkrn2fl/fl mice showed increased amounts of IL-6 in the serum after lipopolysaccharide treatment and exhibited increased severity of experimental colitis, which was associated with increased IL-6'. No IL-6 blocking drug trial in UC is in the corpus (the drug_literature search for IL6 returned none), although Open Targets lists IL6-directed antibodies at approval stage.",
+   "evidence_ids": [
+    "EV:literature:6a4f84a92ec8"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "S100A8",
+   "role": "biomarker",
+   "statement": "S100A8 is named among credible UC biomarkers in a panel study and is part of a transcript set 'associated with endoscopic disease' (calprotectin S100A8 and S100A9 with inflammation, injury and innate immunity pathways). S100A8 was also 'overexpressed' in pancolitis in a transcriptomic study. These are associations, not a validated clinical assay.",
+   "evidence_ids": [
+    "EV:literature:aa6bd1636886",
+    "EV:literature:84b4bf458a59",
+    "EV:literature:347e445b0c25"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "LCN2",
+   "role": "biomarker",
+   "statement": "LCN2 is described as 'a potential diagnostic biomarker for ulcerative colitis-associated carcinogenesis related to disease duration', and 'lipocalin-2 (LCN2) is recognized as a potential fecal biomarker for UC' in a separate chunk. Its expression was higher in short-duration UC than in long-duration UC in the same study. Lipocalin-2 was also reported among the most elevated proteins in inflamed UC biopsies.",
+   "evidence_ids": [
+    "EV:literature:6fb1ac12a544",
+    "EV:literature:d51c8c1b2104",
+    "EV:chunk:70e101dc5a6e"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "DUOX2",
+   "role": "biomarker",
+   "statement": "DUOX2 was among the proteins 'most highly elevated in inflamed UC biopsies relative to HC' in a proteomic study, and is named in the UC biomarker panel that includes S100A8 and IL-1B. A compound named TLXDS is reported to alleviate UC 'by inhibiting DUOX2 overexpression', which is a mechanistic sentence, not a trial.",
+   "evidence_ids": [
+    "EV:literature:4720b127faf8",
+    "EV:literature:fe80697a88f3",
+    "EV:literature:8e1cd17f4bc3",
+    "EV:literature:29fe59966e76"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "TREM1",
+   "role": "target",
+   "statement": "TREM1 is listed among six biomarkers that 'showed promising results' in PMID 36923488 (with OSM, serum calprotectin, eNAMPT, nCD64 and CPa9-HNE). Its only drug paper in the corpus is nangibotide in septic shock, a phase 2b trial, and no UC literature relation for TREM1 exists in the graph; the UC evidence for TREM1 is therefore limited to this biomarker mention.",
+   "evidence_ids": [
+    "EV:drug_literature:fd862a0c1d11"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "JAK2",
+   "role": "target",
+   "statement": "JAK2 expression is weak in the meta-analysis (log2 fold change [gene=JAK2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=0.83]) and the record flags it as not significant, although all eight cohorts go the same direction. The UC trials in the corpus test JAK1-selective or pan-JAK drugs (tofacitinib, upadacitinib, filgotinib), so they do not isolate JAK2 as the target.",
+   "evidence_ids": [
+    "EV:expression_meta:c36b80d82ff8",
+    "EV:drug_literature:49bc397af584",
+    "EV:drug_literature:17e0fe9bec72",
+    "EV:drug_literature:5138fa77610a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:c36b80d82ff8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.83",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "OSM",
+   "role": "biomarker",
+   "statement": "OSM is among the six biomarkers 'with promising results' in PMID 36923488 (OSM, serum calprotectin, eNAMPT, nCD64, TREM1 and CPa9-HNE). A chunk describes OSM-high neutrophils with IL1B, CXCL1 and CXCR1/CXCR2 levels, a mechanistic association only. OSM has no literature relation record in the graph.",
+   "evidence_ids": [
+    "EV:chunk:cc1ed72ce3c2"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision pool file (RUN/decision_pool.json) was not found at the expected path runs/2026-12-26_v2k20hteam1/decision_pool.json, so pool genes were not systematically looked up; findings cover the convergence top list and genes that surfaced in literature searches.",
+  "Literature relations are machine-extracted by an LLM and verbatim-validated; PubTator3 relations are machine-extracted and not verbatim-checked. Neither is a clinical result.",
+  "Most leading candidates have no UC interventional trial in the corpus. Drug names appear only where a trial paper names them; Open Targets stage listings for IDO1, IL6, MMP1, CCL2, CD274 and CXCR2 (for example linrodostat, epacadostat, siltuximab, marimastat, carlumab, atezolizumab) have no corpus trial paper and are not used as evidence of UC efficacy.",
+  "The reparixin, canakinumab and nangibotide trial papers are in islet transplantation, atherosclerosis and septic shock respectively, not UC; they bear on target safety and pharmacology only.",
+  "The JAK2 expression record carries a significant flag of false despite a small adjusted p value; the JAK2 finding relies on the flag, not the p value.",
+  "Literature on CXCL8, CXCR2, IL1B, S100A8 and LCN2 is largely biomarker or bioinformatic; few sentences report a measured effect on clinical outcome.",
+  "Counts of cohorts and studies are given in words; no numeric claim is made beyond the annotated log2 fold changes."
+ ]
+}

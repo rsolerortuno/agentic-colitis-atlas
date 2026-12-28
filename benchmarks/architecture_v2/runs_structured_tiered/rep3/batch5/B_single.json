@@ -1,0 +1,278 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "bc5f07333840405689ad8291ff65691a7ffdf96b39166e5c31f04ca994a05bad",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.082968,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 15431,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2124,
+  "output_tokens_details": {
+   "thinking_tokens": 893
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15431,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2124,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 15431,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 15431
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2124,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 15431,
+   "webSearchRequests": 0,
+   "costUSD": 0.082968,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 893,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 15431,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g11v1.r30\",\"g11v1.r09\",\"g11v1.r19\",\"g11v1.r21\",\"g11v1.r24\",\"g11v1.r29\",\"g11v1.r33\",\"g11v1.r27\",\"g11v1.r11\",\"g11v1.r07\",\"g11v1.r12\",\"g11v1.r26\"],\"rationale\":\"Bulk up (padj 1.9e-6) and 5 cohorts significantly up. Adjusted change not significant (padj 0.4), so cell-composition driven. Surface unknown, vital-organ enriched, no MR support. Influx signal.\"},{\"id\":\"g09v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g09v1.r18\",\"g09v1.r07\",\"g09v1.r08\",\"g09v1.r11\",\"g09v1.r16\",\"g09v1.r17\",\"g09v1.r19\",\"g09v1.r26\",\"g09v1.r28\",\"g09v1.r05\",\"g09v1.r04\",\"g09v1.r09\"],\"rationale\":\"Bulk down (padj 1e-10), with all 8 cohorts significantly down and none opposite. The adjusted change reverses sign, so it is not tissue-intrinsic. Surface unknown, not vital-enriched, no MR records. Down and replicated gives loss_biomarker.\"},{\"id\":\"g08v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"insufficient\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g08v1.r04\",\"g08v1.r09\",\"g08v1.r12\",\"g08v1.r16\",\"g08v1.r18\",\"g08v1.r19\",\"g08v1.r21\",\"g08v1.r23\",\"g08v1.r24\",\"g08v1.r17\",\"g08v1.r20\",\"g08v1.r03\"],\"rationale\":\"Bulk down (padj 1e-10), with 8 cohorts significantly down. The adjusted change is not significant (padj 0.33). Annotated internal and enriched in vital organs (cerebellum). No MR records. Down and replicated gives loss_biomarker.\"},{\"id\":\"g02v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g02v1.r08\",\"g02v1.r03\",\"g02v1.r10\",\"g02v1.r14\",\"g02v1.r20\",\"g02v1.r25\",\"g02v1.r28\",\"g02v1.r32\",\"g02v1.r07\",\"g02v1.r22\",\"g02v1.r06\",\"g02v1.r01\",\"g02v1.r12\"],\"rationale\":\"Strongly up in bulk (padj 1.7e-23) and in 7 cohorts. After composition adjustment the change is not significant (padj 0.4), so it is not tissue-intrinsic. Surface-accessible, not vital-enriched, MR q>0.05. Influx signal.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g11v1.r30",
+     "g11v1.r09",
+     "g11v1.r19",
+     "g11v1.r21",
+     "g11v1.r24",
+     "g11v1.r29",
+     "g11v1.r33",
+     "g11v1.r27",
+     "g11v1.r11",
+     "g11v1.r07",
+     "g11v1.r12",
+     "g11v1.r26"
+    ],
+    "rationale": "Bulk up (padj 1.9e-6) and 5 cohorts significantly up. Adjusted change not significant (padj 0.4), so cell-composition driven. Surface unknown, vital-organ enriched, no MR support. Influx signal."
+   },
+   {
+    "id": "g09v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g09v1.r18",
+     "g09v1.r07",
+     "g09v1.r08",
+     "g09v1.r11",
+     "g09v1.r16",
+     "g09v1.r17",
+     "g09v1.r19",
+     "g09v1.r26",
+     "g09v1.r28",
+     "g09v1.r05",
+     "g09v1.r04",
+     "g09v1.r09"
+    ],
+    "rationale": "Bulk down (padj 1e-10), with all 8 cohorts significantly down and none opposite. The adjusted change reverses sign, so it is not tissue-intrinsic. Surface unknown, not vital-enriched, no MR records. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g08v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "genetic_support": "insufficient",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g08v1.r04",
+     "g08v1.r09",
+     "g08v1.r12",
+     "g08v1.r16",
+     "g08v1.r18",
+     "g08v1.r19",
+     "g08v1.r21",
+     "g08v1.r23",
+     "g08v1.r24",
+     "g08v1.r17",
+     "g08v1.r20",
+     "g08v1.r03"
+    ],
+    "rationale": "Bulk down (padj 1e-10), with 8 cohorts significantly down. The adjusted change is not significant (padj 0.33). Annotated internal and enriched in vital organs (cerebellum). No MR records. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g02v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g02v1.r08",
+     "g02v1.r03",
+     "g02v1.r10",
+     "g02v1.r14",
+     "g02v1.r20",
+     "g02v1.r25",
+     "g02v1.r28",
+     "g02v1.r32",
+     "g02v1.r07",
+     "g02v1.r22",
+     "g02v1.r06",
+     "g02v1.r01",
+     "g02v1.r12"
+    ],
+    "rationale": "Strongly up in bulk (padj 1.7e-23) and in 7 cohorts. After composition adjustment the change is not significant (padj 0.4), so it is not tissue-intrinsic. Surface-accessible, not vital-enriched, MR q>0.05. Influx signal."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g11v1.r30",
+    "g11v1.r09",
+    "g11v1.r19",
+    "g11v1.r21",
+    "g11v1.r24",
+    "g11v1.r29",
+    "g11v1.r33",
+    "g11v1.r27",
+    "g11v1.r11",
+    "g11v1.r07",
+    "g11v1.r12",
+    "g11v1.r26"
+   ],
+   "rationale": "Bulk up (padj 1.9e-6) and 5 cohorts significantly up. Adjusted change not significant (padj 0.4), so cell-composition driven. Surface unknown, vital-organ enriched, no MR support. Influx signal."
+  },
+  {
+   "id": "g09v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g09v1.r18",
+    "g09v1.r07",
+    "g09v1.r08",
+    "g09v1.r11",
+    "g09v1.r16",
+    "g09v1.r17",
+    "g09v1.r19",
+    "g09v1.r26",
+    "g09v1.r28",
+    "g09v1.r05",
+    "g09v1.r04",
+    "g09v1.r09"
+   ],
+   "rationale": "Bulk down (padj 1e-10), with all 8 cohorts significantly down and none opposite. The adjusted change reverses sign, so it is not tissue-intrinsic. Surface unknown, not vital-enriched, no MR records. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g08v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "genetic_support": "insufficient",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g08v1.r04",
+    "g08v1.r09",
+    "g08v1.r12",
+    "g08v1.r16",
+    "g08v1.r18",
+    "g08v1.r19",
+    "g08v1.r21",
+    "g08v1.r23",
+    "g08v1.r24",
+    "g08v1.r17",
+    "g08v1.r20",
+    "g08v1.r03"
+   ],
+   "rationale": "Bulk down (padj 1e-10), with 8 cohorts significantly down. The adjusted change is not significant (padj 0.33). Annotated internal and enriched in vital organs (cerebellum). No MR records. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g02v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g02v1.r08",
+    "g02v1.r03",
+    "g02v1.r10",
+    "g02v1.r14",
+    "g02v1.r20",
+    "g02v1.r25",
+    "g02v1.r28",
+    "g02v1.r32",
+    "g02v1.r07",
+    "g02v1.r22",
+    "g02v1.r06",
+    "g02v1.r01",
+    "g02v1.r12"
+   ],
+   "rationale": "Strongly up in bulk (padj 1.7e-23) and in 7 cohorts. After composition adjustment the change is not significant (padj 0.4), so it is not tissue-intrinsic. Surface-accessible, not vital-enriched, MR q>0.05. Influx signal."
+  }
+ ],
+ "elapsed_s": 13.7
+}

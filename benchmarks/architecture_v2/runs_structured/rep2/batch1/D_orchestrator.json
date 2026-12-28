@@ -1,0 +1,248 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "702b2e1a0bded182dbe9d2a9a7e4c416cc591a04f1534ad808b0dbcb53fdd480",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0843713,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16449,
+  "cache_read_input_tokens": 1013,
+  "output_tokens": 1847,
+  "output_tokens_details": {
+   "thinking_tokens": 716
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16449,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1847,
+    "cache_read_input_tokens": 1013,
+    "cache_creation_input_tokens": 16449,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16449
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1847,
+   "cacheReadInputTokens": 1013,
+   "cacheCreationInputTokens": 16449,
+   "webSearchRequests": 0,
+   "costUSD": 0.0843713,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 716,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16449,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g11v1.r30\",\"g11v1.r09\",\"g11v1.r19\",\"g11v1.r21\",\"g11v1.r24\",\"g11v1.r29\",\"g11v1.r33\",\"g11v1.r27\",\"g11v1.r11\",\"g11v1.r07\",\"g11v1.r12\",\"g11v1.r26\"],\"rationale\":\"Bulk up (log2fc 0.71, padj 1.9e-6); five cohorts significantly up, none down. Adjusted padj 0.4 means the change is not tissue-intrinsic, so it is an influx signal. Surface status unknown; vital-organ enriched; MR q all >=0.7.\"},{\"id\":\"g05v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g05v1.r06\",\"g05v1.r05\",\"g05v1.r20\",\"g05v1.r26\"],\"rationale\":\"No bulk_meta record for ENTITY_46, so direction and replication are insufficient. Adjusted change is significant and retained 0.61, so tissue-intrinsic. Surface unknown, not vital-enriched, MR q=1.0. Needs more data.\"},{\"id\":\"g03v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g03v1.r17\",\"g03v1.r01\",\"g03v1.r03\",\"g03v1.r09\",\"g03v1.r10\",\"g03v1.r12\",\"g03v1.r13\",\"g03v1.r14\",\"g03v1.r29\",\"g03v1.r18\",\"g03v1.r07\",\"g03v1.r25\",\"g03v1.r19\"],\"rationale\":\"Bulk down (log2fc -0.30, padj 1e-10); all eight cohorts significantly down. Adjusted change significant, retained 0.67. Surface, not vital-enriched, MR q=0.76. Down and replicated, so loss biomarker.\"},{\"id\":\"g06v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g06v1.r28\",\"g06v1.r10\",\"g06v1.r12\",\"g06v1.r07\",\"g06v1.r13\"],\"rationale\":\"No bulk_meta record for ENTITY_73 (the one present is ENTITY_97), so direction and replication are insufficient. Adjusted change significant, retained above 1 (capped), so tissue-intrinsic. Surface unknown, vital-enriched (heart), MR q>=0.9.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g11v1.r30",
+     "g11v1.r09",
+     "g11v1.r19",
+     "g11v1.r21",
+     "g11v1.r24",
+     "g11v1.r29",
+     "g11v1.r33",
+     "g11v1.r27",
+     "g11v1.r11",
+     "g11v1.r07",
+     "g11v1.r12",
+     "g11v1.r26"
+    ],
+    "rationale": "Bulk up (log2fc 0.71, padj 1.9e-6); five cohorts significantly up, none down. Adjusted padj 0.4 means the change is not tissue-intrinsic, so it is an influx signal. Surface status unknown; vital-organ enriched; MR q all >=0.7."
+   },
+   {
+    "id": "g05v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g05v1.r06",
+     "g05v1.r05",
+     "g05v1.r20",
+     "g05v1.r26"
+    ],
+    "rationale": "No bulk_meta record for ENTITY_46, so direction and replication are insufficient. Adjusted change is significant and retained 0.61, so tissue-intrinsic. Surface unknown, not vital-enriched, MR q=1.0. Needs more data."
+   },
+   {
+    "id": "g03v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g03v1.r17",
+     "g03v1.r01",
+     "g03v1.r03",
+     "g03v1.r09",
+     "g03v1.r10",
+     "g03v1.r12",
+     "g03v1.r13",
+     "g03v1.r14",
+     "g03v1.r29",
+     "g03v1.r18",
+     "g03v1.r07",
+     "g03v1.r25",
+     "g03v1.r19"
+    ],
+    "rationale": "Bulk down (log2fc -0.30, padj 1e-10); all eight cohorts significantly down. Adjusted change significant, retained 0.67. Surface, not vital-enriched, MR q=0.76. Down and replicated, so loss biomarker."
+   },
+   {
+    "id": "g06v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g06v1.r28",
+     "g06v1.r10",
+     "g06v1.r12",
+     "g06v1.r07",
+     "g06v1.r13"
+    ],
+    "rationale": "No bulk_meta record for ENTITY_73 (the one present is ENTITY_97), so direction and replication are insufficient. Adjusted change significant, retained above 1 (capped), so tissue-intrinsic. Surface unknown, vital-enriched (heart), MR q>=0.9."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g11v1.r30",
+    "g11v1.r09",
+    "g11v1.r19",
+    "g11v1.r21",
+    "g11v1.r24",
+    "g11v1.r29",
+    "g11v1.r33",
+    "g11v1.r27",
+    "g11v1.r11",
+    "g11v1.r07",
+    "g11v1.r12",
+    "g11v1.r26"
+   ],
+   "rationale": "Bulk up (log2fc 0.71, padj 1.9e-6); five cohorts significantly up, none down. Adjusted padj 0.4 means the change is not tissue-intrinsic, so it is an influx signal. Surface status unknown; vital-organ enriched; MR q all >=0.7."
+  },
+  {
+   "id": "g05v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g05v1.r06",
+    "g05v1.r05",
+    "g05v1.r20",
+    "g05v1.r26"
+   ],
+   "rationale": "No bulk_meta record for ENTITY_46, so direction and replication are insufficient. Adjusted change is significant and retained 0.61, so tissue-intrinsic. Surface unknown, not vital-enriched, MR q=1.0. Needs more data."
+  },
+  {
+   "id": "g03v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g03v1.r17",
+    "g03v1.r01",
+    "g03v1.r03",
+    "g03v1.r09",
+    "g03v1.r10",
+    "g03v1.r12",
+    "g03v1.r13",
+    "g03v1.r14",
+    "g03v1.r29",
+    "g03v1.r18",
+    "g03v1.r07",
+    "g03v1.r25",
+    "g03v1.r19"
+   ],
+   "rationale": "Bulk down (log2fc -0.30, padj 1e-10); all eight cohorts significantly down. Adjusted change significant, retained 0.67. Surface, not vital-enriched, MR q=0.76. Down and replicated, so loss biomarker."
+  },
+  {
+   "id": "g06v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g06v1.r28",
+    "g06v1.r10",
+    "g06v1.r12",
+    "g06v1.r07",
+    "g06v1.r13"
+   ],
+   "rationale": "No bulk_meta record for ENTITY_73 (the one present is ENTITY_97), so direction and replication are insufficient. Adjusted change significant, retained above 1 (capped), so tissue-intrinsic. Surface unknown, vital-enriched (heart), MR q>=0.9."
+  }
+ ],
+ "elapsed_s": 11.7
+}

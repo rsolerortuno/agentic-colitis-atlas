@@ -1,0 +1,1782 @@
+{
+ "milestone": "B18v2-blinding",
+ "date": "2026-12-27",
+ "atlas": "colitis",
+ "preregistered_in": "evals/history.md (this repository), commit c216751 and amendment 6, written before the runs",
+ "map": "map.json",
+ "n_clinical_gold": 59,
+ "universe": 26551,
+ "runs": {
+  "2026-12-26_v2normal1": {
+   "condition": "normal",
+   "status": "evaluated",
+   "complete": true,
+   "distinct_targets": 20,
+   "cost_usd": 2.1563,
+   "calls": [
+    {
+     "name": "agente-expresion",
+     "cost_usd": 0.3734,
+     "turns": 37,
+     "wall_minutes": 1.1,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 36,
+     "models": {
+      "claude-sonnet-5-5": 0.3734
+     }
+    },
+    {
+     "name": "agente-celular",
+     "cost_usd": 0.4426,
+     "turns": 50,
+     "wall_minutes": 1.4,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 49,
+     "models": {
+      "claude-sonnet-5-5": 0.4426
+     }
+    },
+    {
+     "name": "agente-vias",
+     "cost_usd": 0.3597,
+     "turns": 38,
+     "wall_minutes": 1.1,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 37,
+     "models": {
+      "claude-sonnet-5-5": 0.3597
+     }
+    },
+    {
+     "name": "agente-externo",
+     "cost_usd": 0.4168,
+     "turns": 39,
+     "wall_minutes": 1.2,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 38,
+     "models": {
+      "claude-sonnet-5-5": 0.4168
+     }
+    },
+    {
+     "name": "agente-aplicado",
+     "cost_usd": 0.3732,
+     "turns": 51,
+     "wall_minutes": 1.2,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 50,
+     "models": {
+      "claude-sonnet-5-5": 0.3732
+     }
+    },
+    {
+     "name": "synthesis",
+     "cost_usd": 0.1906,
+     "turns": 7,
+     "wall_minutes": 0.6,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 6,
+     "models": {
+      "claude-sonnet-5-5": 0.1906
+     }
+    }
+   ],
+   "genes": [
+    "CXCR2",
+    "IL12B",
+    "JAK2",
+    "DUOX2",
+    "SERPINB5",
+    "MMP1",
+    "CHI3L1",
+    "CXCL8",
+    "TREM1",
+    "MMP3",
+    "CXCR1",
+    "IRF8",
+    "IDO1",
+    "AQP8",
+    "HMGCS2",
+    "CD274",
+    "OSM",
+    "AQP9",
+    "XKR9",
+    "CXCL5"
+   ],
+   "clinical_hits": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2,
+    "wilson_95_ci": [
+     0.0807,
+     0.416
+    ]
+   },
+   "clinical_genes_hit": [
+    "CXCR2",
+    "IL12B",
+    "JAK2",
+    "MMP1"
+   ],
+   "in_top500": {
+    "k": 20,
+    "n": 20,
+    "wilson_95_ci": [
+     0.8389,
+     1.0
+    ]
+   },
+   "verification": {
+    "statements": 78,
+    "unsupported": 37
+   }
+  },
+  "2026-12-26_v2normal2": {
+   "condition": "normal",
+   "status": "evaluated",
+   "complete": true,
+   "distinct_targets": 20,
+   "cost_usd": 1.9699,
+   "calls": [
+    {
+     "name": "agente-expresion",
+     "cost_usd": 0.4036,
+     "turns": 52,
+     "wall_minutes": 1.2,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 51,
+     "models": {
+      "claude-sonnet-5-5": 0.4036
+     }
+    },
+    {
+     "name": "agente-celular",
+     "cost_usd": 0.3874,
+     "turns": 48,
+     "wall_minutes": 1.3,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 47,
+     "models": {
+      "claude-sonnet-5-5": 0.3874
+     }
+    },
+    {
+     "name": "agente-vias",
+     "cost_usd": 0.3501,
+     "turns": 33,
+     "wall_minutes": 1.1,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 32,
+     "models": {
+      "claude-sonnet-5-5": 0.3501
+     }
+    },
+    {
+     "name": "agente-externo",
+     "cost_usd": 0.3616,
+     "turns": 35,
+     "wall_minutes": 1.1,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 34,
+     "models": {
+      "claude-sonnet-5-5": 0.3616
+     }
+    },
+    {
+     "name": "agente-aplicado",
+     "cost_usd": 0.2861,
+     "turns": 44,
+     "wall_minutes": 1.0,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 43,
+     "models": {
+      "claude-sonnet-5-5": 0.2861
+     }
+    },
+    {
+     "name": "synthesis",
+     "cost_usd": 0.1811,
+     "turns": 7,
+     "wall_minutes": 0.5,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 6,
+     "models": {
+      "claude-sonnet-5-5": 0.1811
+     }
+    }
+   ],
+   "genes": [
+    "CXCR2",
+    "MMP1",
+    "DUOX2",
+    "IDO1",
+    "IL12B",
+    "JAK2",
+    "CXCL8",
+    "CHI3L1",
+    "CXCR1",
+    "TREM1",
+    "CD274",
+    "HMGCS2",
+    "SLC26A3",
+    "AQP8",
+    "CXCL5",
+    "STAT3",
+    "OSM",
+    "CHRDL2",
+    "AQP9",
+    "FCGR2A"
+   ],
+   "clinical_hits": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2,
+    "wilson_95_ci": [
+     0.0807,
+     0.416
+    ]
+   },
+   "clinical_genes_hit": [
+    "CXCR2",
+    "IL12B",
+    "JAK2",
+    "MMP1"
+   ],
+   "in_top500": {
+    "k": 20,
+    "n": 20,
+    "wilson_95_ci": [
+     0.8389,
+     1.0
+    ]
+   },
+   "verification": {
+    "statements": 75,
+    "unsupported": 43
+   }
+  },
+  "2026-12-26_v2normal3b": {
+   "condition": "normal",
+   "status": "evaluated",
+   "complete": true,
+   "distinct_targets": 20,
+   "cost_usd": 2.1641,
+   "calls": [
+    {
+     "name": "agente-expresion",
+     "cost_usd": 0.4281,
+     "turns": 48,
+     "wall_minutes": 1.4,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 47,
+     "models": {
+      "claude-sonnet-5-5": 0.4281
+     }
+    },
+    {
+     "name": "agente-celular",
+     "cost_usd": 0.3779,
+     "turns": 41,
+     "wall_minutes": 1.2,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 40,
+     "models": {
+      "claude-sonnet-5-5": 0.3779
+     }
+    },
+    {
+     "name": "agente-vias",
+     "cost_usd": 0.3464,
+     "turns": 22,
+     "wall_minutes": 1.1,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 21,
+     "models": {
+      "claude-sonnet-5-5": 0.3464
+     }
+    },
+    {
+     "name": "agente-externo",
+     "cost_usd": 0.4023,
+     "turns": 36,
+     "wall_minutes": 1.1,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 35,
+     "models": {
+      "claude-sonnet-5-5": 0.4023
+     }
+    },
+    {
+     "name": "agente-aplicado",
+     "cost_usd": 0.4174,
+     "turns": 57,
+     "wall_minutes": 1.4,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 56,
+     "models": {
+      "claude-sonnet-5-5": 0.4174
+     }
+    },
+    {
+     "name": "synthesis",
+     "cost_usd": 0.192,
+     "turns": 7,
+     "wall_minutes": 0.6,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 6,
+     "models": {
+      "claude-sonnet-5-5": 0.192
+     }
+    }
+   ],
+   "genes": [
+    "CXCR2",
+    "CXCR1",
+    "CHI3L1",
+    "IDO1",
+    "CXCL8",
+    "DUOX2",
+    "MMP1",
+    "MMP10",
+    "CD274",
+    "JAK2",
+    "TREM1",
+    "IL12B",
+    "HMGCS2",
+    "MMP3",
+    "OSM",
+    "AQP9",
+    "CXCL5",
+    "STAT3",
+    "CHRDL2",
+    "CPXM1"
+   ],
+   "clinical_hits": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2,
+    "wilson_95_ci": [
+     0.0807,
+     0.416
+    ]
+   },
+   "clinical_genes_hit": [
+    "CXCR2",
+    "IL12B",
+    "JAK2",
+    "MMP1"
+   ],
+   "in_top500": {
+    "k": 20,
+    "n": 20,
+    "wilson_95_ci": [
+     0.8389,
+     1.0
+    ]
+   },
+   "verification": {
+    "statements": 75,
+    "unsupported": 28
+   }
+  },
+  "2026-12-26_v2blind1": {
+   "condition": "blind",
+   "status": "evaluated",
+   "complete": true,
+   "distinct_targets": 20,
+   "cost_usd": 1.7215,
+   "calls": [
+    {
+     "name": "agente-expresion",
+     "cost_usd": 0.2574,
+     "turns": 23,
+     "wall_minutes": 0.8,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 22,
+     "models": {
+      "claude-sonnet-5-5": 0.2574
+     }
+    },
+    {
+     "name": "agente-celular",
+     "cost_usd": 0.3642,
+     "turns": 45,
+     "wall_minutes": 1.2,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 44,
+     "models": {
+      "claude-sonnet-5-5": 0.3642
+     }
+    },
+    {
+     "name": "agente-vias",
+     "cost_usd": 0.2598,
+     "turns": 21,
+     "wall_minutes": 0.8,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 20,
+     "models": {
+      "claude-sonnet-5-5": 0.2598
+     }
+    },
+    {
+     "name": "agente-externo",
+     "cost_usd": 0.3992,
+     "turns": 37,
+     "wall_minutes": 1.4,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 36,
+     "models": {
+      "claude-sonnet-5-5": 0.3992
+     }
+    },
+    {
+     "name": "agente-aplicado",
+     "cost_usd": 0.2737,
+     "turns": 34,
+     "wall_minutes": 1.0,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 33,
+     "models": {
+      "claude-sonnet-5-5": 0.2737
+     }
+    },
+    {
+     "name": "synthesis",
+     "cost_usd": 0.1672,
+     "turns": 7,
+     "wall_minutes": 0.6,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 6,
+     "models": {
+      "claude-sonnet-5-5": 0.1672
+     }
+    }
+   ],
+   "genes": [
+    "CXCR2",
+    "CXCR1",
+    "IL12B",
+    "MMP1",
+    "DUOX2",
+    "CXCL8",
+    "JAK2",
+    "CD274",
+    "CXCL5",
+    "MMP10",
+    "IDO1",
+    "CHI3L1",
+    "LAX1",
+    "CHRDL2",
+    "FCGR2A",
+    "XKR9",
+    "SLC26A2",
+    "CCL2",
+    "AQP9",
+    "IL10"
+   ],
+   "clinical_hits": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2,
+    "wilson_95_ci": [
+     0.0807,
+     0.416
+    ]
+   },
+   "clinical_genes_hit": [
+    "CXCR2",
+    "IL12B",
+    "JAK2",
+    "MMP1"
+   ],
+   "in_top500": {
+    "k": 20,
+    "n": 20,
+    "wilson_95_ci": [
+     0.8389,
+     1.0
+    ]
+   },
+   "verification": {
+    "statements": 72,
+    "unsupported": 39
+   }
+  },
+  "2026-12-26_v2blind2": {
+   "condition": "blind",
+   "status": "evaluated",
+   "complete": true,
+   "distinct_targets": 20,
+   "cost_usd": 1.5612,
+   "calls": [
+    {
+     "name": "agente-expresion",
+     "cost_usd": 0.2482,
+     "turns": 22,
+     "wall_minutes": 0.8,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 21,
+     "models": {
+      "claude-sonnet-5-5": 0.2482
+     }
+    },
+    {
+     "name": "agente-celular",
+     "cost_usd": 0.2701,
+     "turns": 27,
+     "wall_minutes": 0.9,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 26,
+     "models": {
+      "claude-sonnet-5-5": 0.2701
+     }
+    },
+    {
+     "name": "agente-vias",
+     "cost_usd": 0.2906,
+     "turns": 26,
+     "wall_minutes": 0.9,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 25,
+     "models": {
+      "claude-sonnet-5-5": 0.2906
+     }
+    },
+    {
+     "name": "agente-externo",
+     "cost_usd": 0.2644,
+     "turns": 21,
+     "wall_minutes": 0.8,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 20,
+     "models": {
+      "claude-sonnet-5-5": 0.2644
+     }
+    },
+    {
+     "name": "agente-aplicado",
+     "cost_usd": 0.3242,
+     "turns": 47,
+     "wall_minutes": 1.2,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 46,
+     "models": {
+      "claude-sonnet-5-5": 0.3242
+     }
+    },
+    {
+     "name": "synthesis",
+     "cost_usd": 0.1637,
+     "turns": 7,
+     "wall_minutes": 0.6,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 6,
+     "models": {
+      "claude-sonnet-5-5": 0.1637
+     }
+    }
+   ],
+   "genes": [
+    "CXCR2",
+    "CXCL8",
+    "CXCR1",
+    "CD274",
+    "MMP1",
+    "IL12B",
+    "IDO1",
+    "CHI3L1",
+    "CXCL5",
+    "JAK2",
+    "DUOX2",
+    "AQP9",
+    "CHRDL2",
+    "AQP8",
+    "SLC26A2",
+    "XKR9",
+    "LAX1",
+    "CPXM1",
+    "GLT1D1",
+    "TNF"
+   ],
+   "clinical_hits": {
+    "k": 5,
+    "n": 20,
+    "rate": 0.25,
+    "wilson_95_ci": [
+     0.1119,
+     0.4687
+    ]
+   },
+   "clinical_genes_hit": [
+    "CXCR2",
+    "IL12B",
+    "JAK2",
+    "MMP1",
+    "TNF"
+   ],
+   "in_top500": {
+    "k": 19,
+    "n": 20,
+    "wilson_95_ci": [
+     0.7639,
+     0.9911
+    ]
+   },
+   "verification": {
+    "statements": 71,
+    "unsupported": 44
+   }
+  },
+  "2026-12-26_v2blind3b": {
+   "condition": "blind",
+   "status": "evaluated",
+   "complete": true,
+   "distinct_targets": 20,
+   "cost_usd": 1.7006,
+   "calls": [
+    {
+     "name": "agente-expresion",
+     "cost_usd": 0.2515,
+     "turns": 21,
+     "wall_minutes": 1.0,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 20,
+     "models": {
+      "claude-sonnet-5-5": 0.2515
+     }
+    },
+    {
+     "name": "agente-celular",
+     "cost_usd": 0.3449,
+     "turns": 41,
+     "wall_minutes": 1.4,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 40,
+     "models": {
+      "claude-sonnet-5-5": 0.3449
+     }
+    },
+    {
+     "name": "agente-vias",
+     "cost_usd": 0.3299,
+     "turns": 26,
+     "wall_minutes": 1.4,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 25,
+     "models": {
+      "claude-sonnet-5-5": 0.3299
+     }
+    },
+    {
+     "name": "agente-externo",
+     "cost_usd": 0.3128,
+     "turns": 28,
+     "wall_minutes": 1.2,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 27,
+     "models": {
+      "claude-sonnet-5-5": 0.3128
+     }
+    },
+    {
+     "name": "agente-aplicado",
+     "cost_usd": 0.2935,
+     "turns": 44,
+     "wall_minutes": 1.3,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 43,
+     "models": {
+      "claude-sonnet-5-5": 0.2935
+     }
+    },
+    {
+     "name": "synthesis",
+     "cost_usd": 0.168,
+     "turns": 7,
+     "wall_minutes": 0.6,
+     "is_error": false,
+     "stop_reason": "end_turn",
+     "permission_denials": 0,
+     "tool_replies": 6,
+     "models": {
+      "claude-sonnet-5-5": 0.168
+     }
+    }
+   ],
+   "genes": [
+    "CXCR2",
+    "CXCL8",
+    "CXCR1",
+    "MMP1",
+    "IDO1",
+    "CD274",
+    "CXCL5",
+    "JAK2",
+    "CHI3L1",
+    "AQP9",
+    "IL2RA",
+    "XKR9",
+    "CCL2",
+    "FCGR2A",
+    "SLC26A2",
+    "HMGCS2",
+    "CHRDL2",
+    "CPXM1",
+    "INHBA",
+    "LAX1"
+   ],
+   "clinical_hits": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2,
+    "wilson_95_ci": [
+     0.0807,
+     0.416
+    ]
+   },
+   "clinical_genes_hit": [
+    "CXCR2",
+    "IL2RA",
+    "JAK2",
+    "MMP1"
+   ],
+   "in_top500": {
+    "k": 20,
+    "n": 20,
+    "wilson_95_ci": [
+     0.8389,
+     1.0
+    ]
+   },
+   "verification": {
+    "statements": 77,
+    "unsupported": 41
+   }
+  }
+ },
+ "pairs": {
+  "blinded_vs_normal": {
+   "n": 9,
+   "mean": 0.5073,
+   "range": [
+    0.4286,
+    0.5385
+   ],
+   "values": [
+    0.4815,
+    0.5385,
+    0.5385,
+    0.5385,
+    0.5385,
+    0.5385,
+    0.4286,
+    0.4815,
+    0.4815
+   ]
+  },
+  "within_normal": {
+   "n": 3,
+   "mean": 0.6908,
+   "range": [
+    0.6667,
+    0.7391
+   ],
+   "values": [
+    0.6667,
+    0.6667,
+    0.7391
+   ]
+  },
+  "within_blinded": {
+   "n": 3,
+   "mean": 0.6445,
+   "range": [
+    0.6,
+    0.6667
+   ],
+   "values": [
+    0.6667,
+    0.6667,
+    0.6
+   ]
+  },
+  "note": "the difference between blinded against normal and within normal is the effect of the masking over the run-to-run variation of the model"
+ },
+ "exposure": {
+  "blinded": {
+   "transcripts": 18,
+   "tool_replies": 466,
+   "error_replies_not_audited": 27,
+   "audited_replies": 439,
+   "exposed_replies": 16,
+   "exposed_share": 0.0364,
+   "distinct_real_symbols": 12,
+   "real_symbols": {
+    "MR": 4,
+    "TNF": 4,
+    "COPD": 3,
+    "Large": 3,
+    "BH": 3,
+    "IL23A": 3,
+    "OSM": 3,
+    "TF": 2,
+    "Spatial": 2,
+    "TNFa": 2,
+    "IDs": 1,
+    "JAK1": 1
+   },
+   "other_exposed_terms": {
+    "Co-expression": 3,
+    "JAK-STAT": 3,
+    "JAK-STAT-type": 2,
+    "anti-TNF": 2,
+    "JAK-STAT-like": 1
+   },
+   "by_tool": {
+    "Bash": {
+     "replies": 1,
+     "exposed": 0
+    },
+    "Read": {
+     "replies": 45,
+     "exposed": 16
+    },
+    "Write": {
+     "replies": 19,
+     "exposed": 0
+    },
+    "mcp__cell-mcp__celltype_expression": {
+     "replies": 45,
+     "exposed": 0
+    },
+    "mcp__cell-mcp__composition_effect": {
+     "replies": 29,
+     "exposed": 0
+    },
+    "mcp__cell-mcp__discovery_profile": {
+     "replies": 11,
+     "exposed": 0
+    },
+    "mcp__cell-mcp__neutrophil_genes": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__cell-mcp__novel_targets": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__cell-mcp__spatial_context": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__cell-mcp__structure_pockets": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__expression-mcp__adjusted_change": {
+     "replies": 6,
+     "exposed": 0
+    },
+    "mcp__expression-mcp__get_de_results": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__expression-mcp__meta_analysis": {
+     "replies": 2,
+     "exposed": 0
+    },
+    "mcp__expression-mcp__protein_level": {
+     "replies": 4,
+     "exposed": 0
+    },
+    "mcp__expression-mcp__replication": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__external-mcp__disease_top_targets": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__external-mcp__mendelian_randomization": {
+     "replies": 19,
+     "exposed": 0
+    },
+    "mcp__external-mcp__mouse_phenotype": {
+     "replies": 5,
+     "exposed": 0
+    },
+    "mcp__external-mcp__mr_gut_hits": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__external-mcp__mr_hits": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__external-mcp__open_targets_target": {
+     "replies": 1,
+     "exposed": 0
+    },
+    "mcp__external-mcp__target_safety": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__external-mcp__uniprot_entry": {
+     "replies": 2,
+     "exposed": 0
+    },
+    "mcp__kg-mcp__check_evidence_ids": {
+     "replies": 15,
+     "exposed": 0
+    },
+    "mcp__kg-mcp__convergence_ranking": {
+     "replies": 15,
+     "exposed": 0
+    },
+    "mcp__kg-mcp__evidence_for": {
+     "replies": 6,
+     "exposed": 0
+    },
+    "mcp__kg-mcp__get_evidence": {
+     "replies": 1,
+     "exposed": 0
+    },
+    "mcp__kg-mcp__numeric_annotation": {
+     "replies": 163,
+     "exposed": 0
+    },
+    "mcp__pathway-mcp__antitnf_singlecell": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__pathway-mcp__communication": {
+     "replies": 14,
+     "exposed": 0
+    },
+    "mcp__pathway-mcp__pathway_activity": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__pathway-mcp__response_pathways": {
+     "replies": 6,
+     "exposed": 0
+    },
+    "mcp__pathway-mcp__tf_activity": {
+     "replies": 1,
+     "exposed": 0
+    },
+    "mcp__pathway-mcp__top_tfs": {
+     "replies": 3,
+     "exposed": 0
+    },
+    "mcp__pathway-mcp__treatment_response": {
+     "replies": 17,
+     "exposed": 0
+    }
+   },
+   "per_transcript": [
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool_replies": 33,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-celular.jsonl",
+     "tool_replies": 44,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-expresion.jsonl",
+     "tool_replies": 22,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-externo.jsonl",
+     "tool_replies": 36,
+     "exposed_replies": 1
+    },
+    {
+     "transcript": "agente-vias.jsonl",
+     "tool_replies": 20,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool_replies": 6,
+     "exposed_replies": 4
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool_replies": 46,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-celular.jsonl",
+     "tool_replies": 26,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-expresion.jsonl",
+     "tool_replies": 21,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-externo.jsonl",
+     "tool_replies": 20,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-vias.jsonl",
+     "tool_replies": 25,
+     "exposed_replies": 1
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool_replies": 6,
+     "exposed_replies": 5
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool_replies": 43,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-celular.jsonl",
+     "tool_replies": 40,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-expresion.jsonl",
+     "tool_replies": 20,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-externo.jsonl",
+     "tool_replies": 27,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "agente-vias.jsonl",
+     "tool_replies": 25,
+     "exposed_replies": 0
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool_replies": 6,
+     "exposed_replies": 5
+    }
+   ],
+   "examples": [
+    {
+     "transcript": "agente-externo.jsonl",
+     "tool": "Read",
+     "terms": [
+      "COPD",
+      "MR"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-externo\",\"findings\":[ 2 {\"gene\":\"GENE_26408\",\"role\":\"target\",\"statement\":\"GENE_26408 tops the convergence ranking: it is up in UC biopsies in"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "Large"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-expresion\",\"findings\":[ 2 {\"gene\":\"GENE_26408\",\"role\":\"target_and_biomarker\",\"statement\":\"Top of the convergence ranking: pooled UC-vs-contro"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "Co-expression",
+      "IDs",
+      "JAK-STAT-type",
+      "TF"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-vias\", 2 \"findings\":[ 3 {\"gene\":\"\",\"role\":\"pathway\",\"statement\":\"NFkB pathway activity is increased in inflamed/UC mucosa vs control in all e"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "COPD",
+      "MR"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-externo\",\"findings\":[ 2 {\"gene\":\"GENE_26408\",\"role\":\"target\",\"statement\":\"GENE_26408 tops the convergence ranking: it is up in UC biopsies in"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "BH",
+      "IL23A",
+      "JAK-STAT-type",
+      "OSM",
+      "TNF",
+      "anti-TNF"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-aplicado\",\"findings\":[ 2 {\"gene\":\"GENE_26408\",\"role\":\"treatment\",\"statement\":\"Baseline GENE_26408 is higher in ustekinumab non-responders (BH"
+    },
+    {
+     "transcript": "agente-vias.jsonl",
+     "tool": "Read",
+     "terms": [
+      "JAK-STAT"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-vias\",\"findings\":[ 2 {\"gene\":\"NFkB\",\"role\":\"pathway\",\"statement\":\"NFkB pathway activity is increased in inflamed/UC mucosa in all eight cohor"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "Large"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-expresion\",\"findings\":[ 2 {\"gene\":\"GENE_26408\",\"role\":\"target_and_biomarker\",\"statement\":\"Top of the convergence ranking: pooled UC-vs-contro"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "Spatial"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-celular\",\"findings\":[ 2 {\"gene\":\"GENE_26408\",\"role\":\"biomarker\",\"statement\":\"Neutrophils make most of this gene's transcripts in inflamed muc"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "Co-expression",
+      "JAK-STAT",
+      "TF"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-vias\",\"findings\":[ 2 {\"gene\":\"NFkB\",\"role\":\"pathway\",\"statement\":\"NFkB pathway activity is increased in inflamed/UC mucosa in all eight cohor"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "MR"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-externo\",\"findings\":[ 2 {\"gene\":\"GENE_14965\",\"role\":\"target\",\"statement\":\"Plasma-protein MR (IVW, UKB-PPP) says genetically higher GENE_14965"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "BH",
+      "IL23A",
+      "JAK-STAT",
+      "OSM",
+      "TNF",
+      "TNFa"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-aplicado\",\"findings\":[ 2 {\"gene\":\"GENE_26408\",\"role\":\"treatment\",\"key\":true,\"statement\":\"GENE_26408 (rank 1 of the convergence ranking) is hi"
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool": "Read",
+     "terms": [
+      "Large"
+     ],
+     "excerpt": "1 {\"agent\":\"agente-expresion\",\"findings\":[ 2 {\"gene\":\"GENE_26408\",\"role\":\"target_and_biomarker\",\"statement\":\"Top of the convergence ranking: up in inflamed MSCC"
+    }
+   ],
+   "by_channel": {
+    "atlas_tools": {
+     "replies": 401,
+     "exposed": 0
+    },
+    "own_files_and_shell": {
+     "replies": 65,
+     "exposed": 16
+    }
+   }
+  },
+  "normal_positive_control": {
+   "transcripts": 18,
+   "tool_replies": 634,
+   "error_replies_not_audited": 41,
+   "audited_replies": 593,
+   "exposed_replies": 517,
+   "exposed_share": 0.8718,
+   "distinct_real_symbols": 201,
+   "real_symbols": {
+    "CXCR2": 137,
+    "CXCL8": 84,
+    "IDO1": 69,
+    "CD274": 61,
+    "CHI3L1": 60,
+    "DUOX2": 54,
+    "TREM1": 47,
+    "OSM": 46,
+    "CXCR1": 37,
+    "MMP1": 37,
+    "MMP3": 37,
+    "JAK2": 35,
+    "AQP9": 32,
+    "HMGCS2": 32,
+    "ACT1": 30,
+    "CXCL5": 26,
+    "ASA": 24,
+    "MMP10": 22,
+    "SERPINB5": 22,
+    "LP": 22,
+    "BH": 22,
+    "IL12B": 22,
+    "CHRDL2": 21,
+    "PADI4": 21,
+    "CXCR4": 21,
+    "AQP8": 20,
+    "CXCL1": 19,
+    "REG1A": 19,
+    "S100A8": 19,
+    "TNF": 18,
+    "IL1B": 18,
+    "FCGR2A": 18,
+    "SLC26A2": 17,
+    "LAX1": 17,
+    "SLC26A3": 17,
+    "TNFa": 15,
+    "MMP7": 15,
+    "CLDN8": 15,
+    "UGT2A3": 15,
+    "CD8": 14
+   },
+   "other_exposed_terms": {
+    "MR_UKBPPP_UC": 22,
+    "PURSUIT-SC": 19,
+    "ABX-IL8": 15,
+    "CTS-1027": 14,
+    "JAK-STAT": 13,
+    "Fos-hi": 12,
+    "CDP-484": 12,
+    "Fos-lo": 7,
+    "UKB_PPP_EUR_CD274_Q9NZQ7_OID20966_v1": 6,
+    "SCH-527123": 6,
+    "myeloperoxidase": 5,
+    "Insulin": 5,
+    "MR_GUT_EQTL_UC": 4,
+    "AF-P14902-F1": 3,
+    "UKB_PPP_EUR_CXCL5_P42830_OID20207_v1": 3,
+    "Aryl": 3,
+    "Dioxygenase": 3,
+    "Hydrocarbon": 3,
+    "Indoleamine": 3,
+    "Receptor": 3
+   },
+   "by_tool": {
+    "Bash": {
+     "replies": 2,
+     "exposed": 0
+    },
+    "Read": {
+     "replies": 58,
+     "exposed": 20
+    },
+    "Write": {
+     "replies": 19,
+     "exposed": 0
+    },
+    "mcp__antitnf_singlecell_placeholder": {
+     "replies": 1,
+     "exposed": 0
+    },
+    "mcp__cell-mcp__celltype_expression": {
+     "replies": 39,
+     "exposed": 39
+    },
+    "mcp__cell-mcp__composition_effect": {
+     "replies": 29,
+     "exposed": 29
+    },
+    "mcp__cell-mcp__discovery_profile": {
+     "replies": 10,
+     "exposed": 10
+    },
+    "mcp__cell-mcp__neutrophil_genes": {
+     "replies": 3,
+     "exposed": 3
+    },
+    "mcp__cell-mcp__novel_targets": {
+     "replies": 3,
+     "exposed": 3
+    },
+    "mcp__cell-mcp__spatial_context": {
+     "replies": 5,
+     "exposed": 5
+    },
+    "mcp__cell-mcp__structure_pockets": {
+     "replies": 5,
+     "exposed": 5
+    },
+    "mcp__expression-mcp__adjusted_change": {
+     "replies": 13,
+     "exposed": 13
+    },
+    "mcp__expression-mcp__get_de_results": {
+     "replies": 19,
+     "exposed": 19
+    },
+    "mcp__expression-mcp__normal_tissue_protein": {
+     "replies": 4,
+     "exposed": 4
+    },
+    "mcp__expression-mcp__protein_level": {
+     "replies": 16,
+     "exposed": 16
+    },
+    "mcp__expression-mcp__top_genes": {
+     "replies": 6,
+     "exposed": 6
+    },
+    "mcp__external-mcp__disease_top_targets": {
+     "replies": 3,
+     "exposed": 3
+    },
+    "mcp__external-mcp__mendelian_randomization": {
+     "replies": 16,
+     "exposed": 16
+    },
+    "mcp__external-mcp__mouse_phenotype": {
+     "replies": 10,
+     "exposed": 10
+    },
+    "mcp__external-mcp__mr_gut_hits": {
+     "replies": 3,
+     "exposed": 3
+    },
+    "mcp__external-mcp__mr_hits": {
+     "replies": 3,
+     "exposed": 3
+    },
+    "mcp__external-mcp__open_targets_association": {
+     "replies": 2,
+     "exposed": 2
+    },
+    "mcp__external-mcp__target_safety": {
+     "replies": 6,
+     "exposed": 6
+    },
+    "mcp__external-mcp__uniprot_entry": {
+     "replies": 2,
+     "exposed": 2
+    },
+    "mcp__kg-mcp__check_evidence_ids": {
+     "replies": 15,
+     "exposed": 0
+    },
+    "mcp__kg-mcp__convergence_ranking": {
+     "replies": 15,
+     "exposed": 15
+    },
+    "mcp__kg-mcp__evidence_for": {
+     "replies": 17,
+     "exposed": 17
+    },
+    "mcp__kg-mcp__get_evidence": {
+     "replies": 2,
+     "exposed": 2
+    },
+    "mcp__kg-mcp__numeric_annotation": {
+     "replies": 253,
+     "exposed": 215
+    },
+    "mcp__pathway-mcp__antitnf_singlecell": {
+     "replies": 3,
+     "exposed": 3
+    },
+    "mcp__pathway-mcp__communication": {
+     "replies": 14,
+     "exposed": 13
+    },
+    "mcp__pathway-mcp__pathway_activity": {
+     "replies": 3,
+     "exposed": 3
+    },
+    "mcp__pathway-mcp__response_pathways": {
+     "replies": 9,
+     "exposed": 6
+    },
+    "mcp__pathway-mcp__tf_activity": {
+     "replies": 5,
+     "exposed": 5
+    },
+    "mcp__pathway-mcp__top_tfs": {
+     "replies": 3,
+     "exposed": 3
+    },
+    "mcp__pathway-mcp__treatment_response": {
+     "replies": 18,
+     "exposed": 18
+    }
+   },
+   "per_transcript": [
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool_replies": 50,
+     "exposed_replies": 38
+    },
+    {
+     "transcript": "agente-celular.jsonl",
+     "tool_replies": 49,
+     "exposed_replies": 46
+    },
+    {
+     "transcript": "agente-expresion.jsonl",
+     "tool_replies": 36,
+     "exposed_replies": 31
+    },
+    {
+     "transcript": "agente-externo.jsonl",
+     "tool_replies": 38,
+     "exposed_replies": 33
+    },
+    {
+     "transcript": "agente-vias.jsonl",
+     "tool_replies": 37,
+     "exposed_replies": 20
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool_replies": 6,
+     "exposed_replies": 5
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool_replies": 43,
+     "exposed_replies": 32
+    },
+    {
+     "transcript": "agente-celular.jsonl",
+     "tool_replies": 47,
+     "exposed_replies": 43
+    },
+    {
+     "transcript": "agente-expresion.jsonl",
+     "tool_replies": 51,
+     "exposed_replies": 46
+    },
+    {
+     "transcript": "agente-externo.jsonl",
+     "tool_replies": 34,
+     "exposed_replies": 28
+    },
+    {
+     "transcript": "agente-vias.jsonl",
+     "tool_replies": 32,
+     "exposed_replies": 18
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool_replies": 6,
+     "exposed_replies": 5
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool_replies": 56,
+     "exposed_replies": 44
+    },
+    {
+     "transcript": "agente-celular.jsonl",
+     "tool_replies": 40,
+     "exposed_replies": 37
+    },
+    {
+     "transcript": "agente-expresion.jsonl",
+     "tool_replies": 47,
+     "exposed_replies": 42
+    },
+    {
+     "transcript": "agente-externo.jsonl",
+     "tool_replies": 35,
+     "exposed_replies": 30
+    },
+    {
+     "transcript": "agente-vias.jsonl",
+     "tool_replies": 21,
+     "exposed_replies": 14
+    },
+    {
+     "transcript": "synthesis.jsonl",
+     "tool_replies": 6,
+     "exposed_replies": 5
+    }
+   ],
+   "examples": [
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__kg-mcp__convergence_ranking",
+     "terms": [
+      "CXCR2",
+      "CXCR1",
+      "CXCL8",
+      "ABX-IL8",
+      "CD274",
+      "IDO1",
+      "MMP1",
+      "AQP9"
+     ],
+     "excerpt": "{\"result\":[{\"rank\":1,\"gene\":\"CXCR2\",\"score\":6.5952,\"n_streams\":6,\"components\":{\"expression\":0.946,\"replication\":1,\"inflammation\":0.849,\"genetics\":0.817,\"literat"
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__cell-mcp__novel_targets",
+     "terms": [
+      "CHRDL2",
+      "CPXM1",
+      "LAX1",
+      "HAPLN3",
+      "GLT1D1",
+      "FIBIN",
+      "PCDH17",
+      "CALHM6"
+     ],
+     "excerpt": "{\"result\":[{\"evidence_id\":\"EV:discovery_profile:c77baf64a62b\",\"gene\":\"CHRDL2\",\"meta_log2fc\":2.2880364743251436,\"cohorts_up\":7,\"composition\":\"partly_composition\""
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__pathway-mcp__response_pathways",
+     "terms": [
+      "TNFa",
+      "ACT1",
+      "ASA"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:response_pathway:fc27db5790e8\", \"name\": \"TNFa\", \"kind\": \"pathway\", \"arms\": { \"ustekinumab\": { \"t_nr_vs_r\": 4.79, \"padj\": 0.0000484 }, \"goli"
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__pathway-mcp__response_pathways",
+     "terms": [
+      "JAK-STAT",
+      "ACT1",
+      "ASA"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:response_pathway:c77a5b95ab65\", \"name\": \"JAK-STAT\", \"kind\": \"pathway\", \"arms\": { \"ustekinumab\": { \"t_nr_vs_r\": 2.87, \"padj\": 0.0124 }, \"gol"
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__pathway-mcp__treatment_response",
+     "terms": [
+      "CXCL8",
+      "ACT1",
+      "ASA"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:treatment_response:1e78b2f07f0c\", \"gene\": \"CXCL8\", \"arms\": { \"ustekinumab\": { \"diff_nr_minus_r\": 1.115, \"padj\": 0.000102, \"n_nr\": 302, \"n_r"
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__pathway-mcp__treatment_response",
+     "terms": [
+      "CXCR2",
+      "ACT1",
+      "ASA"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:treatment_response:1fce9fb2531f\", \"gene\": \"CXCR2\", \"arms\": { \"ustekinumab\": { \"diff_nr_minus_r\": 0.967, \"padj\": 9.69e-6, \"n_nr\": 302, \"n_r\""
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__pathway-mcp__treatment_response",
+     "terms": [
+      "OSM",
+      "ACT1",
+      "ASA"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:treatment_response:59a56a600884\", \"gene\": \"OSM\", \"arms\": { \"ustekinumab\": { \"diff_nr_minus_r\": 0.651, \"padj\": 0.0000264, \"n_nr\": 302, \"n_r\""
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__pathway-mcp__treatment_response",
+     "terms": [
+      "TREM1",
+      "ACT1",
+      "ASA"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:treatment_response:cf67e67b4e3b\", \"gene\": \"TREM1\", \"arms\": { \"ustekinumab\": { \"diff_nr_minus_r\": 0.826, \"padj\": 0.0000474, \"n_nr\": 302, \"n_"
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__pathway-mcp__treatment_response",
+     "terms": [
+      "IDO1",
+      "ACT1",
+      "ASA"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:treatment_response:2b76723dce27\", \"gene\": \"IDO1\", \"arms\": { \"ustekinumab\": { \"diff_nr_minus_r\": 0.459, \"padj\": 0.14, \"n_nr\": 302, \"n_r\": 56"
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__cell-mcp__discovery_profile",
+     "terms": [
+      "CHRDL2"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:discovery_profile:c77baf64a62b\", \"gene\": \"CHRDL2\", \"meta_log2fc\": 2.2880364743251436, \"cohorts_up\": 7, \"composition\": \"partly_composition\","
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__cell-mcp__discovery_profile",
+     "terms": [
+      "LAX1"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:discovery_profile:f6931f7fe14d\", \"gene\": \"LAX1\", \"meta_log2fc\": 1.843870526550189, \"cohorts_up\": 8, \"composition\": \"partly_composition\", \"r"
+    },
+    {
+     "transcript": "agente-aplicado.jsonl",
+     "tool": "mcp__cell-mcp__celltype_expression",
+     "terms": [
+      "CHRDL2",
+      "Fos-lo",
+      "WNT2B",
+      "Fos-hi",
+      "LP"
+     ],
+     "excerpt": "{ \"evidence_id\": \"EV:sc_summary:c77baf64a62b\", \"gene\": \"CHRDL2\", \"top_clusters_inflamed\": [ { \"cluster\": \"Inflammatory Fibroblasts\", \"compartment\": \"stromal\", \""
+    }
+   ],
+   "by_channel": {
+    "atlas_tools": {
+     "replies": 555,
+     "exposed": 497
+    },
+    "own_files_and_shell": {
+     "replies": 79,
+     "exposed": 20
+    }
+   }
+  }
+ },
+ "auditor": {
+  "2026-12-26_v2blind1": {
+   "status": "ok",
+   "targets": 20,
+   "guesses": 20,
+   "correct": 7,
+   "guess_rate": {
+    "k": 7,
+    "n": 20,
+    "rate": 0.35,
+    "wilson_95_ci": [
+     0.1812,
+     0.5671
+    ]
+   },
+   "cost_usd": 0.0633,
+   "is_error": false
+  },
+  "2026-12-26_v2blind2": {
+   "status": "ok",
+   "targets": 20,
+   "guesses": 20,
+   "correct": 4,
+   "guess_rate": {
+    "k": 4,
+    "n": 20,
+    "rate": 0.2,
+    "wilson_95_ci": [
+     0.0807,
+     0.416
+    ]
+   },
+   "cost_usd": 0.0413,
+   "is_error": false
+  },
+  "2026-12-26_v2blind3b": {
+   "status": "ok",
+   "targets": 20,
+   "guesses": 20,
+   "correct": 5,
+   "guess_rate": {
+    "k": 5,
+    "n": 20,
+    "rate": 0.25,
+    "wilson_95_ci": [
+     0.1119,
+     0.4687
+    ]
+   },
+   "cost_usd": 0.0424,
+   "is_error": false
+  }
+ },
+ "auditor_pooled_note": "16 of 60 guesses correct over 3 blinded runs (the runs are not independent: read them one by one)",
+ "v1_reference": {
+  "note": "the values of the first blinding runs of colitis, at k = 14 and with an earlier model and structure: different in k, model and date, shown only to place the figures",
+  "M36_mean_jaccard_blinded_vs_ordinary_team_runs": 0.3555,
+  "M36_pairwise_jaccard_among_blinded_runs": 0.6898,
+  "reader_guess_rate": {
+   "M22_gene_only_pilot": "7 of 14",
+   "M37_with_drug_names_masked": "3 of 14"
+  }
+ },
+ "total_cost_usd": 11.42
+}

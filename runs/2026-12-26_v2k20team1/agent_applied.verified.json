@@ -1,0 +1,250 @@
+{
+ "agent": "agente-aplicado",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "treatment",
+   "statement": "CXCR2 is higher at baseline in ustekinumab non-responders (BH padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=9.69e-6]) but also in UNIFI placebo non-responders (BH padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0126]); the drug-vs-placebo interaction is null (padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; interaction.ustekinumab.padj=0.981]). It marks severity, not a ustekinumab-specific mechanism, and nothing survives correction in golimumab or infliximab.",
+   "evidence_ids": [
+    "EV:treatment_response:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:1fce9fb2531f",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "9.69e-6",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:1fce9fb2531f",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0126",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:1fce9fb2531f",
+     "field": [
+      "interaction",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.981",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL8",
+   "role": "treatment",
+   "statement": "CXCL8 is higher in ustekinumab non-responders (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.000102]) and in UNIFI placebo non-responders (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0154]), consistent with severity. In the adalimumab single-cell atlas no cell state differs at baseline between remitters and non-remitters.",
+   "evidence_ids": [
+    "EV:treatment_response:1e78b2f07f0c",
+    "EV:antitnf_singlecell:1e78b2f07f0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.000102",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0154",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "TREM1",
+   "role": "treatment",
+   "statement": "TREM1 is higher in ustekinumab non-responders (BH padj [gene=TREM1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000474]) but also in UNIFI placebo non-responders (BH padj [gene=TREM1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0234]), so it marks severity.",
+   "evidence_ids": [
+    "EV:treatment_response:cf67e67b4e3b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:cf67e67b4e3b",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.0000474",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:cf67e67b4e3b",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0234",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IDO1",
+   "role": "treatment",
+   "statement": "IDO1, a high convergence-ranked gene, does not separate ustekinumab non-responders after correction (BH padj [gene=IDO1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.14]) and only the UNIFI placebo arm does (BH padj [gene=IDO1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0289]); no drug-specific response association.",
+   "evidence_ids": [
+    "EV:treatment_response:2b76723dce27"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:2b76723dce27",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.14",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:2b76723dce27",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0289",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHRDL2",
+   "role": "discovery",
+   "statement": "CHRDL2 is a first-in-class candidate whose signal is stromal (inflammatory fibroblasts), replicated in Garrido-Trigo 2023, Gubatan 2026 and GSE282122; only a minority of its increase is retained after composition adjustment (retained fraction [gene=CHRDL2; type=discovery_profile; source=ANALYSIS:discovery; retained=0.276]), and its highest vital-organ RNA is the largest among the top first-in-class genes I reviewed in this list, so a safety check is needed.",
+   "evidence_ids": [
+    "EV:discovery_profile:c77baf64a62b",
+    "EV:sc_summary:c77baf64a62b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery_profile:c77baf64a62b",
+     "field": [
+      "retained"
+     ],
+     "display": "0.276",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHRDL2",
+   "role": "treatment",
+   "statement": "CHRDL2 is associated with ustekinumab non-response (BH padj [gene=CHRDL2; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00817]) but is stronger in UNIFI placebo (BH padj [gene=CHRDL2; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00403]), so it marks severity, not a drug mechanism.",
+   "evidence_ids": [
+    "EV:treatment_response:c77baf64a62b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:c77baf64a62b",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.00817",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:c77baf64a62b",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.00403",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "LAX1",
+   "role": "discovery",
+   "statement": "LAX1 is higher in ustekinumab non-responders (BH padj [gene=LAX1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000692]) with no UNIFI placebo signal (BH padj [gene=LAX1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.347]), the most drug-specific pattern among the candidates examined. But its lineage is T/NK in Smillie 2019 and does not replicate (plasma in Garrido-Trigo 2023 and Gubatan 2026, T/NK only in GSE282122), and the discovery record shows only a minority retained after composition adjustment (partly composition), so the signal may reflect plasma and T cell infiltration.",
+   "evidence_ids": [
+    "EV:treatment_response:f6931f7fe14d",
+    "EV:sc_summary:f6931f7fe14d",
+    "EV:discovery_profile:f6931f7fe14d"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:f6931f7fe14d",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.0000692",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:f6931f7fe14d",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.347",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "GLT1D1",
+   "role": "discovery",
+   "statement": "GLT1D1 is a first-in-class candidate whose inflamed-mucosa transcripts are mostly neutrophil (neutrophil share [gene=GLT1D1; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.891]), with myeloid lineage replicated in all three other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122); the discovery screen labels it composition, so its increase reflects neutrophil infiltration rather than a change of the tissue itself.",
+   "evidence_ids": [
+    "EV:sc_summary:ca6b62596104",
+    "EV:discovery_profile:ca6b62596104"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:ca6b62596104",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.891",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  }
+ ],
+ "caveats": [
+  "decision_pool.json was not found in the run folder, so pool genes were not looked up separately; only genes from novel_targets and convergence_ranking were analysed.",
+  "Baseline associations are non-causal; golimumab, infliximab, vedolizumab, etrolizumab and ACT1 arms are small and none of the genes examined survives BH correction in them.",
+  "Drug names and stages were not cited because no drug_literature records were retrieved.",
+  "Only UNIFI, a large trial, gives well-powered placebo-vs-drug comparisons; PURSUIT and ACT1 placebo arms are small."
+ ]
+}

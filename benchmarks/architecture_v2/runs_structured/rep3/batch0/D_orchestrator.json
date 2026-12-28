@@ -1,0 +1,256 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "aa9221bc035bc90325f9942f2f03242ebacaef5887144af5160c2ef4d2cb12c1",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g06v0",
+  "g09v0",
+  "g08v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0829773,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16433,
+  "cache_read_input_tokens": 1013,
+  "output_tokens": 1714,
+  "output_tokens_details": {
+   "thinking_tokens": 545
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16433,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1714,
+    "cache_read_input_tokens": 1013,
+    "cache_creation_input_tokens": 16433,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16433
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1714,
+   "cacheReadInputTokens": 1013,
+   "cacheCreationInputTokens": 16433,
+   "webSearchRequests": 0,
+   "costUSD": 0.0829773,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 545,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16433,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g04v0.r30\",\"g04v0.r12\",\"g04v0.r18\",\"g04v0.r23\",\"g04v0.r28\",\"g04v0.r25\",\"g04v0.r29\",\"g04v0.r09\",\"g04v0.r03\"],\"rationale\":\"Bulk is down (padj 0.0035), with four cohorts significantly down and none up. The adjusted change is significant and retained. Surface call is unknown. The proteome is vital-enriched. The only MR record has q=0.90. Down and replicated gives loss_biomarker.\"},{\"id\":\"g06v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g06v0.r08\",\"g06v0.r06\",\"g06v0.r14\",\"g06v0.r19\",\"g06v0.r21\",\"g06v0.r28\",\"g06v0.r32\",\"g06v0.r25\",\"g06v0.r11\",\"g06v0.r10\",\"g06v0.r12\",\"g06v0.r24\"],\"rationale\":\"Bulk is down (padj 0.0007), with six cohorts significantly down and none up. The adjusted change is significant and retained. Surface call is unknown. The proteome is vital-enriched. Both MR records have q>0.9. Down and replicated gives loss_biomarker.\"},{\"id\":\"g09v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g09v0.r28\",\"g09v0.r01\",\"g09v0.r07\",\"g09v0.r13\",\"g09v0.r17\",\"g09v0.r24\",\"g09v0.r12\",\"g09v0.r14\",\"g09v0.r26\"],\"rationale\":\"Bulk is up (padj 0.0019), with five cohorts significantly up and none down. The adjusted change reverses sign (+0.206 to -0.231), so it is not tissue-intrinsic. Surface call is unknown. The proteome is not vital-enriched. There are no MR records. Verdict is influx_signal.\"},{\"id\":\"g08v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"insufficient\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g08v0.r08\",\"g08v0.r01\",\"g08v0.r03\",\"g08v0.r13\",\"g08v0.r17\",\"g08v0.r02\",\"g08v0.r29\",\"g08v0.r04\"],\"rationale\":\"Bulk is up (padj 0.0066), with four cohorts significantly up and none down. The adjusted change is not significant (padj 0.33), so it reflects composition. Surface call is internal. The proteome is vital-enriched. There are no MR records. Verdict is influx_signal.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g04v0.r30",
+     "g04v0.r12",
+     "g04v0.r18",
+     "g04v0.r23",
+     "g04v0.r28",
+     "g04v0.r25",
+     "g04v0.r29",
+     "g04v0.r09",
+     "g04v0.r03"
+    ],
+    "rationale": "Bulk is down (padj 0.0035), with four cohorts significantly down and none up. The adjusted change is significant and retained. Surface call is unknown. The proteome is vital-enriched. The only MR record has q=0.90. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g06v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g06v0.r08",
+     "g06v0.r06",
+     "g06v0.r14",
+     "g06v0.r19",
+     "g06v0.r21",
+     "g06v0.r28",
+     "g06v0.r32",
+     "g06v0.r25",
+     "g06v0.r11",
+     "g06v0.r10",
+     "g06v0.r12",
+     "g06v0.r24"
+    ],
+    "rationale": "Bulk is down (padj 0.0007), with six cohorts significantly down and none up. The adjusted change is significant and retained. Surface call is unknown. The proteome is vital-enriched. Both MR records have q>0.9. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g09v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g09v0.r28",
+     "g09v0.r01",
+     "g09v0.r07",
+     "g09v0.r13",
+     "g09v0.r17",
+     "g09v0.r24",
+     "g09v0.r12",
+     "g09v0.r14",
+     "g09v0.r26"
+    ],
+    "rationale": "Bulk is up (padj 0.0019), with five cohorts significantly up and none down. The adjusted change reverses sign (+0.206 to -0.231), so it is not tissue-intrinsic. Surface call is unknown. The proteome is not vital-enriched. There are no MR records. Verdict is influx_signal."
+   },
+   {
+    "id": "g08v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "genetic_support": "insufficient",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g08v0.r08",
+     "g08v0.r01",
+     "g08v0.r03",
+     "g08v0.r13",
+     "g08v0.r17",
+     "g08v0.r02",
+     "g08v0.r29",
+     "g08v0.r04"
+    ],
+    "rationale": "Bulk is up (padj 0.0066), with four cohorts significantly up and none down. The adjusted change is not significant (padj 0.33), so it reflects composition. Surface call is internal. The proteome is vital-enriched. There are no MR records. Verdict is influx_signal."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g04v0.r30",
+    "g04v0.r12",
+    "g04v0.r18",
+    "g04v0.r23",
+    "g04v0.r28",
+    "g04v0.r25",
+    "g04v0.r29",
+    "g04v0.r09",
+    "g04v0.r03"
+   ],
+   "rationale": "Bulk is down (padj 0.0035), with four cohorts significantly down and none up. The adjusted change is significant and retained. Surface call is unknown. The proteome is vital-enriched. The only MR record has q=0.90. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g06v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g06v0.r08",
+    "g06v0.r06",
+    "g06v0.r14",
+    "g06v0.r19",
+    "g06v0.r21",
+    "g06v0.r28",
+    "g06v0.r32",
+    "g06v0.r25",
+    "g06v0.r11",
+    "g06v0.r10",
+    "g06v0.r12",
+    "g06v0.r24"
+   ],
+   "rationale": "Bulk is down (padj 0.0007), with six cohorts significantly down and none up. The adjusted change is significant and retained. Surface call is unknown. The proteome is vital-enriched. Both MR records have q>0.9. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g09v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g09v0.r28",
+    "g09v0.r01",
+    "g09v0.r07",
+    "g09v0.r13",
+    "g09v0.r17",
+    "g09v0.r24",
+    "g09v0.r12",
+    "g09v0.r14",
+    "g09v0.r26"
+   ],
+   "rationale": "Bulk is up (padj 0.0019), with five cohorts significantly up and none down. The adjusted change reverses sign (+0.206 to -0.231), so it is not tissue-intrinsic. Surface call is unknown. The proteome is not vital-enriched. There are no MR records. Verdict is influx_signal."
+  },
+  {
+   "id": "g08v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "genetic_support": "insufficient",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g08v0.r08",
+    "g08v0.r01",
+    "g08v0.r03",
+    "g08v0.r13",
+    "g08v0.r17",
+    "g08v0.r02",
+    "g08v0.r29",
+    "g08v0.r04"
+   ],
+   "rationale": "Bulk is up (padj 0.0066), with four cohorts significantly up and none down. The adjusted change is not significant (padj 0.33), so it reflects composition. Surface call is internal. The proteome is vital-enriched. There are no MR records. Verdict is influx_signal."
+  }
+ ],
+ "elapsed_s": 11.0
+}

@@ -1,0 +1,119 @@
+{
+ "agent_file": "agent_pathways.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 0,
+   "statement": "NFkB activity is higher in inflamed UC than control in every cohort tested [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8]. JAK-STAT, TNFa, MAPK, PI3K, TGFb, EGFR and Hypoxia also rise in every cohort, so these are the most robust pathway signals but also broad, non-specific inflammation readouts.",
+   "claims": [
+    {
+     "claim": "MAPK, PI3K, TGFb, EGFR and Hypoxia also rise in every cohort",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only TNFa, NFkB and JAK-STAT records cited."
+    }
+   ]
+  },
+  {
+   "finding": 1,
+   "statement": "WNT is up in most cohorts but not all (cohorts_up [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=7]; GSE73661 shows no change). Androgen goes down in several cohorts and p53 shows no consistent change, so not every pathway moves with inflammation.",
+   "claims": [
+    {
+     "claim": "Androgen goes down in several cohorts and p53 shows no consistent change",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No Androgen or p53 record cited."
+    }
+   ]
+  },
+  {
+   "finding": 5,
+   "statement": "CXCR2 is the receiver of the fibroblast CXCL1 and neutrophil CXCL8 circuits in inflamed mucosa, so it acts as much as a neutrophil autocrine loop as a stromal one. It is already drug-targeted outside UC: the antagonist MK-7123 lowered neutrophil counts in a COPD proof-of-concept trial, with discontinuations for low counts at higher doses, a class safety concern.",
+   "claims": [
+    {
+     "claim": "CXCR2 is the receiver of the fibroblast CXCL1 and neutrophil CXCL8 circuits in inflamed mucosa",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No communication record cited; only drug literature and expression meta."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "INHBA (activin A) from inflammatory fibroblasts pairs with TGFBR3 on smooth muscle, NK and ACKR1 endothelial cells in inflamed mucosa only (score [type=cell_communication; source=ANALYSIS:communication; score_inflamed=66.463], zero in uninflamed). Scores are low and TGFBR3 is a co-receptor, so this is weak, co-expression-only support.",
+   "claims": [
+    {
+     "claim": "pairs with TGFBR3 on NK and ACKR1 endothelial cells",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only the SMC-2 receiver record is cited."
+    }
+   ]
+  },
+  {
+   "finding": 9,
+   "statement": "CHI3L1 has no ligand-receptor pair above the expression thresholds in the communication analysis, so the data give no sender-receiver circuit for it despite the strongest expression change among the pool genes. Its support is as a biomarker and fibroblast marker, not as a defined cell-cell signal.",
+   "claims": [
+    {
+     "claim": "CHI3L1 has no ligand-receptor pair above the expression thresholds in the communication analysis",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No communication record is cited for CHI3L1."
+    },
+    {
+     "claim": "CHI3L1 shows the strongest expression change among the pool genes",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only CHI3L1's own log2fc is given; no comparison with other pool genes."
+    }
+   ]
+  },
+  {
+   "finding": 10,
+   "statement": "LY96 (MD-2) has no ligand-receptor pair above threshold in the single-cell communication data, and the pool shows neutrophils as its main cell source in Gubatan 2026 (not replicable as no other atlas has neutrophils). The data cannot place it in a specific circuit; the supporting case rests on the mouse literature and the phase 3 inhibitor named in the pool.",
+   "claims": [
+    {
+     "claim": "LY96 has no ligand-receptor pair above threshold in the single-cell communication data",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No communication record cited for LY96."
+    },
+    {
+     "claim": "not replicable as no other atlas has neutrophils",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Nothing cited about neutrophils in other atlases."
+    },
+    {
+     "claim": "the supporting case rests on the mouse literature",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No literature record cited."
+    }
+   ]
+  },
+  {
+   "finding": 12,
+   "statement": "PCDH17 is up in all eight cohorts and from post-capillary venule endothelium in the pool dossier, but I did not test it in the communication data; my pathway data neither support nor weaken it. The same applies to CPXM1, CHRDL2, LAIR2, LYPD5, LILRA1 and FIBIN: unchecked here.",
+   "claims": [
+    {
+     "claim": "PCDH17 is from post-capillary venule endothelium",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record gives lineage stromal only; no venule endothelium source."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": []
+}

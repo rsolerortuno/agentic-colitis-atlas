@@ -1,0 +1,276 @@
+{
+ "study_hash": "b262639e13df7056",
+ "prompt_sha256": "daa9bc67e3b5c72563d7fbd61e5760318aee04171393454025266b0ae800efca",
+ "status": "ok",
+ "case_ids": [
+  "g05v0",
+  "g01v0",
+  "g06v0",
+  "g11v0",
+  "g12v0",
+  "g08v0",
+  "g02v0",
+  "g03v0",
+  "g04v0",
+  "g07v0",
+  "g10v0",
+  "g09v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0781771,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 11938,
+  "cache_read_input_tokens": 10231,
+  "output_tokens": 2939,
+  "output_tokens_details": {
+   "thinking_tokens": 438
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 11938,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 1272,
+    "cache_read_input_tokens": 10231,
+    "cache_creation_input_tokens": 1707,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1707
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 2939,
+   "cacheReadInputTokens": 10231,
+   "cacheCreationInputTokens": 11938,
+   "webSearchRequests": 0,
+   "costUSD": 0.0781771,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 438,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 11938,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v0.r04\"],\"rationale\":\"Adjusted change is significant (padj 8e-9) with the same sign. Retained is 0.595/0.973 = 0.61, which is at least 0.5.\"},{\"id\":\"g01v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v0.r07\"],\"rationale\":\"Adjusted padj is 0.031 with the same sign. Retained is 0.0806/0.0911 = 0.88, which is at least 0.5.\"},{\"id\":\"g06v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g06v0.r25\"],\"rationale\":\"Adjusted change is significant (padj 2.9e-5) with the same sign. Retained is about 1.05, which is at least 0.5.\"},{\"id\":\"g11v0\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g11v0.r25\"],\"rationale\":\"Adjusted change is significant (padj 0.041) with the same sign. Retained is 0.188/0.787 = 0.24, which is below 0.5, so it is only partly independent of composition.\"},{\"id\":\"g12v0\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g12v0.r26\"],\"rationale\":\"Adjusted change is significant (padj 0.0087) with the same sign. Retained is 0.0707/0.2388 = 0.30, which is below 0.5.\"},{\"id\":\"g08v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g08v0.r02\"],\"rationale\":\"Adjusted padj is 0.33, so the adjusted change is not significant. The bulk change reflects composition.\"},{\"id\":\"g02v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g02v0.r23\"],\"rationale\":\"Adjusted change is significant (padj 1.8e-31) with the same sign. Retained is 1.565/2.675 = 0.585, which is at least 0.5.\"},{\"id\":\"g03v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v0.r17\"],\"rationale\":\"For the target ENTITY_08, adjusted padj is 0.0008 with the same sign. Retained is 0.1772/0.2655 = 0.67, which is at least 0.5. The other composition_adjusted records belong to other entities.\"},{\"id\":\"g04v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v0.r25\"],\"rationale\":\"Adjusted change is significant (padj 3.4e-8) with the same sign. Retained is about 1.04, which is at least 0.5.\"},{\"id\":\"g07v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g07v0.r18\"],\"rationale\":\"Adjusted padj is 0.195, so the adjusted change is not significant. The bulk change reflects composition.\"},{\"id\":\"g10v0\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g10v0.r14\"],\"rationale\":\"For the target ENTITY_38, adjusted padj is 0.0285 with the same sign. Retained is 0.0773/0.1882 = 0.41, which is below 0.5. The ENTITY_15 record is not the target's.\"},{\"id\":\"g09v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g09v0.r12\"],\"rationale\":\"The adjusted change has the opposite sign to the unadjusted one (+0.206 to -0.231). It therefore does not count as significant in the same direction, and the change reverses.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v0.r04"
+    ],
+    "rationale": "Adjusted change is significant (padj 8e-9) with the same sign. Retained is 0.595/0.973 = 0.61, which is at least 0.5."
+   },
+   {
+    "id": "g01v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v0.r07"
+    ],
+    "rationale": "Adjusted padj is 0.031 with the same sign. Retained is 0.0806/0.0911 = 0.88, which is at least 0.5."
+   },
+   {
+    "id": "g06v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g06v0.r25"
+    ],
+    "rationale": "Adjusted change is significant (padj 2.9e-5) with the same sign. Retained is about 1.05, which is at least 0.5."
+   },
+   {
+    "id": "g11v0",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g11v0.r25"
+    ],
+    "rationale": "Adjusted change is significant (padj 0.041) with the same sign. Retained is 0.188/0.787 = 0.24, which is below 0.5, so it is only partly independent of composition."
+   },
+   {
+    "id": "g12v0",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g12v0.r26"
+    ],
+    "rationale": "Adjusted change is significant (padj 0.0087) with the same sign. Retained is 0.0707/0.2388 = 0.30, which is below 0.5."
+   },
+   {
+    "id": "g08v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g08v0.r02"
+    ],
+    "rationale": "Adjusted padj is 0.33, so the adjusted change is not significant. The bulk change reflects composition."
+   },
+   {
+    "id": "g02v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g02v0.r23"
+    ],
+    "rationale": "Adjusted change is significant (padj 1.8e-31) with the same sign. Retained is 1.565/2.675 = 0.585, which is at least 0.5."
+   },
+   {
+    "id": "g03v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v0.r17"
+    ],
+    "rationale": "For the target ENTITY_08, adjusted padj is 0.0008 with the same sign. Retained is 0.1772/0.2655 = 0.67, which is at least 0.5. The other composition_adjusted records belong to other entities."
+   },
+   {
+    "id": "g04v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v0.r25"
+    ],
+    "rationale": "Adjusted change is significant (padj 3.4e-8) with the same sign. Retained is about 1.04, which is at least 0.5."
+   },
+   {
+    "id": "g07v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g07v0.r18"
+    ],
+    "rationale": "Adjusted padj is 0.195, so the adjusted change is not significant. The bulk change reflects composition."
+   },
+   {
+    "id": "g10v0",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g10v0.r14"
+    ],
+    "rationale": "For the target ENTITY_38, adjusted padj is 0.0285 with the same sign. Retained is 0.0773/0.1882 = 0.41, which is below 0.5. The ENTITY_15 record is not the target's."
+   },
+   {
+    "id": "g09v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g09v0.r12"
+    ],
+    "rationale": "The adjusted change has the opposite sign to the unadjusted one (+0.206 to -0.231). It therefore does not count as significant in the same direction, and the change reverses."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v0.r04"
+   ],
+   "rationale": "Adjusted change is significant (padj 8e-9) with the same sign. Retained is 0.595/0.973 = 0.61, which is at least 0.5."
+  },
+  {
+   "id": "g01v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v0.r07"
+   ],
+   "rationale": "Adjusted padj is 0.031 with the same sign. Retained is 0.0806/0.0911 = 0.88, which is at least 0.5."
+  },
+  {
+   "id": "g06v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g06v0.r25"
+   ],
+   "rationale": "Adjusted change is significant (padj 2.9e-5) with the same sign. Retained is about 1.05, which is at least 0.5."
+  },
+  {
+   "id": "g11v0",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g11v0.r25"
+   ],
+   "rationale": "Adjusted change is significant (padj 0.041) with the same sign. Retained is 0.188/0.787 = 0.24, which is below 0.5, so it is only partly independent of composition."
+  },
+  {
+   "id": "g12v0",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g12v0.r26"
+   ],
+   "rationale": "Adjusted change is significant (padj 0.0087) with the same sign. Retained is 0.0707/0.2388 = 0.30, which is below 0.5."
+  },
+  {
+   "id": "g08v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g08v0.r02"
+   ],
+   "rationale": "Adjusted padj is 0.33, so the adjusted change is not significant. The bulk change reflects composition."
+  },
+  {
+   "id": "g02v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g02v0.r23"
+   ],
+   "rationale": "Adjusted change is significant (padj 1.8e-31) with the same sign. Retained is 1.565/2.675 = 0.585, which is at least 0.5."
+  },
+  {
+   "id": "g03v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v0.r17"
+   ],
+   "rationale": "For the target ENTITY_08, adjusted padj is 0.0008 with the same sign. Retained is 0.1772/0.2655 = 0.67, which is at least 0.5. The other composition_adjusted records belong to other entities."
+  },
+  {
+   "id": "g04v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v0.r25"
+   ],
+   "rationale": "Adjusted change is significant (padj 3.4e-8) with the same sign. Retained is about 1.04, which is at least 0.5."
+  },
+  {
+   "id": "g07v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g07v0.r18"
+   ],
+   "rationale": "Adjusted padj is 0.195, so the adjusted change is not significant. The bulk change reflects composition."
+  },
+  {
+   "id": "g10v0",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g10v0.r14"
+   ],
+   "rationale": "For the target ENTITY_38, adjusted padj is 0.0285 with the same sign. Retained is 0.0773/0.1882 = 0.41, which is below 0.5. The ENTITY_15 record is not the target's."
+  },
+  {
+   "id": "g09v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g09v0.r12"
+   ],
+   "rationale": "The adjusted change has the opposite sign to the unadjusted one (+0.206 to -0.231). It therefore does not count as significant in the same direction, and the change reverses."
+  }
+ ],
+ "elapsed_s": 16.3
+}

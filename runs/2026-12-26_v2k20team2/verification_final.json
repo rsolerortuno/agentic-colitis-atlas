@@ -1,0 +1,437 @@
+{
+ "file": "runs/2026-12-26_v2k20team2/findings.json",
+ "statements": 107,
+ "unsupported": 23,
+ "interpretation": "Automatic checks detected failures",
+ "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
+ "semantic_failures": 20,
+ "stale": 0,
+ "decision": null,
+ "basis": {
+  "started_utc": "2026-12-26T21:23:42+00:00",
+  "evidence": 2522
+ },
+ "detail": [
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CXCR1/2 antagonists exist but none has UC trial evidence in this corpus: navarixin (listed at phase 2) is the compound also coded SCH-527123 and MK-7123, and in",
+   "gene": "CXCR2",
+   "cited": 5,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2",
+    "2",
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CXCR2 ranks 68th of 5901 genes up in UC in the meta-analysis by pooled log2FC, so its expression change is moderate compared with the leaders (SAA2-SAA4, REG1A,",
+   "gene": "CXCR2",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "5901"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CXCL8 has the CXCR1/2 axis as mechanism: 'The CXCL8-CXCR1/2 axis participates in the pathogenesis of UC through multiple signaling pathways, including PI3k/Akt,",
+   "gene": "CXCL8",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2",
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "IDO1 has a mechanistic preclinical study: IDO1 expression was significantly elevated in UC patients and correlated with M1 macrophage polarization in human data",
+   "gene": "IDO1",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CXCL1 is a recurrent diagnostic candidate in bioinformatic studies, but weak when stand-alone: one study called it a promising activity marker yet with the lowe",
+   "gene": "CXCL1",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:literature:fe80697a88f3"
+   ],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.7"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "S100A9 is reported as showing excellent performance for diagnosing active UC by ROC analysis in one study and as significantly higher in UC patients by long-rea",
+   "gene": "S100A9",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": "text says down, the cited literature sentence says up",
+   "numeric_binding_errors": [],
+   "uncited_drugs": [
+    "tofacitinib"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "CD274 (PD-L1) has little UC-specific literature: a hub-gene study concludes 'CD274, MMP1, NCF2, PLAU can serve as hub genes associated with UC', and another abs",
+   "gene": "CD274",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:chunk:04b66c91df41"
+   ],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [
+    "atezolizumab"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_external.json)",
+   "text": "SLC26A3 falls in UC biopsies (log2FC [gene=SLC26A3; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-1.78]) and has the strongest gut cell-type MR ",
+   "gene": "SLC26A3",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": "text says up, cited omics evidence says down",
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_external.json"
+  },
+  {
+   "location": "dropped earlier (agent_cells.json)",
+   "text": "CXCR1 is neutrophil-derived (neutrophil share of inflamed transcripts 0.962 in Gubatan 2026) and its bulk change is partly_composition after adjustment, still s",
+   "gene": "CXCR1",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.962"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_cells.json"
+  },
+  {
+   "location": "dropped earlier (agent_cells.json)",
+   "text": "TREM1 is largely neutrophil-derived in Gubatan 2026 (inflamed neutrophil share 0.894) and its bulk change is partly_composition: it retains significance after a",
+   "gene": "TREM1",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.894"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_cells.json"
+  },
+  {
+   "location": "dropped earlier (agent_cells.json)",
+   "text": "AQP9 is neutrophil-dominated in Gubatan 2026 (inflamed share 0.92) and partly_composition after adjustment, so it is an influx marker more than a tissue-cell ta",
+   "gene": "AQP9",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.92"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_cells.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "JAK-STAT pathway activity is higher in inflamed UC in all eight cohorts (none down), e.g. t = 15.68 [type=pathway_activity; source=ANALYSIS:pathways; per_cohort",
+   "gene": null,
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "15.68"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "TNFa and NFkB pathway activity rise in all eight cohorts with no cohort down; the TNFa signal reaches t = 20.07 [type=pathway_activity; source=ANALYSIS:pathways",
+   "gene": null,
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "20.07"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "STAT3 transcription-factor activity (inferred from its targets, not its mRNA) is up in all eight cohorts, t = 24.0 [type=tf_activity; source=ANALYSIS:pathways; ",
+   "gene": "STAT3",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "24.0",
+    "24.0"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "EGFR, Hypoxia, MAPK, PI3K and TGFb are also up in all eight cohorts, and WNT in most; for example EGFR t = 18.08 [type=pathway_activity; source=ANALYSIS:pathway",
+   "gene": null,
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "18.08",
+    "12.1"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "A neutrophil circuit is the leading specific one: CXCL8 from Neutrophil states acts on ACKR1 endothelial cells (inflamed score up, log2 change 1.991 [type=cell_",
+   "gene": "CXCL8",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1.991",
+    "1.991"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CXCR2 ranks first in the convergence ranking (expression, replication in all eight cohorts, genetics, tractability), and ranks 68th of 5901 [gene=CXCR2; type=ra",
+   "gene": "CXCR2",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "5901",
+    "2.755",
+    "2.755",
+    "0.965"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[1]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CXCR1/2 blockers are not approved for UC. Trial papers show neutrophil lowering with the CXCR2 antagonist MK-7123 in COPD, with neutropenia-driven discontinuati",
+   "gene": "CXCR2",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "The neutrophil-cytokine to fibroblast circuit is weak and inconsistent in this atlas: OSM to IL6ST from Neutrophil OSM to LP fibroblast is lower in inflamed tis",
+   "gene": "OSM",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "-0.709",
+    "-0.709",
+    "86.523",
+    "16.401",
+    "16.401"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene",
+    "numeric_claims[1]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "TREM1 is a replicated UC-up gene (up in all eight cohorts in the convergence ranking) with a Phase 2 peptide (nangibotide) listed by Open Targets, but the commu",
+   "gene": "TREM1",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [
+    "nangibotide"
+   ],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "NFkB pathway activity at baseline is higher in ustekinumab non-responders (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00",
+   "gene": "NFkB",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:eff997b3c38c",
+    "EV:response_pathway:fc27db5790e8"
+   ],
+   "kept": false,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "TGFb pathway activity is higher in ustekinumab non-responders (padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.000493]) but not ",
+   "gene": "TGFb",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:4331af1da225"
+   ],
+   "kept": false,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "JAK-STAT activity is associated with ustekinumab non-response (padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0124]) but not wi",
+   "gene": "JAK-STAT",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:c77a5b95ab65"
+   ],
+   "kept": false,
+   "where": "agent_applied.json"
+  }
+ ]
+}

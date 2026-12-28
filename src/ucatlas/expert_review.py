@@ -7,7 +7,7 @@ an IL12B drug, a JAK2 card read as a JAK2-drug proposal, a failed drug class pre
 expert-style reviews of run 2026-11-23 found such problems by hand. This module makes that review a step of /informe:
 
 1. prepare(run): what a reader sees, from RUN/narrative.json: the summary paragraphs (front page) and the
-   orchestrator's decision (four targets per list of targets with no therapy in UC, decision.py), each card with its
+   orchestrator's decision (five targets per list of targets with no therapy in UC, decision.py), each card with its
    list, the gene's dossier and the orchestrator's rationale, numbers written out, in data/expert_review/<run>/
    input.json, with opaque ids (key.json maps them back).
 2. The reviewer subagent (.claude/agents/revisor-experto.md) reads it as a UC clinician would, with PubMed search, and
@@ -109,14 +109,22 @@ HEADER = {"question": "What are the candidate therapeutic targets and biomarkers
           "decision_question": "From the four lists of targets with no drug tested or approved in UC or Crohn's "
                                "disease, which should be tested first?",
           "what_you_read": "An ulcerative colitis evidence atlas: the summary of its findings (front page) and the "
-                           "orchestrator's decision: four targets to test first from each list of targets with no therapy "
+                           "orchestrator's decision: @PER_LIST@ targets to test first from each list of targets with no therapy "
                            "in UC. Each decision card shows the list, the gene's dossier from the atlas data and the "
                            "orchestrator's rationale."}
 
 
-def _header() -> dict:
-    from .decision import LISTS, RULE_TEXT
-    return {**HEADER, "selection_rule": RULE_TEXT,
+def _run_per_list(run: str) -> int | None:
+    """The number of genes per list the run was made under, from its decision_pool.json (None: the live rule)."""
+    p = ROOT / "runs" / run / "decision_pool.json"
+    return json.loads(p.read_text(encoding="utf-8")).get("per_list") if p.exists() else None
+
+
+def _header(per_list: int | None = None) -> dict:
+    from .decision import LISTS, PER_LIST, rule_text
+    from .report_text import fill
+    n = per_list or PER_LIST
+    return {**fill(HEADER, n), "selection_rule": rule_text(n),
             "blocks": [{"title": title, "note": {
                 "first_in_class": "Genes that rise in UC as a change of the tissue, with few UC papers and no clinical drug for any disease.",
                 "known": "Established UC biology (more than 15 UC papers) that no drug reaches.",
@@ -132,7 +140,7 @@ def prepare(run: str, genes: list[str] | None = None) -> dict:
     nar = json.loads((rd / "narrative.json").read_text(encoding="utf-8"))
     items = front_page(nar, genes)
     base = BASE / run / "pass2" if genes else BASE / run
-    _write(items, base, _header())
+    _write(items, base, _header(_run_per_list(run)))
     return {"items": len(items), "input": str(base / "input.json"), "output": str(base / "review.json")}
 
 
@@ -286,7 +294,7 @@ def seed(run: str, seed_: int = 11) -> dict:
     rng.shuffle(seeded)
     halves = [seeded[0::2], seeded[1::2]]
     base = BASE / run / "seeded"
-    header = _header()
+    header = _header(_run_per_list(run))
     keys = {}
     for name, mine, other in (("A", halves[0], halves[1]), ("B", halves[1], halves[0])):
         taken = {s["original_location"] for s in mine}

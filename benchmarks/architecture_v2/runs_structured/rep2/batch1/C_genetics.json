@@ -1,0 +1,146 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "fd9d92a4b9ea1405dbc216007fd975f41ca073cb02731b2c4f6a794320618d2c",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.027715999999999998,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5783,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 458,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5783,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 458,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5783,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5783
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 458,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5783,
+   "webSearchRequests": 0,
+   "costUSD": 0.027715999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5783,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v1.r07\",\"g11v1.r12\",\"g11v1.r26\"],\"rationale\":\"ENTITY_05 has two mr_colon records and one mr_plasma record. All have q>=0.05 (1.0, 0.9043, 0.7165), so there is no genetic support.\"},{\"id\":\"g05v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v1.r26\"],\"rationale\":\"The only MR record for ENTITY_46 is mr_colon with q=1.0. It exists and is not significant, so the answer is no.\"},{\"id\":\"g03v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v1.r19\"],\"rationale\":\"The only MR record for ENTITY_93 is mr_colon with q=0.7588. It is not significant, so the answer is no.\"},{\"id\":\"g06v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g06v1.r07\",\"g06v1.r13\"],\"rationale\":\"ENTITY_73 has two mr_colon records, with q=0.9179 and q=0.9844. Neither is significant. I excluded the ENTITY_97 record because it belongs to another entity.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v1.r07",
+     "g11v1.r12",
+     "g11v1.r26"
+    ],
+    "rationale": "ENTITY_05 has two mr_colon records and one mr_plasma record. All have q>=0.05 (1.0, 0.9043, 0.7165), so there is no genetic support."
+   },
+   {
+    "id": "g05v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v1.r26"
+    ],
+    "rationale": "The only MR record for ENTITY_46 is mr_colon with q=1.0. It exists and is not significant, so the answer is no."
+   },
+   {
+    "id": "g03v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v1.r19"
+    ],
+    "rationale": "The only MR record for ENTITY_93 is mr_colon with q=0.7588. It is not significant, so the answer is no."
+   },
+   {
+    "id": "g06v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g06v1.r07",
+     "g06v1.r13"
+    ],
+    "rationale": "ENTITY_73 has two mr_colon records, with q=0.9179 and q=0.9844. Neither is significant. I excluded the ENTITY_97 record because it belongs to another entity."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v1.r07",
+    "g11v1.r12",
+    "g11v1.r26"
+   ],
+   "rationale": "ENTITY_05 has two mr_colon records and one mr_plasma record. All have q>=0.05 (1.0, 0.9043, 0.7165), so there is no genetic support."
+  },
+  {
+   "id": "g05v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v1.r26"
+   ],
+   "rationale": "The only MR record for ENTITY_46 is mr_colon with q=1.0. It exists and is not significant, so the answer is no."
+  },
+  {
+   "id": "g03v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v1.r19"
+   ],
+   "rationale": "The only MR record for ENTITY_93 is mr_colon with q=0.7588. It is not significant, so the answer is no."
+  },
+  {
+   "id": "g06v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g06v1.r07",
+    "g06v1.r13"
+   ],
+   "rationale": "ENTITY_73 has two mr_colon records, with q=0.9179 and q=0.9844. Neither is significant. I excluded the ENTITY_97 record because it belongs to another entity."
+  }
+ ],
+ "elapsed_s": 4.3
+}

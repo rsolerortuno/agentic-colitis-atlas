@@ -1,0 +1,67 @@
+{
+ "run": "2026-12-26_v2decision1",
+ "kept": [
+  {
+   "id": "C20",
+   "kind": "factual",
+   "claim": "Safety: unknown.",
+   "objection": "Biallelic TUFM loss is a recognised, often fatal, infantile mitochondrial disease. Calling safety unknown omits the main on-target liability of inhibiting a mitochondrial translation factor.",
+   "suggestion": "State that loss of TUFM causes combined oxidative phosphorylation deficiency 4 and that systemic inhibition is therefore a serious safety concern.",
+   "pmid": 41409307,
+   "quote": "The condition is characterized by microcephaly, severe early-onset lactic acidosis, and progressive, often fatal, infantile encephalopathy.",
+   "genes": [
+    "TUFM"
+   ],
+   "location": "targets.TUFM",
+   "evidence_ids": [
+    "EV:pubmed_quote:71fccb2c129e"
+   ]
+  },
+  {
+   "id": "C15",
+   "kind": "factual",
+   "claim": "crizanlizumab is approved for sickle cell anemia and has not been tried in UC, Crohn's disease or IBD.",
+   "objection": "The phase 3 STAND trial found no efficacy over placebo in sickle cell disease, so approval alone overstates how well P-selectin blockade is validated. The text omits this.",
+   "suggestion": "Add that crizanlizumab did not beat placebo in the STAND phase 3 trial, or reword 'approved' so it is not read as validated.",
+   "pmid": 40088922,
+   "quote": "The primary analysis showed no significant difference in efficacy between crizanlizumab and placebo.",
+   "genes": [
+    "SELP"
+   ],
+   "drug": "crizanlizumab",
+   "location": "targets.SELP",
+   "evidence_ids": [
+    "EV:pubmed_quote:09df293d8777"
+   ]
+  },
+  {
+   "id": "C19",
+   "kind": "framing",
+   "claim": "Safety: not strongly constrained and no known safety events in the safety record.",
+   "objection": "The dossier shows an amber safety light: loss of the gene causes Moyamoya disease 6 with or without achalasia. Saying 'no known safety events' contradicts the card's own data.",
+   "suggestion": "Replace the sentence with the dossier statement that loss of the gene causes Moyamoya disease 6 with or without achalasia, and drop 'no known safety events'.",
+   "location": "targets.GUCY1A1",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C01",
+   "kind": "framing",
+   "claim": "TUFM from the genetics-first list (the one genetic signal in the inhibition direction that colocalises and replicates in FinnGen among the genes queried)",
+   "objection": "The front-page sentence gives TUFM only its positive genetic features. Its own caveats (single instrument, biopsy expression that does not rise, cell mismatch, no drug route) are in C02 and C20 and change how a reader weighs it.",
+   "suggestion": "Move the C02 caveats (single instrument, biopsy expression that does not rise) into this sentence, or reword it to say TUFM is the least weak genetic signal rather than a lead.",
+   "location": "narrative.summary[0]",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C03",
+   "kind": "framing",
+   "claim": "The decision therefore ranks genes whose change stays inside the tissue and whose producing cell is clear above genes that are only large in bulk.",
+   "objection": "The same paragraph calls CHRDL2, CHI3L1, CEBPB and INHBA severity markers and LY96 and CXCL1 neutrophil arrival, yet the decision selects all six. The sentence overstates how the choice followed this principle.",
+   "suggestion": "Reword to say the ranking prefers in-tissue changes, and note that CHRDL2, CHI3L1, CEBPB, INHBA, LY96 and CXCL1 are still among the chosen genes despite this concern.",
+   "location": "narrative.summary[2]",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  }
+ ],
+ "discarded": [],
+ "instruction": "For each kept objection, correct the text at `location` in narrative.json once: a factual objection is fixed citing its evidence_ids (or by removing the claim it disputes); a framing objection only rewords, reorders or removes. Then continue with the reading check."
+}

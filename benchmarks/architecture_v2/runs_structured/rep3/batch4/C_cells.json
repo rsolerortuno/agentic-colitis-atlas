@@ -1,0 +1,140 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "be0ff46158bc77490fb4fbdd44994185d9a90a988ab4557e21e8bbbf1166a30d",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g07v1",
+  "g03v1",
+  "g12v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.025869999999999997,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5259,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 483,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5259,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 483,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5259,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5259
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 483,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5259,
+   "webSearchRequests": 0,
+   "costUSD": 0.025869999999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5259,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v1.r06\"],\"rationale\":\"ENTITY_46 adjusted padj 8.1e-9, same sign (negative) as unadjusted; retained = 0.5951/0.9727 = 0.61 ≥ 0.5, so a tissue change.\"},{\"id\":\"g07v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g07v1.r08\"],\"rationale\":\"Adjusted padj 0.195 is not significant, so the unadjusted increase reflects composition, not tissue change.\"},{\"id\":\"g03v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v1.r18\"],\"rationale\":\"Adjusted padj 0.000835, same sign; retained = 0.1772/0.2655 = 0.67 ≥ 0.5. The ENTITY_45 record is another entity and was ignored.\"},{\"id\":\"g12v1\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g12v1.r18\"],\"rationale\":\"Adjusted padj 0.0087 is significant with the same sign, but retained = 0.0707/0.2388 = 0.30 < 0.5, so it is only partly independent of composition.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v1.r06"
+    ],
+    "rationale": "ENTITY_46 adjusted padj 8.1e-9, same sign (negative) as unadjusted; retained = 0.5951/0.9727 = 0.61 ≥ 0.5, so a tissue change."
+   },
+   {
+    "id": "g07v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g07v1.r08"
+    ],
+    "rationale": "Adjusted padj 0.195 is not significant, so the unadjusted increase reflects composition, not tissue change."
+   },
+   {
+    "id": "g03v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v1.r18"
+    ],
+    "rationale": "Adjusted padj 0.000835, same sign; retained = 0.1772/0.2655 = 0.67 ≥ 0.5. The ENTITY_45 record is another entity and was ignored."
+   },
+   {
+    "id": "g12v1",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g12v1.r18"
+    ],
+    "rationale": "Adjusted padj 0.0087 is significant with the same sign, but retained = 0.0707/0.2388 = 0.30 < 0.5, so it is only partly independent of composition."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v1.r06"
+   ],
+   "rationale": "ENTITY_46 adjusted padj 8.1e-9, same sign (negative) as unadjusted; retained = 0.5951/0.9727 = 0.61 ≥ 0.5, so a tissue change."
+  },
+  {
+   "id": "g07v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g07v1.r08"
+   ],
+   "rationale": "Adjusted padj 0.195 is not significant, so the unadjusted increase reflects composition, not tissue change."
+  },
+  {
+   "id": "g03v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v1.r18"
+   ],
+   "rationale": "Adjusted padj 0.000835, same sign; retained = 0.1772/0.2655 = 0.67 ≥ 0.5. The ENTITY_45 record is another entity and was ignored."
+  },
+  {
+   "id": "g12v1",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g12v1.r18"
+   ],
+   "rationale": "Adjusted padj 0.0087 is significant with the same sign, but retained = 0.0707/0.2388 = 0.30 < 0.5, so it is only partly independent of composition."
+  }
+ ],
+ "elapsed_s": 5.0
+}

@@ -1,0 +1,53 @@
+{
+ "run": "2026-12-27_v2smokeblind",
+ "condition": "blinded",
+ "package": "ucatlas",
+ "model": "claude-sonnet-5-5",
+ "map": "map.json",
+ "started_utc": "2026-12-27T12:03:05+00:00",
+ "calls": [
+  {
+   "name": "agente-vias",
+   "output": "agent_pathways.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 1.0,
+   "cost_usd": 0.3444,
+   "turns": 23,
+   "minutes": 0.9,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.3444
+   },
+   "permission_denials": 0,
+   "tool_replies": 22,
+   "has_result": true
+  },
+  {
+   "name": "synthesis",
+   "output": "findings.json",
+   "exit_code": 0,
+   "output_exists": false,
+   "wall_minutes": 0.2,
+   "cost_usd": 0.0402,
+   "turns": 8,
+   "minutes": 0.2,
+   "is_error": false,
+   "stop_reason": "end_turn",
+   "subtype": "success",
+   "models": {
+    "claude-sonnet-5-5": 0.0402
+   },
+   "permission_denials": 0,
+   "tool_replies": 7,
+   "has_result": true
+  }
+ ],
+ "finished_utc": "2026-12-27T12:04:14+00:00",
+ "distinct_targets": null,
+ "complete": false,
+ "total_cost_usd": 0.3846,
+ "graph_unchanged": true
+}

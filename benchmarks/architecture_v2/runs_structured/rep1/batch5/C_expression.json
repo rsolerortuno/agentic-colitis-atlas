@@ -1,0 +1,188 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "9e542063bd5262c7edb005ed2fc3274c5fd96eefd5550c17caf0cc046fd24d1e",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g06v0",
+  "g05v0",
+  "g03v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.042112000000000004,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 7992,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1014,
+  "output_tokens_details": {
+   "thinking_tokens": 377
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7992,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1014,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 7992,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7992
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1014,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 7992,
+   "webSearchRequests": 0,
+   "costUSD": 0.042112000000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 377,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7992,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"no\",\"evidence_ids\":[\"g12v0.r16\",\"g12v0.r03\",\"g12v0.r09\",\"g12v0.r21\"],\"rationale\":\"Bulk meta is down (log2fc -0.19, padj 0.0144). Cohort GSE165512 is significantly up (padj 0.0404), which is opposite to the reference direction, so replication is no.\"},{\"id\":\"g06v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g06v0.r08\",\"g06v0.r06\",\"g06v0.r14\",\"g06v0.r19\",\"g06v0.r21\",\"g06v0.r28\",\"g06v0.r32\"],\"rationale\":\"Bulk meta is down and significant. Six cohorts are significantly down and none is significantly up, so replication is yes.\"},{\"id\":\"g05v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g05v0.r19\",\"g05v0.r09\",\"g05v0.r12\",\"g05v0.r14\",\"g05v0.r16\",\"g05v0.r21\",\"g05v0.r25\"],\"rationale\":\"Bulk meta is down and significant (padj 9.1e-05). Six cohorts are significantly down. The two up or flat cohorts are not significant.\"},{\"id\":\"g03v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g03v0.r23\",\"g03v0.r16\",\"g03v0.r21\",\"g03v0.r24\",\"g03v0.r26\",\"g03v0.r30\"],\"rationale\":\"Bulk meta is up and significant (padj 7.4e-05). Five cohorts are significantly up and none is significantly down. The other cohorts are not significant.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "up_in_inflamed": "no",
+    "replicated": "no",
+    "evidence_ids": [
+     "g12v0.r16",
+     "g12v0.r03",
+     "g12v0.r09",
+     "g12v0.r21"
+    ],
+    "rationale": "Bulk meta is down (log2fc -0.19, padj 0.0144). Cohort GSE165512 is significantly up (padj 0.0404), which is opposite to the reference direction, so replication is no."
+   },
+   {
+    "id": "g06v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g06v0.r08",
+     "g06v0.r06",
+     "g06v0.r14",
+     "g06v0.r19",
+     "g06v0.r21",
+     "g06v0.r28",
+     "g06v0.r32"
+    ],
+    "rationale": "Bulk meta is down and significant. Six cohorts are significantly down and none is significantly up, so replication is yes."
+   },
+   {
+    "id": "g05v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g05v0.r19",
+     "g05v0.r09",
+     "g05v0.r12",
+     "g05v0.r14",
+     "g05v0.r16",
+     "g05v0.r21",
+     "g05v0.r25"
+    ],
+    "rationale": "Bulk meta is down and significant (padj 9.1e-05). Six cohorts are significantly down. The two up or flat cohorts are not significant."
+   },
+   {
+    "id": "g03v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g03v0.r23",
+     "g03v0.r16",
+     "g03v0.r21",
+     "g03v0.r24",
+     "g03v0.r26",
+     "g03v0.r30"
+    ],
+    "rationale": "Bulk meta is up and significant (padj 7.4e-05). Five cohorts are significantly up and none is significantly down. The other cohorts are not significant."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "up_in_inflamed": "no",
+   "replicated": "no",
+   "evidence_ids": [
+    "g12v0.r16",
+    "g12v0.r03",
+    "g12v0.r09",
+    "g12v0.r21"
+   ],
+   "rationale": "Bulk meta is down (log2fc -0.19, padj 0.0144). Cohort GSE165512 is significantly up (padj 0.0404), which is opposite to the reference direction, so replication is no."
+  },
+  {
+   "id": "g06v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g06v0.r08",
+    "g06v0.r06",
+    "g06v0.r14",
+    "g06v0.r19",
+    "g06v0.r21",
+    "g06v0.r28",
+    "g06v0.r32"
+   ],
+   "rationale": "Bulk meta is down and significant. Six cohorts are significantly down and none is significantly up, so replication is yes."
+  },
+  {
+   "id": "g05v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g05v0.r19",
+    "g05v0.r09",
+    "g05v0.r12",
+    "g05v0.r14",
+    "g05v0.r16",
+    "g05v0.r21",
+    "g05v0.r25"
+   ],
+   "rationale": "Bulk meta is down and significant (padj 9.1e-05). Six cohorts are significantly down. The two up or flat cohorts are not significant."
+  },
+  {
+   "id": "g03v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g03v0.r23",
+    "g03v0.r16",
+    "g03v0.r21",
+    "g03v0.r24",
+    "g03v0.r26",
+    "g03v0.r30"
+   ],
+   "rationale": "Bulk meta is up and significant (padj 7.4e-05). Five cohorts are significantly up and none is significantly down. The other cohorts are not significant."
+  }
+ ],
+ "elapsed_s": 7.6
+}

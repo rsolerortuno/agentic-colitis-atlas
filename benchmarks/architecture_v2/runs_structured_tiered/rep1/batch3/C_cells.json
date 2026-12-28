@@ -1,0 +1,140 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "27b0bf7b59a61c0c2a14c1bda10e642869a197d25baf57f9cde22ffb408dadbf",
+ "status": "ok",
+ "case_ids": [
+  "g01v1",
+  "g12v1",
+  "g04v1",
+  "g10v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0015871000000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5232,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1081,
+  "output_tokens_details": {
+   "thinking_tokens": 472
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5232,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1081,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5232,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5232
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1081,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5232,
+   "webSearchRequests": 0,
+   "costUSD": 0.0015871000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 472,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5232,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g01v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v1.r17\"],\"rationale\":\"ENTITY_37 composition_adjusted: unadjusted log2fc 0.0911, adjusted 0.0806 (same sign), adjusted_padj 0.0311 is significant. Retained = 0.885, which is at least 0.5, so this is a tissue change. Other records are for other entities and were ignored.\"},{\"id\":\"g12v1\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g12v1.r18\"],\"rationale\":\"ENTITY_68 composition_adjusted: unadjusted -0.2388, adjusted -0.0707 (same sign), adjusted_padj 0.0087 is significant. Retained = 0.296, below 0.5, so the change is only partly independent of composition.\"},{\"id\":\"g04v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v1.r29\"],\"rationale\":\"ENTITY_60 composition_adjusted: unadjusted -0.3727, adjusted -0.3873 (same sign), adjusted_padj 3.43e-08 is significant. Retained = 1.04, which is at least 0.5, so this is a tissue change.\"},{\"id\":\"g10v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g10v1.r20\"],\"rationale\":\"ENTITY_07 composition_adjusted: adjusted_padj 0.4 is not significant (unadjusted 0.1882, adjusted 0.0376). The bulk change is explained by cell composition. The ENTITY_50 record was ignored.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g01v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v1.r17"
+    ],
+    "rationale": "ENTITY_37 composition_adjusted: unadjusted log2fc 0.0911, adjusted 0.0806 (same sign), adjusted_padj 0.0311 is significant. Retained = 0.885, which is at least 0.5, so this is a tissue change. Other records are for other entities and were ignored."
+   },
+   {
+    "id": "g12v1",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g12v1.r18"
+    ],
+    "rationale": "ENTITY_68 composition_adjusted: unadjusted -0.2388, adjusted -0.0707 (same sign), adjusted_padj 0.0087 is significant. Retained = 0.296, below 0.5, so the change is only partly independent of composition."
+   },
+   {
+    "id": "g04v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v1.r29"
+    ],
+    "rationale": "ENTITY_60 composition_adjusted: unadjusted -0.3727, adjusted -0.3873 (same sign), adjusted_padj 3.43e-08 is significant. Retained = 1.04, which is at least 0.5, so this is a tissue change."
+   },
+   {
+    "id": "g10v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g10v1.r20"
+    ],
+    "rationale": "ENTITY_07 composition_adjusted: adjusted_padj 0.4 is not significant (unadjusted 0.1882, adjusted 0.0376). The bulk change is explained by cell composition. The ENTITY_50 record was ignored."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g01v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v1.r17"
+   ],
+   "rationale": "ENTITY_37 composition_adjusted: unadjusted log2fc 0.0911, adjusted 0.0806 (same sign), adjusted_padj 0.0311 is significant. Retained = 0.885, which is at least 0.5, so this is a tissue change. Other records are for other entities and were ignored."
+  },
+  {
+   "id": "g12v1",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g12v1.r18"
+   ],
+   "rationale": "ENTITY_68 composition_adjusted: unadjusted -0.2388, adjusted -0.0707 (same sign), adjusted_padj 0.0087 is significant. Retained = 0.296, below 0.5, so the change is only partly independent of composition."
+  },
+  {
+   "id": "g04v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v1.r29"
+   ],
+   "rationale": "ENTITY_60 composition_adjusted: unadjusted -0.3727, adjusted -0.3873 (same sign), adjusted_padj 3.43e-08 is significant. Retained = 1.04, which is at least 0.5, so this is a tissue change."
+  },
+  {
+   "id": "g10v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g10v1.r20"
+   ],
+   "rationale": "ENTITY_07 composition_adjusted: adjusted_padj 0.4 is not significant (unadjusted 0.1882, adjusted 0.0376). The bulk change is explained by cell composition. The ENTITY_50 record was ignored."
+  }
+ ],
+ "elapsed_s": 6.3
+}

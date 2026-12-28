@@ -1,0 +1,144 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "2f42b8e041084ebbacb0782b9b4f7f25d343132c3c7fb8fc2e60ceea5f4822f1",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g08v1",
+  "g03v1",
+  "g02v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0015796999999999999,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5725,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 869,
+  "output_tokens_details": {
+   "thinking_tokens": 368
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5725,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 869,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5725,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5725
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 869,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5725,
+   "webSearchRequests": 0,
+   "costUSD": 0.0015796999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 368,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5725,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v1.r26\"],\"rationale\":\"Only MR record for target ENTITY_46 is mr_colon (Goblet MUC2+SPDEF+), q=1.0, which is not below 0.05. No plasma MR record exists. Drug_response records are context only and are not used.\"},{\"id\":\"g08v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_19. The only MR-type evidence is absent, and the drug_response records are context only, so support cannot be determined.\"},{\"id\":\"g03v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v1.r19\"],\"rationale\":\"The only MR record for target ENTITY_93 is mr_colon (Goblet MUC2+SPDEF+), q=0.7588, which is not below 0.05. No plasma MR record exists for this target.\"},{\"id\":\"g02v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g02v1.r01\",\"g02v1.r12\"],\"rationale\":\"Target ENTITY_96 has mr_plasma q=0.8281 and mr_colon (Enterocyte top villus) q=0.6233. Neither is below 0.05, so no MR record reaches significance.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v1.r26"
+    ],
+    "rationale": "Only MR record for target ENTITY_46 is mr_colon (Goblet MUC2+SPDEF+), q=1.0, which is not below 0.05. No plasma MR record exists. Drug_response records are context only and are not used."
+   },
+   {
+    "id": "g08v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_19. The only MR-type evidence is absent, and the drug_response records are context only, so support cannot be determined."
+   },
+   {
+    "id": "g03v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v1.r19"
+    ],
+    "rationale": "The only MR record for target ENTITY_93 is mr_colon (Goblet MUC2+SPDEF+), q=0.7588, which is not below 0.05. No plasma MR record exists for this target."
+   },
+   {
+    "id": "g02v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g02v1.r01",
+     "g02v1.r12"
+    ],
+    "rationale": "Target ENTITY_96 has mr_plasma q=0.8281 and mr_colon (Enterocyte top villus) q=0.6233. Neither is below 0.05, so no MR record reaches significance."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v1.r26"
+   ],
+   "rationale": "Only MR record for target ENTITY_46 is mr_colon (Goblet MUC2+SPDEF+), q=1.0, which is not below 0.05. No plasma MR record exists. Drug_response records are context only and are not used."
+  },
+  {
+   "id": "g08v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_19. The only MR-type evidence is absent, and the drug_response records are context only, so support cannot be determined."
+  },
+  {
+   "id": "g03v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v1.r19"
+   ],
+   "rationale": "The only MR record for target ENTITY_93 is mr_colon (Goblet MUC2+SPDEF+), q=0.7588, which is not below 0.05. No plasma MR record exists for this target."
+  },
+  {
+   "id": "g02v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g02v1.r01",
+    "g02v1.r12"
+   ],
+   "rationale": "Target ENTITY_96 has mr_plasma q=0.8281 and mr_colon (Enterocyte top villus) q=0.6233. Neither is below 0.05, so no MR record reaches significance."
+  }
+ ],
+ "elapsed_s": 8.4,
+ "previous_attempt": {
+  "status": "quota",
+  "error": null,
+  "cost_usd": 0,
+  "elapsed_s": 3.1
+ }
+}

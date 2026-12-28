@@ -1,0 +1,34 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "role": "pathway",
+   "statement": "Negative and weak results: Androgen is down in several cohorts but up in one and not significant in others, p53 is not up in any cohort (one cohort significantly down), and VEGF and Trail replicate in only a minority of cohorts. These pathways are not consistent UC signals.",
+   "evidence_ids": [
+    "EV:pathway_activity:26c4b49f5c57",
+    "EV:pathway_activity:f22c2605df7f",
+    "EV:pathway_activity:5aed088f1c1e"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "AQP9",
+   "role": "target",
+   "statement": "AQP9 is up in all eight cohorts and has no drug listed in the convergence ranking, making it an undrugged neutrophil-associated candidate; no cell-communication data was queried for it, so its circuit is unresolved.",
+   "evidence_ids": [
+    "EV:expression_meta:324a25b2f283"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision_pool.json file was not found at the path tried (runs/2026-12-26_v2k20team2/decision_pool.json), so no decision-pool genes were assessed by name beyond those in the convergence ranking.",
+  "PROGENy and CollecTRI activities come from bulk biopsies: infiltration by immune cells (notably neutrophils) can raise activity without a change in resident tissue.",
+  "Ligand-receptor scores are co-expression of mean expression, not evidence of signalling, and come from a single single-cell dataset.",
+  "Most pathways are up at once in inflamed mucosa, so cross-cohort consistency does not discriminate between them.",
+  "Drug stages come from Open Targets listings; trials cited for CXCR1/2 inhibitors are in other diseases, not UC.",
+  "CXCR2 transcript source differs between atlases (T/NK in Smillie, myeloid in two others; not replicated by the tool's rule); neutrophils are absent from Smillie."
+ ]
+}

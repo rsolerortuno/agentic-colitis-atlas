@@ -1,0 +1,140 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "eef58846d19db150cd91b8cb35e3244fb44d435634ea342066dd0442df93dce5",
+ "status": "ok",
+ "case_ids": [
+  "g11v0",
+  "g10v0",
+  "g08v0",
+  "g07v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016482000000000003,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5185,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1222,
+  "output_tokens_details": {
+   "thinking_tokens": 563
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5185,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1222,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5185,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5185
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1222,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5185,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016482000000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 563,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5185,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v0\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g11v0.r25\"],\"rationale\":\"Target ENTITY_47 composition_adjusted record: unadjusted 0.7872, adjusted 0.1878, adjusted_padj 0.0406 (significant, same sign). Retained = 0.1878/0.7872 = 0.24, below 0.5, so the change is only partly independent of composition.\"},{\"id\":\"g10v0\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g10v0.r14\"],\"rationale\":\"Target ENTITY_38 composition_adjusted record: unadjusted 0.1882, adjusted 0.0773, adjusted_padj 0.0285 (significant, same sign). Retained = 0.0773/0.1882 = 0.41, below 0.5, so only partly independent of composition. Other records belong to ENTITY_15 and were excluded.\"},{\"id\":\"g08v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g08v0.r02\"],\"rationale\":\"Target ENTITY_24 composition_adjusted record: unadjusted 0.777, adjusted 0.1216, adjusted_padj 0.3335. Adjusted change is not significant (padj >= 0.05), so the bulk change reflects cell composition rather than tissue expression.\"},{\"id\":\"g07v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g07v0.r18\"],\"rationale\":\"Target ENTITY_11 composition_adjusted record: unadjusted 1.2361, adjusted 0.189, adjusted_padj 0.195. Adjusted change is not significant (padj >= 0.05), so the bulk change is attributed to cell composition rather than tissue expression.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v0",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g11v0.r25"
+    ],
+    "rationale": "Target ENTITY_47 composition_adjusted record: unadjusted 0.7872, adjusted 0.1878, adjusted_padj 0.0406 (significant, same sign). Retained = 0.1878/0.7872 = 0.24, below 0.5, so the change is only partly independent of composition."
+   },
+   {
+    "id": "g10v0",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g10v0.r14"
+    ],
+    "rationale": "Target ENTITY_38 composition_adjusted record: unadjusted 0.1882, adjusted 0.0773, adjusted_padj 0.0285 (significant, same sign). Retained = 0.0773/0.1882 = 0.41, below 0.5, so only partly independent of composition. Other records belong to ENTITY_15 and were excluded."
+   },
+   {
+    "id": "g08v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g08v0.r02"
+    ],
+    "rationale": "Target ENTITY_24 composition_adjusted record: unadjusted 0.777, adjusted 0.1216, adjusted_padj 0.3335. Adjusted change is not significant (padj >= 0.05), so the bulk change reflects cell composition rather than tissue expression."
+   },
+   {
+    "id": "g07v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g07v0.r18"
+    ],
+    "rationale": "Target ENTITY_11 composition_adjusted record: unadjusted 1.2361, adjusted 0.189, adjusted_padj 0.195. Adjusted change is not significant (padj >= 0.05), so the bulk change is attributed to cell composition rather than tissue expression."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v0",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g11v0.r25"
+   ],
+   "rationale": "Target ENTITY_47 composition_adjusted record: unadjusted 0.7872, adjusted 0.1878, adjusted_padj 0.0406 (significant, same sign). Retained = 0.1878/0.7872 = 0.24, below 0.5, so the change is only partly independent of composition."
+  },
+  {
+   "id": "g10v0",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g10v0.r14"
+   ],
+   "rationale": "Target ENTITY_38 composition_adjusted record: unadjusted 0.1882, adjusted 0.0773, adjusted_padj 0.0285 (significant, same sign). Retained = 0.0773/0.1882 = 0.41, below 0.5, so only partly independent of composition. Other records belong to ENTITY_15 and were excluded."
+  },
+  {
+   "id": "g08v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g08v0.r02"
+   ],
+   "rationale": "Target ENTITY_24 composition_adjusted record: unadjusted 0.777, adjusted 0.1216, adjusted_padj 0.3335. Adjusted change is not significant (padj >= 0.05), so the bulk change reflects cell composition rather than tissue expression."
+  },
+  {
+   "id": "g07v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g07v0.r18"
+   ],
+   "rationale": "Target ENTITY_11 composition_adjusted record: unadjusted 1.2361, adjusted 0.189, adjusted_padj 0.195. Adjusted change is not significant (padj >= 0.05), so the bulk change is attributed to cell composition rather than tissue expression."
+  }
+ ],
+ "elapsed_s": 7.2
+}

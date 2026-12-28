@@ -1,0 +1,156 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "8d418151e1bddec777f6ffd70e3dc1f8a85b96f762d6814e9f81a8cb4274aff0",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g06v0",
+  "g05v0",
+  "g03v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.023004,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4295,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 582,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4295,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 582,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4295,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4295
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 582,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4295,
+   "webSearchRequests": 0,
+   "costUSD": 0.023004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4295,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g12v0.r04\",\"g12v0.r22\"],\"rationale\":\"ENTITY_02 surface_call is unknown, so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern.\"},{\"id\":\"g06v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g06v0.r11\",\"g06v0.r10\"],\"rationale\":\"ENTITY_20 surface_call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched true (Heart Ventricle, ts_max 6.19), so there is a vital safety concern.\"},{\"id\":\"g05v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v0.r01\",\"g05v0.r26\"],\"rationale\":\"ENTITY_42 surface_call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern.\"},{\"id\":\"g03v0\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g03v0.r01\",\"g03v0.r07\"],\"rationale\":\"ENTITY_08 has surface_call surface (SURFY), so it is accessible. Its normal_proteome record has vital_protein_enriched false (Heart Ventricle, ts_max 2.56), so no vital safety concern.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g12v0.r04",
+     "g12v0.r22"
+    ],
+    "rationale": "ENTITY_02 surface_call is unknown, so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern."
+   },
+   {
+    "id": "g06v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g06v0.r11",
+     "g06v0.r10"
+    ],
+    "rationale": "ENTITY_20 surface_call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched true (Heart Ventricle, ts_max 6.19), so there is a vital safety concern."
+   },
+   {
+    "id": "g05v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v0.r01",
+     "g05v0.r26"
+    ],
+    "rationale": "ENTITY_42 surface_call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern."
+   },
+   {
+    "id": "g03v0",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g03v0.r01",
+     "g03v0.r07"
+    ],
+    "rationale": "ENTITY_08 has surface_call surface (SURFY), so it is accessible. Its normal_proteome record has vital_protein_enriched false (Heart Ventricle, ts_max 2.56), so no vital safety concern."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g12v0.r04",
+    "g12v0.r22"
+   ],
+   "rationale": "ENTITY_02 surface_call is unknown, so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern."
+  },
+  {
+   "id": "g06v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g06v0.r11",
+    "g06v0.r10"
+   ],
+   "rationale": "ENTITY_20 surface_call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched true (Heart Ventricle, ts_max 6.19), so there is a vital safety concern."
+  },
+  {
+   "id": "g05v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v0.r01",
+    "g05v0.r26"
+   ],
+   "rationale": "ENTITY_42 surface_call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern."
+  },
+  {
+   "id": "g03v0",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g03v0.r01",
+    "g03v0.r07"
+   ],
+   "rationale": "ENTITY_08 has surface_call surface (SURFY), so it is accessible. Its normal_proteome record has vital_protein_enriched false (Heart Ventricle, ts_max 2.56), so no vital safety concern."
+  }
+ ],
+ "elapsed_s": 5.3
+}

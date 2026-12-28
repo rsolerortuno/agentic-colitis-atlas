@@ -1,0 +1,292 @@
+{
+  "summary": [
+    {
+      "text": "The strongest convergence is a neutrophil chemokine axis: CXCR2 and CXCR1 rank first and second and their ligand CXCL8 third, all up in nearly every cohort. CXCR2 rises with a pooled change of [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.838] and CXCL8 with [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.687]. CXCR2 is tractable (clinical-stage antagonists exist for other diseases), but no Mendelian randomisation test is possible for CXCR2 (no instrument), so its genetic support rests only on an Open Targets association.",
+      "evidence_ids": ["EV:expression_meta:1fce9fb2531f", "EV:expression_meta:450a602fd6f8", "EV:expression_meta:1e78b2f07f0c"],
+      "numeric_claims": [
+        {"evidence_id": "EV:expression_meta:1fce9fb2531f", "field": ["log2fc"], "display": "2.838", "unit": "native"},
+        {"evidence_id": "EV:expression_meta:1e78b2f07f0c", "field": ["log2fc"], "display": "3.687", "unit": "native"}
+      ]
+    },
+    {
+      "text": "Cell-context analysis changes how this axis should be read. In the atlas that contains neutrophils, the neutrophil share of inflamed-mucosa CXCR2 transcripts is [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965], and the CXCL8 change loses significance after composition adjustment, so these genes mostly mark neutrophil influx rather than altered resident tissue. Tissue-intrinsic signals are better candidates for a cellular target: MMP1 (inflammatory fibroblasts) keeps an adjusted change of [gene=MMP1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.2636] and DUOX2 (epithelium) keeps [gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3161].",
+      "evidence_ids": ["EV:sc_summary:1fce9fb2531f", "EV:composition_effect:1e78b2f07f0c", "EV:composition_effect:221893f3b477", "EV:composition_effect:69eb34ed119c"],
+      "numeric_claims": [
+        {"evidence_id": "EV:sc_summary:1fce9fb2531f", "field": ["neutrophil_share_inflamed"], "display": "0.965", "unit": "native"},
+        {"evidence_id": "EV:composition_effect:221893f3b477", "field": ["adjusted_log2fc"], "display": "1.2636", "unit": "native"},
+        {"evidence_id": "EV:composition_effect:69eb34ed119c", "field": ["adjusted_log2fc"], "display": "1.3161", "unit": "native"}
+      ]
+    },
+    {
+      "text": "Genetics separates causal candidates from reactive ones. IL12B, an approved UC target and the positive control, has genetically higher plasma protein that raises UC risk [gene=IL12B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=1.539]. By contrast CD274 is up in biopsies yet genetically higher plasma protein lowers UC risk [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.595], so blocking it would likely be harmful. The neutrophil chemokines and IDO1 have no genetic support, so they read as inflammation markers or repurposing candidates, not causal targets.",
+      "evidence_ids": ["EV:mendelian_randomization:9dfc6633064a", "EV:mendelian_randomization:822a01cbf7e8", "EV:expression_meta:1e78b2f07f0c", "EV:expression_meta:2b76723dce27"],
+      "numeric_claims": [
+        {"evidence_id": "EV:mendelian_randomization:9dfc6633064a", "field": ["odds_ratio_per_sd"], "display": "1.539", "unit": "native"},
+        {"evidence_id": "EV:mendelian_randomization:822a01cbf7e8", "field": ["odds_ratio_per_sd"], "display": "0.595", "unit": "native"}
+      ]
+    },
+    {
+      "text": "In baseline-biopsy response data, the neutrophil genes CXCL8, CXCR2 and TREM1 are higher in ustekinumab non-responders but equally so in placebo non-responders, and the drug-versus-placebo interaction is null for CXCR2, so they track disease severity, not a drug mechanism. Of the first-in-class candidates, LAX1 shows the most drug-specific pattern but its lineage does not replicate, and CHRDL2 and GLT1D1 are better read as stromal or neutrophil-composition signals. They remain hypotheses for experimental validation.",
+      "evidence_ids": ["EV:treatment_response:1e78b2f07f0c", "EV:treatment_response:1fce9fb2531f", "EV:treatment_response:cf67e67b4e3b", "EV:treatment_response:f6931f7fe14d", "EV:treatment_response:c77baf64a62b", "EV:discovery_profile:ca6b62596104"]
+    }
+  ],
+  "sections": {
+    "expression": [
+      {
+        "text": "Across the eight biopsy cohorts the largest and most reproducible increases are inflammatory and stromal genes: CHI3L1 [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.913], MMP3 [gene=MMP3; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.8223], DUOX2 [gene=DUOX2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.3033] and CXCL8 [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.687], all up in every cohort. These are antimicrobial, matrix-remodelling and neutrophil-chemokine programmes.",
+        "evidence_ids": ["EV:expression_meta:b3f7b3e784f8", "EV:expression_meta:de1e9e07b063", "EV:expression_meta:69eb34ed119c", "EV:expression_meta:1e78b2f07f0c"],
+        "numeric_claims": [
+          {"evidence_id": "EV:expression_meta:b3f7b3e784f8", "field": ["log2fc"], "display": "4.913", "unit": "native"},
+          {"evidence_id": "EV:expression_meta:de1e9e07b063", "field": ["log2fc"], "display": "4.8223", "unit": "native"},
+          {"evidence_id": "EV:expression_meta:69eb34ed119c", "field": ["log2fc"], "display": "4.3033", "unit": "native"},
+          {"evidence_id": "EV:expression_meta:1e78b2f07f0c", "field": ["log2fc"], "display": "3.687", "unit": "native"}
+        ]
+      },
+      {
+        "text": "CXCR2 is the top gene of the convergence ranking: its pooled UC-versus-control change is up in all eight cohorts and holds after adjustment for colon segment, age and sex in MSCCR (adjusted log2FC [gene=CXCR2; type=expression_adjusted; source=DATASET:GSE193677; cohort=GSE193677; contrast=inflamed UC vs control, biopsy level; adjusted_log2fc=2.552]; meta [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.838]). The signal is most likely neutrophil-derived, so a bulk increase may reflect infiltrating cells and not a change in the tissue itself.",
+        "gene": "CXCR2",
+        "evidence_ids": ["EV:expression_meta:1fce9fb2531f", "EV:expression_adjusted:1fce9fb2531f", "EV:omics_de:8110a38ac4fd"],
+        "numeric_claims": [
+          {"evidence_id": "EV:expression_adjusted:1fce9fb2531f", "field": ["adjusted_log2fc"], "display": "2.552", "unit": "native"},
+          {"evidence_id": "EV:expression_meta:1fce9fb2531f", "field": ["log2fc"], "display": "2.838", "unit": "native"}
+        ]
+      },
+      {
+        "text": "The loss side is epithelial metabolism and transport. AQP8 is the strongest pooled decrease ([gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633]), down significantly in all eight cohorts, and HMGCS2 is lost in every cohort. Both suit a biomarker of inflamed mucosa, not a target. JAK2 changes only modestly but reproducibly (meta [gene=JAK2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=0.8326]), so its rank rests on genetics and tractability more than on expression size.",
+        "evidence_ids": ["EV:expression_meta:752c95b3a829", "EV:omics_de:ac935cf7a28f", "EV:expression_meta:f0b27322cee4", "EV:expression_meta:c36b80d82ff8"],
+        "numeric_claims": [
+          {"evidence_id": "EV:expression_meta:752c95b3a829", "field": ["log2fc"], "display": "-5.7633", "unit": "native"},
+          {"evidence_id": "EV:expression_meta:c36b80d82ff8", "field": ["log2fc"], "display": "0.8326", "unit": "native"}
+        ]
+      }
+    ],
+    "inflammation": [
+      {
+        "text": "HMGCS2 is strongly decreased in inflamed mucosa versus non-inflamed mucosa of the same patient (paired [gene=HMGCS2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=-1.9508]), while non-inflamed mucosa is unchanged versus control ([gene=HMGCS2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; log2fc=-0.0649]). It therefore marks local inflammation. A biomarker, not a target.",
+        "gene": "HMGCS2",
+        "evidence_ids": ["EV:omics_de:f9c203f63dc8", "EV:omics_de:d965802705ac", "EV:expression_meta:f0b27322cee4"],
+        "numeric_claims": [
+          {"evidence_id": "EV:omics_de:f9c203f63dc8", "field": ["log2fc"], "display": "-1.9508", "unit": "native"},
+          {"evidence_id": "EV:omics_de:d965802705ac", "field": ["log2fc"], "display": "-0.0649", "unit": "native"}
+        ]
+      },
+      {
+        "text": "CXCL8, CXCR2, DUOX2 and MMP3 are all raised in inflamed versus non-inflamed mucosa of the same patient, so they are local to inflamed tissue. CD274 (PD-L1) is higher in inflamed than in non-inflamed mucosa of the same patient (paired [gene=CD274; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.0008]), with a small residual rise in non-inflamed mucosa versus control. It is an inflammation-induced checkpoint response, and an immune-cell contribution to the bulk signal cannot be excluded.",
+        "evidence_ids": ["EV:omics_de:4b4308ba9576", "EV:omics_de:8110a38ac4fd", "EV:omics_de:564614d54ec9", "EV:omics_de:286b35705246", "EV:omics_de:09e4e771389c", "EV:omics_de:377b9fd05677"],
+        "numeric_claims": [
+          {"evidence_id": "EV:omics_de:09e4e771389c", "field": ["log2fc"], "display": "1.0008", "unit": "native"}
+        ]
+      }
+    ],
+    "replication": [
+      {
+        "text": "Replication is mostly at the level of direction across cohorts, with heterogeneity in size. At protein level, IDO1 is confirmed in the independent proteomics study with a positive authors' significance call (log2 ratio [gene=IDO1; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.917]), one of the few top genes with independent protein replication. CHI3L1 has a much smaller protein change (log2 ratio [gene=CHI3L1; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.607]), not called significant by the authors although the tool reports the direction as replicated, and HMGCS2 is also lost at protein level. Protein replication comes from one small study, so absence of measurement is not evidence against a gene.",
+        "evidence_ids": ["EV:proteomics_de:2b76723dce27", "EV:proteomics_de:b3f7b3e784f8", "EV:proteomics_de:f0b27322cee4"],
+        "numeric_claims": [
+          {"evidence_id": "EV:proteomics_de:2b76723dce27", "field": ["log2_ratio"], "display": "0.917", "unit": "native"},
+          {"evidence_id": "EV:proteomics_de:b3f7b3e784f8", "field": ["log2_ratio"], "display": "0.607", "unit": "native"}
+        ]
+      }
+    ],
+    "literature": [
+      {
+        "text": "Published support is strongest for CHI3L1 and AQP9, and for both it points to a cell mechanism. CHI3L1 is strongly up in the RNA meta-analysis [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.91]; it was significantly upregulated in UC patients and correlated with NLRP3 inflammasome expression, and it promotes macrophage pyroptosis via the BCAT1/NF-kappaB axis. One docking-style study confirmed velpatasvir binding to recombinant CHI3L1 by microscale thermophoresis, which is a repurposing lead only. AQP9 is predominantly expressed in neutrophils and upregulated in colon tissue of UC mice, and in neutrophils it promotes NET formation via JAK2-STAT3-mediated pyroptosis, which suggests the expression signal comes from infiltrating neutrophils rather than epithelium.",
+        "evidence_ids": ["EV:expression_meta:b3f7b3e784f8", "EV:literature:2fc20563c788", "EV:literature:b362caea066b", "EV:literature:111b19cdfe29", "EV:literature:8d66721bd093", "EV:literature:25b19ac1c291", "EV:literature:edbfbecae6d9", "EV:literature:e9b54fc0ddf1"],
+        "numeric_claims": [
+          {"evidence_id": "EV:expression_meta:b3f7b3e784f8", "field": ["log2fc"], "display": "4.91", "unit": "native"}
+        ]
+      },
+      {
+        "text": "For the top-ranked genes the literature is thin and mostly bioinformatic. CXCR2 has no verbatim relation in this corpus: PubTator3 (machine-extracted, not verbatim-checked) links it to ulcerative colitis, and a mechanistic chunk states that C/EBPbeta transcriptionally activates the CXCR2 ligands CXCL1, CXCL2 and CXCL5 to drive neutrophil recruitment. CXCL8 appears among the hub genes of a PPI analysis, and a PXR study speculates that PXR protects in UC partly by inhibiting CXCL8, both hypothesis-level. CD274 (PD-L1) has no verbatim relation despite its rank, only hub-gene lists and a report that CBX3 tethers to the CD274 promoter in colon epithelium. S100A8 is associated with endoscopic disease and named as a potential diagnostic biomarker, so it supports a marker of activity, not a drug target.",
+        "evidence_ids": ["EV:pubtator_relations:1fce9fb2531f", "EV:chunk:2aad6b0ab75a", "EV:literature:68cfce5c0d9c", "EV:literature:d754694cd476", "EV:pubtator_relations:822a01cbf7e8", "EV:literature:84b4bf458a59", "EV:literature:aa6bd1636886", "EV:literature:347e445b0c25"]
+      }
+    ],
+    "external": [
+      {
+        "text": "Approved UC targets act as positive controls. IL12B has the top Open Targets association among the top targets, and genetically higher plasma IL12B raises UC risk (OR per SD [gene=IL12B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=1.539]), colocalising with IBD GWAS and replicating in FinnGen, so inhibition is predicted protective; ustekinumab, an antagonist of the p40 subunit, was more effective than placebo in phase 3 UNIFI. This validates the MR design.",
+        "gene": "IL12B",
+        "evidence_ids": ["EV:open_targets_assoc:93c96b29b09a", "EV:mendelian_randomization:9dfc6633064a", "EV:drug_literature:85462445f8ad"],
+        "numeric_claims": [
+          {"evidence_id": "EV:mendelian_randomization:9dfc6633064a", "field": ["odds_ratio_per_sd"], "display": "1.539", "unit": "native"}
+        ]
+      },
+      {
+        "text": "Genetics contradicts the tissue direction for three leading expression genes. CD274 is up in biopsies, yet genetically higher plasma PD-L1 lowers UC risk (OR per SD [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.595]), colocalises with an IBD GWAS signal and replicates in FinnGen, so the tissue increase is protective or compensatory and blocking PD-L1 would be a risk; the instruments are heterogeneous although Steiger direction is correct, and gut eQTL is not tested. CXCL5 is up in biopsies but genetically higher plasma CXCL5 lowers UC risk (OR per SD [gene=CXCL5; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.634]), replicating in FinnGen without colocalisation and using a tag variant, a blood-versus-tissue conflict. SLC26A3 is down in biopsies, yet gut cell-type eQTL MR in OLFM4+ crypt progenitor enterocytes says higher expression raises UC risk (OR per SD [gene=SLC26A3; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=gut_cell; odds_ratio_per_sd=1.607]), so the tissue drop is probably a consequence of epithelial damage. FCGR2A has a high Open Targets association but no MR support (p [gene=FCGR2A; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.68]).",
+        "evidence_ids": ["EV:mendelian_randomization:822a01cbf7e8", "EV:mr_sensitivity:27fd0fb9cfeb", "EV:mendelian_randomization:f16933725bec", "EV:mendelian_randomization_gut:4fe9ea5094fd", "EV:expression_meta:6a7d4f43d1fa", "EV:open_targets_assoc:cb2f72bdfb24", "EV:mendelian_randomization:532320c14455", "EV:mendelian_randomization_gut:6eaf776adbcb"],
+        "numeric_claims": [
+          {"evidence_id": "EV:mendelian_randomization:822a01cbf7e8", "field": ["odds_ratio_per_sd"], "display": "0.595", "unit": "native"},
+          {"evidence_id": "EV:mendelian_randomization:f16933725bec", "field": ["odds_ratio_per_sd"], "display": "0.634", "unit": "native"},
+          {"evidence_id": "EV:mendelian_randomization_gut:4fe9ea5094fd", "field": ["odds_ratio_per_sd"], "display": "1.607", "unit": "native"},
+          {"evidence_id": "EV:mendelian_randomization:532320c14455", "field": ["p"], "display": "0.68", "unit": "native"}
+        ]
+      },
+      {
+        "text": "Expression-led candidates without a drug or genetic support: CHI3L1, DUOX2 and AQP9 are among the most strongly and consistently up genes with high inflamed-versus-non-inflamed contrast, but all have zero Open Targets genetic association and no listed drug, so they are biomarker candidates rather than genetically supported targets. IDO1 is strongly up with replication across all cohorts and has clinical-stage compounds recorded for other indications, but no genetic association with UC; it is a repurposing-style candidate without human genetic validation. For CXCR2, no cis-pQTL and no gut eQTL instrument exist, so MR is not tested (absence of a test is not evidence against the gene); the mouse knockout record has no MGI colitis phenotype, but the literature check lists mouse colitis papers including one on the antagonist SB225002 ameliorating acute experimental colitis, and a phase 2 COPD trial of the CXCR2 antagonist MK-7123 reported dose-dependent neutrophil count falls leading to discontinuations, a class safety flag for neutropenia. For CD274, loss-of-function constraint is not strong (LOEUF [gene=CD274; type=target_safety; source=DATASET:SAFETY; loeuf=0.476]) and the mouse data do not settle the direction.",
+        "evidence_ids": ["EV:expression_meta:b3f7b3e784f8", "EV:expression_meta:2b76723dce27", "EV:open_targets_drug:c3b7dc4c3af0", "EV:mouse_colitis_literature:1fce9fb2531f", "EV:drug_literature:98efb743d8b2", "EV:target_safety:822a01cbf7e8", "EV:mouse_colitis_literature:822a01cbf7e8"],
+        "numeric_claims": [
+          {"evidence_id": "EV:target_safety:822a01cbf7e8", "field": ["loeuf"], "display": "0.476", "unit": "native"}
+        ]
+      }
+    ],
+    "cells": [
+      {
+        "text": "Neutrophils make the transcripts of the top-ranked chemokine axis. CXCR1 neutrophil share in inflamed mucosa is [gene=CXCR1; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.962]; Smillie 2019 labels it T/NK, and this does not replicate in Garrido-Trigo 2023 or Gubatan 2026 (both myeloid). CXCL8 is myeloid in all four atlases and its neutrophil share is [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.873]; after composition adjustment the change is no longer significant (adjusted [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0525]). AQP9 is myeloid in all four atlases with neutrophil share [gene=AQP9; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92] and keeps only a smaller change after adjustment. These are neutrophil-influx markers, not tissue-cell targets.",
+        "evidence_ids": ["EV:sc_summary:450a602fd6f8", "EV:sc_summary:1e78b2f07f0c", "EV:composition_effect:1e78b2f07f0c", "EV:sc_summary:324a25b2f283", "EV:composition_effect:324a25b2f283"],
+        "numeric_claims": [
+          {"evidence_id": "EV:sc_summary:450a602fd6f8", "field": ["neutrophil_share_inflamed"], "display": "0.962", "unit": "native"},
+          {"evidence_id": "EV:sc_summary:1e78b2f07f0c", "field": ["neutrophil_share_inflamed"], "display": "0.873", "unit": "native"},
+          {"evidence_id": "EV:composition_effect:1e78b2f07f0c", "field": ["adjusted_padj"], "display": "0.0525", "unit": "native"},
+          {"evidence_id": "EV:sc_summary:324a25b2f283", "field": ["neutrophil_share_inflamed"], "display": "0.92", "unit": "native"}
+        ]
+      },
+      {
+        "text": "Three leading candidates keep a tissue change after composition adjustment. MMP1 is made by inflammatory fibroblasts, replicated in the other three atlases [gene=MMP1; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.871], and keeps an adjusted change ([gene=MMP1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.2636]). CHI3L1 is stromal in Smillie 2019 [gene=CHI3L1; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.941], replicated in Garrido-Trigo 2023 and GSE282122 but called myeloid in Gubatan 2026, and keeps an adjusted change ([gene=CHI3L1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3967]). DUOX2 is epithelial, replicated in all three other atlases [gene=DUOX2; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.947], with neutrophils a negligible source, and keeps an adjusted change ([gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3161]), the clearest epithelial-intrinsic induction among the leading candidates.",
+        "evidence_ids": ["EV:sc_summary:221893f3b477", "EV:composition_effect:221893f3b477", "EV:sc_summary:b3f7b3e784f8", "EV:composition_effect:b3f7b3e784f8", "EV:sc_summary:69eb34ed119c", "EV:composition_effect:69eb34ed119c"],
+        "numeric_claims": [
+          {"evidence_id": "EV:sc_summary:221893f3b477", "field": ["dominant_lineage_share"], "display": "0.871", "unit": "native"},
+          {"evidence_id": "EV:composition_effect:221893f3b477", "field": ["adjusted_log2fc"], "display": "1.2636", "unit": "native"},
+          {"evidence_id": "EV:sc_summary:b3f7b3e784f8", "field": ["dominant_lineage_share"], "display": "0.941", "unit": "native"},
+          {"evidence_id": "EV:composition_effect:b3f7b3e784f8", "field": ["adjusted_log2fc"], "display": "1.3967", "unit": "native"},
+          {"evidence_id": "EV:sc_summary:69eb34ed119c", "field": ["dominant_lineage_share"], "display": "0.947", "unit": "native"},
+          {"evidence_id": "EV:composition_effect:69eb34ed119c", "field": ["adjusted_log2fc"], "display": "1.3161", "unit": "native"}
+        ]
+      },
+      {
+        "text": "IDO1 is myeloid in Smillie 2019 and two other atlases but enterocytic in Gubatan 2026, so its source is split, and its change remains after adjustment (adjusted [gene=IDO1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8505]). JAK2 is the only gene tested classed as intrinsic, with a small adjusted change ([gene=JAK2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.3809]) and transcripts spread across macrophages, plasma cells, neutrophils and enterocytes, so it is a broadly expressed tissue-wide gene, not a cell-type-specific target. Composition adjustment can over-correct when resident cells become activated: loss of significance is not proof of pure influx, whereas a retained change is strong evidence of a tissue change.",
+        "evidence_ids": ["EV:sc_summary:2b76723dce27", "EV:composition_effect:2b76723dce27", "EV:composition_effect:c36b80d82ff8", "EV:sc_summary:c36b80d82ff8"],
+        "numeric_claims": [
+          {"evidence_id": "EV:composition_effect:2b76723dce27", "field": ["adjusted_log2fc"], "display": "0.8505", "unit": "native"},
+          {"evidence_id": "EV:composition_effect:c36b80d82ff8", "field": ["adjusted_log2fc"], "display": "0.3809", "unit": "native"}
+        ]
+      }
+    ],
+    "pathways": [
+      {
+        "text": "JAK-STAT pathway activity is increased in inflamed UC mucosa versus control in all eight cohorts, the number of cohorts with a significant increase being [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8]. It is a robust signal and is already drug-targeted in UC through JAK inhibition, which makes it a positive control.",
+        "evidence_ids": ["EV:pathway_activity:857e4a238866"],
+        "numeric_claims": [
+          {"evidence_id": "EV:pathway_activity:857e4a238866", "field": ["cohorts_up"], "display": "8", "unit": "native"}
+        ]
+      },
+      {
+        "text": "TNFa pathway activity is increased in all eight cohorts, the number of cohorts with a significant increase being [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8], and NFkB activity is up in the same direction. These are broad inflammatory programmes shared with the already targeted TNF axis, so they are not discriminating. TGFb is also up in every cohort, together with EGFR, MAPK, PI3K and Hypoxia, which shows that inflamed mucosa activates many pathways at once and that pathway-level activity alone does not pick a target.",
+        "evidence_ids": ["EV:pathway_activity:354d06d55f30", "EV:pathway_activity:83609ee9d45c", "EV:pathway_activity:c1edd8eab753"],
+        "numeric_claims": [
+          {"evidence_id": "EV:pathway_activity:354d06d55f30", "field": ["cohorts_up"], "display": "8", "unit": "native"}
+        ]
+      },
+      {
+        "text": "Negative result: Androgen is down in four cohorts and up in one, and p53 shows no consistent change, so neither is a consistent feature of inflamed UC mucosa in this data. The most specific circuit is a neutrophil CXCL8 sender: CXCL8 transcripts are mainly myeloid and neutrophil in the atlas that includes neutrophils, with macrophages a second source. For CXCL8 the neutrophil share of inflamed-mucosa transcripts is [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.873]. The CXCR2 receptor side is also neutrophil, so the meta-analysis increase of CXCR2 mostly reflects neutrophil infiltration. Clinical-stage CXCR2 antagonists (several in phase 2, one in phase 3 in Open Targets) are not yet established in UC. TREM1 is up and replicated but the communication tool returns no ligand-receptor pair above the expression thresholds, so no circuit can be named for it. Ligand-receptor scores are co-expression in one atlas, not proof of signalling.",
+        "evidence_ids": ["EV:pathway_activity:26c4b49f5c57", "EV:pathway_activity:f22c2605df7f", "EV:sc_summary:1e78b2f07f0c", "EV:sc_summary:1fce9fb2531f", "EV:open_targets_drug:d584726e0cd6", "EV:expression_meta:cf67e67b4e3b"],
+        "numeric_claims": [
+          {"evidence_id": "EV:sc_summary:1e78b2f07f0c", "field": ["neutrophil_share_inflamed"], "display": "0.873", "unit": "native"}
+        ]
+      }
+    ],
+    "treatment": [
+      {
+        "text": "The neutrophil genes mark severity, not a drug mechanism. CXCR2 is higher at baseline in ustekinumab non-responders (BH padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=9.69e-6]) but also in UNIFI placebo non-responders (BH padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0126]), and the drug-versus-placebo interaction is null (padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; interaction.ustekinumab.padj=0.981]); nothing survives correction in golimumab or infliximab. CXCL8 is higher in ustekinumab non-responders (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.000102]) and in UNIFI placebo non-responders (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0154]). TREM1 follows the same pattern (BH padj [gene=TREM1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000474] and [gene=TREM1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0234]). In the adalimumab single-cell atlas no cell state differs at baseline between remitters and non-remitters.",
+        "evidence_ids": ["EV:treatment_response:1fce9fb2531f", "EV:treatment_response:1e78b2f07f0c", "EV:antitnf_singlecell:1e78b2f07f0c", "EV:treatment_response:cf67e67b4e3b"],
+        "numeric_claims": [
+          {"evidence_id": "EV:treatment_response:1fce9fb2531f", "field": ["arms", "ustekinumab", "padj"], "display": "9.69e-6", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:1fce9fb2531f", "field": ["arms", "placebo (UNIFI)", "padj"], "display": "0.0126", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:1fce9fb2531f", "field": ["interaction", "ustekinumab", "padj"], "display": "0.981", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:1e78b2f07f0c", "field": ["arms", "ustekinumab", "padj"], "display": "0.000102", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:1e78b2f07f0c", "field": ["arms", "placebo (UNIFI)", "padj"], "display": "0.0154", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:cf67e67b4e3b", "field": ["arms", "ustekinumab", "padj"], "display": "0.0000474", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:cf67e67b4e3b", "field": ["arms", "placebo (UNIFI)", "padj"], "display": "0.0234", "unit": "native"}
+        ]
+      },
+      {
+        "text": "IDO1, a high convergence-ranked gene, does not separate ustekinumab non-responders after correction (BH padj [gene=IDO1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.14]) and only the UNIFI placebo arm does (BH padj [gene=IDO1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0289]), so there is no drug-specific response association. The golimumab, infliximab, vedolizumab, etrolizumab and ACT1 arms are small and none of the genes examined survives correction in them; baseline associations are non-causal, and only UNIFI is large enough for a well-powered placebo comparison.",
+        "gene": "IDO1",
+        "evidence_ids": ["EV:treatment_response:2b76723dce27"],
+        "numeric_claims": [
+          {"evidence_id": "EV:treatment_response:2b76723dce27", "field": ["arms", "ustekinumab", "padj"], "display": "0.14", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:2b76723dce27", "field": ["arms", "placebo (UNIFI)", "padj"], "display": "0.0289", "unit": "native"}
+        ]
+      }
+    ],
+    "spatial": [
+      {
+        "text": "In situ, CXCR2-high Visium spots deconvolve to neutrophils as the top expressing group, and neutrophils are the enriched neighbour cell group around them; Xenium sections show neutrophil-enriched neighbours of CXCR2-expressing cells in inflamed and non-inflamed sections. CosMx detects CXCR2 only at background level and adds nothing. Tissue and single cells agree: this supports a neutrophil-intrinsic receptor rather than a tissue-cell target.",
+        "gene": "CXCR2",
+        "evidence_ids": ["EV:spatial_visium_cell:1fce9fb2531f", "EV:spatial_summary:1fce9fb2531f"]
+      },
+      {
+        "text": "For MMP1, Visium deconvolution names inflammatory fibroblasts as the composition-corrected source, in agreement with the single-cell attribution; CosMx is at background for MMP1, and Visium spot co-variation is weaker evidence than single-cell data. Where the tissue and single cells were both informative, they agreed; no disagreement was reported.",
+        "gene": "MMP1",
+        "evidence_ids": ["EV:spatial_visium_cell:221893f3b477", "EV:sc_summary:221893f3b477"]
+      }
+    ],
+    "discovery": [
+      {
+        "text": "CHRDL2 is a first-in-class candidate whose signal is stromal (inflammatory fibroblasts), replicated in Garrido-Trigo 2023, Gubatan 2026 and GSE282122. Only a minority of its increase is retained after composition adjustment (retained fraction [gene=CHRDL2; type=discovery_profile; source=ANALYSIS:discovery; retained=0.276]), its vital-organ RNA is the highest among the top first-in-class genes reviewed so a safety check is needed, and its ustekinumab non-response association (BH padj [gene=CHRDL2; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00817]) is weaker than in UNIFI placebo (BH padj [gene=CHRDL2; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00403]), so it marks severity, not a drug mechanism. Missing: genetic support, tractability and an experimental test of function.",
+        "gene": "CHRDL2",
+        "evidence_ids": ["EV:discovery_profile:c77baf64a62b", "EV:sc_summary:c77baf64a62b", "EV:treatment_response:c77baf64a62b"],
+        "numeric_claims": [
+          {"evidence_id": "EV:discovery_profile:c77baf64a62b", "field": ["retained"], "display": "0.276", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:c77baf64a62b", "field": ["arms", "ustekinumab", "padj"], "display": "0.00817", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:c77baf64a62b", "field": ["arms", "placebo (UNIFI)", "padj"], "display": "0.00403", "unit": "native"}
+        ]
+      },
+      {
+        "text": "LAX1 is higher in ustekinumab non-responders (BH padj [gene=LAX1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000692]) with no UNIFI placebo signal (BH padj [gene=LAX1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.347]), the most drug-specific pattern among the candidates examined. But its lineage is T/NK in Smillie 2019 and does not replicate (plasma in Garrido-Trigo 2023 and Gubatan 2026), and only a minority is retained after composition adjustment, so the signal may reflect plasma and T cell infiltration. Missing: genetics, safety and tractability.",
+        "gene": "LAX1",
+        "evidence_ids": ["EV:treatment_response:f6931f7fe14d", "EV:sc_summary:f6931f7fe14d", "EV:discovery_profile:f6931f7fe14d"],
+        "numeric_claims": [
+          {"evidence_id": "EV:treatment_response:f6931f7fe14d", "field": ["arms", "ustekinumab", "padj"], "display": "0.0000692", "unit": "native"},
+          {"evidence_id": "EV:treatment_response:f6931f7fe14d", "field": ["arms", "placebo (UNIFI)", "padj"], "display": "0.347", "unit": "native"}
+        ]
+      },
+      {
+        "text": "GLT1D1 is a first-in-class candidate whose inflamed-mucosa transcripts are mostly neutrophil (neutrophil share [gene=GLT1D1; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.891]), with myeloid lineage replicated in the other three atlases. The discovery screen labels it composition, so its increase reflects neutrophil infiltration rather than a change of the tissue itself, and it is the weakest of the three as a target.",
+        "gene": "GLT1D1",
+        "evidence_ids": ["EV:sc_summary:ca6b62596104", "EV:discovery_profile:ca6b62596104"],
+        "numeric_claims": [
+          {"evidence_id": "EV:sc_summary:ca6b62596104", "field": ["neutrophil_share_inflamed"], "display": "0.891", "unit": "native"}
+        ]
+      }
+    ],
+    "integration": [
+      {
+        "text": "The streams agree on the neutrophil chemokine axis (CXCR2, CXCR1, CXCL8, AQP9): expression, replication, the paired inflamed contrast and Open Targets all rank it highly, and the cell, spatial and treatment streams agree that it marks neutrophil influx and disease severity. They agree on IL12B and JAK-STAT as positive controls. They also agree that MMP1, CHI3L1 and DUOX2 are tissue-intrinsic, with the candidate cells being fibroblasts, stroma and epithelium, though none has genetic support.",
+        "evidence_ids": ["EV:expression_meta:1fce9fb2531f", "EV:expression_meta:450a602fd6f8", "EV:sc_summary:1fce9fb2531f", "EV:treatment_response:1fce9fb2531f", "EV:composition_effect:221893f3b477", "EV:composition_effect:b3f7b3e784f8", "EV:composition_effect:69eb34ed119c", "EV:mendelian_randomization:9dfc6633064a", "EV:pathway_activity:857e4a238866"]
+      },
+      {
+        "text": "They disagree where genetics meets expression: CD274 and CXCL5 are up in tissue but genetically protective, SLC26A3 is down in tissue but genetically risk-raising, and FCGR2A has an association without MR support. The literature is thin for the top-ranked genes, which rest on expression and Open Targets more than on verbatim relations, and CXCR2 cannot be tested by MR. Co-expression and baseline response associations are not causal.",
+        "evidence_ids": ["EV:mendelian_randomization:822a01cbf7e8", "EV:mendelian_randomization:f16933725bec", "EV:mendelian_randomization_gut:4fe9ea5094fd", "EV:mendelian_randomization:532320c14455", "EV:pubtator_relations:822a01cbf7e8", "EV:pubtator_relations:1fce9fb2531f"]
+      }
+    ]
+  },
+  "targets": [
+    {"gene": "IL12B", "category": "target", "rationale": "Positive control: the approved UC target (ustekinumab). Genetically higher plasma IL12B raises UC risk, colocalises with IBD GWAS and replicates in FinnGen, the only leading candidate whose genetic direction and clinical effect agree. Placed first for strength of causal evidence although it is not in the top numeric ranking.", "evidence_ids": ["EV:open_targets_assoc:93c96b29b09a", "EV:mendelian_randomization:9dfc6633064a", "EV:drug_literature:85462445f8ad"]},
+    {"gene": "CXCR2", "category": "target_and_biomarker", "rationale": "Top of the numeric ranking and tractable (clinical-stage antagonists exist for other diseases), up in every cohort. But its transcripts are almost all neutrophil, the baseline response signal tracks severity, no MR is possible and the class carries a neutropenia flag, so it is ranked below the controls.", "evidence_ids": ["EV:expression_meta:1fce9fb2531f", "EV:sc_summary:1fce9fb2531f", "EV:treatment_response:1fce9fb2531f", "EV:open_targets_drug:d584726e0cd6", "EV:drug_literature:98efb743d8b2"]},
+    {"gene": "JAK2", "category": "target", "rationale": "Positive control: JAK inhibition is already used in UC. Expression change is modest but reproducible in every cohort and it keeps an intrinsic change after composition adjustment; its rank rests on genetics and tractability.", "evidence_ids": ["EV:expression_meta:c36b80d82ff8", "EV:composition_effect:c36b80d82ff8", "EV:sc_summary:c36b80d82ff8", "EV:pathway_activity:857e4a238866"]},
+    {"gene": "MMP1", "category": "target_and_biomarker", "rationale": "Made by inflammatory fibroblasts, replicated in the other atlases, keeps an adjusted change after composition correction and the Visium source agrees. Lacks genetic support, so ranked below the controls but above the influx genes.", "evidence_ids": ["EV:expression_meta:221893f3b477", "EV:sc_summary:221893f3b477", "EV:composition_effect:221893f3b477", "EV:spatial_visium_cell:221893f3b477"]},
+    {"gene": "DUOX2", "category": "target_and_biomarker", "rationale": "The clearest epithelial-intrinsic induction: epithelial in all atlases, neutrophil contribution negligible, change persists after adjustment and local to inflamed mucosa. No genetic association or drug, so its strength is cell-context evidence only.", "evidence_ids": ["EV:expression_meta:69eb34ed119c", "EV:sc_summary:69eb34ed119c", "EV:composition_effect:69eb34ed119c", "EV:omics_de:564614d54ec9"]},
+    {"gene": "CHI3L1", "category": "target_and_biomarker", "rationale": "Largest pooled increase of the leading genes, stromal source that survives composition adjustment, and literature support for NLRP3 and BCAT1/NF-kappaB pyroptosis. The protein change is small and no genetic association exists, so it is a biomarker with a possible mechanism.", "evidence_ids": ["EV:expression_meta:b3f7b3e784f8", "EV:proteomics_de:b3f7b3e784f8", "EV:composition_effect:b3f7b3e784f8", "EV:literature:2fc20563c788", "EV:literature:b362caea066b"]},
+    {"gene": "IDO1", "category": "target_and_biomarker", "rationale": "Up in all cohorts, holds after adjustment and is confirmed at protein level, one of the few with independent protein replication. Genetic association with UC is zero, the cell source is split and it does not separate ustekinumab non-responders, so it is a repurposing-style candidate.", "evidence_ids": ["EV:expression_meta:2b76723dce27", "EV:proteomics_de:2b76723dce27", "EV:composition_effect:2b76723dce27", "EV:treatment_response:2b76723dce27", "EV:open_targets_drug:c3b7dc4c3af0"]},
+    {"gene": "CXCL8", "category": "biomarker", "rationale": "Strongly up and local to inflamed mucosa, with a neutrophil sender in the CXCL8-CXCR2 circuit, but its change loses significance after composition adjustment, it has no genetic support and it tracks severity in placebo arms. A biomarker of neutrophil influx.", "evidence_ids": ["EV:expression_meta:1e78b2f07f0c", "EV:sc_summary:1e78b2f07f0c", "EV:composition_effect:1e78b2f07f0c", "EV:treatment_response:1e78b2f07f0c", "EV:literature:68cfce5c0d9c"]},
+    {"gene": "CD274", "category": "biomarker", "rationale": "High in the numeric ranking (up in every cohort) but genetically higher PD-L1 lowers UC risk, so the tissue rise looks protective and blocking it is predicted harmful. Ranked as an inflammation-induced mechanism marker, not a target.", "evidence_ids": ["EV:expression_meta:822a01cbf7e8", "EV:mendelian_randomization:822a01cbf7e8", "EV:mr_sensitivity:27fd0fb9cfeb", "EV:omics_de:09e4e771389c"]},
+    {"gene": "CXCR1", "category": "biomarker", "rationale": "Second in the numeric ranking but behaves like CXCR2: almost all transcripts are neutrophil and the Smillie T/NK call does not replicate. A neutrophil-influx marker.", "evidence_ids": ["EV:expression_meta:450a602fd6f8", "EV:sc_summary:450a602fd6f8"]},
+    {"gene": "AQP9", "category": "biomarker", "rationale": "Neutrophil-dominated in all atlases and mouse literature ties it to NET formation; it keeps only a smaller change after adjustment, with no genetic association or drug. Biomarker of neutrophil arrival.", "evidence_ids": ["EV:expression_meta:324a25b2f283", "EV:sc_summary:324a25b2f283", "EV:composition_effect:324a25b2f283", "EV:literature:25b19ac1c291", "EV:literature:edbfbecae6d9", "EV:literature:e9b54fc0ddf1"]},
+    {"gene": "TREM1", "category": "biomarker", "rationale": "Up and replicated in every cohort, higher in non-responders to ustekinumab and in placebo non-responders so it marks severity, and no ligand-receptor circuit passes the thresholds.", "evidence_ids": ["EV:expression_meta:cf67e67b4e3b", "EV:treatment_response:cf67e67b4e3b"]},
+    {"gene": "SLC26A3", "category": "target", "rationale": "Down in biopsies, yet gut cell-type MR says higher expression raises UC risk, colocalising with IBD GWAS and replicating in FinnGen. The causal direction is opposite to the tissue change, so the drop is probably damage, but it is one of few genes with gut MR support. No drug.", "evidence_ids": ["EV:mendelian_randomization_gut:4fe9ea5094fd", "EV:expression_meta:6a7d4f43d1fa"]},
+    {"gene": "CXCL1", "category": "biomarker", "rationale": "Neutrophil chemokine in the same axis, up in every cohort with several literature relations but modest published biomarker performance and no genetic or cell-level analysis here; ranked low for lack of independent support.", "evidence_ids": ["EV:expression_meta:b36f0e2e423a"]},
+    {"gene": "S100A8", "category": "biomarker", "rationale": "Calprotectin subunit with strong increase and literature naming it a diagnostic biomarker of endoscopic disease; supports activity monitoring, not a drug target.", "evidence_ids": ["EV:expression_meta:6ff831ae12f7", "EV:literature:84b4bf458a59", "EV:literature:aa6bd1636886", "EV:literature:347e445b0c25"]},
+    {"gene": "MMP3", "category": "biomarker", "rationale": "Among the largest pooled increases, up in every cohort and in the paired inflamed contrast, a stromal inflammation-restricted marker with little literature and no genetic support.", "evidence_ids": ["EV:expression_meta:de1e9e07b063", "EV:omics_de:286b35705246"]},
+    {"gene": "HMGCS2", "category": "biomarker", "rationale": "Epithelial metabolism gene lost in every cohort, strongly decreased only in inflamed mucosa and unchanged in non-inflamed mucosa, also lost at protein level. A biomarker of local inflammation, not a target.", "evidence_ids": ["EV:omics_de:f9c203f63dc8", "EV:omics_de:d965802705ac", "EV:expression_meta:f0b27322cee4", "EV:proteomics_de:f0b27322cee4"]},
+    {"gene": "CXCL5", "category": "biomarker", "rationale": "Up in biopsies but genetically higher plasma CXCL5 lowers UC risk (replicated in FinnGen, without colocalisation), a blood-versus-tissue conflict; inhibition is not supported.", "evidence_ids": ["EV:mendelian_randomization:f16933725bec", "EV:expression_meta:f16933725bec"]},
+    {"gene": "CHRDL2", "category": "target", "rationale": "Exploratory: first-in-class stromal candidate (inflammatory fibroblasts, replicated in three atlases) but only a minority of its increase survives composition adjustment, it marks severity in the placebo arm and its vital-organ expression needs a safety check.", "evidence_ids": ["EV:discovery_profile:c77baf64a62b", "EV:sc_summary:c77baf64a62b", "EV:treatment_response:c77baf64a62b"]},
+    {"gene": "LAX1", "category": "target", "rationale": "Exploratory: the most drug-specific response pattern among candidates (ustekinumab non-response without a placebo signal), but its lineage does not replicate and only a minority survives composition adjustment, so it may reflect plasma and T cell infiltration.", "evidence_ids": ["EV:treatment_response:f6931f7fe14d", "EV:sc_summary:f6931f7fe14d", "EV:discovery_profile:f6931f7fe14d"]}
+  ],
+  "limitations": [
+    {"text": "The decision_pool.json file was not found at the path given to the specialists, so no pool-specific findings were produced; all agents worked from the top of the convergence ranking and the known UC targets."},
+    {"text": "integrate.py was run twice in this run folder by mistake before any agent file existed; it only reinitialised the isolated run folder."},
+    {"text": "Agent verification dropped part of each agent's findings on semantic or evidence-id checks (literature, external, cells, pathways and applied lost several). Dropped findings are not used; this includes the pathway cell-cell circuit pairs and IL1B decoy-receptor result, which are therefore absent."},
+    {"text": "Bulk expression of neutrophil genes reflects infiltration as much as a tissue change; composition adjustment can over-correct, and loss of significance is not proof of pure influx."},
+    {"text": "Mendelian randomisation covers only a few leading candidates, plasma pQTL is not mucosal protein, and gut eQTL instruments exist for few genes; not tested is not evidence against a gene."},
+    {"text": "Protein replication comes from a single small proteomics study, treatment-response arms other than UNIFI are small, and baseline associations are not causal. Drug names were not cited beyond Open Targets listings and peer-reviewed records."}
+  ]
+}

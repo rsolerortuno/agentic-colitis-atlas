@@ -1,0 +1,140 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "08991ac60d731a43048a273e2fbe79b4770201ca7d197934029a43009e7dd2bc",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.00252244,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 7500,
+  "cache_read_input_tokens": 5854,
+  "output_tokens": 1927,
+  "output_tokens_details": {
+   "thinking_tokens": 665
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7500,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 672,
+    "cache_read_input_tokens": 5854,
+    "cache_creation_input_tokens": 1646,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1646
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 1927,
+   "cacheReadInputTokens": 5854,
+   "cacheCreationInputTokens": 7500,
+   "webSearchRequests": 0,
+   "costUSD": 0.00252244,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 665,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7500,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g11v1.r33\"],\"rationale\":\"ENTITY_05 composition_adjusted record: unadjusted log2fc 0.7872 falls to 0.1574 after adjustment, with adjusted_padj 0.4, which is not significant. The bulk change is explained by cell composition. Single-cell records are context only and were not used.\"},{\"id\":\"g05v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v1.r06\"],\"rationale\":\"ENTITY_46 composition_adjusted record: unadjusted -0.9727, adjusted -0.5951, adjusted_padj 8.14e-09. The adjusted change is significant, has the same sign, and retains about 0.61 of its size (>=0.5), so it is a tissue change.\"},{\"id\":\"g03v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v1.r18\"],\"rationale\":\"ENTITY_93 composition_adjusted record: unadjusted 0.2655, adjusted 0.1772, adjusted_padj 0.000835. The adjusted change is significant with the same sign and retains about 0.67 of its size (>=0.5), so it is a tissue change.\"},{\"id\":\"g06v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g06v1.r28\"],\"rationale\":\"ENTITY_73 composition_adjusted record: unadjusted -0.1842, adjusted -0.1933, adjusted_padj 2.92e-05. The adjusted change is significant with the same sign and retains about 1.05 of its size (above 0.5), so it is a tissue change.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g11v1.r33"
+    ],
+    "rationale": "ENTITY_05 composition_adjusted record: unadjusted log2fc 0.7872 falls to 0.1574 after adjustment, with adjusted_padj 0.4, which is not significant. The bulk change is explained by cell composition. Single-cell records are context only and were not used."
+   },
+   {
+    "id": "g05v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v1.r06"
+    ],
+    "rationale": "ENTITY_46 composition_adjusted record: unadjusted -0.9727, adjusted -0.5951, adjusted_padj 8.14e-09. The adjusted change is significant, has the same sign, and retains about 0.61 of its size (>=0.5), so it is a tissue change."
+   },
+   {
+    "id": "g03v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v1.r18"
+    ],
+    "rationale": "ENTITY_93 composition_adjusted record: unadjusted 0.2655, adjusted 0.1772, adjusted_padj 0.000835. The adjusted change is significant with the same sign and retains about 0.67 of its size (>=0.5), so it is a tissue change."
+   },
+   {
+    "id": "g06v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g06v1.r28"
+    ],
+    "rationale": "ENTITY_73 composition_adjusted record: unadjusted -0.1842, adjusted -0.1933, adjusted_padj 2.92e-05. The adjusted change is significant with the same sign and retains about 1.05 of its size (above 0.5), so it is a tissue change."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g11v1.r33"
+   ],
+   "rationale": "ENTITY_05 composition_adjusted record: unadjusted log2fc 0.7872 falls to 0.1574 after adjustment, with adjusted_padj 0.4, which is not significant. The bulk change is explained by cell composition. Single-cell records are context only and were not used."
+  },
+  {
+   "id": "g05v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v1.r06"
+   ],
+   "rationale": "ENTITY_46 composition_adjusted record: unadjusted -0.9727, adjusted -0.5951, adjusted_padj 8.14e-09. The adjusted change is significant, has the same sign, and retains about 0.61 of its size (>=0.5), so it is a tissue change."
+  },
+  {
+   "id": "g03v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v1.r18"
+   ],
+   "rationale": "ENTITY_93 composition_adjusted record: unadjusted 0.2655, adjusted 0.1772, adjusted_padj 0.000835. The adjusted change is significant with the same sign and retains about 0.67 of its size (>=0.5), so it is a tissue change."
+  },
+  {
+   "id": "g06v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g06v1.r28"
+   ],
+   "rationale": "ENTITY_73 composition_adjusted record: unadjusted -0.1842, adjusted -0.1933, adjusted_padj 2.92e-05. The adjusted change is significant with the same sign and retains about 1.05 of its size (above 0.5), so it is a tissue change."
+  }
+ ],
+ "elapsed_s": 9.7
+}

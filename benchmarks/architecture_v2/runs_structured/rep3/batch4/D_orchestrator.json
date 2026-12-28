@@ -1,0 +1,266 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "aad477c3da376389d3c11bec71f0a0abc2d0d12357efe0eae160ee5ee797935b",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g07v1",
+  "g03v1",
+  "g12v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0925367,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 17072,
+  "cache_read_input_tokens": 18007,
+  "output_tokens": 2244,
+  "output_tokens_details": {
+   "thinking_tokens": 724
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 17072,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1234,
+    "cache_read_input_tokens": 16994,
+    "cache_creation_input_tokens": 1091,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1091
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 2244,
+   "cacheReadInputTokens": 18007,
+   "cacheCreationInputTokens": 17072,
+   "webSearchRequests": 0,
+   "costUSD": 0.0925367,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 724,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 17072,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g05v1.r06\",\"g05v1.r05\",\"g05v1.r20\",\"g05v1.r26\"],\"rationale\":\"No bulk_meta record for ENTITY_46, so up and replicated are insufficient. Adjusted change is significant and retained 0.61. Surface call is unknown. Vital enrichment is false. The only MR record has q=1.0. No rule applies, so needs more data.\"},{\"id\":\"g07v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g07v1.r30\",\"g07v1.r02\",\"g07v1.r05\",\"g07v1.r06\",\"g07v1.r07\",\"g07v1.r13\",\"g07v1.r17\",\"g07v1.r22\",\"g07v1.r27\",\"g07v1.r08\",\"g07v1.r20\",\"g07v1.r15\",\"g07v1.r09\",\"g07v1.r26\"],\"rationale\":\"Bulk meta is down (log2fc -1.27, padj 1e-10). All 8 cohorts are significantly down. The adjusted change is not significant (padj 0.195). The gene is internal, not vital-enriched, and has no MR q<0.05. Up=no with replicated=yes gives loss_biomarker.\"},{\"id\":\"g03v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g03v1.r17\",\"g03v1.r01\",\"g03v1.r03\",\"g03v1.r09\",\"g03v1.r10\",\"g03v1.r12\",\"g03v1.r13\",\"g03v1.r14\",\"g03v1.r29\",\"g03v1.r18\",\"g03v1.r07\",\"g03v1.r25\",\"g03v1.r19\"],\"rationale\":\"Bulk meta is down (log2fc -0.30, padj 1e-10). All 8 cohorts are significantly down. The adjusted change is significant and retained 0.67. The gene is surface, not vital-enriched, and MR q=0.76. Up=no with replicated=yes gives loss_biomarker.\"},{\"id\":\"g12v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"insufficient\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g12v1.r30\",\"g12v1.r02\",\"g12v1.r03\",\"g12v1.r04\",\"g12v1.r07\",\"g12v1.r12\",\"g12v1.r13\",\"g12v1.r19\",\"g12v1.r28\",\"g12v1.r18\",\"g12v1.r22\",\"g12v1.r08\"],\"rationale\":\"Bulk meta is down (log2fc -0.187, padj 1e-10). All 8 cohorts are significantly down. The adjusted change is significant but retained 0.30, so tissue_intrinsic is insufficient. Surface call is unknown. There are no MR records. Up=no with replicated=yes gives loss_biomarker.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g05v1.r06",
+     "g05v1.r05",
+     "g05v1.r20",
+     "g05v1.r26"
+    ],
+    "rationale": "No bulk_meta record for ENTITY_46, so up and replicated are insufficient. Adjusted change is significant and retained 0.61. Surface call is unknown. Vital enrichment is false. The only MR record has q=1.0. No rule applies, so needs more data."
+   },
+   {
+    "id": "g07v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "no",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g07v1.r30",
+     "g07v1.r02",
+     "g07v1.r05",
+     "g07v1.r06",
+     "g07v1.r07",
+     "g07v1.r13",
+     "g07v1.r17",
+     "g07v1.r22",
+     "g07v1.r27",
+     "g07v1.r08",
+     "g07v1.r20",
+     "g07v1.r15",
+     "g07v1.r09",
+     "g07v1.r26"
+    ],
+    "rationale": "Bulk meta is down (log2fc -1.27, padj 1e-10). All 8 cohorts are significantly down. The adjusted change is not significant (padj 0.195). The gene is internal, not vital-enriched, and has no MR q<0.05. Up=no with replicated=yes gives loss_biomarker."
+   },
+   {
+    "id": "g03v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g03v1.r17",
+     "g03v1.r01",
+     "g03v1.r03",
+     "g03v1.r09",
+     "g03v1.r10",
+     "g03v1.r12",
+     "g03v1.r13",
+     "g03v1.r14",
+     "g03v1.r29",
+     "g03v1.r18",
+     "g03v1.r07",
+     "g03v1.r25",
+     "g03v1.r19"
+    ],
+    "rationale": "Bulk meta is down (log2fc -0.30, padj 1e-10). All 8 cohorts are significantly down. The adjusted change is significant and retained 0.67. The gene is surface, not vital-enriched, and MR q=0.76. Up=no with replicated=yes gives loss_biomarker."
+   },
+   {
+    "id": "g12v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "insufficient",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g12v1.r30",
+     "g12v1.r02",
+     "g12v1.r03",
+     "g12v1.r04",
+     "g12v1.r07",
+     "g12v1.r12",
+     "g12v1.r13",
+     "g12v1.r19",
+     "g12v1.r28",
+     "g12v1.r18",
+     "g12v1.r22",
+     "g12v1.r08"
+    ],
+    "rationale": "Bulk meta is down (log2fc -0.187, padj 1e-10). All 8 cohorts are significantly down. The adjusted change is significant but retained 0.30, so tissue_intrinsic is insufficient. Surface call is unknown. There are no MR records. Up=no with replicated=yes gives loss_biomarker."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g05v1.r06",
+    "g05v1.r05",
+    "g05v1.r20",
+    "g05v1.r26"
+   ],
+   "rationale": "No bulk_meta record for ENTITY_46, so up and replicated are insufficient. Adjusted change is significant and retained 0.61. Surface call is unknown. Vital enrichment is false. The only MR record has q=1.0. No rule applies, so needs more data."
+  },
+  {
+   "id": "g07v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "no",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g07v1.r30",
+    "g07v1.r02",
+    "g07v1.r05",
+    "g07v1.r06",
+    "g07v1.r07",
+    "g07v1.r13",
+    "g07v1.r17",
+    "g07v1.r22",
+    "g07v1.r27",
+    "g07v1.r08",
+    "g07v1.r20",
+    "g07v1.r15",
+    "g07v1.r09",
+    "g07v1.r26"
+   ],
+   "rationale": "Bulk meta is down (log2fc -1.27, padj 1e-10). All 8 cohorts are significantly down. The adjusted change is not significant (padj 0.195). The gene is internal, not vital-enriched, and has no MR q<0.05. Up=no with replicated=yes gives loss_biomarker."
+  },
+  {
+   "id": "g03v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g03v1.r17",
+    "g03v1.r01",
+    "g03v1.r03",
+    "g03v1.r09",
+    "g03v1.r10",
+    "g03v1.r12",
+    "g03v1.r13",
+    "g03v1.r14",
+    "g03v1.r29",
+    "g03v1.r18",
+    "g03v1.r07",
+    "g03v1.r25",
+    "g03v1.r19"
+   ],
+   "rationale": "Bulk meta is down (log2fc -0.30, padj 1e-10). All 8 cohorts are significantly down. The adjusted change is significant and retained 0.67. The gene is surface, not vital-enriched, and MR q=0.76. Up=no with replicated=yes gives loss_biomarker."
+  },
+  {
+   "id": "g12v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "insufficient",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g12v1.r30",
+    "g12v1.r02",
+    "g12v1.r03",
+    "g12v1.r04",
+    "g12v1.r07",
+    "g12v1.r12",
+    "g12v1.r13",
+    "g12v1.r19",
+    "g12v1.r28",
+    "g12v1.r18",
+    "g12v1.r22",
+    "g12v1.r08"
+   ],
+   "rationale": "Bulk meta is down (log2fc -0.187, padj 1e-10). All 8 cohorts are significantly down. The adjusted change is significant but retained 0.30, so tissue_intrinsic is insufficient. Surface call is unknown. There are no MR records. Up=no with replicated=yes gives loss_biomarker."
+  }
+ ],
+ "elapsed_s": 13.8
+}

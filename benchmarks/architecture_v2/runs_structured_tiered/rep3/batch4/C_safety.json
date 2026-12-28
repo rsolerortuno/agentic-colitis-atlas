@@ -1,0 +1,156 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "fab451a376ea156eaee140f50b421d7e4a2a858038c0f8a8f6c1abd9ad611a93",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g07v1",
+  "g03v1",
+  "g12v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0013578000000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4213,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1030,
+  "output_tokens_details": {
+   "thinking_tokens": 388
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4213,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1030,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4213,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4213
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1030,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4213,
+   "webSearchRequests": 0,
+   "costUSD": 0.0013578000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 388,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4213,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v1.r05\",\"g05v1.r20\"],\"rationale\":\"Target ENTITY_46 surface_call is unknown (not classified, not observed), so surface accessibility cannot be determined. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. Other-entity records were excluded.\"},{\"id\":\"g07v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g07v1.r20\",\"g07v1.r15\"],\"rationale\":\"Target ENTITY_41 surface_call is internal (UniProt none, SURFY nonsurface), so not surface accessible. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. ENTITY_58 record excluded.\"},{\"id\":\"g03v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g03v1.r07\",\"g03v1.r25\"],\"rationale\":\"Target ENTITY_93 surface_call is surface (SURFY surface), so surface accessible. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. ENTITY_03 record excluded.\"},{\"id\":\"g12v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g12v1.r22\",\"g12v1.r08\"],\"rationale\":\"Target ENTITY_68 surface_call is unknown (not classified, not observed), so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. ENTITY_52 record excluded.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v1.r05",
+     "g05v1.r20"
+    ],
+    "rationale": "Target ENTITY_46 surface_call is unknown (not classified, not observed), so surface accessibility cannot be determined. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. Other-entity records were excluded."
+   },
+   {
+    "id": "g07v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g07v1.r20",
+     "g07v1.r15"
+    ],
+    "rationale": "Target ENTITY_41 surface_call is internal (UniProt none, SURFY nonsurface), so not surface accessible. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. ENTITY_58 record excluded."
+   },
+   {
+    "id": "g03v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g03v1.r07",
+     "g03v1.r25"
+    ],
+    "rationale": "Target ENTITY_93 surface_call is surface (SURFY surface), so surface accessible. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. ENTITY_03 record excluded."
+   },
+   {
+    "id": "g12v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g12v1.r22",
+     "g12v1.r08"
+    ],
+    "rationale": "Target ENTITY_68 surface_call is unknown (not classified, not observed), so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. ENTITY_52 record excluded."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v1.r05",
+    "g05v1.r20"
+   ],
+   "rationale": "Target ENTITY_46 surface_call is unknown (not classified, not observed), so surface accessibility cannot be determined. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. Other-entity records were excluded."
+  },
+  {
+   "id": "g07v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g07v1.r20",
+    "g07v1.r15"
+   ],
+   "rationale": "Target ENTITY_41 surface_call is internal (UniProt none, SURFY nonsurface), so not surface accessible. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. ENTITY_58 record excluded."
+  },
+  {
+   "id": "g03v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g03v1.r07",
+    "g03v1.r25"
+   ],
+   "rationale": "Target ENTITY_93 surface_call is surface (SURFY surface), so surface accessible. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. ENTITY_03 record excluded."
+  },
+  {
+   "id": "g12v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g12v1.r22",
+    "g12v1.r08"
+   ],
+   "rationale": "Target ENTITY_68 surface_call is unknown (not classified, not observed), so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern. ENTITY_52 record excluded."
+  }
+ ],
+ "elapsed_s": 6.1
+}

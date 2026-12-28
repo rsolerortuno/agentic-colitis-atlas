@@ -1,0 +1,164 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "86795e8847b5b7fb1bc5af6cd8ccaa61bfe3196a37edc75bf0c9586b17713657",
+ "status": "ok",
+ "case_ids": [
+  "g10v1",
+  "g04v1",
+  "g06v1",
+  "g01v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0025551000000000003,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8042,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1893,
+  "output_tokens_details": {
+   "thinking_tokens": 1180
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8042,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1893,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8042,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8042
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1893,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 8042,
+   "webSearchRequests": 0,
+   "costUSD": 0.0025551000000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1180,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8042,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g10v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g10v1.r13\",\"g10v1.r07\",\"g10v1.r15\",\"g10v1.r29\",\"g10v1.r30\",\"g10v1.r31\"],\"rationale\":\"bulk_meta ENTITY_07 log2fc 0.205, padj 3.12e-06 (up). Five cohort_de ENTITY_07 records are significant upward (GSE193677, GSE109142, GSE92415, GSE73661, GSE206285), so at least 4 are met. None is significant downward.\"},{\"id\":\"g04v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No bulk_meta record exists for ENTITY_60. The reference direction is therefore undefined, so both sub-questions are insufficient. The cohort_de records for ENTITY_60 were not used as a reference.\"},{\"id\":\"g06v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No bulk_meta record exists for ENTITY_73. The only bulk_meta record (g06v1.r23) is for ENTITY_97, a different entity, so it is not evidence. Both sub-questions are insufficient.\"},{\"id\":\"g01v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"no\",\"evidence_ids\":[\"g01v1.r18\",\"g01v1.r01\",\"g01v1.r05\",\"g01v1.r09\",\"g01v1.r14\",\"g01v1.r19\",\"g01v1.r25\",\"g01v1.r29\"],\"rationale\":\"bulk_meta ENTITY_37 log2fc 0.211, padj 0.0014 (up). Two cohorts are significant upward, but five cohort_de records are significant downward (GSE165512, GSE16879, GSE109142, GSE117993, GSE193677). The opposite-direction rule gives no.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g10v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g10v1.r13",
+     "g10v1.r07",
+     "g10v1.r15",
+     "g10v1.r29",
+     "g10v1.r30",
+     "g10v1.r31"
+    ],
+    "rationale": "bulk_meta ENTITY_07 log2fc 0.205, padj 3.12e-06 (up). Five cohort_de ENTITY_07 records are significant upward (GSE193677, GSE109142, GSE92415, GSE73661, GSE206285), so at least 4 are met. None is significant downward."
+   },
+   {
+    "id": "g04v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No bulk_meta record exists for ENTITY_60. The reference direction is therefore undefined, so both sub-questions are insufficient. The cohort_de records for ENTITY_60 were not used as a reference."
+   },
+   {
+    "id": "g06v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No bulk_meta record exists for ENTITY_73. The only bulk_meta record (g06v1.r23) is for ENTITY_97, a different entity, so it is not evidence. Both sub-questions are insufficient."
+   },
+   {
+    "id": "g01v1",
+    "up_in_inflamed": "yes",
+    "replicated": "no",
+    "evidence_ids": [
+     "g01v1.r18",
+     "g01v1.r01",
+     "g01v1.r05",
+     "g01v1.r09",
+     "g01v1.r14",
+     "g01v1.r19",
+     "g01v1.r25",
+     "g01v1.r29"
+    ],
+    "rationale": "bulk_meta ENTITY_37 log2fc 0.211, padj 0.0014 (up). Two cohorts are significant upward, but five cohort_de records are significant downward (GSE165512, GSE16879, GSE109142, GSE117993, GSE193677). The opposite-direction rule gives no."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g10v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g10v1.r13",
+    "g10v1.r07",
+    "g10v1.r15",
+    "g10v1.r29",
+    "g10v1.r30",
+    "g10v1.r31"
+   ],
+   "rationale": "bulk_meta ENTITY_07 log2fc 0.205, padj 3.12e-06 (up). Five cohort_de ENTITY_07 records are significant upward (GSE193677, GSE109142, GSE92415, GSE73661, GSE206285), so at least 4 are met. None is significant downward."
+  },
+  {
+   "id": "g04v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No bulk_meta record exists for ENTITY_60. The reference direction is therefore undefined, so both sub-questions are insufficient. The cohort_de records for ENTITY_60 were not used as a reference."
+  },
+  {
+   "id": "g06v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No bulk_meta record exists for ENTITY_73. The only bulk_meta record (g06v1.r23) is for ENTITY_97, a different entity, so it is not evidence. Both sub-questions are insufficient."
+  },
+  {
+   "id": "g01v1",
+   "up_in_inflamed": "yes",
+   "replicated": "no",
+   "evidence_ids": [
+    "g01v1.r18",
+    "g01v1.r01",
+    "g01v1.r05",
+    "g01v1.r09",
+    "g01v1.r14",
+    "g01v1.r19",
+    "g01v1.r25",
+    "g01v1.r29"
+   ],
+   "rationale": "bulk_meta ENTITY_37 log2fc 0.211, padj 0.0014 (up). Two cohorts are significant upward, but five cohort_de records are significant downward (GSE165512, GSE16879, GSE109142, GSE117993, GSE193677). The opposite-direction rule gives no."
+  }
+ ],
+ "elapsed_s": 8.8
+}

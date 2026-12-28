@@ -1,0 +1,189 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "role": "pathway",
+   "statement": "NF-kB pathway activity is increased in all eight cohorts of inflamed or UC mucosa against control, one of the broadly replicated programs in this atlas. GSE193677 Welch t [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE193677.t=17.48].",
+   "evidence_ids": [
+    "EV:pathway_activity:83609ee9d45c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:83609ee9d45c",
+     "field": [
+      "per_cohort",
+      "GSE193677",
+      "t"
+     ],
+     "display": "17.48",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "TNF-alpha pathway activity is increased in all eight cohorts, with the GSE206285 Welch t [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE206285.t=20.07]. That the anti-TNF class acts on this pathway is interpretation from the pathway name and is not tested by these records.",
+   "evidence_ids": [
+    "EV:pathway_activity:354d06d55f30"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:354d06d55f30",
+     "field": [
+      "per_cohort",
+      "GSE206285",
+      "t"
+     ],
+     "display": "20.07",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "JAK-STAT pathway activity is increased in all eight cohorts, with the GSE193677 Welch t [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE193677.t=15.68]. Whether this axis is already drug-targeted in UC is not established by these records, so the drug link is left as interpretation.",
+   "evidence_ids": [
+    "EV:pathway_activity:857e4a238866"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:857e4a238866",
+     "field": [
+      "per_cohort",
+      "GSE193677",
+      "t"
+     ],
+     "display": "15.68",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "Androgen pathway activity is not a consistent inflammatory signal: it is decreased in four cohorts and increased in one, with the GSE109142 Welch t [type=pathway_activity; source=ANALYSIS:pathways; per_cohort.GSE109142.t=-10.8]. The p53 pathway shows no consistent change across cohorts.",
+   "evidence_ids": [
+    "EV:pathway_activity:26c4b49f5c57"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:26c4b49f5c57",
+     "field": [
+      "per_cohort",
+      "GSE109142",
+      "t"
+     ],
+     "display": "-10.8",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 mRNA is increased in all eight cohorts of UC mucosa (meta log2FC [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381]). By pooled log2FC it is rank [gene=CXCR2; type=rank_context; source=ANALYSIS:rank_context; rank=68] of [gene=CXCR2; type=rank_context; source=ANALYSIS:rank_context; of=5901] meta-analysis increases, so its lead comes from replication and the convergence streams rather than from the largest fold change.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:rank_context:69a4791233c3"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.8381",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:rank_context:69a4791233c3",
+     "field": [
+      "rank"
+     ],
+     "display": "68",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:rank_context:69a4791233c3",
+     "field": [
+      "of"
+     ],
+     "display": "5901",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "mechanism",
+   "statement": "Neutrophils make [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965] of inflamed CXCR2 transcripts in the Gubatan 2026 atlas. The Smillie 2019 atlas, which captured no neutrophil cluster, gives a T/NK dominant lineage that does not replicate across the other atlases, so the cell source of CXCR2 depends on which atlas is read.",
+   "evidence_ids": [
+    "EV:sc_summary:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:1fce9fb2531f",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.965",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IL1B",
+   "role": "target",
+   "statement": "IL1B is increased in all eight cohorts (meta log2FC [gene=IL1B; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.854]). Canakinumab, an anti-IL-1beta antibody, is listed at the approval stage in Open Targets, but its indication is not given in that record. In the CANTOS trial, canakinumab was associated with a higher incidence of fatal infection than placebo, a safety signal for anti-IL-1 blockade.",
+   "evidence_ids": [
+    "EV:expression_meta:8fc39aea69af",
+    "EV:open_targets_drug:9a19832a780e",
+    "EV:drug_literature:ea1b833cdd7a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:8fc39aea69af",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.854",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "INHBA",
+   "role": "target",
+   "statement": "INHBA is increased in seven of eight cohorts (meta log2FC [gene=INHBA; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.6188]). It is a candidate for the target profile, but its cell source was not checked in this pass and no UC-specific drug evidence was retrieved.",
+   "evidence_ids": [
+    "EV:expression_meta:7c68a6ae5c9a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:7c68a6ae5c9a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.6188",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The decision pool file was expected at runs/2026-12-26_v2k20hteam1/decision_pool.json but was not found at that path, so pool genes were not looked up; the findings cover the leading candidates only.",
+  "Pathway and TF activities are inferred by decoupler ulm from bulk transcripts, so they show a tissue program but not which cell carries it.",
+  "Ligand-receptor pairs are co-expression scores in the Gubatan 2026 atlas, not proof of signalling. One IL1B pair has an artefactual log2 change from a zero non-inflamed score and was not used.",
+  "The neutrophil-to-fibroblast circuit suggested as an example is not supported by the CXCL8 or IL1B pairs returned here; no fibroblast receiver appeared.",
+  "Open Targets stages are not UC indications; the drug trials cited are in islet transplantation, COPD, or cardiovascular disease, not UC.",
+  "Convergence and robustness ranks come from the kg-mcp run. CXCR2 is the leading candidate in the target profile but falls to a lower position in the biomarker profile, so its strength as a biomarker is weaker than as a target.",
+  "IL1B has no genetic support in the streams of this run, so its target status rests on expression and drug history rather than on genetics."
+ ]
+}

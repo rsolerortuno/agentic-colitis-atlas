@@ -1,0 +1,146 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "fd9d92a4b9ea1405dbc216007fd975f41ca073cb02731b2c4f6a794320618d2c",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0015633,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5803,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 805,
+  "output_tokens_details": {
+   "thinking_tokens": 270
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5803,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 805,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5803,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5803
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 805,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5803,
+   "webSearchRequests": 0,
+   "costUSD": 0.0015633,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 270,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5803,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v1.r07\",\"g11v1.r12\",\"g11v1.r26\"],\"rationale\":\"ENTITY_05 has one mr_plasma and two mr_colon records, with q=0.7165, 1.0 and 0.9043. None reaches q<0.05, so genetic support is no.\"},{\"id\":\"g05v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v1.r26\"],\"rationale\":\"ENTITY_46 has one mr_colon record (goblet cells) with q=1.0. It does not reach q<0.05, and no mr_plasma record exists, so the answer is no.\"},{\"id\":\"g03v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v1.r19\"],\"rationale\":\"ENTITY_93 has one mr_colon record (goblet cells) with q=0.7588. It does not reach q<0.05, and no mr_plasma record exists, so the answer is no.\"},{\"id\":\"g06v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g06v1.r07\",\"g06v1.r13\"],\"rationale\":\"ENTITY_73 has two mr_colon records, with q=0.9179 (RBFOX1+ colonocytes) and q=0.9844 (sigmoid colon). Neither reaches q<0.05, and no mr_plasma record exists. The ENTITY_97 record is excluded as a different entity.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v1.r07",
+     "g11v1.r12",
+     "g11v1.r26"
+    ],
+    "rationale": "ENTITY_05 has one mr_plasma and two mr_colon records, with q=0.7165, 1.0 and 0.9043. None reaches q<0.05, so genetic support is no."
+   },
+   {
+    "id": "g05v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v1.r26"
+    ],
+    "rationale": "ENTITY_46 has one mr_colon record (goblet cells) with q=1.0. It does not reach q<0.05, and no mr_plasma record exists, so the answer is no."
+   },
+   {
+    "id": "g03v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v1.r19"
+    ],
+    "rationale": "ENTITY_93 has one mr_colon record (goblet cells) with q=0.7588. It does not reach q<0.05, and no mr_plasma record exists, so the answer is no."
+   },
+   {
+    "id": "g06v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g06v1.r07",
+     "g06v1.r13"
+    ],
+    "rationale": "ENTITY_73 has two mr_colon records, with q=0.9179 (RBFOX1+ colonocytes) and q=0.9844 (sigmoid colon). Neither reaches q<0.05, and no mr_plasma record exists. The ENTITY_97 record is excluded as a different entity."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v1.r07",
+    "g11v1.r12",
+    "g11v1.r26"
+   ],
+   "rationale": "ENTITY_05 has one mr_plasma and two mr_colon records, with q=0.7165, 1.0 and 0.9043. None reaches q<0.05, so genetic support is no."
+  },
+  {
+   "id": "g05v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v1.r26"
+   ],
+   "rationale": "ENTITY_46 has one mr_colon record (goblet cells) with q=1.0. It does not reach q<0.05, and no mr_plasma record exists, so the answer is no."
+  },
+  {
+   "id": "g03v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v1.r19"
+   ],
+   "rationale": "ENTITY_93 has one mr_colon record (goblet cells) with q=0.7588. It does not reach q<0.05, and no mr_plasma record exists, so the answer is no."
+  },
+  {
+   "id": "g06v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g06v1.r07",
+    "g06v1.r13"
+   ],
+   "rationale": "ENTITY_73 has two mr_colon records, with q=0.9179 (RBFOX1+ colonocytes) and q=0.9844 (sigmoid colon). Neither reaches q<0.05, and no mr_plasma record exists. The ENTITY_97 record is excluded as a different entity."
+  }
+ ],
+ "elapsed_s": 5.0
+}

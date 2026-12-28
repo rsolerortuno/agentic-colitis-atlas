@@ -1,0 +1,156 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "9136929edb3d96f0c7bce5ce6a0c11d195e1395c57958c7fb65a0fdbc5f40372",
+ "status": "ok",
+ "case_ids": [
+  "g10v1",
+  "g04v1",
+  "g06v1",
+  "g01v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0014128,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4318,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1098,
+  "output_tokens_details": {
+   "thinking_tokens": 346
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4318,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1098,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4318,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4318
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1098,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4318,
+   "webSearchRequests": 0,
+   "costUSD": 0.0014128,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 346,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4318,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g10v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g10v1.r03\",\"g10v1.r08\"],\"rationale\":\"Surface call for ENTITY_07 is unknown (UniProt none, SURFY not classified, CSPA not observed), so surface accessibility cannot be determined. ENTITY_07 normal-proteome record shows vital_protein_enriched false, so vital safety concern is no. Record r17 concerns ENTITY_50 and was ignored.\"},{\"id\":\"g04v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v1.r04\",\"g04v1.r07\"],\"rationale\":\"Surface call for ENTITY_60 is unknown, so surface accessibility is insufficient. ENTITY_60 normal-proteome record shows vital_protein_enriched true (pancreas, max 8.2), so vital safety concern is yes. Records for ENTITY_62 were ignored.\"},{\"id\":\"g06v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g06v1.r10\",\"g06v1.r12\"],\"rationale\":\"Surface call for ENTITY_73 is unknown (no UniProt, SURFY or CSPA support), so surface accessibility is insufficient. ENTITY_73 normal-proteome record shows vital_protein_enriched true (heart ventricle, max 6.19), so vital safety concern is yes. Records for ENTITY_22 and ENTITY_97 were ignored.\"},{\"id\":\"g01v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g01v1.r12\",\"g01v1.r24\"],\"rationale\":\"ENTITY_37 surface_call is surface (SURFY surface), so surface accessibility is yes. ENTITY_37 normal-proteome record shows vital_protein_enriched false (heart atrial), so vital safety concern is no. Records for ENTITY_18 were ignored.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g10v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g10v1.r03",
+     "g10v1.r08"
+    ],
+    "rationale": "Surface call for ENTITY_07 is unknown (UniProt none, SURFY not classified, CSPA not observed), so surface accessibility cannot be determined. ENTITY_07 normal-proteome record shows vital_protein_enriched false, so vital safety concern is no. Record r17 concerns ENTITY_50 and was ignored."
+   },
+   {
+    "id": "g04v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v1.r04",
+     "g04v1.r07"
+    ],
+    "rationale": "Surface call for ENTITY_60 is unknown, so surface accessibility is insufficient. ENTITY_60 normal-proteome record shows vital_protein_enriched true (pancreas, max 8.2), so vital safety concern is yes. Records for ENTITY_62 were ignored."
+   },
+   {
+    "id": "g06v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g06v1.r10",
+     "g06v1.r12"
+    ],
+    "rationale": "Surface call for ENTITY_73 is unknown (no UniProt, SURFY or CSPA support), so surface accessibility is insufficient. ENTITY_73 normal-proteome record shows vital_protein_enriched true (heart ventricle, max 6.19), so vital safety concern is yes. Records for ENTITY_22 and ENTITY_97 were ignored."
+   },
+   {
+    "id": "g01v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g01v1.r12",
+     "g01v1.r24"
+    ],
+    "rationale": "ENTITY_37 surface_call is surface (SURFY surface), so surface accessibility is yes. ENTITY_37 normal-proteome record shows vital_protein_enriched false (heart atrial), so vital safety concern is no. Records for ENTITY_18 were ignored."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g10v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g10v1.r03",
+    "g10v1.r08"
+   ],
+   "rationale": "Surface call for ENTITY_07 is unknown (UniProt none, SURFY not classified, CSPA not observed), so surface accessibility cannot be determined. ENTITY_07 normal-proteome record shows vital_protein_enriched false, so vital safety concern is no. Record r17 concerns ENTITY_50 and was ignored."
+  },
+  {
+   "id": "g04v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v1.r04",
+    "g04v1.r07"
+   ],
+   "rationale": "Surface call for ENTITY_60 is unknown, so surface accessibility is insufficient. ENTITY_60 normal-proteome record shows vital_protein_enriched true (pancreas, max 8.2), so vital safety concern is yes. Records for ENTITY_62 were ignored."
+  },
+  {
+   "id": "g06v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g06v1.r10",
+    "g06v1.r12"
+   ],
+   "rationale": "Surface call for ENTITY_73 is unknown (no UniProt, SURFY or CSPA support), so surface accessibility is insufficient. ENTITY_73 normal-proteome record shows vital_protein_enriched true (heart ventricle, max 6.19), so vital safety concern is yes. Records for ENTITY_22 and ENTITY_97 were ignored."
+  },
+  {
+   "id": "g01v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g01v1.r12",
+    "g01v1.r24"
+   ],
+   "rationale": "ENTITY_37 surface_call is surface (SURFY surface), so surface accessibility is yes. ENTITY_37 normal-proteome record shows vital_protein_enriched false (heart atrial), so vital safety concern is no. Records for ENTITY_18 were ignored."
+  }
+ ],
+ "elapsed_s": 6.2
+}

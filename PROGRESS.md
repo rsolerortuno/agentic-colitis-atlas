@@ -205,3 +205,14 @@ Merged into `main` and pushed on 2026-12-26 with the author's approval; develope
 | Structure tool and normal-tissue protein tool | `c2a4cd3`, `0f4db28` | ✅ passed | `structure_pockets` for the cells agent (87 records), `normal_tissue_protein` for the expression agent (12,485 records). |
 | Blinding at the server boundary | `1d6fd2e`, `e53752f` | ✅ passed | A probe found the real symbol in six tools under blinding (messages built outside `clean()` and paper titles with hyphenated compounds); fixed, and a probe of 18 genes (450 calls) finds none. The archived blinded runs keep findings and not tool replies: the exposure is unknown (section 8 of `docs/epistemic-blinding.md`). |
 | Guide, report comparison, architecture picture, history | `fa4e9d7`, `3ac482a`, `9944918` | ✅ passed | `assets/architecture.svg` is generated from the code and a test keeps it current. |
+
+## Block 18 v2: the Claude arm on structure v2 (2026-12-26 to 2026-12-28)
+Developed on the branch `b18v2/work` and merged into `main` and pushed on 2026-12-28 with the author's approval. Pre-registered in `evals/history.md` before the runs, with nine amendments. The single agent and the orchestrator are `claude-sonnet-5-5`, the subagents of the team arms `claude-haiku-5-5` (`docs/model-tiers.md`). The decision is now five genes per list (versioned: the published run keeps four).
+
+| Step | Status | Notes |
+|---|---|---|
+| Five genes per list in the decision | ✅ tested | `decision.PER_LIST = 5`, the published run and report unchanged. |
+| X1, the agent arms at k = 20 | ✅ measured | Team with Haiku subagents 4, 4, 4 of 20 clinical hits, with Sonnet subagents 4, 4, 4, single agent 3; none detectable. Haiku team 2.1 to 2.4 USD a run, 20 % cheaper than the Sonnet team; the single agent 2.05 USD. |
+| X5, the paired blinding experiment | ✅ measured | None of 401 replies of the atlas tools carried a real symbol (the normal runs flag 497 of 555); blinded against normal Jaccard 0.51, within normal 0.69, within blinded 0.64; clinical hits 4, 4, 4 against 4, 5, 4; the zero-tool reader 16 of 60. |
+| X6, the first complete run with five per list | ⚠️ not complete | Attempt 1 reached the final verification (20 slots, 131 statements none unsupported, review 11 against and 10 concerns) and was cut by the usage limit before the final reading check; attempt 2 stopped in step 3 asking for approval to run a repair script. |
+| X2, the colitis four-option benchmark (new) | ✅ measured | 24 masked dossiers from 12 genes drawn by seed, frozen by hash before any call; every arm of both versions is at 100 %, so it does not discriminate; weak specialists cost 94 % less in C and 55 % less in D. |

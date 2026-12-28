@@ -1,14 +1,29 @@
 """Plain-language text blocks of the report: tab intros and the one-line tab descriptions of the Sections menu.
 
-Written for someone who knows a little biology but not this pipeline. Nothing here is computed.
+Written for someone who knows a little biology but not this pipeline. Nothing here is computed. The number of genes per list that the orchestrator
+chose is the one of the run, not of the code: the text holds @PER_LIST@ and @PER_LIST_CAP@, and render.py fills them (`fill`) from the run's decision_pool.json.
 """
+WORDS = {3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def fill(obj, n: int):
+    """A copy of `obj` (strings, lists, tuples, dicts) with @PER_LIST@ and @PER_LIST_CAP@ replaced by the number of genes per list of the run, in words."""
+    word = WORDS.get(n, str(n))
+    if isinstance(obj, str):
+        return obj.replace("@PER_LIST_CAP@", word.capitalize()).replace("@PER_LIST@", word)
+    if isinstance(obj, dict):
+        return {k: fill(v, n) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return type(obj)(fill(v, n) for v in obj)
+    return obj
+
 
 PLAIN: dict[str, str] = {
     "candidates": "This tab ranks every gene by how many separate lines of evidence point to it. A gene scores high when different kinds of data agree: it changes in UC biopsies, the change repeats across eight patient cohorts, it differs between inflamed and non-inflamed mucosa of the same patient, human genetics points to it, papers support it and a drug exists or looks possible. The table lists the top 25 and the plots show where each score comes from.",
     "expression": "This tab is the starting point of the analysis. It compares colon biopsies of people with ulcerative colitis with colon of people without inflammatory bowel disease, in eight public cohorts. A gene much higher in inflamed tissue may be a target or a marker. A gene much lower is usually a normal colon gene the inflamed lining has lost.",
     "cells": "A biopsy is a mix of lining cells, connective tissue, vessels and immune cells, and inflamed colon fills with neutrophils from the blood. A gene that looks high in the mix may come from any of them. This tab uses single-cell data to say which cell makes each gene, a composition adjustment to say how much of the change is cells arriving, and tissue sections to say where the gene sits and what is next to it.",
     "shortlist": "If you want to pick a new target to test in the laboratory, start here. Most top-ranked genes are already well known, so this page looks for the opposite: genes that rise in UC mucosa as a change of the tissue rather than cells flooding in, with little UC literature and no clinical drug, that look druggable and are low in vital organs. How that screen was run is at the end of the page. Each first-in-class gene is checked against the questions you would ask before an experiment: is the increase reproducible and seen as protein, is it a change of the tissue, do we know which cell makes it, does genetics say it is a cause, can a drug reach it, is it safe, what do the papers on it say, and has anyone tried it in mice. Each gene also gets a suggested first experiment.",
-    "decision": "This is where the atlas answers its question: which new targets should be tested first? Four lists hold targets that no drug treats in ulcerative colitis. From the most robust genes of each list, the orchestrating agent chose four and wrote why, answering the same five questions for each: should the gene be blocked or restored, which cell makes it, how a drug could reach it, what blocking it could harm, and what the first experiment would be. A language model prompted to critique the text then gave its verdict on each choice, citing papers for every fact it added.",
+    "decision": "This is where the atlas answers its question: which new targets should be tested first? Four lists hold targets that no drug treats in ulcerative colitis. From the most robust genes of each list, the orchestrating agent chose @PER_LIST@ and wrote why, answering the same five questions for each: should the gene be blocked or restored, which cell makes it, how a drug could reach it, what blocking it could harm, and what the first experiment would be. A language model prompted to critique the text then gave its verdict on each choice, citing papers for every fact it added.",
     "clinical": "Some targets are already in the clinic: a drug against them has been tried in ulcerative colitis or Crohn's disease, is in trials or has been approved. This list asks how strongly the data of this atlas back each of them, and puts the approved drugs' targets on the same scale, so you can see that a gene in trials can change far more in the tissue than the targets of drugs that work. A large change does not make a better target; it says the tissue clearly responds.",
     "known": "Some genes are clearly part of ulcerative colitis, with dozens or hundreds of papers, and still no drug reaches them. The first-in-class list leaves them out on purpose because it looks for new genes, and the repurposing list leaves them out because they have no drug at all. For someone who wants to make a drug, these may be the clearest openings: the biology is established and nobody owns the target yet. Each gene gets the same traffic lights as the other lists.",
     "genetic": "The other lists start from genes that change in the inflamed colon, which may be a consequence of the disease. This page starts from DNA variants that people inherit and that raise the risk of ulcerative colitis, so they come first. For each one a model predicts which gene it changes, in which cell, and whether it turns the gene up or down. The predictions were checked against real measurements and only the strong ones are kept.",
@@ -40,7 +55,7 @@ QUESTIONS: dict[str, str] = {
 }
 
 TOUR: list[tuple[str, str, str]] = [
-    ("decision", "Orchestrator decision", "Four targets to test first from each list of targets with no therapy in UC, with the reasons and a cited LLM-assisted review."),
+    ("decision", "Orchestrator decision", "@PER_LIST_CAP@ targets to test first from each list of targets with no therapy in UC, with the reasons and a cited LLM-assisted review."),
     ("candidates", "Convergence score", "How the evidence is combined into one score per gene, the genes it ranks first and how stable the order is."),
     ("clinical", "In clinical validation", "Genes with a drug tried or approved in UC or IBD, and how strongly the omics back them: approved targets marked."),
     ("known", "Well known in UC, no drug yet", "Genes with established UC biology that no drug reaches yet: the same lights as the shortlist."),

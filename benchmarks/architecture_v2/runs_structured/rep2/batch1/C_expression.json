@@ -1,0 +1,166 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "faa34709722f3ac9cea0637695b9a9fadd552e577a47dadee48e938d239eb6bd",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.042098,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8246,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 911,
+  "output_tokens_details": {
+   "thinking_tokens": 286
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8246,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 911,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8246,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8246
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 911,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 8246,
+   "webSearchRequests": 0,
+   "costUSD": 0.042098,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 286,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8246,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g11v1.r30\",\"g11v1.r09\",\"g11v1.r19\",\"g11v1.r21\",\"g11v1.r24\",\"g11v1.r29\"],\"rationale\":\"Bulk meta log2fc 0.71, padj 1.9e-06, so up. Five cohorts (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415) are significantly up. None is significantly down.\"},{\"id\":\"g05v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No bulk_meta record exists for ENTITY_46. The bulk_meta records in the dossier belong to other entities. Without a reference direction, both answers are insufficient.\"},{\"id\":\"g03v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g03v1.r17\",\"g03v1.r01\",\"g03v1.r03\",\"g03v1.r09\",\"g03v1.r10\",\"g03v1.r12\",\"g03v1.r13\",\"g03v1.r14\",\"g03v1.r29\"],\"rationale\":\"Bulk meta log2fc -0.30, padj 1e-10, so down. All eight cohort records are significantly down, which is at least 4 in the reference direction. None is significantly up.\"},{\"id\":\"g06v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No bulk_meta record exists for ENTITY_73. The only bulk_meta record in the dossier belongs to ENTITY_97. Without a reference direction, both answers are insufficient.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g11v1.r30",
+     "g11v1.r09",
+     "g11v1.r19",
+     "g11v1.r21",
+     "g11v1.r24",
+     "g11v1.r29"
+    ],
+    "rationale": "Bulk meta log2fc 0.71, padj 1.9e-06, so up. Five cohorts (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415) are significantly up. None is significantly down."
+   },
+   {
+    "id": "g05v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No bulk_meta record exists for ENTITY_46. The bulk_meta records in the dossier belong to other entities. Without a reference direction, both answers are insufficient."
+   },
+   {
+    "id": "g03v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g03v1.r17",
+     "g03v1.r01",
+     "g03v1.r03",
+     "g03v1.r09",
+     "g03v1.r10",
+     "g03v1.r12",
+     "g03v1.r13",
+     "g03v1.r14",
+     "g03v1.r29"
+    ],
+    "rationale": "Bulk meta log2fc -0.30, padj 1e-10, so down. All eight cohort records are significantly down, which is at least 4 in the reference direction. None is significantly up."
+   },
+   {
+    "id": "g06v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No bulk_meta record exists for ENTITY_73. The only bulk_meta record in the dossier belongs to ENTITY_97. Without a reference direction, both answers are insufficient."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g11v1.r30",
+    "g11v1.r09",
+    "g11v1.r19",
+    "g11v1.r21",
+    "g11v1.r24",
+    "g11v1.r29"
+   ],
+   "rationale": "Bulk meta log2fc 0.71, padj 1.9e-06, so up. Five cohorts (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415) are significantly up. None is significantly down."
+  },
+  {
+   "id": "g05v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No bulk_meta record exists for ENTITY_46. The bulk_meta records in the dossier belong to other entities. Without a reference direction, both answers are insufficient."
+  },
+  {
+   "id": "g03v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g03v1.r17",
+    "g03v1.r01",
+    "g03v1.r03",
+    "g03v1.r09",
+    "g03v1.r10",
+    "g03v1.r12",
+    "g03v1.r13",
+    "g03v1.r14",
+    "g03v1.r29"
+   ],
+   "rationale": "Bulk meta log2fc -0.30, padj 1e-10, so down. All eight cohort records are significantly down, which is at least 4 in the reference direction. None is significantly up."
+  },
+  {
+   "id": "g06v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No bulk_meta record exists for ENTITY_73. The only bulk_meta record in the dossier belongs to ENTITY_97. Without a reference direction, both answers are insufficient."
+  }
+ ],
+ "elapsed_s": 7.4
+}

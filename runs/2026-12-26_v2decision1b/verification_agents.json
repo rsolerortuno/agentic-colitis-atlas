@@ -1,0 +1,716 @@
+{
+ "agents": {
+  "agent_expression.json": {
+   "submitted": 14,
+   "kept": 14,
+   "dropped": 0,
+   "dropped_detail": [],
+   "semantic_failures": 0,
+   "ids_removed": 0
+  },
+  "agent_literature.json": {
+   "submitted": 16,
+   "kept": 9,
+   "dropped": 7,
+   "dropped_detail": [
+    {
+     "text": "SERPINB5 (known list) has the best functional literature among the pool genes tested in colitis. One paper reports that SerpinB5 expression was increased in UC ",
+     "gene": "SERPINB5",
+     "cited": 5,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [],
+     "direction_contradiction": "text says up, the cited literature sentence says down",
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "MMP10 has multi-study biomarker support: it was among six proteins up-regulated in preclinical UC, up in active UC versus remission, CD and controls, and named ",
+     "gene": "MMP10",
+     "cited": 5,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "152"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "INHBA (repurposing list) is up in UC with a meta-analysis log2FC of 2.62 [gene=INHBA; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.62]. In the",
+     "gene": "INHBA",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2.62"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [
+      "sotatercept"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CFB (repurposing list) has genetic but no functional UC literature: a north Indian UC GWAS found a signal at the CFB locus, and a CFB coding variant linked to p",
+     "gene": "CFB",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [
+      "iptacopan"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "LY96 (MD-2, repurposing list) has the only direct colitis perturbation data among the repurposing genes, but it is mixed: a TLR4/MD-2 antagonist antibody inhibi",
+     "gene": "LY96",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [
+      "eritoran"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "SELP (repurposing list) literature is expression-only: endothelial P-selectin was markedly higher in inflamed Crohn's and UC gut and the authors proposed P-sele",
+     "gene": "SELP",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [
+      "crizanlizumab"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "REG1B (known list) is a biomarker candidate across several machine-learning studies (one of five genes in a UC biopsy diagnostic regression model, among top pre",
+     "gene": "REG1B",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "7",
+      "8"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 7,
+   "ids_removed": 1
+  },
+  "agent_external.json": {
+   "submitted": 13,
+   "kept": 11,
+   "dropped": 2,
+   "dropped_detail": [
+    {
+     "text": "CXCR2 tops the convergence ranking and is up in the biopsy meta-analysis (log2FC [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.838",
+     "gene": "CXCR2",
+     "cited": 5,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "2",
+      "1"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "INHBA (repurposing pool) is up in biopsies and sits at rank 22 in the convergence ranking with a modest Open Targets genetic association; an approved inhibitor ",
+     "gene": "INHBA",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.17"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 2,
+   "ids_removed": 0
+  },
+  "agent_cells.json": {
+   "submitted": 13,
+   "kept": 1,
+   "dropped": 12,
+   "dropped_detail": [
+    {
+     "text": "SERPINB5 is made by epithelial cells (transcript share 0.953, mainly TA 1, Cycling TA and TA 2), the attribution replicates in Garrido-Trigo 2023, Gubatan 2026 ",
+     "gene": "SERPINB5",
+     "cited": 4,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.953",
+      "1",
+      "2",
+      "2.109",
+      "0.88"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CHRDL2 is stromal (Inflammatory Fibroblasts, WNT2B+ fibroblasts; lineage share 0.939), replicated in all three other atlases, with a low neutrophil share (0.069",
+     "gene": "CHRDL2",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.939",
+      "0.069",
+      "0.276"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "LAIR2 comes mainly from T/NK cells (Tregs 0.479 of inflamed transcripts, then CD8+ LP and NKs) and this replicates in the three other atlases. The bulk change i",
+     "gene": "LAIR2",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.479",
+      "0.335"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CEACAM4 is mainly a neutrophil transcript in inflamed mucosa (neutrophil share 0.87 [gene=CEACAM4; type=sc_summary; source=DATASET:SCP259; neutrophil_share_infl",
+     "gene": "CEACAM4",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.87"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "LILRA1 has about half of its inflamed-mucosa transcripts in neutrophils (neutrophil share 0.502 in Gubatan 2026), so its bulk rise is largely a neutrophil/myelo",
+     "gene": "LILRA1",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.502"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CYP4X1 is epithelial (replicated in Garrido-Trigo 2023, Gubatan 2026 and GSE282122) and its bulk rise is intrinsic, retained fraction 0.525 [gene=CYP4X1; type=c",
+     "gene": "CYP4X1",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.525",
+      "0.036"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CFB is epithelial in the pool dossier and its rise is intrinsic: adjusted log2FC 0.8989 after composition adjustment [gene=CFB; type=composition_effect; source=",
+     "gene": "CFB",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.8989",
+      "0.023"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "INHBA does not replicate its cell attribution: Smillie 2019 is stromal (Inflammatory Fibroblasts, share about half) but Macrophages are the largest single clust",
+     "gene": "INHBA",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0",
+      "3"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CHI3L1 is stromal in Smillie 2019 but neutrophils carry 0.466 of its inflamed transcripts in Gubatan 2026 [gene=CHI3L1; type=sc_summary; source=DATASET:SCP259; ",
+     "gene": "CHI3L1",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.466"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "REG1B is epithelial, replicated in all three other atlases, and intrinsic: adjusted log2FC 1.4585 [gene=REG1B; type=composition_effect; source=ANALYSIS:composit",
+     "gene": "REG1B",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "1.4585"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "KLK10 is epithelial but most of its bulk rise is composition-linked: retained fraction 0.192 [gene=KLK10; type=composition_effect; source=ANALYSIS:composition; ",
+     "gene": "KLK10",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.192"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CEBPB is not cell-specific: neutrophils make 0.698 of its inflamed transcripts, with macrophages, plasma cells and fibroblasts also expressing it, and the bulk ",
+     "gene": "CEBPB",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.698",
+      "0.19"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 12,
+   "ids_removed": 0
+  },
+  "agent_pathways.json": {
+   "submitted": 13,
+   "kept": 8,
+   "dropped": 5,
+   "dropped_detail": [
+    {
+     "text": "In inflamed UC mucosa (Gubatan 2026 single cell), inflammatory fibroblasts are the top sender of CXCL1 to CXCR2 on Neutrophil, and the CXCL1-CXCR2 score rises v",
+     "gene": "CXCL1",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "3.871"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CXCR2 is the top convergence-ranked gene and has several clinical-stage inhibitors in the graph. In the single cell data CXCL8 from neutrophil states reaches CX",
+     "gene": "CXCR2",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "1.296"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "INHBA (repurposing pool, sotatercept approved for another disease) is sent by inflammatory fibroblasts to TGFBR3 on smooth muscle, NK and ACKR1 endothelial cell",
+     "gene": "INHBA",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "uncited_drugs": [
+      "sotatercept"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "SELP (repurposing pool, crizanlizumab approved in sickle cell) pairs from ACKR1 endothelial cells with SELPLG on neutrophil states PADI4, OSM and MX1 only in in",
+     "gene": "SELP",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [
+      "crizanlizumab"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "LY96 (repurposing pool, eritoran phase 3 in other diseases) is neutrophil-dominated in the only atlas with neutrophils, which cannot replicate, and my tool list",
+     "gene": "LY96",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [
+      "eritoran"
+     ],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 5,
+   "ids_removed": 0
+  },
+  "agent_applied.json": {
+   "submitted": 14,
+   "kept": 0,
+   "dropped": 14,
+   "dropped_detail": [
+    {
+     "text": "TNFa pathway activity at baseline is higher in non-responders to ustekinumab (t = 4.79 [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.t_nr_",
+     "gene": "TNFa",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:response_pathway:fc27db5790e8"
+     ],
+     "kept": false
+    },
+    {
+     "text": "JAK-STAT pathway activity is associated with non-response to ustekinumab (BH padj 0.0124 [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.pad",
+     "gene": "JAK-STAT",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [
+      "EV:response_pathway:c77a5b95ab65"
+     ],
+     "kept": false
+    },
+    {
+     "text": "OSM is higher at baseline in ustekinumab non-responders (difference non-responders minus responders 0.651 [gene=OSM; type=treatment_response; source=ANALYSIS:tr",
+     "gene": "OSM",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.651",
+      "0.116",
+      "0.974"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CXCR2, rank one in the convergence ranking, is higher in ustekinumab non-responders (difference 0.967 [gene=CXCR2; type=treatment_response; source=ANALYSIS:trea",
+     "gene": "CXCR2",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.967",
+      "0.0126"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "INHBA (repurposing pool) is higher in ustekinumab non-responders (difference 0.825 [gene=INHBA; type=treatment_response; source=ANALYSIS:treatment; arms.ustekin",
+     "gene": "INHBA",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.825",
+      "0.0108",
+      "0.0169"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "In the adalimumab single-cell atlas (GSE282122) INHBA shows no baseline difference between remitters and non-remitters in any cell state, but it rises after tre",
+     "gene": "INHBA",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.0138"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CHI3L1 is associated with ustekinumab non-response (BH padj 0.00971 [gene=CHI3L1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00",
+     "gene": "CHI3L1",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.00971",
+      "0.0203"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "MMP10 (known list) is weakly associated with ustekinumab non-response (BH padj 0.0429 [gene=MMP10; type=treatment_response; source=ANALYSIS:treatment; arms.uste",
+     "gene": "MMP10",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.0429",
+      "0.0168"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CFB (repurposing pool, up in UC) shows no association with response in any arm after correction (ustekinumab BH padj 0.165 [gene=CFB; type=treatment_response; s",
+     "gene": "CFB",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.165",
+      "2370.8"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CHRDL2, the top first-in-class candidate by meta-analysis increase, is associated with ustekinumab non-response (BH padj 0.00817 [gene=CHRDL2; type=treatment_re",
+     "gene": "CHRDL2",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.00817",
+      "0.00403"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "SERPINB5 (known list, epithelial) is associated with ustekinumab non-response (BH padj 0.0253 [gene=SERPINB5; type=treatment_response; source=ANALYSIS:treatment",
+     "gene": "SERPINB5",
+     "cited": 3,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.0253",
+      "0.463"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "CPXM1 (first-in-class pool) is a stromal, antibody-tractable candidate with low vital-organ RNA (9.1 nTPM [gene=CPXM1; type=discovery_profile; source=ANALYSIS:d",
+     "gene": "CPXM1",
+     "cited": 2,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "9.1"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "XKR9 (first-in-class pool) is the only epithelial intrinsic change among the pool genes I checked, but it is up in only four cohorts (cohorts up 4 [gene=XKR9; t",
+     "gene": "XKR9",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "4"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    },
+    {
+     "text": "TUFM (genetics-first pool) has a fine-mapped risk allele predicted to raise expression in blood neutrophils (effect 0.327 [gene=TUFM; type=genetic_target; sourc",
+     "gene": "TUFM",
+     "cited": 1,
+     "nonexistent": [],
+     "not_linked_to_gene": [],
+     "kept": false,
+     "unmatched_numbers": [
+      "0.327"
+     ],
+     "direction_contradiction": null,
+     "numeric_binding_errors": [],
+     "uncited_drugs": [],
+     "scope_mismatch": null,
+     "semantic_failure": true
+    }
+   ],
+   "semantic_failures": 12,
+   "ids_removed": 2
+  }
+ }
+}

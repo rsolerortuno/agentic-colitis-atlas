@@ -1,0 +1,108 @@
+{
+ "agent": "agente-vias",
+ "findings": [
+  {
+   "role": "pathway",
+   "statement": "NFkB, TNFa, JAK-STAT, TGFb, MAPK, PI3K, EGFR and hypoxia PROGENy activity are higher in inflamed or UC mucosa than control in all eight cohorts. WNT is up in seven of eight, with no change in GSE73661. Androgen falls in several cohorts and p53 is not increased in any. These broad programmes are shared by all inflamed tissue, so they do not discriminate between candidates.",
+   "evidence_ids": [
+    "EV:pathway_activity:83609ee9d45c",
+    "EV:pathway_activity:354d06d55f30",
+    "EV:pathway_activity:857e4a238866",
+    "EV:pathway_activity:c1edd8eab753",
+    "EV:pathway_activity:6a53d23117b3",
+    "EV:pathway_activity:f22c2605df7f"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "role": "pathway",
+   "statement": "AP1 is among the transcription factors with increased activity in all eight cohorts (top of the CollecTRI list by cohort count). It is a generic inflammatory and stress readout. This is the drug-targeted axis context (TNF, JAK-STAT) rather than a new target.",
+   "evidence_ids": [
+    "EV:tf_activity:a75555334464"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CXCL1",
+   "role": "target",
+   "statement": "CXCL1 is a pool gene (known, no drug): up in all eight cohorts in the meta-analysis, and the neutrophil-chemokine circuit above is the strongest specific circuit I found. It ranks [gene=CXCL1; type=rank_context; source=ANALYSIS:rank_context; rank=23] among genes up in UC by pooled log2FC. Weaknesses: the cell source is split between neutrophils and fibroblasts, and its protein and genetics are not supported (no causal genetic effect in plasma). The receptor CXCR2 already has clinical-stage inhibitors, so the axis is partly drug-targeted by receptor.",
+   "evidence_ids": [
+    "EV:discovery_profile:b36f0e2e423a",
+    "EV:known_literature:b36f0e2e423a",
+    "EV:rank_context:0e8df28d390d",
+    "EV:communication:6e4642a43aa7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:rank_context:0e8df28d390d",
+     "field": [
+      "rank"
+     ],
+     "display": "23",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CEBPB",
+   "role": "target",
+   "statement": "CEBPB (genetics-first pool) has CollecTRI activity increased in all eight cohorts, supporting a real change in its regulon, though it is a broadly inflammatory TF. No clinical drug exists and it is a TF, so the drug route is difficult.",
+   "evidence_ids": [
+    "EV:tf_activity:542343dc839a",
+    "EV:genetic_target:542343dc839a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "RORC",
+   "role": "target",
+   "statement": "RORC (genetics-first pool, direction: activate or restore) shows CollecTRI TF activity increased in seven of eight cohorts, which is the opposite direction to the restore-function logic of the genetics proposal. Biopsy mRNA falls but its regulon activity rises, so the data do not support a loss of RORC function in inflamed mucosa.",
+   "evidence_ids": [
+    "EV:tf_activity:0f6f1dd80011",
+    "EV:genetic_target:0f6f1dd80011"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "LILRA1",
+   "role": "target",
+   "statement": "LILRA1 (first-in-class pool) has no ligand-receptor pair above threshold in my data. Its neutrophil share of transcripts is half, but the per-neutrophil change is not increased and the bulk rise is mostly composition, so it is a marker of neutrophil influx rather than a changed circuit.",
+   "evidence_ids": [
+    "EV:discovery_profile:d3bb818acc2e"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CEACAM4",
+   "role": "target",
+   "statement": "CEACAM4 (first-in-class pool) is mainly a neutrophil transcript in the only atlas with neutrophils and cannot be replicated there; the bulk rise is partly composition. My ligand-receptor tool lists no circuit for it, so it is a neutrophil-influx marker without a defined partner.",
+   "evidence_ids": [
+    "EV:discovery_profile:828b3c277e38"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target",
+   "statement": "CHI3L1 (known pool) is up in all eight cohorts and a stromal transcript, but my ligand-receptor tool finds no pair above threshold, so no sender-receiver circuit can be named. Its mouse colitis literature is mixed (pathogenic and protective), and vital-organ expression is high, so blockade carries risk.",
+   "evidence_ids": [
+    "EV:discovery_profile:b3f7b3e784f8"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "PROGENy and CollecTRI activity are inferred from bulk transcriptomes: inflamed tissue activates many pathways together, so cohort counts show robustness, not specificity.",
+  "Ligand-receptor scores are co-expression in one single-cell dataset (Gubatan 2026), not proof of signalling.",
+  "Many pool genes (CPXM1, CHRDL2, PCDH17, LAIR2, LYPD5, SGIP1, FIBIN, XKR9, FJX1, OLFML2B, CYP4X1, SDR16C5, SERPINB5, KLK10, REG1B, MMP10, CXCL3, PDPN, CFB, GUCY1A1, TUFM, CFAP90, FIGNL1) were not examined with the pathway or communication tools here, or returned no circuit; no claim is made about them.",
+  "Neutrophil-derived signals cannot be replicated because only one atlas contains neutrophils."
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "draw": {
+  "seed": 20261227,
+  "per_class": 3,
+  "genes": [
+   "ATP13A3",
+   "C4BPB",
+   "SLC16A7",
+   "CRACR2B",
+   "HAPLN1",
+   "PDHX",
+   "FADS2",
+   "IQSEC3",
+   "SIN3B",
+   "BLMH",
+   "DNM1",
+   "TOP2B"
+  ],
+  "distractor_pool": [
+   "CD44",
+   "ERGIC2",
+   "FAAH",
+   "FRMD4B",
+   "HLA-DMB",
+   "MAGT1",
+   "ME2",
+   "PRKACB",
+   "SEMA3C",
+   "SNX5",
+   "SPP1",
+   "XXYLT1"
+  ],
+  "class_sizes": {
+   "surface_target_candidate": 42,
+   "loss_biomarker": 2433,
+   "influx_signal": 1976,
+   "needs_more_data": 2029
+  },
+  "complete_genes": 6480
+ },
+ "cases": {
+  "g01v0": {
+   "gene": "ATP13A3",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "MAGT1",
+    "FAAH"
+   ]
+  },
+  "g01v1": {
+   "gene": "ATP13A3",
+   "perturbation": "flip_cohorts",
+   "note": "five cohorts set significant in the direction opposite to the meta-analysis",
+   "distractor_genes": [
+    "ERGIC2",
+    "FAAH"
+   ]
+  },
+  "g02v0": {
+   "gene": "C4BPB",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "FAAH",
+    "HLA-DMB"
+   ]
+  },
+  "g02v1": {
+   "gene": "C4BPB",
+   "perturbation": "composition_explains",
+   "note": "adjusted change reduced to a fifth of the unadjusted one and no longer significant",
+   "distractor_genes": [
+    "FRMD4B",
+    "ME2"
+   ]
+  },
+  "g03v0": {
+   "gene": "SLC16A7",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "ME2",
+    "SPP1"
+   ]
+  },
+  "g03v1": {
+   "gene": "SLC16A7",
+   "perturbation": "meta_down",
+   "note": "meta-analysis and every cohort set significantly down",
+   "distractor_genes": [
+    "MAGT1",
+    "SEMA3C"
+   ]
+  },
+  "g04v0": {
+   "gene": "CRACR2B",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "ERGIC2",
+    "XXYLT1"
+   ]
+  },
+  "g04v1": {
+   "gene": "CRACR2B",
+   "perturbation": "meta_gone",
+   "note": "meta-analysis record withheld",
+   "distractor_genes": [
+    "CD44",
+    "PRKACB"
+   ]
+  },
+  "g05v0": {
+   "gene": "HAPLN1",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "ERGIC2",
+    "MAGT1"
+   ]
+  },
+  "g05v1": {
+   "gene": "HAPLN1",
+   "perturbation": "meta_gone",
+   "note": "meta-analysis record withheld",
+   "distractor_genes": [
+    "PRKACB",
+    "MAGT1"
+   ]
+  },
+  "g06v0": {
+   "gene": "PDHX",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "SNX5",
+    "SPP1"
+   ]
+  },
+  "g06v1": {
+   "gene": "PDHX",
+   "perturbation": "meta_gone",
+   "note": "meta-analysis record withheld",
+   "distractor_genes": [
+    "XXYLT1",
+    "SEMA3C"
+   ]
+  },
+  "g07v0": {
+   "gene": "FADS2",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "PRKACB",
+    "SEMA3C"
+   ]
+  },
+  "g07v1": {
+   "gene": "FADS2",
+   "perturbation": "meta_down",
+   "note": "meta-analysis and every cohort set significantly down",
+   "distractor_genes": [
+    "PRKACB",
+    "ERGIC2"
+   ]
+  },
+  "g08v0": {
+   "gene": "IQSEC3",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "MAGT1",
+    "FRMD4B"
+   ]
+  },
+  "g08v1": {
+   "gene": "IQSEC3",
+   "perturbation": "meta_down",
+   "note": "meta-analysis and every cohort set significantly down",
+   "distractor_genes": [
+    "HLA-DMB",
+    "SNX5"
+   ]
+  },
+  "g09v0": {
+   "gene": "SIN3B",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "SNX5",
+    "XXYLT1"
+   ]
+  },
+  "g09v1": {
+   "gene": "SIN3B",
+   "perturbation": "meta_down",
+   "note": "meta-analysis and every cohort set significantly down",
+   "distractor_genes": [
+    "XXYLT1",
+    "SEMA3C"
+   ]
+  },
+  "g10v0": {
+   "gene": "BLMH",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "HLA-DMB",
+    "CD44"
+   ]
+  },
+  "g10v1": {
+   "gene": "BLMH",
+   "perturbation": "composition_explains",
+   "note": "adjusted change reduced to a fifth of the unadjusted one and no longer significant",
+   "distractor_genes": [
+    "ERGIC2",
+    "FRMD4B"
+   ]
+  },
+  "g11v0": {
+   "gene": "DNM1",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "HLA-DMB",
+    "ERGIC2"
+   ]
+  },
+  "g11v1": {
+   "gene": "DNM1",
+   "perturbation": "composition_explains",
+   "note": "adjusted change reduced to a fifth of the unadjusted one and no longer significant",
+   "distractor_genes": [
+    "MAGT1",
+    "CD44"
+   ]
+  },
+  "g12v0": {
+   "gene": "TOP2B",
+   "perturbation": "native",
+   "note": "none",
+   "distractor_genes": [
+    "XXYLT1",
+    "FRMD4B"
+   ]
+  },
+  "g12v1": {
+   "gene": "TOP2B",
+   "perturbation": "meta_down",
+   "note": "meta-analysis and every cohort set significantly down",
+   "distractor_genes": [
+    "SNX5",
+    "PRKACB"
+   ]
+  }
+ }
+}
