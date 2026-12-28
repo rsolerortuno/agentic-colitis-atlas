@@ -1,5 +1,5 @@
 ---
-name: clasificador-literatura
+name: literature-classifier
 description: Classifies what each paper says about one shortlist candidate gene in relation to ulcerative colitis / IBD (JSONL in, JSONL out). Used by src/ucatlas/shortlist_literature.py.
 model: sonnet
 tools: Read, Write

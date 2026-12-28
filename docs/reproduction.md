@@ -61,7 +61,7 @@ manifests record what was used.
 ## 3. A new agent run
 
 ```bash
-./scripts/run_informe.sh        # Windows: powershell -File scripts/run_informe.ps1
+./scripts/run_report.sh        # Windows: powershell -File scripts/run_report.ps1
 ```
 
 The orchestrator (Claude Opus) writes `runs/<date>/convergence.json`, launches six Sonnet specialists in parallel,
@@ -92,8 +92,8 @@ uv run python scripts/render.py 2026-11-28
 uv run python scripts/validate_report.py
 
 # The agent arms at k = 20, pre-registered in evals/history.md (B15 and its amendments); one run at a time, in isolated folders, with the Claude Code login
-powershell -File scripts/run_informe_k20.ps1 -Run 2026-12-24_k20team1 -Mode team -Model claude-sonnet-5-5
-powershell -File scripts/run_informe_k20.ps1 -Run 2026-12-24_k20single -Mode single -Model claude-sonnet-5-5
+powershell -File scripts/run_report_k20.ps1 -Run 2026-12-24_k20team1 -Mode team -Model claude-sonnet-5-5
+powershell -File scripts/run_report_k20.ps1 -Run 2026-12-24_k20single -Mode single -Model claude-sonnet-5-5
 uv run python scripts/arms_k20_agents.py                            # writes evals/block13/b15_agent_arms_k20_uc.json
 ```
 

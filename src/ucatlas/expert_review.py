@@ -4,13 +4,13 @@ per-candidate verdicts since 2026-11-28).
 The verifier and the reading check (verify.py, claim_check.py) prove that each claim is in the evidence it cites. They
 cannot see a claim that is true of its record but wrong or misleading to a UC clinician: an anti-p19 antibody called
 an IL12B drug, a JAK2 card read as a JAK2-drug proposal, a failed drug class presented as open. Four independent
-expert-style reviews of run 2026-11-23 found such problems by hand. This module makes that review a step of /informe:
+expert-style reviews of run 2026-11-23 found such problems by hand. This module makes that review a step of /report:
 
 1. prepare(run): what a reader sees, from RUN/narrative.json: the summary paragraphs (front page) and the
    orchestrator's decision (five targets per list of targets with no therapy in UC, decision.py), each card with its
    list, the gene's dossier and the orchestrator's rationale, numbers written out, in data/expert_review/<run>/
    input.json, with opaque ids (key.json maps them back).
-2. The reviewer subagent (.claude/agents/revisor-experto.md) reads it as a UC clinician would, with PubMed search, and
+2. The reviewer subagent (.claude/agents/expert-reviewer.md) reads it as a UC clinician would, with PubMed search, and
    writes review.json: a verdict per decision card (support, concerns or against, with reasons; a reason that states a
    fact needs a PMID and a verbatim abstract sentence) and objections to the text. Two kinds of objection:
    - factual: the text says something the literature contradicts, or leaves out a fact a clinician would expect.

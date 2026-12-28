@@ -38,11 +38,11 @@ def test_a_clean_reply_is_a_fixed_point_and_a_leaking_one_is_reported_with_its_w
     leak = json.dumps({"gene": "CXCR2", "neighbours": ["CA9"], "note": "CAIX is high"})
     read = '     1\t{"gene": "CA9", "log2fc": 3.2}'
     msg = "File created successfully at: runs/x/agent_expression.json"
-    t = _transcript(tmp_path / "specialist.jsonl", [("mcp__expression-mcp__get_de_results", clean), ("mcp__kg-mcp__neighbors", leak), ("Read", read), ("Write", msg)])
+    t = _transcript(tmp_path / "specialist.jsonl", [("mcp__omics-mcp__get_de_results", clean), ("mcp__kg-mcp__neighbors", leak), ("Read", read), ("Write", msg)])
     res = A.audit(blinder, [t])
     assert res["tool_replies"] == 4 and res["audited_replies"] == 4 and res["error_replies_not_audited"] == 0 and res["exposed_replies"] == 2
     assert res["by_tool"]["mcp__kg-mcp__neighbors"] == {"replies": 1, "exposed": 1}
-    assert res["by_tool"]["mcp__expression-mcp__get_de_results"] == {"replies": 1, "exposed": 0}
+    assert res["by_tool"]["mcp__omics-mcp__get_de_results"] == {"replies": 1, "exposed": 0}
     assert res["by_tool"]["Read"]["exposed"] == 1 and res["by_tool"]["Write"]["exposed"] == 0
     assert set(res["real_symbols"]) == {"CXCR2", "CA9", "CAIX"} and res["distinct_real_symbols"] == 3
     assert {e["tool"] for e in res["examples"]} == {"mcp__kg-mcp__neighbors", "Read"}

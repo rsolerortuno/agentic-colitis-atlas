@@ -969,8 +969,8 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     env.filters["evattr"] = lambda ev_ids: " ".join(ev_ids)
     env.filters["fmt"] = lambda x: "—" if x is None or (isinstance(x, float) and math.isnan(x)) else x
     viewer_p = PROCESSED / "spatial_viewer.json"
-    arch_p = ROOT / "assets" / "architecture.svg"   # the architecture figure of the README (generated from the repository), on the overview
-    architecture_svg = base64.b64encode(arch_p.read_bytes()).decode() if arch_p.exists() else None
+    arch_p = ROOT / "assets" / "architecture.png"   # the architecture figure of the README, on the overview
+    architecture_png = base64.b64encode(arch_p.read_bytes()).decode() if arch_p.exists() else None
     from .publication import editorial_view, html_table
     block9_evals: dict = {}
     for key, rel in (
@@ -987,7 +987,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
         coverage_decls=coverage_decls, SF=SF, SP=SP, parity_html=parity_html(),
         block9_evals=block9_evals,
         f=f, top25=ranking[:25], drugind=drugind, top_reading=top_reading, sw=sw, evidence=ev_views, figs=figs, nav=NAV, nav_text=fill(NAV_TEXT, DEC["per_list"]), kpis=kpis,
-        badges=badges(f, cell), DEC=DEC, previous_run=PREVIOUS_RUN, expert=expert, architecture_svg=architecture_svg, CL=CL, cell=cell, third=third, SL=SL, GT=GT,
+        badges=badges(f, cell), DEC=DEC, previous_run=PREVIOUS_RUN, expert=expert, architecture_png=architecture_png, CL=CL, cell=cell, third=third, SL=SL, GT=GT,
         score_sens=layers.get("score_sensitivity", {}), negctl=layers.get("negative_control", {}), G=G, S=S, D=D, T=T, layers=layers, extra=extra, replication=rep,
         cohort_names={**COHORT, "GSE109142": "PROTECT", "GSE117993": "RISK"},
         activity_caption=F.activity_summary(report_genes[:20]), candidate_evidence=cards,

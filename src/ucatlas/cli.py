@@ -3,7 +3,7 @@
 Steps: download (sha256 manifest) -> sample table -> expression and meta-analysis -> literature (frozen PMID lists,
 re-validation of the saved extractions) -> external enrichment (disk cache) -> graph -> convergence of the latest
 agent run (unchanged agent files) -> verify agents -> assemble -> verify final -> render -> validate report.
-The agent step itself (/informe) is not re-run: its outputs are the frozen model responses of that run.
+The agent step itself (/report) is not re-run: its outputs are the frozen model responses of that run.
 """
 from __future__ import annotations
 

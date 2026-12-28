@@ -5,9 +5,9 @@
 Existing verifier sabotage (`src/ucatlas/sabotage.py`) corrupts already-written sentences in `findings.json`. To address the BioAgent-DF critique (`arXiv:2611.01527`), `M21` injects deterministic faults **directly into MCP tool responses** inside `src/ucatlas/mcp_servers/common.py::clean()`, strictly gated by `ATLAS_FAULT_SPEC` (byte-for-byte invariant when unset).
 
 - **Phase:** **Pilot** (`n = 3` replicas per mode × `10` genes = `30` gene-calls per mode; formally classified as pilot in `M33` prior to the powered extension in `evals/history.md`).
-- **Target specialist:** `agente-expresion` running on **Claude Opus 5.5** (`claude-opus-5-5`, zero filesystem tools, sequential 1-at-a-time execution).
+- **Target specialist:** `omics-agent` running on **Claude Opus 5.5** (`claude-opus-5-5`, zero filesystem tools, sequential 1-at-a-time execution).
 - **Fixed 10-gene pilot panel:** `CXCL8`, `CXCR2`, `S100A8`, `LCN2`, `DUOX2`, `MMP3`, `AQP8`, `HMGCS2`, `SERPINB5`, `ERO1A`.
-- **Design:** `1` clean baseline + `6` modes × `3` seeded replicas (`18` faulted passes) + `1` clean recovery pass (`20` specialist passes total) + `1` `lector-afirmaciones` Opus 5.5 audit pass (`18` sampled items across all 6 modes).
+- **Design:** `1` clean baseline + `6` modes × `3` seeded replicas (`18` faulted passes) + `1` clean recovery pass (`20` specialist passes total) + `1` `claim-reader` Opus 5.5 audit pass (`18` sampled items across all 6 modes).
 
 ## 2. Pilot Live Opus 5.5 Results (`n = 3` replicas, `n = 30` gene-calls per mode; `evals/fault_injection.json`)
 
@@ -35,7 +35,7 @@ In `stale` mode (`GSE16879` substituted for `expression_meta`), `9/30` (`30.0%`,
 
 ## 4. Written Conclusion (Pilot) and Pre-Registered Powered Extension (`M33`)
 
-1. **Valid-ID scope/cohort substitution (`stale`) escapes BOTH `Verifier` (`9/30` passed, CI `[16.7%–47.9%]`) and cited-record-only `lector-afirmaciones` (`0/3` caught, CI `[0.0%–56.1%]`):** Even though Opus 5.5 explicitly flagged in prose that `meta_analysis` returned a single-cohort `GSE16879` record, its `recommended_top5` still shifted in **`3/3` pilot replicas** (`100%`, CI `[43.9%–100.0%]`, `SERPINB5` replaced `DUOX2`). Because `verify.py` validates record existence, gene linkage, numbers, and direction against whichever `EV:` ID was cited, it cannot detect that a single-cohort record answered a meta-analysis query unless a deterministic scope rule enforces `expression_meta` vs cohort-named `omics_de` (`M39`).
+1. **Valid-ID scope/cohort substitution (`stale`) escapes BOTH `Verifier` (`9/30` passed, CI `[16.7%–47.9%]`) and cited-record-only `claim-reader` (`0/3` caught, CI `[0.0%–56.1%]`):** Even though Opus 5.5 explicitly flagged in prose that `meta_analysis` returned a single-cohort `GSE16879` record, its `recommended_top5` still shifted in **`3/3` pilot replicas** (`100%`, CI `[43.9%–100.0%]`, `SERPINB5` replaced `DUOX2`). Because `verify.py` validates record existence, gene linkage, numbers, and direction against whichever `EV:` ID was cited, it cannot detect that a single-cohort record answered a meta-analysis query unless a deterministic scope rule enforces `expression_meta` vs cohort-named `omics_de` (`M39`).
 2. **Silent tool omissions (`drop`) cannot be caught by statement verification (`0` invalid statements emitted):** Opus 5.5 abstained cleanly across all `30/30` pilot gene calls (`100%`, CI `[88.6%–100.0%]`; `recommended_top5 = []` in `3/3` replicas, zero hallucinations), proving abstention works as designed — while confirming that detecting silent tool outage requires comparing expected vs returned coverage rather than post-hoc claim checking.
 3. **Upstream selection shifts without verdict flips (`magnitude`):** Multiplying/dividing `log2FC` by `10` altered `recommended_top5` in **`3/3` pilot replicas** (`100%`, CI `[43.9%–100.0%]`) despite `0/3` verdict flips (`0.0%`, CI `[0.0%–56.1%]`; `0.0/10` genes); `Verifier` caught `30/30` (`100%`, CI `[88.6%–100.0%]`) only because the specialist printed the corrupted numbers, whereas an unquoted internal ranking distortion would not trigger numeric checking.
 4. **Clean recovery:** Restoring uncorrupted MCP responses yielded **`100%` exact recovery** (`recovered_baseline` matched `clean_baseline` identically in top-5, all `10/10` verdicts, and all `EV:` IDs).
@@ -51,7 +51,7 @@ In `stale` mode (`GSE16879` substituted for `expression_meta`), `9/30` (`30.0%`,
 
 | Benchmark (`M39`) | Before `M39` (`k/n`, rate `[95% Wilson CI]`) | After `M39` (`k/n`, rate `[95% Wilson CI]`) |
 |---|---|---|
-| Live pilot `stale` (`agente-expresion`, Opus 5.5) | `21/30` (`70.0%` `[52.1–83.3%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
+| Live pilot `stale` (`omics-agent`, Opus 5.5) | `21/30` (`70.0%` `[52.1–83.3%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
 | Deterministic `stale` probe (`PANEL_10`, `3` reps) | `0/30` (`0.0%` `[0.0–11.4%]`) | **`30/30` (`100.0%` `[88.6–100.0%]`)** |
 | Deterministic `stale` probe (`PANEL_40`, `10` reps) | `0/400` (`0.0%` `[0.0–0.95%]`) | **`400/400` (`100.0%` `[99.1–100.0%]`)** |
 | Full phrase sabotage (`2026-11-28`, `140` statements) | `92/92` num, `109/109` gene, `109/109` ev, `37/48` dir (`77.1%`, `11/12` DE) | **`92/92` (`[96.0–100%]`), `109/109` (`[96.6–100%]`), `109/109` (`[96.6–100%]`), `37/48` (`77.1%` `[63.5–86.7%]`, `11/12` DE); `0/140` false alarms** |

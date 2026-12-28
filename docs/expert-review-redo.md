@@ -3,7 +3,7 @@
 Run 2026-11-28 has been reviewed twice: by Claude Sonnet (kept as `*_sonnet.json`) and by Codex
 (`review.json`, the verdicts shown in the report).
 
-The LLM-assisted review (step 4c of `/informe`) can be redone on its own, for example with another model, without
+The LLM-assisted review (step 4c of `/report`) can be redone on its own, for example with another model, without
 re-running the specialists, the decision pool or the orchestrator's choice. The run of 2026-11-28 was reviewed by
 Claude Sonnet because the Opus 5.5 reviewer was stopped twice by the model's safeguards; these are the steps to redo
 it.
@@ -15,7 +15,7 @@ paragraphs and the 16 decision cards, each with its list, the gene's dossier and
 written by `uv run python -m ucatlas.expert_review prepare <run>` from `runs/<run>/narrative.json`. Its opaque item
 ids (C01, C02, ...) map back to the narrative through `key.json`.
 
-The instructions are `.claude/agents/revisor-experto.md` (everything after the front matter). The reviewer may only
+The instructions are `.claude/agents/expert-reviewer.md` (everything after the front matter). The reviewer may only
 search PubMed: with the kg-mcp tools `pubmed_search` and `pubmed_abstract`, or, when those are not loaded, with
 
 ```
@@ -27,7 +27,7 @@ It writes `data/expert_review/<run>/review.json`.
 
 ## Prompt for the reviewer
 
-> Read the file `.claude/agents/revisor-experto.md` and follow its instructions exactly (everything after the front
+> Read the file `.claude/agents/expert-reviewer.md` and follow its instructions exactly (everything after the front
 > matter is your role and task). Search the literature only with `uv run python -m ucatlas.pubmed_quotes search
 > "<query>" -n 8` and `uv run python -m ucatlas.pubmed_quotes abstract <pmid>` (set PYTHONIOENCODING=utf-8). Do not
 > read any other file of the repository and do not run any other command of the project.

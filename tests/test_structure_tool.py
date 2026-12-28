@@ -14,7 +14,7 @@ needs_graph = pytest.mark.skipif(not HAVE, reason="needs the v4 graph")
 def test_the_tool_is_defined_and_the_cells_agent_may_call_it():
     server = (ROOT / "src" / "ucatlas" / "mcp_servers" / "cell.py").read_text(encoding="utf-8")
     assert "structure_pockets" in re.findall(r"@mcp\.tool\([^)]*\)\s*\n\s*def\s+(\w+)", server)
-    agent = (ROOT / ".claude" / "agents" / "agente-celular.md").read_text(encoding="utf-8")
+    agent = (ROOT / ".claude" / "agents" / "cell-agent.md").read_text(encoding="utf-8")
     assert "mcp__cell-mcp__structure_pockets" in agent and "predicted monomer" in agent
 
 

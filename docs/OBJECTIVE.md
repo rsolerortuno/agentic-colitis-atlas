@@ -1,6 +1,6 @@
 # Objective and operating guide
 
-This is the English working guide to the [original Spanish project brief](../OBJETIVO.md).
+This is the English working guide to the [project brief](../OBJECTIVE.md) (translated from the Spanish original `OBJETIVO.md`).
 The original describes planned milestones. See [the audit](phase-1.md) for what has actually been checked.
 
 ## Purpose

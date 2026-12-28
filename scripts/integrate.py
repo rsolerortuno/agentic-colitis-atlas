@@ -9,7 +9,7 @@ from ucatlas.integrate import write
 from ucatlas.provenance import convergence_ids, start_basis
 
 if __name__ == "__main__":
-    # This script is the first step of the agent run (/informe). It also starts runs/<run>/basis.json, the record of
+    # This script is the first step of the agent run (/report). It also starts runs/<run>/basis.json, the record of
     # the evidence values the agents will see (stale-narrative guard, src/ucatlas/provenance.py).
     day = sys.argv[1] if len(sys.argv) > 1 else None
     import re

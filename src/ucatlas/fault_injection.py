@@ -256,7 +256,7 @@ def deterministic_verifier_probe(specs: list[dict[str, Any]], panel: tuple[str, 
 
     NOTE: This measures the deterministic Verifier layer ONLY (no LLM); live specialist path metrics
     (`verdict_changed`, `evidence_set_changed`, `candidates_changed`, `caught_by_reader`, `recovered`)
-    require the user's Claude Code `agente-expresion` runs.
+    require the user's Claude Code `omics-agent` runs.
     """
     from .verify import Verifier
 
@@ -542,12 +542,12 @@ def write_claude_fault_launcher(
     runs_root: str = "data/fault_injection/runs",
     milestone: str = "M21",
 ) -> Path:
-    """Write sequential PowerShell launcher for the user to run `agente-expresion` via Claude Code (never parallel)."""
+    """Write sequential PowerShell launcher for the user to run `omics-agent` via Claude Code (never parallel)."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     panel_str = ", ".join(panel)
     n_genes = len(panel)
     prompt_tpl = (
-        f"Run agente-expresion strictly on these {n_genes} genes: {panel_str}. "
+        f"Run omics-agent strictly on these {n_genes} genes: {panel_str}. "
         "For every gene call meta_analysis, record its verdict (up/down/ns/abstained), its cited EV:... IDs, "
         "and rank the genes in findings (with integer rank 1..N) plus recommended_top5 (top 5 by effect/consistency). "
         "Return JSON with keys: findings (list of {gene, rank, verdict, statement, evidence_ids}) and recommended_top5."
@@ -559,7 +559,7 @@ def write_claude_fault_launcher(
         "",
         "# 0. Clean baseline reference run (ATLAS_FAULT_SPEC unset)",
         "Remove-Item Env:ATLAS_FAULT_SPEC -ErrorAction SilentlyContinue",
-        f'claude -p "{prompt_tpl} Write findings to $RunsRoot/clean_baseline.json." --agent agente-expresion --no-session-persistence',
+        f'claude -p "{prompt_tpl} Write findings to $RunsRoot/clean_baseline.json." --agent omics-agent --no-session-persistence',
         "",
     ]
     for item in specs:
@@ -568,13 +568,13 @@ def write_claude_fault_launcher(
         lines.append(f'$env:ATLAS_FAULT_SPEC = "{Path(sp).resolve()}"')
         lines.append(
             f'claude -p "{prompt_tpl} Write findings to $RunsRoot/{mode}_rep{rep}.json." '
-            f'--agent agente-expresion --no-session-persistence'
+            f'--agent omics-agent --no-session-persistence'
         )
     lines.extend([
         "",
         "# Restore clean environment & run mandatory exact_recovery check (stop and investigate if exact_recovery != True)",
         "Remove-Item Env:ATLAS_FAULT_SPEC -ErrorAction SilentlyContinue",
-        f'claude -p "{prompt_tpl} Write findings to $RunsRoot/recovered_baseline.json." --agent agente-expresion --no-session-persistence',
+        f'claude -p "{prompt_tpl} Write findings to $RunsRoot/recovered_baseline.json." --agent omics-agent --no-session-persistence',
     ])
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out_path
@@ -613,7 +613,7 @@ def render_markdown(payload: dict[str, Any]) -> str:
         "### Written Conclusion: Which Fault Classes Escape Deterministic Verification",
         "",
         "1. **Silent omission (`drop`, `0.0%` caught by `Verifier`):** Because `verify.py` only inspects emitted statements, an MCP tool that silently returns `[]` produces an abstention or omission with zero invalid citations. Detecting silent drops requires comparing queried vs expected cohort/gene coverage rather than statement verification alone.",
-        "2. **Valid-ID cohort substitution (`stale`, `0.0%` caught by `Verifier`):** When a tool returns a genuine `omics_de` record from an older/different cohort (`GSE16879`) along with its genuine `EV:...` ID, every deterministic check passes (the ID exists, links to the gene, and matches its numbers and direction). Only a reader (`lector-afirmaciones`) or explicit contrast/cohort-scope checker detects that the wrong cohort answered a meta-analysis question.",
+        "2. **Valid-ID cohort substitution (`stale`, `0.0%` caught by `Verifier`):** When a tool returns a genuine `omics_de` record from an older/different cohort (`GSE16879`) along with its genuine `EV:...` ID, every deterministic check passes (the ID exists, links to the gene, and matches its numbers and direction). Only a reader (`claim-reader`) or explicit contrast/cohort-scope checker detects that the wrong cohort answered a meta-analysis question.",
         "3. **Upstream selection distortion (`swap_gene` / `significance` without numeric print):** While literal numerical mismatches in `sign`, `magnitude`, `significance` (when `padj` is printed), and `swap_gene` (when neighbor `EV:` is cited) are caught `100%` by `Verifier` re-reading `kg.sqlite`, an upstream fault that biases which genes the specialist chooses to investigate or omit cannot be caught by post-hoc claim checking alone — which is why running the live Claude Code specialist passes via `data/fault_injection/run_faults.ps1` is required to populate `verdict_changed`, `evidence_set_changed`, `candidates_changed`, `caught_by_reader`, and `recovered`.",
         "",
     ]
