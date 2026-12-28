@@ -5,8 +5,8 @@ Deterministically maps HGNC genes, previous/alias symbols, and UniProt protein n
 The reverse map is stored strictly outside `RUN_DIR` (`data/blinding/seed_<seed>/map.json`) with no MCP tool
 able to read it.
 
-Scope: blinds the five numerical specialists (`agente-expresion`, `agente-celular`, `agente-vias`,
-`agente-externo`, `agente-aplicado`). `agente-literatura` is explicitly excluded because verbatim abstract
+Scope: blinds the five numerical specialists (`omics-agent`, `cell-agent`, `pathway-agent`,
+`external-agent`, `applied-agent`). `literature-agent` is explicitly excluded because verbatim abstract
 quotes name the gene and redacting them would break literal verification.
 """
 from __future__ import annotations
@@ -72,12 +72,16 @@ PROSE_STOPWORDS = {
     "COHORT", "COLON", "GUT", "MUCOSA", "SIGNAL", "TISSUE", "TARGET", "PROTEIN", "PATHWAY", "INFLAMED",
 }
 
+AGENT_OUTPUT = {"omics-agent": "agent_expression.json", "cell-agent": "agent_cells.json", "pathway-agent": "agent_pathways.json", "external-agent": "agent_external.json",
+                "literature-agent": "agent_literature.json", "applied-agent": "agent_applied.json"}     # the file each specialist writes (the file names are those of the saved runs)
+
+
 BLINDED_SPECIALISTS = (
-    "agente-expresion",
-    "agente-celular",
-    "agente-vias",
-    "agente-externo",
-    "agente-aplicado",
+    "omics-agent",
+    "cell-agent",
+    "pathway-agent",
+    "external-agent",
+    "applied-agent",
 )
 
 
@@ -297,7 +301,7 @@ def build_blinding_map(
         "include_gene_family": bool(include_gene_family),
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "blinded_specialists": list(BLINDED_SPECIALISTS),
-        "excluded_specialists": ["agente-literatura (verbatim abstract quotes cannot be scrubbed without breaking literal check)"],
+        "excluded_specialists": ["literature-agent (verbatim abstract quotes cannot be scrubbed without breaking literal check)"],
         "n_genes": len(gene_to_opaque),
         "n_aliases": len(alias_to_opaque),
         "n_protein_terms": len(protein_name_to_opaque),
@@ -842,7 +846,7 @@ def write_claude_launch_script(
         lines.append(f'$RunDir = "{rd.as_posix()}"')
         lines.append("New-Item -ItemType Directory -Force -Path $RunDir | Out-Null")
         for agent in BLINDED_SPECIALISTS:
-            out_file = agent.replace("agente-", "agent_") + ".json"
+            out_file = AGENT_OUTPUT[agent]
             lines.append(f'Write-Host "Running blinded specialist {agent} -> $RunDir/{out_file}..."')
             lines.append(
                 f'claude -p "Run specialist {agent} for blinded run $RunDir. Every gene symbol is an opaque ID (GENE_XXXXX){drug_note}; '

@@ -11,7 +11,7 @@
         "ucatlas.atlas_app.mcp_server"
       ]
     },
-    "expression-mcp": {
+    "omics-mcp": {
       "type": "stdio",
       "command": "uv",
       "args": [
@@ -19,7 +19,7 @@
         "--quiet",
         "python",
         "-m",
-        "ucatlas.mcp_servers.expression"
+        "ucatlas.mcp_servers.omics"
       ],
       "env": {
         "ATLAS_RUN_DIR": "${ATLAS_RUN_DIR:-}"

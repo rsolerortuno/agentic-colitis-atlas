@@ -14,7 +14,7 @@ from ucatlas.blinding import Blinder, build_blinding_map
 from ucatlas.mcp_servers import common
 from ucatlas.paths import RAW, ROOT
 
-SERVERS = ("expression", "cell", "pathway", "external", "kg")
+SERVERS = ("omics", "cell", "pathway", "external", "kg")
 GENES = ["CXCL8", "CXCR2", "SERPINB5", "IL12B", "NDUFA4L2", "JAK2", "CD274"]
 
 

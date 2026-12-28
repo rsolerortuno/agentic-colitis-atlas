@@ -26,14 +26,14 @@ def find_claude() -> str | None:
 
 
 QA_PROMPT = ("You are answering a factual question about this project's ulcerative colitis analysis. Use ONLY the MCP tools "
-             "(expression-mcp, kg-mcp, external-mcp) to look it up; do not answer from memory. "
+             "(omics-mcp, kg-mcp, external-mcp) to look it up; do not answer from memory. "
              "Reply with one short sentence.\nQuestion: {q}")
 
 
 def run_qa(model: str = "claude-sonnet-5-5", timeout: int = 300) -> dict:
     qa = yaml.safe_load((EVALS / "qa.yaml").read_text(encoding="utf-8"))
     claude = find_claude()
-    allowed = "mcp__expression-mcp,mcp__kg-mcp,mcp__external-mcp"
+    allowed = "mcp__omics-mcp,mcp__kg-mcp,mcp__external-mcp"
     results = []
     for item in qa:
         answer, error = "", None

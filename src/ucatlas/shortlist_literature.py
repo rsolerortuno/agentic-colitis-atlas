@@ -6,7 +6,7 @@ The discovery screen counted UC papers per gene (Europe PMC full text) but nobod
    in the title or abstract and colitis, inflammatory bowel disease or Crohn's disease. For each record the title and
    abstract, and for open-access papers whose abstract does not name the gene, up to four full-text sentences that do
    (Europe PMC full-text XML). Written as JSONL batches for the classifier.
-2. The classifier subagent (.claude/agents/clasificador-literatura.md, Claude Code subscription) reads each record and
+2. The classifier subagent (.claude/agents/literature-classifier.md, Claude Code subscription) reads each record and
    writes one JSON line: whether the paper is about this gene, the kind of evidence (list mention, expression,
    biomarker, functional, genetic), the species or system, the direction (pathogenic: higher activity worsens
    inflammation, so inhibition should help; protective: the gene limits inflammation or helps healing, so inhibition

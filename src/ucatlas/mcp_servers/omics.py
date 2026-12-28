@@ -1,4 +1,5 @@
-"""expression-mcp: differential expression of ulcerative colitis biopsies (eight cohorts) and the meta-analysis.
+"""omics-mcp: the biopsy omics of ulcerative colitis: differential expression in eight cohorts, the meta-analysis, replication, mucosal protein and the adjustment for cell mix.
+(Called expression-mcp until 2026-12-28; the ccRCC atlas has the same server under the same name.)
 
 Every record carries the evidence_id to cite. Values are those computed by ucatlas.expression (M2)."""
 from __future__ import annotations
@@ -11,7 +12,7 @@ from ..graph import evidence_id
 from ..paths import PROCESSED
 from .common import AuditedServer, canonical_gene, clean, existing
 
-mcp = AuditedServer("expression-mcp")
+mcp = AuditedServer("omics-mcp")
 COHORT_TEXT = {"GSE193677": "MSCCR (Mount Sinai), RNA-seq, discovery", "GSE206285": "UNIFI (ustekinumab trial)",
                "GSE92415": "PURSUIT-SC (golimumab trial)", "GSE16879": "Leuven infliximab cohort",
                "GSE73661": "Leuven infliximab/vedolizumab cohort",

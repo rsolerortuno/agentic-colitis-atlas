@@ -1,5 +1,5 @@
 ---
-name: lector-afirmaciones
+name: claim-reader
 description: Checks each claim of a ulcerative colitis atlas statement against the evidence it cites (JSONL in, JSONL out). Used by src/ucatlas/claim_check.py.
 model: sonnet
 tools: Read, Write
