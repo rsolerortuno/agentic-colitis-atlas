@@ -207,7 +207,7 @@ Merged into `main` and pushed on 2026-12-26 with the author's approval; develope
 | Guide, report comparison, architecture picture, history | `fa4e9d7`, `3ac482a`, `9944918` | ✅ passed | `assets/architecture.svg` is generated from the code and a test keeps it current. |
 
 ## Block 18 v2: the Claude arm on structure v2 (2026-12-26 to 2026-12-28)
-On the branch `b18v2/work` (not merged until the author says so). Pre-registered in `evals/history.md` before the runs, with nine amendments. The single agent and the orchestrator are `claude-sonnet-5-5`, the subagents of the team arms `claude-haiku-5-5` (`docs/model-tiers.md`). The decision is now five genes per list (versioned: the published run keeps four).
+Developed on the branch `b18v2/work` and merged into `main` and pushed on 2026-12-28 with the author's approval. Pre-registered in `evals/history.md` before the runs, with nine amendments. The single agent and the orchestrator are `claude-sonnet-5-5`, the subagents of the team arms `claude-haiku-5-5` (`docs/model-tiers.md`). The decision is now five genes per list (versioned: the published run keeps four).
 
 | Step | Status | Notes |
 |---|---|---|
