@@ -188,6 +188,7 @@ def test_mcp_server_registration_and_client_configs(tmp_path: Path, capsys):
     assert toml["startup_timeout_sec"] == 30 and toml["args"] == ["-m", "ucatlas.atlas_app.mcp_server"] and toml["env"]["ATLAS_HOME"] == str(tmp_path.resolve())
     assert "agentic_atlas" in tomllib.loads(render_mcp_config(client="codex", home=tmp_path, server_name="agentic-atlas"))["mcp_servers"]
     assert render_mcp_config(client="claude-code-command").startswith("claude mcp add colitis-atlas --scope user")
+    assert "\\\\" not in render_mcp_config("claude-code-command") and "-e PYTHONUNBUFFERED=1 -- \"" in render_mcp_config("claude-code-command")
     with pytest.raises(ValueError):
         render_mcp_config(client="vscode")
     assert build_mcp_server(home=tmp_path)._mcp_server.name == "colitis-atlas" and build_mcp_server(home=tmp_path, server_name="agentic-atlas")._mcp_server.name == "agentic-atlas"
