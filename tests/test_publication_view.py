@@ -1,9 +1,13 @@
 import runpy
 from pathlib import Path
 
+import pytest
+
 from ucatlas import publication as pub
 
 
+@pytest.mark.skipif(not (pub.ROOT / "data" / "graph" / "kg.sqlite").exists() or not (pub.ROOT / "data" / "processed" / "validation_shortlist.parquet").exists(),
+                    reason="the archived run is rendered again for it: needs the graph and the processed data of a full local workspace")
 def test_archived_review_sheet(tmp_path):
     cases = runpy.run_path(str(pub.ROOT / "scripts/audit_claims.py"))["cases"]
     records = list(cases(tmp_path))
