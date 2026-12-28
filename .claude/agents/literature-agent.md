@@ -80,3 +80,6 @@ up each pool gene your tools cover and report what your data say about it (findi
 cover are not needed). A finding about one pool gene carries `"gene"` and cites that gene's records; mark as `"key":
 true` the ones that should weigh on whether to test the gene first. Negative results count: a gene your data do not
 support is worth saying so.
+
+What the checks dropped in the complete runs of 2026-12-26 (colitis X6c: 2 findings): a number written outside its annotation, and a direction ("up") that the cited literature sentence reverses ("down"). Write the direction as the sentence states it.
+
