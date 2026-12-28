@@ -969,7 +969,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     env.filters["evattr"] = lambda ev_ids: " ".join(ev_ids)
     env.filters["fmt"] = lambda x: "—" if x is None or (isinstance(x, float) and math.isnan(x)) else x
     viewer_p = PROCESSED / "spatial_viewer.json"
-    arch_p = ROOT / "assets" / "uc-architecture.svg"   # the architecture figure of the README, on the overview
+    arch_p = ROOT / "assets" / "architecture.svg"   # the architecture figure of the README (generated from the repository), on the overview
     architecture_svg = base64.b64encode(arch_p.read_bytes()).decode() if arch_p.exists() else None
     from .publication import editorial_view, html_table
     block9_evals: dict = {}

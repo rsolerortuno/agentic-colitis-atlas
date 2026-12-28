@@ -38,6 +38,8 @@ tests that explicitly.
 
 ![Architecture of the atlas: public data layers, deterministic analysis, evidence graph, MCP servers, agents, checks and the interactive report](assets/architecture.svg)
 
+*To change this picture:* edit `scripts/make_architecture_svg.py` (the same file in both atlas repositories), run it, then **render the interactive report again** (`scripts/render.py`): the overview of the report embeds this file, and a test fails when the two differ. Do the same in the other atlas.
+
 The idea is **convergence**. Any single test can mislead, so a gene is ranked highly only when independent kinds of
 evidence point to it. There are four stages.
 
