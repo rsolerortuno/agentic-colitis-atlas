@@ -1,0 +1,92 @@
+{
+ "label": "post hoc replay, no model call",
+ "run": "2026-12-26_v2decision1c",
+ "dropped": 21,
+ "would_now_pass": 13,
+ "by_agent": {
+  "agent_literature.json": {
+   "still_dropped": 1,
+   "would_now_pass": 1
+  },
+  "agent_pathways.json": {
+   "still_dropped": 6
+  },
+  "agent_applied.json": {
+   "still_dropped": 1,
+   "would_now_pass": 12
+  }
+ },
+ "still_dropped": [
+  {
+   "agent": "agent_literature.json",
+   "gene": "SERPINB5",
+   "direction_contradiction": "text says up, the cited literature sentence says down"
+  },
+  {
+   "agent": "agent_pathways.json",
+   "gene": "CXCL1",
+   "unmatched_numbers": [
+    "3.871"
+   ],
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ]
+  },
+  {
+   "agent": "agent_pathways.json",
+   "gene": "CXCR2",
+   "unmatched_numbers": [
+    "2",
+    "2"
+   ]
+  },
+  {
+   "agent": "agent_pathways.json",
+   "gene": "INHBA",
+   "unmatched_numbers": [
+    "16.02"
+   ],
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ]
+  },
+  {
+   "agent": "agent_pathways.json",
+   "gene": "SELP",
+   "unmatched_numbers": [
+    "14.116"
+   ],
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ]
+  },
+  {
+   "agent": "agent_pathways.json",
+   "gene": "CEBPB",
+   "unmatched_numbers": [
+    "8"
+   ],
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ]
+  },
+  {
+   "agent": "agent_pathways.json",
+   "gene": "RORC",
+   "unmatched_numbers": [
+    "7"
+   ],
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ]
+  },
+  {
+   "agent": "agent_applied.json",
+   "gene": "TNFa",
+   "not_linked_to_gene": [
+    "EV:response_pathway:fc27db5790e8"
+   ]
+  }
+ ],
+ "not_matched": 0
+}
