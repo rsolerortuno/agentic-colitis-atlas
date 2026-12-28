@@ -145,7 +145,7 @@ def _relative(path: Path) -> str:
 def verify_final(path: Path) -> dict:
     """Final check on findings.json: count statements without valid, gene-linked evidence."""
     basis = provenance.load_basis(path.parent)
-    v = Verifier(conv_path=path.parent / "convergence.json", basis=basis)
+    v = Verifier(store=provenance.run_store(path.parent), conv_path=path.parent / "convergence.json", basis=basis)
     findings = json.loads(path.read_text(encoding="utf-8"))
     unsupported, total = [], 0
     for loc, stmt in _statements(findings):
@@ -173,7 +173,9 @@ def verify_final(path: Path) -> dict:
     if fp:
         for p in fp["problems"]:
             unsupported.append({"location": "targets", "decision_rule": p})
+    dropped_before_assembly = sum(1 for u in unsupported if str(u.get("location", "")).startswith("dropped earlier"))
     report = {"file": _relative(path), "statements": total, "unsupported": len(unsupported),
+              "unsupported_in_text": len(unsupported) - dropped_before_assembly, "dropped_before_assembly": dropped_before_assembly,
               "interpretation": "No failures detected by the automatic checks" if not unsupported else "Automatic checks detected failures",
               "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
               "semantic_failures": sum(1 for u in unsupported if u.get("semantic_failure")),

@@ -13,7 +13,7 @@
 <div class="card cand sl-card claim" data-evidence="{{ t.evidence_ids | evattr }}">
   <h3>{{ loop.index }}. {{ t.gene }}</h3>
   <div class="meta">
-    <span class="tag">group {{ d.group }}{% if d.from_group_b %} (group A had fewer than four){% endif %}</span>
+    <span class="tag">group {{ d.group }}{% if d.from_group_b %} (group A had fewer than {{ DEC.per_list_word }}){% endif %}</span>
     {% if d.direction %}<span class="tag">{{ d.direction }}</span>{% endif %}
     {% if d.cell_family %}<span class="tag">{{ d.cell_family }}</span>{% elif d.cell_in_single_cells %}<span class="tag">{{ d.cell_in_single_cells }}</span>{% endif %}
     {% if t.category == 'target_and_biomarker' %}<span class="tag b">also a biomarker</span>{% endif %}

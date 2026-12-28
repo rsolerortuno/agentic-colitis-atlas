@@ -20,6 +20,7 @@ from plotly.offline import get_plotlyjs
 from . import report_figures as F
 from .claim_display import statement_html
 from .graph import GraphStore, evidence_id, load_coverage_declarations
+from .provenance import run_store
 from .paths import PROCESSED, RAW, REPORTS, ROOT
 from .report_help import HELP
 from .report_block13 import fragile_estimates, flag_fragile, k20_view, parity_html, splicing_view, surface_view
@@ -632,7 +633,8 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     from .protein_viewer import build as build_protein_viewer, gzip_b64, script_json
     f = json.loads(findings_path.read_text(encoding="utf-8"))
     f["models"] = {k: str(v).replace("�", "·") for k, v in f["models"].items()}
-    store = GraphStore()
+    store = run_store(findings_path.parent) or GraphStore()
+    F.reset_ids()      # a report starts its figure ids afresh: the same run renders to the same bytes however many reports this process made before
     ranking = f["convergence"]["ranking"]
     drugind = drug_indication_view()
     DRUGIND.update(drugind)
@@ -872,12 +874,15 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     k20 = k20_view()      # B15: the agent arms at 20 targets, beside the archived 14
     vpath = findings_path.parent / "verification_final.json"
     verification = json.loads(vpath.read_text(encoding="utf-8")) if vpath.exists() else None
+    if verification:      # findings the checks dropped before the text was assembled are counted apart from failures in the retained text
+        dropped = sum(1 for d in verification.get("detail", []) if str(d.get("location", "")).startswith("dropped earlier"))
+        verification = {**verification, "dropped_before_assembly": dropped, "unsupported_in_text": verification["unsupported"] - dropped}
     sess_p = findings_path.parent / "session.json"
-    sess = json.loads(sess_p.read_text(encoding="utf-8")) if sess_p.exists() else {}
+    sess = json.loads(sess_p.read_text(encoding="utf-8-sig")) if sess_p.exists() else {}      # claude -p writes it with a byte-order mark
     cov_p = findings_path.parent / "coverage.json"
     cov = json.loads(cov_p.read_text(encoding="utf-8")) if cov_p.exists() else {}
     session = {"run": findings_path.parent.name, "statements": verification["statements"] if verification else "—",
-               "unsupported": verification["unsupported"] if verification else "—",
+               "unsupported": verification["unsupported_in_text"] if verification else "—", "dropped": verification["dropped_before_assembly"] if verification else 0,
                "cost": f"{sess.get('total_cost_usd', 0):.2f}", "minutes": round(sess.get("duration_ms", 0) / 60000, 1),
                "coverage": f"{cov.get('key_findings', '—')} key findings were all cited"}
     sb_p = ROOT / "evals" / "verifier_sabotage.json"
@@ -889,6 +894,9 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     claim_check = json.loads(cc_p.read_text(encoding="utf-8")) if cc_p.exists() else None
     if claim_check and claim_check.get("run") != findings_path.parent.name:
         claim_check = None
+    cc_run_p = ROOT / "evals" / "block13" / f"{findings_path.parent.name}_claim_check.json"     # the reading check of a complete run of Block 18 v2
+    if claim_check is None and cc_run_p.exists():
+        claim_check = json.loads(cc_run_p.read_text(encoding="utf-8"))
     graph_stats = json.loads((PROCESSED / "graph_stats.json").read_text())
     samples = pd.read_parquet(PROCESSED / "samples.parquet")
     xen_cells = int(pd.read_parquet(PROCESSED / "spatial_sections.parquet")["cells"].sum())
