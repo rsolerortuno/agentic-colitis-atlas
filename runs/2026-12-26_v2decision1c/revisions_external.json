@@ -1,0 +1,109 @@
+{
+ "agent_file": "agent_external.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 0,
+   "statement": "TUFM is the only pool gene with a significant, replicated gut MR signal: in the colon-tissue layer (GTEx sigmoid colon, one instrument) higher expression raises UC risk, odds ratio per SD [gene=TUFM; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; odds_ratio_per_sd=1.191], it colocalises with the IBD GWAS signal and replicates in FinnGen [gene=TUFM; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; finngen_odds_ratio_per_sd=1.145]; the single-cell layer agrees (plasma B cells, same direction, colocalises, replicates). Plasma pQTL was not tested (no instrument), and the Steiger direction check is correct but Egger and weighted median cannot be run with one instrument. The biopsy RNA does not rise in UC, so this is a genetics-led target, not an expression-led one.",
+   "claims": [
+    {
+     "claim": "TUFM is the only pool gene with a significant, replicated gut MR signal",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only TUFM records cited; no comparison to other genes."
+    },
+    {
+     "claim": "Plasma pQTL was not tested (no instrument)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No plasma MR record cited."
+    }
+   ]
+  },
+  {
+   "finding": 2,
+   "statement": "CFB (repurposing list) has weak human-genetic support: its Open Targets association with UC is low [gene=CFB; type=open_targets_association; source=Open Targets Platform; score=0.0548] and no cis-pQTL or gut eQTL instrument exists, so MR is not tested (not evidence against). Its clinical record shows an inhibitor approved in other diseases and never tried in UC; the pool flags red safety because of very high expression in vital organs and a deficiency syndrome. No record in the atlas names the drug in a paper, so the drug is not named here.",
+   "claims": [
+    {
+     "claim": "the pool flags red safety because of very high expression in vital organs and a deficiency syndrome",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No red light or deficiency syndrome in cited records."
+    }
+   ]
+  },
+  {
+   "finding": 3,
+   "statement": "INHBA (repurposing) is strongly loss-of-function constrained, which flags on-target risk for life-long inhibition [gene=INHBA; type=target_safety; source=DATASET:SAFETY; loeuf=0.166]; no safety events or pleiotropic traits are listed. It has no cis-pQTL or gut eQTL instrument (MR not tested), and its stromal origin is not replicated in other atlases per the pool lights. Clinical record: an inhibitor is approved in pulmonary arterial hypertension and none is tried in UC or IBD.",
+   "claims": [
+    {
+     "claim": "its stromal origin is not replicated in other atlases per the pool lights",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No atlas replication record cited."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "SELP (repurposing): plasma-protein MR shows no causal effect on UC, not significant [gene=SELP; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.484] and not replicated in FinnGen; no gut instrument. The target is endothelial and an inhibitor is approved elsewhere, so the case rests on expression and mechanism, not genetics.",
+   "claims": [
+    {
+     "claim": "The target is endothelial",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record gives lineage stromal, not endothelial."
+    }
+   ]
+  },
+  {
+   "finding": 6,
+   "statement": "LY96 (repurposing): no MGI colitis phenotype is recorded; the clinical record lists an inhibitor at late clinical stage in sepsis and covid-19, never tried in UC. The neutrophil source (Gubatan atlas only) cannot be replicated, so the signal may reflect neutrophil influx.",
+   "claims": [
+    {
+     "claim": "The neutrophil source (Gubatan atlas only) cannot be replicated",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Records give neutrophil share but nothing on replication of the neutrophil source."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "Reference for the already-treated UC targets: IL12B has the strongest plasma MR hit, higher protein raises UC risk, odds ratio per SD [gene=IL12B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=1.539], and colocalises with the IBD GWAS. This is the benchmark of what real genetic support looks like, and no pool gene except TUFM approaches it.",
+   "claims": [
+    {
+     "claim": "IL12B has the strongest plasma MR hit",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only the IL12B record is cited; no comparison with other genes."
+    },
+    {
+     "claim": "no pool gene except TUFM approaches it",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No pool gene comparison in the cited record."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "CHI3L1",
+   "text_start": "CHI3L1 (known, no drug) is a very strong expression and protein biomarker candidate but has no genetic support: plasma MR is null [gene=CHI3L1; type=mendelian_r",
+   "why": {
+    "unmatched_numbers": [
+     "8"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "run": "2026-12-26_v2decision1c",
+ "kept": [
+  {
+   "id": "C01",
+   "kind": "factual",
+   "claim": "Safety: low expression in vital organs and no constraint per the dossier.",
+   "objection": "The safety line leaves out what the enzyme does. SDR16C5 makes retinoic acid, and retinoid signalling in intestinal epithelium protects against enteric infection when vitamin A is low.",
+   "suggestion": "State that SDR16C5 is a retinol dehydrogenase in the retinoic acid pathway, and that epithelial retinoid signalling is needed for infection defence, so infection susceptibility must be tested.",
+   "pmid": 33117344,
+   "quote": "In particular, retinoid signaling in the IEC was crucial for the A- host to survive early infection following C. rodentium.",
+   "genes": [
+    "SDR16C5"
+   ],
+   "location": "targets.SDR16C5",
+   "evidence_ids": [
+    "EV:pubmed_quote:840384e66046"
+   ]
+  },
+  {
+   "id": "C02",
+   "kind": "factual",
+   "claim": "Safety: very low expression in vital organs per the dossier; there is no paper on it in UC or IBD, so safety is unknown.",
+   "objection": "Safety is not only unknown: KLK10 is described as a tumour suppressor in several cancers. In a colon with chronic inflammation and raised cancer risk, chronic inhibition carries a specific theoretical risk.",
+   "suggestion": "Add that KLK10 has been proposed as a tumour suppressor in some cancers, so neoplasia is the safety signal to watch when blocking it.",
+   "pmid": 27611765,
+   "quote": "In some cancer types, a role as tumor suppressor has been suggested, while in others elevated expression is associated with poor patient prognosis.",
+   "genes": [
+    "KLK10"
+   ],
+   "location": "targets.KLK10",
+   "evidence_ids": [
+    "EV:pubmed_quote:45627c178f5d"
+   ]
+  },
+  {
+   "id": "C02",
+   "kind": "framing",
+   "claim": "so an antibody can be tested directly; no inhibitor is known.",
+   "objection": "The two statements conflict. A secreted protease is a possible antibody target, but with no known antibody or inhibitor it cannot be tested directly. The card also sits in a 'well known in UC' list while showing no UC paper.",
+   "suggestion": "Reword to say that an antibody route is possible in principle, that no antibody or inhibitor exists yet, and that the gene has no UC paper despite its place in the 'well known' list.",
+   "location": "targets.KLK10",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  }
+ ],
+ "discarded": [],
+ "instruction": "For each kept objection, correct the text at `location` in narrative.json once: a factual objection is fixed citing its evidence_ids (or by removing the claim it disputes); a framing objection only rewords, reorders or removes. Then continue with the reading check."
+}

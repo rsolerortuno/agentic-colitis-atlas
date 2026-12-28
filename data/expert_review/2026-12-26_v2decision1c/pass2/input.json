@@ -1,0 +1,138 @@
+{
+ "question": "What are the candidate therapeutic targets and biomarkers in ulcerative colitis, and how strong is the evidence for each?",
+ "decision_question": "From the four lists of targets with no drug tested or approved in UC or Crohn's disease, which should be tested first?",
+ "what_you_read": "An ulcerative colitis evidence atlas: the summary of its findings (front page) and the orchestrator's decision: five targets to test first from each list of targets with no therapy in UC. Each decision card shows the list, the gene's dossier from the atlas data and the orchestrator's rationale.",
+ "selection_rule": "The orchestrator chooses up to 5 genes from group A of each list of targets with no therapy in UC (first-in-class, well known with no drug, repurposing, genetics first): group A holds the genes that stay among the list's first ten under every way of scoring. When evidence is insufficient to fill a slot, the orchestrator may record an explicit 'insufficient_evidence' abstention with a documented reason. No chosen gene has a drug tried or approved in UC or IBD. Each choice is explained by its direction, cell, drug route, safety and first experiment, and an LLM-assisted reviewer gives a verdict on each, with PubMed citations for every fact it adds.",
+ "blocks": [
+  {
+   "title": "First-in-class shortlist",
+   "note": "Genes that rise in UC as a change of the tissue, with few UC papers and no clinical drug for any disease."
+  },
+  {
+   "title": "Well known in UC, no drug yet",
+   "note": "Established UC biology (more than 15 UC papers) that no drug reaches."
+  },
+  {
+   "title": "Repurposing: an inhibitor for another disease",
+   "note": "An inhibitor exists in the clinic for another disease; never tried in UC, Crohn's disease or IBD."
+  },
+  {
+   "title": "Genetics first",
+   "note": "Inherited UC risk variants: the gene, cell and direction predicted from DNA sequence (AlphaGenome), checked against the rest of the atlas."
+  }
+ ],
+ "items": [
+  {
+   "id": "C01",
+   "kind": "decision card",
+   "list": "First-in-class shortlist",
+   "gene": "SDR16C5",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "epithelial",
+    "meta_log2fc": 1.14,
+    "uc_papers": 8,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 7/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: intrinsic, 66% kept; per cell: +2.8 log2 (TA 1 +2.8, Cycling TA +2.6, Immature Goblet +2.9)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "epithelial 92% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122)"
+     },
+     "genetics": {
+      "light": "grey",
+      "detail": "no genetic instrument in plasma or colon tissue"
+     },
+     "druggable": {
+      "light": "amber",
+      "detail": "no extracellular part; pocket 0.89"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 27 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "grey",
+      "detail": "only named in lists or reviews (1 paper): nothing specific"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "never tested in mouse colitis"
+     }
+    },
+    "proposed_experiment": "knock-down or CRISPR knockout in patient-derived colon organoids stimulated with TNF and IFN-γ (read-outs: barrier integrity, chemokine release, epithelial death) [epithelium, 88% of its RNA, mainly TA 1 and Cycling TA]; small-molecule tool compounds may exist (Open Targets ligand or pocket evidence). Then a knockout or blockade in DSS or T-cell transfer colitis (never tested in mouse colitis).",
+    "key_papers": []
+   },
+   "text": "Direction: inhibit, since it rises in UC. Cell: epithelial transit-amplifying and cycling cells (92% of its transcripts), replicated in all three other atlases, and the bulk change is intrinsic (66% kept). Drug route: an enzyme with no extracellular part, so a small molecule is the route (my interpretation); no inhibitor is known. Safety: low expression in vital organs and no constraint per the dossier. First experiment: knock-down or CRISPR knockout in patient-derived colon organoids with TNF and IFN-gamma, reading barrier integrity and epithelial death."
+  },
+  {
+   "id": "C02",
+   "kind": "decision card",
+   "list": "Well known in UC, no drug yet",
+   "gene": "KLK10",
+   "role": "target",
+   "dossier": {
+    "group": "A",
+    "direction": "inhibit (rises in UC)",
+    "stability": "in the top 10 in 6 of 6 scorings",
+    "cell_family": "epithelial",
+    "meta_log2fc": 3.06,
+    "uc_papers": 28,
+    "lights": {
+     "reproducible": {
+      "light": "green",
+      "detail": "up in 8/8 cohorts; adjusted: holds"
+     },
+     "protein": {
+      "light": "grey",
+      "detail": "not quantified"
+     },
+     "tissue": {
+      "light": "green",
+      "detail": "bulk: partly composition, 19% kept; per cell: +2.0 log2 (Immature Enterocytes 2 +3.9, Post-capillary Venules -0.2, WNT2B+ Fos-lo 2 +0.2)"
+     },
+     "cell": {
+      "light": "green",
+      "detail": "epithelial 76% of transcripts; same lineage in 3 of 3 other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122); in situ Epithelial"
+     },
+     "genetics": {
+      "light": "amber",
+      "detail": "tested in plasma, no causal effect (scores 0)"
+     },
+     "druggable": {
+      "light": "green",
+      "detail": "antibody route: secreted"
+     },
+     "safety": {
+      "light": "green",
+      "detail": "vital organs ≤ 3 nTPM, not constrained, no Mendelian disease caused by loss of the gene"
+     },
+     "literature": {
+      "light": "grey",
+      "detail": "no paper about the gene in UC or IBD"
+     },
+     "mouse": {
+      "light": "grey",
+      "detail": "not searched"
+     }
+    },
+    "proposed_experiment": "knock-down or CRISPR knockout in patient-derived colon organoids stimulated with TNF and IFN-γ (read-outs: barrier integrity, chemokine release, epithelial death) [epithelium, 76% of its RNA, mainly Enterocytes and Immature Enterocytes 2]; a blocking antibody can be tested directly.",
+    "key_papers": []
+   },
+   "text": "Direction: inhibit. Cell: epithelial enterocytes (76% of its transcripts), replicated in all three other atlases and epithelial in situ, but the bulk change is mostly composition (19% kept), so part of the rise is cell arrival. Drug route: a secreted protease, so an antibody can be tested directly; no inhibitor is known. Safety: very low expression in vital organs per the dossier; there is no paper on it in UC or IBD, so safety is unknown. First experiment: knock-down in patient-derived colon organoids with TNF and IFN-gamma, reading barrier integrity and epithelial death."
+  }
+ ]
+}

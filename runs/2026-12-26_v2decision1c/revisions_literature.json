@@ -1,0 +1,122 @@
+{
+ "agent_file": "agent_literature.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 0,
+   "statement": "CHI3L1 is upregulated in UC patients and correlates with NLRP3 inflammasome expression; CHI3L1 inhibition was protective in a macrophage pyroptosis model via BCAT1/NF-kappaB (PMID 41314595). Mouse literature is contradictory: an anti-CHI3L1 antibody reduced DSS colitis (PMID 16472595), whereas Chi3l1 knockout mice developed severe colitis but less colitis-associated cancer (PMID 26431492). Safety light is amber in the pool dossier (high expression in vital organs), so the direction is not settled.",
+   "claims": [
+    {
+     "claim": "Safety light is amber in the pool dossier (high expression in vital organs)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Amber light here is for literature, no safety or vital-organ data."
+    }
+   ]
+  },
+  {
+   "finding": 1,
+   "statement": "MMP10 is a repeatedly reported expression biomarker: six proteins including MMP10 were up-regulated in preclinical UC (PMID 34298022), MMP10 was upregulated in active UC versus remission (PMID 32853407), and it is one of eight machine-learning signature genes for UC diagnosis (PMID 38070204). Functional literature is conflicting: MMP10-deficient mice had worse DSS colitis (protective role, PMID 23044923, in the pool dossier), so inhibition as a therapy is not supported.",
+   "claims": [
+    {
+     "claim": "MMP10-deficient mice had worse DSS colitis (PMID 23044923)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "PMID 23044923 is not in any cited record."
+    }
+   ]
+  },
+  {
+   "finding": 2,
+   "statement": "CXCL1 appears in several bioinformatic diagnostic panels for UC (an interpretable machine-learning model, PMID 40791849; activity markers, PMID 37495756; eight-gene signature, PMID 38070204) and was overexpressed in pancolitis (PMID 42508656). The evidence is signature-level and mouse-based; in the pool dossier no direct functional UC study perturbs CXCL1 and the signal is largely neutrophil-derived.",
+   "claims": [
+    {
+     "claim": "The evidence is mouse-based",
+     "verdict": "contradicted",
+     "quote": "Using rat DSS model",
+     "evidence_id": "EV:literature:09c00158dd8e",
+     "reason": "Validation was in rat, other work in human datasets."
+    },
+    {
+     "claim": "no direct functional UC study perturbs CXCL1 and the signal is largely neutrophil-derived",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No dossier record cited."
+    }
+   ]
+  },
+  {
+   "finding": 3,
+   "statement": "CFB literature in this corpus is genetic only: a north Indian UC GWAS found an HLA-independent signal at the CFB locus (PMID 24837172), and a CFB loss-of-function coding variant associated with perianal Crohn's disease implies CFB function is protective (PMID 37080587). That is a caution against inhibition; no functional UC study exists.",
+   "claims": [
+    {
+     "claim": "CFB literature in this corpus is genetic only",
+     "verdict": "contradicted",
+     "quote": "only 5 genetic, 2 expression",
+     "evidence_id": "EV:repurposing_literature:d0a797252888",
+     "reason": "Record lists two expression papers besides genetic."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "LY96 (MD-2) has the best mouse-colitis support in the repurposing list: an antibody against the TLR4/MD-2 complex inhibited colitis-associated neoplasia (PMID 21674704) and a compound binding the MD-2 pocket alleviated TNBS colitis (PMID 29180692). However, anti-TLR4/MD-2 therapy lessened DSS colitis early but may interfere with colonic mucosal healing (PMID 19359427), and the gene is not significantly changed in several cohorts, so net benefit is uncertain.",
+   "claims": [
+    {
+     "claim": "the gene is not significantly changed in several cohorts",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No LY96 expression record cited here."
+    }
+   ]
+  },
+  {
+   "finding": 5,
+   "statement": "CPXM1 is a reproducibly upregulated stromal gene (meta-analysis log2FC 1.90 [gene=CPXM1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.90]) with almost no UC literature: only one paper lists it among proteins secreted by IFN-gamma-stimulated intestinal endothelial cells, with its role in IBD little known. It is a first-in-class candidate on expression alone.",
+   "claims": [
+    {
+     "claim": "it is a stromal gene",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No lineage field for CPXM1 cited."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "TUFM is supported only by genetics: fine-mapped UC risk signal with a predicted raised expression in blood neutrophil for the risk allele, Mendelian randomisation agrees, but the record states the effect is predicted from DNA sequence, not measured, and biopsy shows no change. No UC papers were retrieved for it in this corpus.",
+   "claims": [
+    {
+     "claim": "No UC papers were retrieved for it in this corpus",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No literature record cited."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "SERPINB5",
+   "text_start": "SERPINB5 has the strongest UC-specific functional literature in the known list: SerpinB5 expression was increased in UC patients, TNF-alpha-treated cells and a ",
+   "why": {
+    "direction_contradiction": "text says up, the cited literature sentence says down"
+   }
+  },
+  {
+   "gene": "INHBA",
+   "text_start": "INHBA is overexpressed in baseline mucosal biopsies of UC patients who failed anti-TNF therapy (PMID 37928018) but was not among the validated blood predictors ",
+   "why": {
+    "unmatched_numbers": [
+     "2.62"
+    ]
+   }
+  }
+ ]
+}

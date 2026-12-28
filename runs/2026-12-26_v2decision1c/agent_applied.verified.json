@@ -1,0 +1,64 @@
+{
+ "agent": "agente-aplicado",
+ "findings": [
+  {
+   "gene": "INHBA",
+   "role": "target",
+   "statement": "In the adalimumab single-cell atlas (GSE282122) INHBA shows no baseline difference between remitters and non-remitters in any cell state; it changes only after treatment, in a SOX6+POSTN+ fibroblast state and in C1Qhi IL1Bhi macrophages. In the eight-cohort meta-analysis it ranks 96th of the genes up in UC by pooled log2FC (rank 96 [gene=INHBA; type=rank_context; source=ANALYSIS:rank_context; rank=96]). The Open Targets clinical record places it in the repurposing group: an approved inhibitor exists for other diseases (pulmonary hypertension) and there are no UC trials; the data here give a severity association, not a response mechanism.",
+   "evidence_ids": [
+    "EV:antitnf_singlecell:7c68a6ae5c9a",
+    "EV:rank_context:8307d2f72d52",
+    "EV:clinical_indications:7c68a6ae5c9a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:rank_context:8307d2f72d52",
+     "field": [
+      "rank"
+     ],
+     "display": "96",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "TUFM",
+   "role": "discovery",
+   "statement": "TUFM (genetics-first list) has a confident genetic tier, the genetic record gives a blood neutrophil context where the risk allele raises expression (hypothesis: inhibit), Mendelian randomisation agrees, and the biopsy shows no change versus the prediction. Support is genetic only; I found no clinical-drug record for it and could not check safety here.",
+   "evidence_ids": [
+    "EV:genetic_target:f61ba7796bc7"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CEBPB",
+   "role": "discovery",
+   "statement": "CEBPB (genetics-first list) has a confident genetic tier with a colon dendritic cell context where the risk allele raises expression (hypothesis: inhibit); the biopsy change is in the same direction as the prediction, but Mendelian randomisation is not significant or not testable. It is a transcription factor, so the drug route would be indirect (my interpretation), and I found no clinical-drug record for it.",
+   "evidence_ids": [
+    "EV:genetic_target:542343dc839a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "RORC",
+   "role": "discovery",
+   "statement": "RORC (genetics-first list) has a confident genetic tier in which the risk allele lowers expression in blood monocytes and the biopsy change is in the same direction, so the hypothesis is to activate or restore, which is hard to drug (my interpretation); Mendelian randomisation is not significant or not testable. Weak support for testing first.",
+   "evidence_ids": [
+    "EV:genetic_target:0f6f1dd80011"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Response cohorts are small outside UNIFI (golimumab, infliximab, vedolizumab, ACT1 arms), so absence of a significant result there is not evidence of absence.",
+  "Most decision-pool genes are marked by ustekinumab non-response, but the drug-versus-placebo interaction was not significant for the genes checked; I describe severity versus drug effect from the placebo arm pattern only.",
+  "The adalimumab single-cell atlas has few patients (small cohort, leads only).",
+  "I did not look up all pool genes: PCDH17, LAIR2, LYPD5, SGIP1, FIBIN, FJX1, OLFML2B, CEACAM4, CYP4X1, SDR16C5, KLK10, REG1B, MMP10 (only baseline association checked, not written up), CXCL3, PDPN, GUCY1A1, LY96, CFAP90, FIGNL1 have no finding here.",
+  "Drug names for repurposing genes are deliberately not named because no drug-literature record was retrieved.",
+  "For TUFM, CEBPB and RORC no single-cell or clinical-drug record was cited, so those aspects are not claimed."
+ ]
+}

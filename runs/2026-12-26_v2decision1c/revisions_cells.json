@@ -1,0 +1,62 @@
+{
+ "agent_file": "agent_cells.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 3,
+   "statement": "CEACAM4 is a neutrophil-influx gene: neutrophils make a share of its inflamed-mucosa transcripts of [gene=CEACAM4; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.87]. Smillie 2019, which has no neutrophils, shows it in macrophages and monocytes, so the neutrophil attribution cannot be replicated in a second neutrophil-containing atlas. The bulk change is partly composition; read it as a marker of influx, with a target claim resting on the neutrophil experiment alone.",
+   "claims": [
+    {
+     "claim": "the neutrophil attribution cannot be replicated in a second neutrophil-containing atlas",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record shows myeloid lineage replicated, nothing on neutrophil attribution or atlases containing neutrophils."
+    }
+   ]
+  },
+  {
+   "finding": 11,
+   "statement": "RORC falls in inflamed UC and the fall is intrinsic (unchanged by adjustment), adjusted log2FC [gene=RORC; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=-0.419]. In Smillie 2019 its transcripts are mainly epithelial (TA cells) rather than T cells, and the other atlases were not scored for it, so the immune-cell route implied by the genetic prediction is not shown by these data.",
+   "claims": [
+    {
+     "claim": "the other atlases were not scored for it",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record has no other-atlas fields, but does not state they were not scored."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "SERPINB5",
+   "text_start": "SERPINB5 is made by epithelial cells (TA 1, Cycling TA, TA 2 in Smillie 2019); epithelium is also the dominant lineage in Garrido-Trigo 2023, Gubatan 2026 and G",
+   "why": {
+    "unmatched_numbers": [
+     "1",
+     "2"
+    ]
+   }
+  },
+  {
+   "gene": "CFB",
+   "text_start": "CFB is mostly epithelial in Smillie 2019 (TA 1, Enterocytes) with a contribution from Inflammatory Fibroblasts; epithelium is dominant in Gubatan 2026 and GSE28",
+   "why": {
+    "unmatched_numbers": [
+     "1"
+    ]
+   }
+  },
+  {
+   "gene": "CYP4X1",
+   "text_start": "CYP4X1 is epithelial (TA 1, Cycling TA, stem cells) and replicates in all three other atlases. The bulk change is intrinsic with retained fraction [gene=CYP4X1;",
+   "why": {
+    "unmatched_numbers": [
+     "1"
+    ]
+   }
+  }
+ ]
+}

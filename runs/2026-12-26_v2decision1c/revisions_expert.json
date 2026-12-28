@@ -1,0 +1,164 @@
+{
+ "run": "2026-12-26_v2decision1c",
+ "kept": [
+  {
+   "id": "C01",
+   "kind": "framing",
+   "claim": "CYP4X1 and XKR9 (epithelial, intrinsic)",
+   "objection": "XKR9 is up in only four of eight cohorts and has a plasma-cell source (C09), and CYP4X1 may be a repair programme; presenting both as survivors of the adjustment without these caveats overstates them.",
+   "suggestion": "Remove XKR9 from the lead sentence or add that it rises in only four of eight cohorts; note that CYP4X1 sits in regenerating crypt cells.",
+   "location": "narrative.summary[0]",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C03",
+   "kind": "factual",
+   "claim": "LY96, SELP and INHBA have an inhibitor approved or in late trials for another disease and none tried in UC, so a first test needs no new compound",
+   "objection": "The confirmatory phase 3 trial of crizanlizumab was negative, so approval overstates the strength of the P-selectin pharmacology; the same holds for eritoran in sepsis and sotatercept is a non-selective trap.",
+   "suggestion": "State that these drugs are tool compounds of uncertain clinical efficacy for their own indication, and that sotatercept is not INHBA-selective.",
+   "pmid": 40088922,
+   "quote": "The primary analysis showed no significant difference in efficacy between crizanlizumab and placebo.",
+   "genes": [
+    "SELP"
+   ],
+   "drug": "Crizanlizumab",
+   "location": "narrative.summary[2]",
+   "evidence_ids": [
+    "EV:pubmed_quote:09df293d8777"
+   ]
+  },
+  {
+   "id": "C16",
+   "kind": "factual",
+   "claim": "an inhibitor, eritoran, is in phase 3 for sepsis and covid-19",
+   "objection": "Omits that eritoran's phase 3 sepsis trial was negative; 'in phase 3' suggests an advancing drug, not a failed one.",
+   "suggestion": "Say eritoran failed its phase 3 sepsis trial and is a tool compound for LY96 here.",
+   "pmid": 23512062,
+   "quote": "Among patients with severe sepsis, the use of eritoran, compared with placebo, did not result in reduced 28-day mortality.",
+   "genes": [
+    "LY96"
+   ],
+   "drug": "Eritoran",
+   "location": "targets.LY96",
+   "evidence_ids": [
+    "EV:pubmed_quote:8d24bf1aeb16"
+   ]
+  },
+  {
+   "id": "C18",
+   "kind": "factual",
+   "claim": "sotatercept, approved for pulmonary arterial hypertension, never tried in UC",
+   "objection": "Sotatercept is a multi-ligand activin trap, not an INHBA-specific inhibitor, so a positive result would not validate INHBA.",
+   "suggestion": "State that sotatercept traps several TGF-beta family ligands and that INHBA-specific blockade is needed to test the gene.",
+   "pmid": 41429404,
+   "quote": "This novel first-in-class fusion protein acts as a ligand trap for select members of the transforming growth factor-beta (TGF-β) superfamily, thereby exerting a broad spectrum of biological effects.",
+   "genes": [
+    "INHBA"
+   ],
+   "drug": "Sotatercept",
+   "location": "targets.INHBA",
+   "evidence_ids": [
+    "EV:pubmed_quote:d330c7af3a75"
+   ]
+  },
+  {
+   "id": "C11",
+   "kind": "factual",
+   "claim": "Safety: not detected in vital organs per the dossier",
+   "objection": "Omits that maspin is a tumour suppressor; chronic blockade in a cancer-prone colon is the main safety question and is not captured by vital-organ expression.",
+   "suggestion": "Add that SERPINB5 is a tumour-suppressor serpin and that long-term inhibition needs a cancer safety case.",
+   "pmid": 26124368,
+   "quote": "The serine proteinase inhibitor maspin is a tumor-suppressor protein that stimulates apoptosis and inhibits motility, invasion and cancer metastasis.",
+   "genes": [
+    "SERPINB5"
+   ],
+   "location": "targets.SERPINB5",
+   "evidence_ids": [
+    "EV:pubmed_quote:2ec1adac249e"
+   ]
+  },
+  {
+   "id": "C10",
+   "kind": "factual",
+   "claim": "Safety: low expression in vital organs per the dossier.",
+   "objection": "Omits that PCDH17 is a methylated tumour-suppressor gene in colorectal cancer, a safety signal beyond organ expression.",
+   "suggestion": "Add the tumour-suppressor role of PCDH17 to the safety line.",
+   "pmid": 22926751,
+   "quote": "Thus, PCDH17 acts as a tumour suppressor, exerting its anti-proliferative activity through inducing apoptosis and autophagy, and is frequently silenced in gastric and colorectal cancers.",
+   "genes": [
+    "PCDH17"
+   ],
+   "location": "targets.PCDH17",
+   "evidence_ids": [
+    "EV:pubmed_quote:598b6984c806"
+   ]
+  },
+  {
+   "id": "C14",
+   "kind": "factual",
+   "claim": "Cell: stromal, with a macrophage contribution",
+   "objection": "The knockout paper reports MMP10 made mainly by infiltrating myeloid cells in human and mouse colitis, so the fibroblast-first experiment may target the wrong cell, and that knockout worsened colitis.",
+   "suggestion": "State that the mouse study assigns MMP10 mainly to myeloid cells and that its knockout worsened colitis and dysplasia.",
+   "pmid": 23044923,
+   "quote": "We show that MMP10 is produced predominantly by infiltrating myeloid cells in both murine and human colitis.",
+   "genes": [
+    "MMP10"
+   ],
+   "location": "targets.MMP10",
+   "evidence_ids": [
+    "EV:pubmed_quote:128dbfc291ff"
+   ]
+  },
+  {
+   "id": "C15",
+   "kind": "factual",
+   "claim": "Safety: low expression in vital organs per the dossier.",
+   "objection": "Omits that podoplanin-null mice die at birth, which is a developmental and lymphatic safety signal that expression in vital organs does not show.",
+   "suggestion": "Add that complete loss of podoplanin is lethal in mice at birth.",
+   "pmid": 28222099,
+   "quote": "However, little is known about the functions of podoplanin in the somatic cells of the adult organism because an absence of podoplanin is lethal at birth by the respiratory failure.",
+   "genes": [
+    "PDPN"
+   ],
+   "location": "targets.PDPN",
+   "evidence_ids": [
+    "EV:pubmed_quote:1fd2e709811e"
+   ]
+  },
+  {
+   "id": "C19",
+   "kind": "factual",
+   "claim": "approved for methemoglobinemia and colorectal neoplasms",
+   "objection": "The colorectal-neoplasm use is methylene blue as a chromoendoscopy dye (MB-MMX), not a therapy, and methylene blue is not a selective sGC inhibitor, so this is not a repurposed GUCY1A1 inhibitor.",
+   "suggestion": "Say methylene blue is approved for methemoglobinemia and used as a colonoscopy dye, and is a non-selective NOS and sGC inhibitor.",
+   "pmid": 30742834,
+   "quote": "In a phase 3 trial of patients undergoing screening or surveillance colonoscopies, we found MB-MMX led to an absolute 8.5% increase in ADR, compared with placebo, without increasing the removal of non-neoplastic lesions.",
+   "genes": [
+    "GUCY1A1"
+   ],
+   "drug": "Methylthioninium Chloride",
+   "location": "targets.GUCY1A1",
+   "evidence_ids": [
+    "EV:pubmed_quote:b36ba6275e5a"
+   ]
+  },
+  {
+   "id": "C21",
+   "kind": "factual",
+   "claim": "Safety: not assessed here.",
+   "objection": "A known and severe loss-of-function phenotype exists: biallelic TUFM variants cause fatal infantile mitochondrial disease; the safety line is empty although this is the decisive fact.",
+   "suggestion": "State that TUFM is essential for mitochondrial translation and that biallelic loss causes a fatal infantile disease.",
+   "pmid": 41409307,
+   "quote": "The condition is characterized by microcephaly, severe early-onset lactic acidosis, and progressive, often fatal, infantile encephalopathy.",
+   "genes": [
+    "TUFM"
+   ],
+   "location": "targets.TUFM",
+   "evidence_ids": [
+    "EV:pubmed_quote:71fccb2c129e"
+   ]
+  }
+ ],
+ "discarded": [],
+ "instruction": "For each kept objection, correct the text at `location` in narrative.json once: a factual objection is fixed citing its evidence_ids (or by removing the claim it disputes); a framing objection only rewords, reorders or removes. Then continue with the reading check."
+}

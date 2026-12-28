@@ -1,0 +1,430 @@
+{
+ "file": "runs/2026-12-26_v2decision1c/findings.json",
+ "statements": 104,
+ "unsupported": 21,
+ "interpretation": "Automatic checks detected failures",
+ "scope": "Evidence linkage, metric bindings, numeric precision and limited direction checks; not complete scientific validation",
+ "semantic_failures": 20,
+ "stale": 0,
+ "decision": {
+  "chosen": 20,
+  "per_list": {
+   "first_in_class": 5,
+   "known": 5,
+   "repurposing": 5,
+   "genetic": 5
+  },
+  "abstained_slots": 0,
+  "abstained_per_list": {
+   "first_in_class": 0,
+   "known": 0,
+   "repurposing": 0,
+   "genetic": 0
+  },
+  "abstention_rate": 0.0,
+  "conditional_coverage": 1.0,
+  "problems": []
+ },
+ "basis": {
+  "started_utc": "2026-12-28T11:54:15+00:00",
+  "evidence": 2605
+ },
+ "detail": [
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "SERPINB5 has the strongest UC-specific functional literature in the known list: SerpinB5 expression was increased in UC patients, TNF-alpha-treated cells and a ",
+   "gene": "SERPINB5",
+   "cited": 5,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [],
+   "direction_contradiction": "text says up, the cited literature sentence says down",
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_literature.json)",
+   "text": "INHBA is overexpressed in baseline mucosal biopsies of UC patients who failed anti-TNF therapy (PMID 37928018) but was not among the validated blood predictors ",
+   "gene": "INHBA",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2.62"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_literature.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "Pool gene CXCL1 (known, no drug in UC): in inflamed UC single cells (Gubatan 2026) inflammatory fibroblasts send CXCL1 to CXCR2 on neutrophil states (neutrophil",
+   "gene": "CXCL1",
+   "cited": 5,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "3.871"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "CXCR2, the neutrophil receptor of the fibroblast CXCL1 circuit, is already drug-targeted outside UC: Open Targets lists reparixin against CXCR2 at phase three, ",
+   "gene": "CXCR2",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2",
+    "2"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "Pool gene INHBA (repurposing): inflammatory fibroblasts send INHBA to TGFBR3 on SMC-2, NK and ACKR1 endothelial receivers, with a score of zero in uninflamed mu",
+   "gene": "INHBA",
+   "cited": 6,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "16.02"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "Pool gene SELP (repurposing): ACKR1 endothelial cells send SELP to SELPLG on the neutrophil states PADI4, OSM and MX1, with a score of zero in uninflamed mucosa",
+   "gene": "SELP",
+   "cited": 6,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "14.116"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "Pool gene CEBPB (genetics first): inferred CEBPB transcription-factor activity is up in the cohorts tested [type=tf_activity; source=ANALYSIS:pathways; cohorts_",
+   "gene": "CEBPB",
+   "cited": 5,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "8"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_pathways.json)",
+   "text": "Pool gene RORC (genetics first): inferred RORC transcription-factor activity is increased in inflamed mucosa [type=tf_activity; source=ANALYSIS:pathways; cohort",
+   "gene": "RORC",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "7"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [
+    "numeric_claims[0]: claim must reference cited evidence for the same gene"
+   ],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_pathways.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "TNFa pathway activity is higher at baseline in non-responders to ustekinumab (t = 4.79 [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.t_nr_",
+   "gene": "TNFa",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [
+    "EV:response_pathway:fc27db5790e8"
+   ],
+   "kept": false,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "INHBA at baseline is higher in ustekinumab non-responders (BH padj 1.69e-6 [gene=INHBA; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.pad",
+   "gene": "INHBA",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1.69e-6",
+    "0.0108",
+    "0.305",
+    "0.994"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "CHI3L1 is higher at baseline in ustekinumab non-responders (BH padj 0.00971 [gene=CHI3L1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.p",
+   "gene": "CHI3L1",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.00971",
+    "0.0203"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "In the adalimumab atlas (GSE282122) CHI3L1 has no baseline difference between remission and non-remission, but it rises after treatment in fibroblast states, st",
+   "gene": "CHI3L1",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "2.052"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "OSM is higher at baseline in ustekinumab non-responders (BH padj 0.0000264 [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=",
+   "gene": "OSM",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.0000264",
+    "0.116",
+    "0.994"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "CXCL1 (known list, no drug) is higher in ustekinumab non-responders (BH padj 0.0307 [gene=CXCL1; type=treatment_response; source=ANALYSIS:treatment; arms.usteki",
+   "gene": "CXCL1",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.0307",
+    "0.0192"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "SELP (repurposing list) separates ustekinumab non-responders (BH padj 0.00192 [gene=SELP; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.p",
+   "gene": "SELP",
+   "cited": 1,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.00192",
+    "0.00197"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "CFB has no association with ustekinumab response after correction (BH padj 0.165 [gene=CFB; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab",
+   "gene": "CFB",
+   "cited": 3,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.165"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "SERPINB5 (known list, epithelial) is higher at baseline in ustekinumab non-responders (BH padj 0.0253 [gene=SERPINB5; type=treatment_response; source=ANALYSIS:t",
+   "gene": "SERPINB5",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.0253",
+    "0.463"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "CHRDL2 is the strongest first-in-class candidate in the screen (stromal, replicated in all three other atlases, secreted so antibody route, low vital-organ RNA)",
+   "gene": "CHRDL2",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.00817",
+    "0.00403"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "CPXM1 (first-in-class, stromal, secreted) is associated with ustekinumab non-response at baseline (BH padj 0.0232 [gene=CPXM1; type=treatment_response; source=A",
+   "gene": "CPXM1",
+   "cited": 2,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.0232",
+    "0.101"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "LILRA1 (first-in-class) is myeloid in all four atlases (Smillie 2019, Garrido-Trigo 2023, Gubatan 2026 and GSE282122), and in the Gubatan 2026 atlas, which incl",
+   "gene": "LILRA1",
+   "cited": 4,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "0.502",
+    "0.131"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  },
+  {
+   "location": "dropped earlier (agent_applied.json)",
+   "text": "XKR9 (first-in-class, epithelial) ranks 1 [gene=XKR9; type=rank_context; source=ANALYSIS:rank_context; rank_by_retained_share_highest_first=1] of 49 [gene=XKR9;",
+   "gene": "XKR9",
+   "cited": 6,
+   "nonexistent": [],
+   "not_linked_to_gene": [],
+   "kept": false,
+   "unmatched_numbers": [
+    "1",
+    "49",
+    "4",
+    "5"
+   ],
+   "direction_contradiction": null,
+   "numeric_binding_errors": [],
+   "uncited_drugs": [],
+   "scope_mismatch": null,
+   "semantic_failure": true,
+   "where": "agent_applied.json"
+  }
+ ]
+}
