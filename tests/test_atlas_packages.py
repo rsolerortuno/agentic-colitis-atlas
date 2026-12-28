@@ -17,7 +17,7 @@ from ucatlas.atlas_app.packages import (
     build_demo_package,
 )
 from ucatlas.atlas_app.store import ReadOnlyAtlasStore
-from ucatlas.paths import GRAPH_DB
+from ucatlas.paths import GRAPH_DB, ROOT
 
 
 def test_clean_install_demo_readonly_and_offline_explore(tmp_path, monkeypatch, capsys):
@@ -155,3 +155,43 @@ def test_authorized_colitis_package_export_and_exclusions(tmp_path):
         # Verify AQP8 lookup works offline
         aqp8 = st.explore_gene("AQP8")
         assert len(aqp8) >= 1
+
+def _zip_of(folder, zpath, extra=None):
+    import zipfile
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(folder.iterdir()):
+            zf.write(f, f.name)
+        for name, data in (extra or {}).items():
+            zf.writestr(name, data)
+    return zpath
+
+
+def test_a_downloaded_package_zip_installs_like_a_folder_and_an_unsafe_or_altered_zip_changes_nothing(tmp_path):
+    home = tmp_path / "home"
+    src = tmp_path / "src"
+    build_demo_package(src, version="2.0.0")
+    pm = PackageManager(home=home)
+    assert pm.install("demo", source=_zip_of(src, tmp_path / "ok.zip"))["version"] == "2.0.0"
+    assert PackageManager.verify_package_dir(home / "packages" / "demo" / "2.0.0").version == "2.0.0" and not list(home.glob(".unzip-*")) and not list(home.glob(".staging-*"))
+    with pytest.raises(PackageError, match="Unsafe name"):
+        pm.install("demo", source=_zip_of(src, tmp_path / "slip.zip", {"../evil.txt": "x"}))
+    (tmp_path / "plain.zip").write_text("not a zip", encoding="utf-8")
+    with pytest.raises(PackageError, match="Not a zip"):
+        pm.install("demo", source=tmp_path / "plain.zip")
+    bad = tmp_path / "bad"
+    shutil.copytree(src, bad)
+    (bad / "chunks.json").write_text("[]", encoding="utf-8")                           # altered after the manifest was written
+    with pytest.raises(PackageError):
+        pm.install("demo", source=_zip_of(bad, tmp_path / "bad.zip"))
+    assert not list(home.glob(".unzip-*")) and not list(home.glob(".staging-*")) and pm.list_installed()[0]["active_version"] == "2.0.0"
+
+def test_the_published_package_registry_matches_what_the_readme_and_the_guide_say():
+    """reproducibility/atlas_package_release.json names the release asset; the README and the setup guide must give the same URL and SHA-256."""
+    import re
+    reg = json.loads((ROOT / "reproducibility" / "atlas_package_release.json").read_text(encoding="utf-8"))
+    assert re.fullmatch(r"[0-9a-f]{64}", reg["asset_sha256"]) and reg["redistributable"] is True and {"kg.sqlite", "chunks.json"} <= set(reg["files_sha256"])
+    assert reg["url"] == f"https://github.com/rsolerortuno/agentic-colitis-atlas/releases/download/{reg['release_tag']}/{reg['asset']}"
+    assert not set(reg["excluded_evidence_types"]) & {"omics_de"}
+    for doc in ("README.md", "docs/mcp-setup.md"):
+        text = (ROOT / doc).read_text(encoding="utf-8")
+        assert reg["url"] in text and reg["asset_sha256"] in text.lower(), doc

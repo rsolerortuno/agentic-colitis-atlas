@@ -4,6 +4,21 @@ Connect any MCP-compatible client (**Claude Desktop**, **Claude Code**, **Antigr
 
 ## 1. Install one or more local atlas packages
 
+**0. Without the graph: the published package.** The evidence graph is not in this repository (`data/graph/` is git-ignored: it is rebuilt from the public sources). The clean package built from it is a release asset, so anyone can install it without rebuilding:
+
+1. **Download the evidence package** (73 MB): [colitis-atlas-package-2026.11.28.zip](https://github.com/rsolerortuno/agentic-colitis-atlas/releases/download/atlas-package-2026.11.28/colitis-atlas-package-2026.11.28.zip). Check it before you use it: `Get-FileHash .\colitis-atlas-package-2026.11.28.zip -Algorithm SHA256` must print `356e69da7d98d7482f30733f2fffefcf98c94294d58b26c867624400214ebf3f`. The package holds the evidence graph of this atlas, the same records the report cites, without the verbatim PubMed sentences (publisher licences) and without the raw matrices or images.
+2. **Install it.** Nothing leaves your machine: `uv run colitis-atlas install colitis --source .\colitis-atlas-package-2026.11.28.zip`, then `uv run colitis-atlas doctor` (it re-checks the SHA-256 of every file).
+3. **Connect your app.** `uv run colitis-atlas mcp config --client claude-desktop` prints the block to paste into its configuration file (Claude Desktop: Settings, Developer, Edit config; then restart it). For Claude Code use `--client claude-code-command`; for Codex `--client codex`; for Antigravity `--client antigravity`. The Microsoft Store version of Claude Desktop keeps its file in another folder: see [docs/mcp-setup.md](docs/mcp-setup.md).
+
+The asset, its size and its SHA-256 are also in `reproducibility/atlas_package_release.json`. Questions to try once it is connected:
+
+| You ask | The atlas returns (real records of the installed package) |
+| --- | --- |
+| "With colitis-atlas, what does the atlas hold for OSM in ulcerative colitis, and is its rise in the biopsies a tissue change or cells arriving? Cite the evidence ids." | Up in the cross-cohort meta-analysis (log2FC 2.37, adjusted p 5.1e-9; significant up in 8 cohorts, down in none); after adjusting for the cell mix of each biopsy only 17 % of the change is left (adjusted log2FC 0.41), so it is partly composition; single cells place it mainly in T/NK cells |
+| "Is SERPINB5 an epithelial gene, and does its rise survive the adjustment for cell composition?" | Meta-analysis log2FC 3.01 (adjusted p 1.2e-30), protein up in inflamed UC (log2 ratio 0.32, adjusted p 0.04), 68 % of the change retained after the composition adjustment (intrinsic), dominant lineage epithelial, and a gut-eQTL Mendelian randomisation record (odds ratio 1.07 per SD) |
+| "Check this sentence against the atlas: OSM RNA is lower in inflamed colon than in controls (log2FC 2.37)." | Rejected: the text says down next to a log2FC of the opposite sign. With "higher" the same sentence passes; with log2FC 5.00 it fails as an unmatched number |
+
+
 ```bash
 # Synthetic zero-dependency demo (~55 KB)
 atlas install demo

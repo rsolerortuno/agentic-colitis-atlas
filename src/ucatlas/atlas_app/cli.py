@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_inst = sub.add_parser("install", help="Install an atlas package (demo, colitis, ccrcc, or from --source)")
     p_inst.add_argument("atlas_id")
-    p_inst.add_argument("--source", type=Path, default=None, help="Local directory containing manifest.json + package files")
+    p_inst.add_argument("--source", type=Path, default=None, help="Folder with manifest.json and the package files, or the downloaded package .zip")
     p_inst.add_argument("--version", default=None, help="Expected or generated version")
     p_inst.add_argument("--source-kg", type=Path, default=None, help="Local kg.sqlite path for exporting colitis/ccrcc")
     p_inst.add_argument(
