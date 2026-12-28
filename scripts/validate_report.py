@@ -10,6 +10,8 @@ import sys
 from html.parser import HTMLParser
 
 from ucatlas.graph import GraphStore
+from ucatlas.provenance import run_store
+from ucatlas.runs import PUBLISHED_RUN, run_dir
 from ucatlas.paths import REPORTS
 from ucatlas.render import anchor
 
@@ -41,7 +43,7 @@ def main(path=REPORTS / "uc_report.html") -> int:
     if empty:
         errors.append(f"{empty} claim(s) without evidence ids")
     ids = sorted({i for c in s.claims for i in c})
-    chk = GraphStore().check_evidence_ids(ids)
+    chk = (run_store(run_dir(PUBLISHED_RUN)) or GraphStore()).check_evidence_ids(ids)
     if chk["invalid"]:
         errors.append(f"{len(chk['invalid'])} evidence id(s) not in graph: {chk['invalid'][:5]}")
     missing_anchor = [i for i in ids if anchor(i) not in s.anchors]

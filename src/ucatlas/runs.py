@@ -21,6 +21,9 @@ def run_dir(day: str | None = None) -> Path:
     return d
 
 
+PUBLISHED_RUN = "2026-12-26_v2decision1c"      # the run of the published report (reports/uc_report.html): the complete run X6c of Block 18 v2, five genes per list
+
+
 def current_run() -> Path:
     """ATLAS_RUN_DIR, else the folder the integration step started (runs/.current), else the latest dated run.
     A step repeated on a later day must not silently switch to a new, empty folder."""

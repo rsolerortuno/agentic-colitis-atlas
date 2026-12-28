@@ -366,7 +366,8 @@ def summarize(which: str = "shortlist") -> dict:
             "green": d.gene[d.light == "green"].tolist(), "red": d.gene[d.light == "red"].tolist()}
 
 
-def load(store=None, which: str = "shortlist") -> int:
+def load(store=None, which: str = "shortlist", day: str | None = None) -> int:
+    """Write the classified literature of a set into the working graph. `day` dates the records (default: today); the fingerprint does not include it."""
     from datetime import date
     from .graph import GraphStore, evidence_id
     store = store or GraphStore()
@@ -380,7 +381,7 @@ def load(store=None, which: str = "shortlist") -> int:
             if not node or node["type"] != "Gene":
                 continue
             ev = store.add_evidence(evidence_id(cfg["out"], r.gene), cfg["out"],
-                                    cfg["dataset"][0], date.today().isoformat(), gene=r.gene, light=r.light,
+                                    cfg["dataset"][0], day or date.today().isoformat(), gene=r.gene, light=r.light,
                                     verdict=r.verdict, papers_about_gene=int(r.about_gene), functional=int(r.functional),
                                     pathogenic=int(r.pathogenic), protective=int(r.protective),
                                     key_papers=json.loads(r.key_papers))

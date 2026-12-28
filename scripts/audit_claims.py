@@ -15,9 +15,19 @@ ACTIONS = {
 }
 
 
-def cases():
-    report = (ROOT / "reports/uc_report.html").read_text(encoding="utf8")
+def archived_report(run, out):
+    """The report of the archived run the review sheet is about (the published report is now the one of the run X6c): rendered again from that run."""
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from ucatlas.render import render
+    return render(ROOT / "runs" / run / "findings.json", out=out).read_text(encoding="utf8")
+
+
+def cases(tmp=None):
+    import tempfile
     audit = json.loads((ROOT / "evals/claim_check.json").read_text(encoding="utf8"))
+    out = Path(tmp) / "archived_report.html" if tmp else Path(tempfile.mkdtemp()) / "archived_report.html"
+    report = archived_report(audit["run"], out)
     record = json.loads((ROOT / "runs" / audit["run"] / "findings.json").read_text(encoding="utf8"))
     appendix = {eid: (anchor, html.unescape(re.sub("<[^>]+>", "", body)).strip())
                 for anchor, body, eid in re.findall(
