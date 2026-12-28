@@ -23,4 +23,5 @@ def test_the_published_report_is_the_complete_run_with_five_per_list_and_counts_
     assert dropped > 0 and v["unsupported"] - dropped == 0, "the failures of the run are the findings dropped before assembly, none in the retained text"
     assert "Five genes from each of the first four lists" in html and "Four genes from each" not in html
     assert f"{dropped} findings of the specialists dropped by the checks before the text was assembled" in html
+    assert "Reviewer (Claude Sonnet 5.5): " in html      # the reviewer is the expert-reviewer agent of the run, whose session used one model only
     assert "0 unsupported" in html and "No failures detected by the automatic checks in the retained text" in html

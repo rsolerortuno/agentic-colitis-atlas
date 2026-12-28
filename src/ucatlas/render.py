@@ -628,6 +628,21 @@ def badges(f: dict, cell: dict) -> dict:
 
 
 # ------------------------------------------------------------------ render
+def reviewer_label(run: Path, verdicts: dict | None) -> str | None:
+    """Who gave the verdicts: the name the verdict file carries, else the model of the run when its session used one model only (the reviewer then ran on it)."""
+    if verdicts and verdicts.get("reviewer"):
+        return str(verdicts["reviewer"])
+    p = run / "session.json"
+    if not p.exists():
+        return None
+    models = list(json.loads(p.read_text(encoding="utf-8-sig")).get("modelUsage", {}))
+    if len(models) != 1:
+        return None
+    import re
+    m = re.fullmatch(r"claude-(sonnet|opus|haiku)-(\d+)-(\d+)", models[0])
+    return f"Claude {m.group(1).title()} {m.group(2)}.{m.group(3)}" if m else models[0]
+
+
 def render(findings_path: Path, out: Path | None = None) -> Path:
     from . import report_extra as X
     from .protein_viewer import build as build_protein_viewer, gzip_b64, script_json
@@ -917,7 +932,7 @@ def render(findings_path: Path, out: Path | None = None) -> Path:
     RUN_PER_LIST = int(json.loads(pool_f.read_text(encoding="utf-8")).get("per_list", FROZEN_PER_LIST)) if pool_f.exists() else None   # the rule the run was made under
     DEC = decision_view(f, verdicts, per_list=RUN_PER_LIST)
     DEC["per_list_word"] = WORDS.get(DEC["per_list"], str(DEC["per_list"]))
-    DEC["reviewer"] = vjson.get("reviewer")
+    DEC["reviewer"] = reviewer_label(findings_path.parent, vjson)
     dec_dossiers = [c["dossier"] for B in DEC["blocks"] for c in B["cards"] if c["dossier"]]
     dec_reasons = [r for B in DEC["blocks"] for c in B["cards"] if c["verdict"] for r in c["verdict"]["reasons"]
                    if r.get("evidence_ids")]
