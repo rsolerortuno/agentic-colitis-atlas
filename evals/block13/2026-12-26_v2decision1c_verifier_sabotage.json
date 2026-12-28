@@ -1,0 +1,56 @@
+{
+ "run": "2026-12-26_v2decision1c",
+ "statements_passing": 104,
+ "seed": 7,
+ "corruptions": {
+  "number": {
+   "applied": 49,
+   "caught": 49,
+   "missed_examples": [],
+   "rate": 1.0
+  },
+  "direction": {
+   "applied": 34,
+   "caught": 29,
+   "missed_examples": [
+    {
+     "location": "agent_findings.external[1]",
+     "text": "CEBPB, a genetics-first pool gene, has only a weak MR signal: in the gut cell-type layer (progenitor crypt enterocytes, one instrument) lower expression lowers UC risk, the opposite direction to the pool's 'inhibit' call, it is not signific"
+    },
+    {
+     "location": "agent_findings.external[5]",
+     "text": "CHI3L1 (known, no drug) is a very strong expression and protein biomarker candidate but has no genetic support: plasma MR is null [gene=CHI3L1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.14], colon-tissue MR is not signi"
+    },
+    {
+     "location": "agent_findings.applied[0]",
+     "text": "In the adalimumab single-cell atlas (GSE282122) INHBA shows no baseline difference between remitters and non-remitters in any cell state; it changes only after treatment, in a SOX6+POSTN+ fibroblast state and in C1Qhi IL1Bhi macrophages. In"
+    },
+    {
+     "location": "narrative.sections.replication[0]",
+     "text": "The independent proteomics study shows a lower protein level of CHI3L1 and SERPINB5 in inflamed UC, but its authors did not call either significant, so protein support is modest. For CFB the proteomics ratio is positive, but the authors did"
+    },
+    {
+     "location": "narrative.sections.literature[1]",
+     "text": "For CHI3L1 the mouse data conflict: an anti-CHI3L1 antibody elevated DSS colitis, whereas Chi3l1 knockout mice developed severe colitis, so the direction is not settled. For CFB a loss-of-function coding variant in perianal Crohn's disease "
+    }
+   ],
+   "applied_with_de_evidence": 17,
+   "caught_with_de_evidence": 16,
+   "rate": 0.853,
+   "rate_with_de_evidence": 0.941
+  },
+  "gene": {
+   "applied": 74,
+   "caught": 74,
+   "missed_examples": [],
+   "rate": 1.0
+  },
+  "evidence": {
+   "applied": 74,
+   "caught": 74,
+   "missed_examples": [],
+   "rate": 1.0
+  }
+ },
+ "scope": "Detection of deliberately corrupted copies of statements that pass verification; a missed corruption is a statement the automatic checks would accept although it is wrong."
+}

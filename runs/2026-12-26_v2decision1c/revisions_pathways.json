@@ -1,0 +1,136 @@
+{
+ "agent_file": "agent_pathways.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 1,
+   "statement": "Pool gene CHI3L1 (known): I did not query a circuit for it; the pool record shows an up-in-all-cohorts stromal signal, but mouse colitis papers conflict (one pathogenic, one protective), a point against a simple inhibition hypothesis.",
+   "claims": [
+    {
+     "claim": "up-in-all-cohorts",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record gives cohorts_up 8 but not the total number of cohorts."
+    },
+    {
+     "claim": "mouse colitis papers conflict (one pathogenic, one protective)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No mouse literature in the cited record."
+    }
+   ]
+  },
+  {
+   "finding": 2,
+   "statement": "Pool gene MMP10 (known): my tools give no circuit for it; the pool record shows mouse colitis evidence in both directions (MMP10-deficient mice worse colitis), so inhibition carries a risk to epithelial repair.",
+   "claims": [
+    {
+     "claim": "the pool record shows mouse colitis evidence in both directions (MMP10-deficient mice worse colitis)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Discovery profile has no mouse colitis data."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "NFKB",
+   "text_start": "NFkB pathway activity is increased in inflamed UC mucosa in all cohorts tested [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8]; TNFa, JAK-STAT, ",
+   "why": {
+    "not_linked_to_gene": [
+     "EV:pathway_activity:2dff0fb8bf66",
+     "EV:pathway_activity:354d06d55f30",
+     "EV:pathway_activity:83609ee9d45c",
+     "EV:pathway_activity:c1edd8eab753"
+    ]
+   }
+  },
+  {
+   "gene": "JAK-STAT",
+   "text_start": "JAK-STAT pathway activity is up in all cohorts tested [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8], consistent with a pathway already drug-ta",
+   "why": {
+    "not_linked_to_gene": [
+     "EV:pathway_activity:857e4a238866"
+    ]
+   }
+  },
+  {
+   "gene": "AP1",
+   "text_start": "AP1 is the top transcription factor by activity change, rising in every cohort with no cohort decreasing; BACH1, BATF, BCL3 and ATF family factors follow the sa",
+   "why": {
+    "not_linked_to_gene": [
+     "EV:tf_activity:a75555334464"
+    ]
+   }
+  },
+  {
+   "gene": "CXCL1",
+   "text_start": "Pool gene CXCL1 (known, no drug in UC): in inflamed UC single cells the strongest neutrophil-directed pair is CXCL1 from inflammatory fibroblasts to CXCR2 on ne",
+   "why": {
+    "unmatched_numbers": [
+     "3.871",
+     "3"
+    ],
+    "numeric_binding_errors": [
+     "numeric_claims[0]: claim must reference cited evidence for the same gene"
+    ]
+   }
+  },
+  {
+   "gene": "INHBA",
+   "text_start": "Pool gene INHBA (repurposing): in the Gubatan atlas it is sent by inflammatory fibroblasts to TGFBR3 on several receivers (smooth muscle, NK, ACKR1 endothelium)",
+   "why": {
+    "unmatched_numbers": [
+     "16.02"
+    ],
+    "numeric_binding_errors": [
+     "numeric_claims[0]: claim must reference cited evidence for the same gene"
+    ],
+    "not_linked_to_gene": [
+     "EV:pathway_activity:c1edd8eab753"
+    ]
+   }
+  },
+  {
+   "gene": "SELP",
+   "text_start": "Pool gene SELP (repurposing): the only circuit is SELP on ACKR1 endothelium to SELPLG on neutrophil states (PADI4, OSM, MX1), absent in uninflamed mucosa [type=",
+   "why": {
+    "unmatched_numbers": [
+     "14.116"
+    ],
+    "numeric_binding_errors": [
+     "numeric_claims[0]: claim must reference cited evidence for the same gene"
+    ]
+   }
+  },
+  {
+   "gene": "CEBPB",
+   "text_start": "Pool gene CEBPB (genetics first): inferred CEBPB transcription-factor activity is up in every cohort tested [type=tf_activity; source=ANALYSIS:pathways; cohorts",
+   "why": {
+    "unmatched_numbers": [
+     "8"
+    ],
+    "numeric_binding_errors": [
+     "numeric_claims[0]: claim must reference cited evidence for the same gene"
+    ]
+   }
+  },
+  {
+   "gene": "RORC",
+   "text_start": "Pool gene RORC (genetics first, direction activate or restore): inferred RORC TF activity is increased in inflamed mucosa [type=tf_activity; source=ANALYSIS:pat",
+   "why": {
+    "unmatched_numbers": [
+     "7"
+    ],
+    "direction_contradiction": "text says down, cited omics evidence says up",
+    "numeric_binding_errors": [
+     "numeric_claims[0]: claim must reference cited evidence for the same gene"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "agent_file": "agent_expression.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 3,
+   "statement": "MMP10 is up in all eight cohorts, pooled log2FC [gene=MMP10; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.9133], I2 very high. Its mouse colitis literature is contradictory (one knockout study protective, another pathogenic, per the pool dossier), which weakens it as a target relative to its value as a marker.",
+   "claims": [
+    {
+     "claim": "Its mouse colitis literature is contradictory (one knockout study protective, another pathogenic)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record covers MMP10 mouse literature."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "LY96 (MD-2) is up in seven of eight cohorts, but modestly, pooled log2FC [gene=LY96; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.1587]. Immune gene: the pool dossier assigns most of its transcripts to neutrophils, so the bulk rise may partly reflect infiltrating cells.",
+   "claims": [
+    {
+     "claim": "the pool dossier assigns most of its transcripts to neutrophils",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No neutrophil share for LY96 in cited records."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "SERPINB5",
+   "text_start": "SERPINB5 is up in all eight cohorts, pooled log2FC [gene=SERPINB5; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.0075]. It is also higher in in",
+   "why": {
+    "unmatched_numbers": [
+     "0.05"
+    ]
+   }
+  },
+  {
+   "gene": "PCDH17",
+   "text_start": "PCDH17 is the most tightly reproduced first-in-class gene: up in all eight cohorts with low heterogeneity (I2 0.592), pooled log2FC [gene=PCDH17; type=expressio",
+   "why": {
+    "unmatched_numbers": [
+     "0.592"
+    ]
+   }
+  },
+  {
+   "gene": "CEACAM4",
+   "text_start": "CEACAM4 has a weak, inconsistent change: pooled log2FC [gene=CEACAM4; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.29] with very high heteroge",
+   "why": {
+    "unmatched_numbers": [
+     "0.99"
+    ]
+   }
+  },
+  {
+   "gene": "CFB",
+   "text_start": "CFB is up in seven of eight cohorts, pooled log2FC [gene=CFB; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.24], and the independent proteomics",
+   "why": {
+    "unmatched_numbers": [
+     "0.05"
+    ]
+   }
+  },
+  {
+   "gene": "INHBA",
+   "text_start": "INHBA is up in all seven cohorts that measure it, pooled log2FC [gene=INHBA; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.6188], with very hig",
+   "why": {
+    "unmatched_numbers": [
+     "0.949"
+    ]
+   }
+  },
+  {
+   "gene": "CXCL1",
+   "text_start": "CXCL1 is up in all eight cohorts, pooled log2FC [gene=CXCL1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6892], with very high heterogeneity ",
+   "why": {
+    "unmatched_numbers": [
+     "0.918"
+    ]
+   }
+  }
+ ]
+}

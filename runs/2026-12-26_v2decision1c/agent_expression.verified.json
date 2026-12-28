@@ -1,0 +1,301 @@
+{
+ "agent": "agente-expresion",
+ "findings": [
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "statement": "CHI3L1 rises in UC in all eight cohorts, pooled log2FC [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9126]. In the same patients it is higher in inflamed than in non-inflamed mucosa, log2FC [gene=CHI3L1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=2.6182], so it is a marker of local inflammation as well as a disease-wide change. The independent proteomics also shows higher protein in inflamed UC, but the authors did not call it significant, so the protein support is modest.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:omics_de:f4b3cf2b6b53",
+    "EV:proteomics_de:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.9126",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:f4b3cf2b6b53",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.6182",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "SERPINB5",
+   "role": "target_and_biomarker",
+   "statement": "SERPINB5 is up in all eight cohorts, pooled log2FC [gene=SERPINB5; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.0075]. It is also higher in inflamed than in paired non-inflamed mucosa, log2FC [gene=SERPINB5; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=2.0451], and the proteomics ratio is positive and nominally significant, though the authors did not call it significant. It is one of the best-supported pool genes for direction and reproducibility.",
+   "evidence_ids": [
+    "EV:expression_meta:8e8276a3179a",
+    "EV:omics_de:66ecf1e5de05",
+    "EV:proteomics_de:8e8276a3179a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:8e8276a3179a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.0075",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:66ecf1e5de05",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.0451",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "PCDH17",
+   "role": "target_and_biomarker",
+   "statement": "PCDH17 is up in all eight cohorts with comparatively low heterogeneity, pooled log2FC [gene=PCDH17; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.625]. The paired inflamed vs non-inflamed change is [gene=PCDH17; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.1467], and the non-inflamed vs control change is smaller, so the rise is largely local to inflamed mucosa.",
+   "evidence_ids": [
+    "EV:expression_meta:abe6315cb430",
+    "EV:omics_de:99a1e7653826",
+    "EV:omics_de:a268f1237e25"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:abe6315cb430",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.625",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:99a1e7653826",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.1467",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CEACAM4",
+   "role": "biomarker",
+   "statement": "CEACAM4 has a weak, inconsistent change: pooled log2FC [gene=CEACAM4; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.29] with very high heterogeneity, significant in only some cohorts, and not significant in the adult colon cohort GSE165512 (padj [gene=CEACAM4; type=omics_de; source=DATASET:GSE165512; layer=rna; cohort=GSE165512; contrast=uc_vs_control; padj=0.644]). This suggests, as my interpretation, that the bulk rise may reflect infiltrating neutrophils; the cell-context specialist should confirm.",
+   "evidence_ids": [
+    "EV:expression_meta:828b3c277e38",
+    "EV:omics_de:bf91730f1e0a",
+    "EV:discovery_profile:828b3c277e38"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:828b3c277e38",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.29",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:bf91730f1e0a",
+     "field": [
+      "padj"
+     ],
+     "display": "0.644",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CFB",
+   "role": "target_and_biomarker",
+   "statement": "CFB is up in seven of eight cohorts, pooled log2FC [gene=CFB; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.24], and the independent proteomics ratio is positive and significant. Safety is the concern for repurposing: the protein is detected in many vital organs, [gene=CFB; type=normal_tissue_proteome; source=DATASET:GTEX_PROTEOME; vital_organs_where_detected=14], and it is not tissue-enriched, which is expected for a plasma protein. A systemic complement block in a UC patient would need a safety case.",
+   "evidence_ids": [
+    "EV:expression_meta:d0a797252888",
+    "EV:proteomics_de:d0a797252888",
+    "EV:normal_tissue_proteome:d0a797252888"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:d0a797252888",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.24",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:normal_tissue_proteome:d0a797252888",
+     "field": [
+      "vital_organs_where_detected"
+     ],
+     "display": "14",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "INHBA",
+   "role": "target",
+   "statement": "INHBA is up in all seven cohorts that measure it, pooled log2FC [gene=INHBA; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.6188], with very high heterogeneity, so the pooled size is an average over very different cohorts.",
+   "evidence_ids": [
+    "EV:expression_meta:7c68a6ae5c9a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:7c68a6ae5c9a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.6188",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CEBPB",
+   "role": "mechanism",
+   "statement": "CEBPB is up in all eight cohorts, pooled log2FC [gene=CEBPB; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.2673]. The paired inflamed vs non-inflamed change is small, [gene=CEBPB; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=0.5093], and the genetic-target record lists the myeloid cell as the predicted site, so part of the bulk rise may come from infiltrating immune cells.",
+   "evidence_ids": [
+    "EV:expression_meta:542343dc839a",
+    "EV:omics_de:c48cfaa6f1a7",
+    "EV:genetic_target:542343dc839a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:542343dc839a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.2673",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:c48cfaa6f1a7",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.5093",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "RORC",
+   "role": "mechanism",
+   "statement": "RORC goes down, not up, in UC biopsies: pooled log2FC [gene=RORC; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-0.5311]. The change is small, which agrees with the genetic-target direction (restore) but makes a restoring route a weak expression-based case.",
+   "evidence_ids": [
+    "EV:expression_meta:0f6f1dd80011",
+    "EV:genetic_target:0f6f1dd80011"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:0f6f1dd80011",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-0.5311",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCL1",
+   "role": "biomarker",
+   "statement": "CXCL1 is up in all eight cohorts, pooled log2FC [gene=CXCL1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6892], with very high heterogeneity. It is a strong marker of local inflammation; as an interpretation, a chemokine of this kind probably reflects neutrophil influx, so it fits a biomarker better than a tissue target, and the cell-context specialist should check it.",
+   "evidence_ids": [
+    "EV:expression_meta:b36f0e2e423a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b36f0e2e423a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.6892",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "MMP10",
+   "role": "biomarker",
+   "statement": "MMP10 is up in all eight cohorts, pooled log2FC [gene=MMP10; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.9133], with very high heterogeneity. My data support it as a marker of UC; they say nothing about its causal role.",
+   "evidence_ids": [
+    "EV:expression_meta:43ccd4c18cba"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:43ccd4c18cba",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.9133",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "LY96",
+   "role": "target",
+   "statement": "LY96 (MD-2) is up in seven of eight cohorts, but modestly, pooled log2FC [gene=LY96; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.1587]. As an immune gene, this suggests the bulk rise may partly reflect infiltrating cells; my tools do not give its cell source.",
+   "evidence_ids": [
+    "EV:expression_meta:2934bc5c46fd"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:2934bc5c46fd",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.1587",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHRDL2",
+   "role": "target",
+   "statement": "CHRDL2 is up in seven of eight cohorts, pooled log2FC [gene=CHRDL2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.288], with very high heterogeneity. My data do not add paired or protein support.",
+   "evidence_ids": [
+    "EV:expression_meta:c77baf64a62b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:c77baf64a62b",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.288",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Microarray fold changes are compressed; only directions and significance are comparable across cohorts.",
+  "Heterogeneity is high for most genes, so pooled sizes are averages over very different cohorts.",
+  "Protein support is only from one small proteomics study and the authors did not call CHI3L1 or SERPINB5 significant.",
+  "Cell-source, mouse-literature and genetic statements come from the pool dossier or other specialists, not from my tools; composition adjustment belongs to the cell-context specialist.",
+  "Not covered with my tools: TUFM, CFAP90, FIGNL1, CPXM1, LAIR2, LYPD5, LILRA1, SGIP1, FIBIN, XKR9, FJX1, OLFML2B, CYP4X1, SDR16C5, KLK10, REG1B, CXCL3, PDPN, SELP, GUCY1A1 were not looked up individually."
+ ]
+}
