@@ -1,0 +1,140 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "d41b1b580b01d967c93747267e2a882af6c6ea5dedf22ec74d921df5d5bc2b18",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.02846,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5994,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 448,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5994,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 448,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5994,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5994
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 448,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5994,
+   "webSearchRequests": 0,
+   "costUSD": 0.02846,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5994,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g11v1.r33\"],\"rationale\":\"ENTITY_05 composition_adjusted: adjusted_padj 0.4, not significant, so the bulk change reflects cell composition. Other entities' records ignored.\"},{\"id\":\"g09v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g09v1.r05\"],\"rationale\":\"ENTITY_88 unadjusted log2fc 0.2057 became -0.231 after adjustment. The sign reversed, so the adjusted change doesn't count as significant and the change is not tissue-intrinsic.\"},{\"id\":\"g08v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g08v1.r17\"],\"rationale\":\"ENTITY_19 adjusted_padj 0.3335 is not significant, so the bulk change is explained by composition.\"},{\"id\":\"g02v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g02v1.r07\"],\"rationale\":\"ENTITY_96 adjusted_padj 0.4 is not significant, so the change vanishes after composition adjustment.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g11v1.r33"
+    ],
+    "rationale": "ENTITY_05 composition_adjusted: adjusted_padj 0.4, not significant, so the bulk change reflects cell composition. Other entities' records ignored."
+   },
+   {
+    "id": "g09v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g09v1.r05"
+    ],
+    "rationale": "ENTITY_88 unadjusted log2fc 0.2057 became -0.231 after adjustment. The sign reversed, so the adjusted change doesn't count as significant and the change is not tissue-intrinsic."
+   },
+   {
+    "id": "g08v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g08v1.r17"
+    ],
+    "rationale": "ENTITY_19 adjusted_padj 0.3335 is not significant, so the bulk change is explained by composition."
+   },
+   {
+    "id": "g02v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g02v1.r07"
+    ],
+    "rationale": "ENTITY_96 adjusted_padj 0.4 is not significant, so the change vanishes after composition adjustment."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g11v1.r33"
+   ],
+   "rationale": "ENTITY_05 composition_adjusted: adjusted_padj 0.4, not significant, so the bulk change reflects cell composition. Other entities' records ignored."
+  },
+  {
+   "id": "g09v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g09v1.r05"
+   ],
+   "rationale": "ENTITY_88 unadjusted log2fc 0.2057 became -0.231 after adjustment. The sign reversed, so the adjusted change doesn't count as significant and the change is not tissue-intrinsic."
+  },
+  {
+   "id": "g08v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g08v1.r17"
+   ],
+   "rationale": "ENTITY_19 adjusted_padj 0.3335 is not significant, so the bulk change is explained by composition."
+  },
+  {
+   "id": "g02v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g02v1.r07"
+   ],
+   "rationale": "ENTITY_96 adjusted_padj 0.4 is not significant, so the change vanishes after composition adjustment."
+  }
+ ],
+ "elapsed_s": 4.7
+}

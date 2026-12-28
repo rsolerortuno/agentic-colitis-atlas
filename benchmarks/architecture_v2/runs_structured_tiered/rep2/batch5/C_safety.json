@@ -1,0 +1,156 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "6427ab6544de1391b3dfc98560c0fd72d2feae7d39688852fef43c18c5e7bc29",
+ "status": "ok",
+ "case_ids": [
+  "g08v1",
+  "g10v1",
+  "g02v1",
+  "g04v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0014246,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4412,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1084,
+  "output_tokens_details": {
+   "thinking_tokens": 428
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4412,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1084,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4412,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4412
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1084,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4412,
+   "webSearchRequests": 0,
+   "costUSD": 0.0014246,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 428,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4412,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g08v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g08v1.r20\",\"g08v1.r03\"],\"rationale\":\"Target ENTITY_19 surface_call is internal (SURFY nonsurface), so not surface-accessible. Its normal_proteome record has vital_protein_enriched true (Brain Cerebellum, max 10.0), so vital safety concern is yes. Other entities' records were ignored.\"},{\"id\":\"g10v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g10v1.r03\",\"g10v1.r08\"],\"rationale\":\"Target ENTITY_07 surface_call is unknown (not classified, not observed), so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched false, so vital safety concern is no.\"},{\"id\":\"g02v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g02v1.r22\",\"g02v1.r06\"],\"rationale\":\"Target ENTITY_96 surface_call is surface (CSPA 1 - high confidence), so surface-accessible is yes. Its normal_proteome record has vital_protein_enriched false (Liver, max 0.94), so vital safety concern is no.\"},{\"id\":\"g04v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v1.r04\",\"g04v1.r07\"],\"rationale\":\"Target ENTITY_60 surface_call is unknown (not classified, not observed), so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched true (Pancreas, max 8.2), so vital safety concern is yes.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g08v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g08v1.r20",
+     "g08v1.r03"
+    ],
+    "rationale": "Target ENTITY_19 surface_call is internal (SURFY nonsurface), so not surface-accessible. Its normal_proteome record has vital_protein_enriched true (Brain Cerebellum, max 10.0), so vital safety concern is yes. Other entities' records were ignored."
+   },
+   {
+    "id": "g10v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g10v1.r03",
+     "g10v1.r08"
+    ],
+    "rationale": "Target ENTITY_07 surface_call is unknown (not classified, not observed), so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched false, so vital safety concern is no."
+   },
+   {
+    "id": "g02v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g02v1.r22",
+     "g02v1.r06"
+    ],
+    "rationale": "Target ENTITY_96 surface_call is surface (CSPA 1 - high confidence), so surface-accessible is yes. Its normal_proteome record has vital_protein_enriched false (Liver, max 0.94), so vital safety concern is no."
+   },
+   {
+    "id": "g04v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v1.r04",
+     "g04v1.r07"
+    ],
+    "rationale": "Target ENTITY_60 surface_call is unknown (not classified, not observed), so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched true (Pancreas, max 8.2), so vital safety concern is yes."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g08v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g08v1.r20",
+    "g08v1.r03"
+   ],
+   "rationale": "Target ENTITY_19 surface_call is internal (SURFY nonsurface), so not surface-accessible. Its normal_proteome record has vital_protein_enriched true (Brain Cerebellum, max 10.0), so vital safety concern is yes. Other entities' records were ignored."
+  },
+  {
+   "id": "g10v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g10v1.r03",
+    "g10v1.r08"
+   ],
+   "rationale": "Target ENTITY_07 surface_call is unknown (not classified, not observed), so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched false, so vital safety concern is no."
+  },
+  {
+   "id": "g02v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g02v1.r22",
+    "g02v1.r06"
+   ],
+   "rationale": "Target ENTITY_96 surface_call is surface (CSPA 1 - high confidence), so surface-accessible is yes. Its normal_proteome record has vital_protein_enriched false (Liver, max 0.94), so vital safety concern is no."
+  },
+  {
+   "id": "g04v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v1.r04",
+    "g04v1.r07"
+   ],
+   "rationale": "Target ENTITY_60 surface_call is unknown (not classified, not observed), so surface accessibility is insufficient. Its normal_proteome record has vital_protein_enriched true (Pancreas, max 8.2), so vital safety concern is yes."
+  }
+ ],
+ "elapsed_s": 6.5
+}

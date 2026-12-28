@@ -1,0 +1,194 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "22bf9a98ba98067469285870560f3684395da4fc3ce6c1b13a25b4d22a0d3032",
+ "status": "ok",
+ "case_ids": [
+  "g03v0",
+  "g02v0",
+  "g01v0",
+  "g10v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0027381000000000003,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8017,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2269,
+  "output_tokens_details": {
+   "thinking_tokens": 1402
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8017,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2269,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8017,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8017
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2269,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 8017,
+   "webSearchRequests": 0,
+   "costUSD": 0.0027381000000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1402,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8017,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g03v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g03v0.r23\",\"g03v0.r16\",\"g03v0.r21\",\"g03v0.r24\",\"g03v0.r26\",\"g03v0.r30\"],\"rationale\":\"Bulk_meta ENTITY_08 log2fc 0.3034, padj 7.38e-05 (up). Five ENTITY_08 cohort_de records (GSE73661, GSE193677, GSE92415, GSE165512, GSE109142) have padj<0.05 upward; none is significant downward. Meets the replication threshold of at least four.\"},{\"id\":\"g02v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g02v0.r24\",\"g02v0.r05\",\"g02v0.r07\",\"g02v0.r08\",\"g02v0.r10\",\"g02v0.r13\",\"g02v0.r29\",\"g02v0.r32\"],\"rationale\":\"Bulk_meta ENTITY_01 log2fc 2.8282, padj 1.73e-23 (up). Seven ENTITY_01 cohort_de records have padj<0.05 upward, with none downward. Meets the replication threshold of at least four.\"},{\"id\":\"g01v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g01v0.r08\",\"g01v0.r04\",\"g01v0.r05\",\"g01v0.r13\",\"g01v0.r16\",\"g01v0.r17\",\"g01v0.r19\"],\"rationale\":\"Bulk_meta ENTITY_95 log2fc 0.2113, padj 0.0014 (up). Six ENTITY_95 cohort_de records have padj<0.05 upward (GSE206285 and GSE117993 at 0.0026 and 0.0478), with none downward. Meets the replication threshold of at least four.\"},{\"id\":\"g10v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g10v0.r24\",\"g10v0.r06\",\"g10v0.r11\",\"g10v0.r20\",\"g10v0.r30\",\"g10v0.r31\"],\"rationale\":\"Bulk_meta ENTITY_38 log2fc 0.2051, padj 3.12e-06 (up). Five ENTITY_38 cohort_de records have padj<0.05 upward, with none downward. Other-entity records were excluded. Meets the replication threshold of at least four.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g03v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g03v0.r23",
+     "g03v0.r16",
+     "g03v0.r21",
+     "g03v0.r24",
+     "g03v0.r26",
+     "g03v0.r30"
+    ],
+    "rationale": "Bulk_meta ENTITY_08 log2fc 0.3034, padj 7.38e-05 (up). Five ENTITY_08 cohort_de records (GSE73661, GSE193677, GSE92415, GSE165512, GSE109142) have padj<0.05 upward; none is significant downward. Meets the replication threshold of at least four."
+   },
+   {
+    "id": "g02v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g02v0.r24",
+     "g02v0.r05",
+     "g02v0.r07",
+     "g02v0.r08",
+     "g02v0.r10",
+     "g02v0.r13",
+     "g02v0.r29",
+     "g02v0.r32"
+    ],
+    "rationale": "Bulk_meta ENTITY_01 log2fc 2.8282, padj 1.73e-23 (up). Seven ENTITY_01 cohort_de records have padj<0.05 upward, with none downward. Meets the replication threshold of at least four."
+   },
+   {
+    "id": "g01v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g01v0.r08",
+     "g01v0.r04",
+     "g01v0.r05",
+     "g01v0.r13",
+     "g01v0.r16",
+     "g01v0.r17",
+     "g01v0.r19"
+    ],
+    "rationale": "Bulk_meta ENTITY_95 log2fc 0.2113, padj 0.0014 (up). Six ENTITY_95 cohort_de records have padj<0.05 upward (GSE206285 and GSE117993 at 0.0026 and 0.0478), with none downward. Meets the replication threshold of at least four."
+   },
+   {
+    "id": "g10v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g10v0.r24",
+     "g10v0.r06",
+     "g10v0.r11",
+     "g10v0.r20",
+     "g10v0.r30",
+     "g10v0.r31"
+    ],
+    "rationale": "Bulk_meta ENTITY_38 log2fc 0.2051, padj 3.12e-06 (up). Five ENTITY_38 cohort_de records have padj<0.05 upward, with none downward. Other-entity records were excluded. Meets the replication threshold of at least four."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g03v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g03v0.r23",
+    "g03v0.r16",
+    "g03v0.r21",
+    "g03v0.r24",
+    "g03v0.r26",
+    "g03v0.r30"
+   ],
+   "rationale": "Bulk_meta ENTITY_08 log2fc 0.3034, padj 7.38e-05 (up). Five ENTITY_08 cohort_de records (GSE73661, GSE193677, GSE92415, GSE165512, GSE109142) have padj<0.05 upward; none is significant downward. Meets the replication threshold of at least four."
+  },
+  {
+   "id": "g02v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g02v0.r24",
+    "g02v0.r05",
+    "g02v0.r07",
+    "g02v0.r08",
+    "g02v0.r10",
+    "g02v0.r13",
+    "g02v0.r29",
+    "g02v0.r32"
+   ],
+   "rationale": "Bulk_meta ENTITY_01 log2fc 2.8282, padj 1.73e-23 (up). Seven ENTITY_01 cohort_de records have padj<0.05 upward, with none downward. Meets the replication threshold of at least four."
+  },
+  {
+   "id": "g01v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g01v0.r08",
+    "g01v0.r04",
+    "g01v0.r05",
+    "g01v0.r13",
+    "g01v0.r16",
+    "g01v0.r17",
+    "g01v0.r19"
+   ],
+   "rationale": "Bulk_meta ENTITY_95 log2fc 0.2113, padj 0.0014 (up). Six ENTITY_95 cohort_de records have padj<0.05 upward (GSE206285 and GSE117993 at 0.0026 and 0.0478), with none downward. Meets the replication threshold of at least four."
+  },
+  {
+   "id": "g10v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g10v0.r24",
+    "g10v0.r06",
+    "g10v0.r11",
+    "g10v0.r20",
+    "g10v0.r30",
+    "g10v0.r31"
+   ],
+   "rationale": "Bulk_meta ENTITY_38 log2fc 0.2051, padj 3.12e-06 (up). Five ENTITY_38 cohort_de records have padj<0.05 upward, with none downward. Other-entity records were excluded. Meets the replication threshold of at least four."
+  }
+ ],
+ "elapsed_s": 9.6
+}

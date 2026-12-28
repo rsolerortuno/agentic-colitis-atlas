@@ -1,0 +1,262 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "4820d27445c5639037d2c4b4ea8fee7ebe1de4939d7a182781ff1d311686b63c",
+ "status": "ok",
+ "case_ids": [
+  "g09v0",
+  "g02v0",
+  "g04v0",
+  "g01v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0805333,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 15822,
+  "cache_read_input_tokens": 1013,
+  "output_tokens": 1714,
+  "output_tokens_details": {
+   "thinking_tokens": 603
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15822,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1714,
+    "cache_read_input_tokens": 1013,
+    "cache_creation_input_tokens": 15822,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 15822
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1714,
+   "cacheReadInputTokens": 1013,
+   "cacheCreationInputTokens": 15822,
+   "webSearchRequests": 0,
+   "costUSD": 0.0805333,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 603,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 15822,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g09v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g09v0.r28\",\"g09v0.r01\",\"g09v0.r07\",\"g09v0.r13\",\"g09v0.r17\",\"g09v0.r24\",\"g09v0.r12\",\"g09v0.r14\",\"g09v0.r26\"],\"rationale\":\"Bulk up (padj 0.0019) with five cohorts up, none down. Adjusted change reverses sign (+0.21 to -0.23), so not tissue-intrinsic. Surface unknown, no vital enrichment, no MR records. Influx signal.\"},{\"id\":\"g02v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g02v0.r24\",\"g02v0.r05\",\"g02v0.r07\",\"g02v0.r08\",\"g02v0.r10\",\"g02v0.r13\",\"g02v0.r29\",\"g02v0.r32\",\"g02v0.r23\",\"g02v0.r20\",\"g02v0.r14\",\"g02v0.r01\",\"g02v0.r22\"],\"rationale\":\"Bulk up, seven cohorts up. Retained 0.585 after adjustment. Surface call surface, not vital-enriched. MR q 0.83 and 0.62, not significant. All candidate criteria met.\"},{\"id\":\"g04v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g04v0.r30\",\"g04v0.r12\",\"g04v0.r18\",\"g04v0.r23\",\"g04v0.r28\",\"g04v0.r25\",\"g04v0.r29\",\"g04v0.r09\",\"g04v0.r03\"],\"rationale\":\"Bulk down (padj 0.0035), four cohorts down, none up. Adjusted change retained (~1.04). Surface unknown, pancreas-enriched vital protein. MR q 0.90. Loss biomarker.\"},{\"id\":\"g01v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g01v0.r08\",\"g01v0.r04\",\"g01v0.r05\",\"g01v0.r13\",\"g01v0.r16\",\"g01v0.r17\",\"g01v0.r19\",\"g01v0.r07\",\"g01v0.r25\",\"g01v0.r26\"],\"rationale\":\"Bulk up, six cohorts up, none opposite. Adjusted padj 0.031, retained 0.88. Surface call surface, not vital-enriched. No MR records. Candidate criteria met.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g09v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g09v0.r28",
+     "g09v0.r01",
+     "g09v0.r07",
+     "g09v0.r13",
+     "g09v0.r17",
+     "g09v0.r24",
+     "g09v0.r12",
+     "g09v0.r14",
+     "g09v0.r26"
+    ],
+    "rationale": "Bulk up (padj 0.0019) with five cohorts up, none down. Adjusted change reverses sign (+0.21 to -0.23), so not tissue-intrinsic. Surface unknown, no vital enrichment, no MR records. Influx signal."
+   },
+   {
+    "id": "g02v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g02v0.r24",
+     "g02v0.r05",
+     "g02v0.r07",
+     "g02v0.r08",
+     "g02v0.r10",
+     "g02v0.r13",
+     "g02v0.r29",
+     "g02v0.r32",
+     "g02v0.r23",
+     "g02v0.r20",
+     "g02v0.r14",
+     "g02v0.r01",
+     "g02v0.r22"
+    ],
+    "rationale": "Bulk up, seven cohorts up. Retained 0.585 after adjustment. Surface call surface, not vital-enriched. MR q 0.83 and 0.62, not significant. All candidate criteria met."
+   },
+   {
+    "id": "g04v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g04v0.r30",
+     "g04v0.r12",
+     "g04v0.r18",
+     "g04v0.r23",
+     "g04v0.r28",
+     "g04v0.r25",
+     "g04v0.r29",
+     "g04v0.r09",
+     "g04v0.r03"
+    ],
+    "rationale": "Bulk down (padj 0.0035), four cohorts down, none up. Adjusted change retained (~1.04). Surface unknown, pancreas-enriched vital protein. MR q 0.90. Loss biomarker."
+   },
+   {
+    "id": "g01v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g01v0.r08",
+     "g01v0.r04",
+     "g01v0.r05",
+     "g01v0.r13",
+     "g01v0.r16",
+     "g01v0.r17",
+     "g01v0.r19",
+     "g01v0.r07",
+     "g01v0.r25",
+     "g01v0.r26"
+    ],
+    "rationale": "Bulk up, six cohorts up, none opposite. Adjusted padj 0.031, retained 0.88. Surface call surface, not vital-enriched. No MR records. Candidate criteria met."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g09v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g09v0.r28",
+    "g09v0.r01",
+    "g09v0.r07",
+    "g09v0.r13",
+    "g09v0.r17",
+    "g09v0.r24",
+    "g09v0.r12",
+    "g09v0.r14",
+    "g09v0.r26"
+   ],
+   "rationale": "Bulk up (padj 0.0019) with five cohorts up, none down. Adjusted change reverses sign (+0.21 to -0.23), so not tissue-intrinsic. Surface unknown, no vital enrichment, no MR records. Influx signal."
+  },
+  {
+   "id": "g02v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g02v0.r24",
+    "g02v0.r05",
+    "g02v0.r07",
+    "g02v0.r08",
+    "g02v0.r10",
+    "g02v0.r13",
+    "g02v0.r29",
+    "g02v0.r32",
+    "g02v0.r23",
+    "g02v0.r20",
+    "g02v0.r14",
+    "g02v0.r01",
+    "g02v0.r22"
+   ],
+   "rationale": "Bulk up, seven cohorts up. Retained 0.585 after adjustment. Surface call surface, not vital-enriched. MR q 0.83 and 0.62, not significant. All candidate criteria met."
+  },
+  {
+   "id": "g04v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g04v0.r30",
+    "g04v0.r12",
+    "g04v0.r18",
+    "g04v0.r23",
+    "g04v0.r28",
+    "g04v0.r25",
+    "g04v0.r29",
+    "g04v0.r09",
+    "g04v0.r03"
+   ],
+   "rationale": "Bulk down (padj 0.0035), four cohorts down, none up. Adjusted change retained (~1.04). Surface unknown, pancreas-enriched vital protein. MR q 0.90. Loss biomarker."
+  },
+  {
+   "id": "g01v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g01v0.r08",
+    "g01v0.r04",
+    "g01v0.r05",
+    "g01v0.r13",
+    "g01v0.r16",
+    "g01v0.r17",
+    "g01v0.r19",
+    "g01v0.r07",
+    "g01v0.r25",
+    "g01v0.r26"
+   ],
+   "rationale": "Bulk up, six cohorts up, none opposite. Adjusted padj 0.031, retained 0.88. Surface call surface, not vital-enriched. No MR records. Candidate criteria met."
+  }
+ ],
+ "elapsed_s": 10.6
+}

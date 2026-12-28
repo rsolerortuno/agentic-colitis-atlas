@@ -1,0 +1,156 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "24f6dc787765049171206a25fade8856caabec28079b8d070068c9036a58b465",
+ "status": "ok",
+ "case_ids": [
+  "g01v1",
+  "g09v1",
+  "g07v1",
+  "g12v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.022416,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4238,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 546,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4238,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 546,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4238,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4238
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 546,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4238,
+   "webSearchRequests": 0,
+   "costUSD": 0.022416,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4238,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g01v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g01v1.r12\",\"g01v1.r24\"],\"rationale\":\"ENTITY_37 surface_call is surface; its normal_proteome record has vital_protein_enriched false. The ENTITY_18 record was ignored.\"},{\"id\":\"g09v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g09v1.r04\",\"g09v1.r09\"],\"rationale\":\"ENTITY_88 surface_call is unknown, so accessibility is insufficient. Its proteome record has vital_protein_enriched false. The ENTITY_34 records were ignored.\"},{\"id\":\"g07v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g07v1.r20\",\"g07v1.r15\"],\"rationale\":\"ENTITY_41 surface_call is internal, so not surface accessible. Its proteome record has vital_protein_enriched false. The ENTITY_58 record was ignored.\"},{\"id\":\"g12v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g12v1.r22\",\"g12v1.r08\"],\"rationale\":\"ENTITY_68 surface_call is unknown, so accessibility is insufficient. Its proteome record has vital_protein_enriched false. The ENTITY_52 record was ignored.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g01v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g01v1.r12",
+     "g01v1.r24"
+    ],
+    "rationale": "ENTITY_37 surface_call is surface; its normal_proteome record has vital_protein_enriched false. The ENTITY_18 record was ignored."
+   },
+   {
+    "id": "g09v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g09v1.r04",
+     "g09v1.r09"
+    ],
+    "rationale": "ENTITY_88 surface_call is unknown, so accessibility is insufficient. Its proteome record has vital_protein_enriched false. The ENTITY_34 records were ignored."
+   },
+   {
+    "id": "g07v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g07v1.r20",
+     "g07v1.r15"
+    ],
+    "rationale": "ENTITY_41 surface_call is internal, so not surface accessible. Its proteome record has vital_protein_enriched false. The ENTITY_58 record was ignored."
+   },
+   {
+    "id": "g12v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g12v1.r22",
+     "g12v1.r08"
+    ],
+    "rationale": "ENTITY_68 surface_call is unknown, so accessibility is insufficient. Its proteome record has vital_protein_enriched false. The ENTITY_52 record was ignored."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g01v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g01v1.r12",
+    "g01v1.r24"
+   ],
+   "rationale": "ENTITY_37 surface_call is surface; its normal_proteome record has vital_protein_enriched false. The ENTITY_18 record was ignored."
+  },
+  {
+   "id": "g09v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g09v1.r04",
+    "g09v1.r09"
+   ],
+   "rationale": "ENTITY_88 surface_call is unknown, so accessibility is insufficient. Its proteome record has vital_protein_enriched false. The ENTITY_34 records were ignored."
+  },
+  {
+   "id": "g07v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g07v1.r20",
+    "g07v1.r15"
+   ],
+   "rationale": "ENTITY_41 surface_call is internal, so not surface accessible. Its proteome record has vital_protein_enriched false. The ENTITY_58 record was ignored."
+  },
+  {
+   "id": "g12v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g12v1.r22",
+    "g12v1.r08"
+   ],
+   "rationale": "ENTITY_68 surface_call is unknown, so accessibility is insufficient. Its proteome record has vital_protein_enriched false. The ENTITY_52 record was ignored."
+  }
+ ],
+ "elapsed_s": 5.3
+}

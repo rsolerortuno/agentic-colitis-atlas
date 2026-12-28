@@ -1,0 +1,186 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "2486dc095bdb10817d8e1a26de4cf40d0f1842eb4b16f36fdd2def820af8d7c5",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g07v1",
+  "g06v1",
+  "g09v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0027938,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8148,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2328,
+  "output_tokens_details": {
+   "thinking_tokens": 1534
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8148,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2328,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8148,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8148
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2328,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 8148,
+   "webSearchRequests": 0,
+   "costUSD": 0.0027938,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1534,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8148,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g11v1.r30\",\"g11v1.r09\",\"g11v1.r19\",\"g11v1.r21\",\"g11v1.r24\",\"g11v1.r29\"],\"rationale\":\"bulk_meta ENTITY_05 log2fc 0.7079, padj 1.88e-06 (up). Five ENTITY_05 cohort_de records are padj<0.05 upward (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415); none is significantly down. Four or more supporting cohorts, so replicated yes.\"},{\"id\":\"g07v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g07v1.r30\",\"g07v1.r02\",\"g07v1.r05\",\"g07v1.r06\",\"g07v1.r07\",\"g07v1.r13\",\"g07v1.r17\",\"g07v1.r22\",\"g07v1.r27\"],\"rationale\":\"bulk_meta ENTITY_41 log2fc -1.2658, padj 1e-10 (down). All eight ENTITY_41 cohort_de records are padj<0.05 downward and none is upward, so replicated yes in the reference direction.\"},{\"id\":\"g06v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No bulk_meta record exists for ENTITY_73; the only bulk_meta (r23) belongs to ENTITY_97 and is not evidence for the target. Without a significant reference bulk_meta, replicated is also insufficient.\"},{\"id\":\"g09v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g09v1.r18\",\"g09v1.r07\",\"g09v1.r08\",\"g09v1.r11\",\"g09v1.r16\",\"g09v1.r17\",\"g09v1.r19\",\"g09v1.r26\",\"g09v1.r28\"],\"rationale\":\"bulk_meta ENTITY_88 log2fc -0.3057, padj 1e-10 (down). All eight ENTITY_88 cohort_de records are padj<0.05 downward with none upward, so replicated yes in the reference direction.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g11v1.r30",
+     "g11v1.r09",
+     "g11v1.r19",
+     "g11v1.r21",
+     "g11v1.r24",
+     "g11v1.r29"
+    ],
+    "rationale": "bulk_meta ENTITY_05 log2fc 0.7079, padj 1.88e-06 (up). Five ENTITY_05 cohort_de records are padj<0.05 upward (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415); none is significantly down. Four or more supporting cohorts, so replicated yes."
+   },
+   {
+    "id": "g07v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g07v1.r30",
+     "g07v1.r02",
+     "g07v1.r05",
+     "g07v1.r06",
+     "g07v1.r07",
+     "g07v1.r13",
+     "g07v1.r17",
+     "g07v1.r22",
+     "g07v1.r27"
+    ],
+    "rationale": "bulk_meta ENTITY_41 log2fc -1.2658, padj 1e-10 (down). All eight ENTITY_41 cohort_de records are padj<0.05 downward and none is upward, so replicated yes in the reference direction."
+   },
+   {
+    "id": "g06v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No bulk_meta record exists for ENTITY_73; the only bulk_meta (r23) belongs to ENTITY_97 and is not evidence for the target. Without a significant reference bulk_meta, replicated is also insufficient."
+   },
+   {
+    "id": "g09v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g09v1.r18",
+     "g09v1.r07",
+     "g09v1.r08",
+     "g09v1.r11",
+     "g09v1.r16",
+     "g09v1.r17",
+     "g09v1.r19",
+     "g09v1.r26",
+     "g09v1.r28"
+    ],
+    "rationale": "bulk_meta ENTITY_88 log2fc -0.3057, padj 1e-10 (down). All eight ENTITY_88 cohort_de records are padj<0.05 downward with none upward, so replicated yes in the reference direction."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g11v1.r30",
+    "g11v1.r09",
+    "g11v1.r19",
+    "g11v1.r21",
+    "g11v1.r24",
+    "g11v1.r29"
+   ],
+   "rationale": "bulk_meta ENTITY_05 log2fc 0.7079, padj 1.88e-06 (up). Five ENTITY_05 cohort_de records are padj<0.05 upward (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415); none is significantly down. Four or more supporting cohorts, so replicated yes."
+  },
+  {
+   "id": "g07v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g07v1.r30",
+    "g07v1.r02",
+    "g07v1.r05",
+    "g07v1.r06",
+    "g07v1.r07",
+    "g07v1.r13",
+    "g07v1.r17",
+    "g07v1.r22",
+    "g07v1.r27"
+   ],
+   "rationale": "bulk_meta ENTITY_41 log2fc -1.2658, padj 1e-10 (down). All eight ENTITY_41 cohort_de records are padj<0.05 downward and none is upward, so replicated yes in the reference direction."
+  },
+  {
+   "id": "g06v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No bulk_meta record exists for ENTITY_73; the only bulk_meta (r23) belongs to ENTITY_97 and is not evidence for the target. Without a significant reference bulk_meta, replicated is also insufficient."
+  },
+  {
+   "id": "g09v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g09v1.r18",
+    "g09v1.r07",
+    "g09v1.r08",
+    "g09v1.r11",
+    "g09v1.r16",
+    "g09v1.r17",
+    "g09v1.r19",
+    "g09v1.r26",
+    "g09v1.r28"
+   ],
+   "rationale": "bulk_meta ENTITY_88 log2fc -0.3057, padj 1e-10 (down). All eight ENTITY_88 cohort_de records are padj<0.05 downward with none upward, so replicated yes in the reference direction."
+  }
+ ],
+ "elapsed_s": 10.4
+}

@@ -1,0 +1,278 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "1d0e85a008e4e985249a268ccd1b49506e110613005ee04f359761783bd2a23c",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0860673,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16983,
+  "cache_read_input_tokens": 1013,
+  "output_tokens": 1803,
+  "output_tokens_details": {
+   "thinking_tokens": 600
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16983,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1803,
+    "cache_read_input_tokens": 1013,
+    "cache_creation_input_tokens": 16983,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 16983
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1803,
+   "cacheReadInputTokens": 1013,
+   "cacheCreationInputTokens": 16983,
+   "webSearchRequests": 0,
+   "costUSD": 0.0860673,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 600,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16983,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g11v1.r30\",\"g11v1.r09\",\"g11v1.r19\",\"g11v1.r21\",\"g11v1.r24\",\"g11v1.r29\",\"g11v1.r33\",\"g11v1.r27\",\"g11v1.r11\",\"g11v1.r07\",\"g11v1.r12\",\"g11v1.r26\"],\"rationale\":\"Bulk up (padj 1.9e-6), 5 cohorts up, none down. Adjusted change not significant (padj 0.4), so composition-driven. Surface unknown, vital-enriched, MR q all >0.05. Not up-and-intrinsic, so influx_signal.\"},{\"id\":\"g09v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g09v1.r18\",\"g09v1.r07\",\"g09v1.r08\",\"g09v1.r11\",\"g09v1.r16\",\"g09v1.r17\",\"g09v1.r19\",\"g09v1.r26\",\"g09v1.r28\",\"g09v1.r05\",\"g09v1.r04\",\"g09v1.r09\"],\"rationale\":\"Bulk down (padj 1e-10) with all eight cohorts down. Adjusted change reverses sign, so not intrinsic. Surface unknown, not vital-enriched, no MR records. Down and replicated gives loss_biomarker.\"},{\"id\":\"g08v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"insufficient\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g08v1.r04\",\"g08v1.r09\",\"g08v1.r12\",\"g08v1.r16\",\"g08v1.r18\",\"g08v1.r19\",\"g08v1.r21\",\"g08v1.r23\",\"g08v1.r24\",\"g08v1.r17\",\"g08v1.r20\",\"g08v1.r03\"],\"rationale\":\"Bulk down (padj 1e-10), eight cohorts down, none up. Adjusted change not significant (padj 0.33). Surface call internal, vital-enriched, no MR records. Down and replicated gives loss_biomarker.\"},{\"id\":\"g02v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g02v1.r08\",\"g02v1.r03\",\"g02v1.r10\",\"g02v1.r14\",\"g02v1.r20\",\"g02v1.r25\",\"g02v1.r28\",\"g02v1.r32\",\"g02v1.r07\",\"g02v1.r22\",\"g02v1.r06\",\"g02v1.r01\",\"g02v1.r12\"],\"rationale\":\"Bulk up (padj 1.7e-23), 7 cohorts up, none down. Adjusted change not significant (padj 0.4), so composition-driven despite surface call and no vital concern. MR q all >0.05. Result is influx_signal.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g11v1.r30",
+     "g11v1.r09",
+     "g11v1.r19",
+     "g11v1.r21",
+     "g11v1.r24",
+     "g11v1.r29",
+     "g11v1.r33",
+     "g11v1.r27",
+     "g11v1.r11",
+     "g11v1.r07",
+     "g11v1.r12",
+     "g11v1.r26"
+    ],
+    "rationale": "Bulk up (padj 1.9e-6), 5 cohorts up, none down. Adjusted change not significant (padj 0.4), so composition-driven. Surface unknown, vital-enriched, MR q all >0.05. Not up-and-intrinsic, so influx_signal."
+   },
+   {
+    "id": "g09v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g09v1.r18",
+     "g09v1.r07",
+     "g09v1.r08",
+     "g09v1.r11",
+     "g09v1.r16",
+     "g09v1.r17",
+     "g09v1.r19",
+     "g09v1.r26",
+     "g09v1.r28",
+     "g09v1.r05",
+     "g09v1.r04",
+     "g09v1.r09"
+    ],
+    "rationale": "Bulk down (padj 1e-10) with all eight cohorts down. Adjusted change reverses sign, so not intrinsic. Surface unknown, not vital-enriched, no MR records. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g08v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "genetic_support": "insufficient",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g08v1.r04",
+     "g08v1.r09",
+     "g08v1.r12",
+     "g08v1.r16",
+     "g08v1.r18",
+     "g08v1.r19",
+     "g08v1.r21",
+     "g08v1.r23",
+     "g08v1.r24",
+     "g08v1.r17",
+     "g08v1.r20",
+     "g08v1.r03"
+    ],
+    "rationale": "Bulk down (padj 1e-10), eight cohorts down, none up. Adjusted change not significant (padj 0.33). Surface call internal, vital-enriched, no MR records. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g02v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g02v1.r08",
+     "g02v1.r03",
+     "g02v1.r10",
+     "g02v1.r14",
+     "g02v1.r20",
+     "g02v1.r25",
+     "g02v1.r28",
+     "g02v1.r32",
+     "g02v1.r07",
+     "g02v1.r22",
+     "g02v1.r06",
+     "g02v1.r01",
+     "g02v1.r12"
+    ],
+    "rationale": "Bulk up (padj 1.7e-23), 7 cohorts up, none down. Adjusted change not significant (padj 0.4), so composition-driven despite surface call and no vital concern. MR q all >0.05. Result is influx_signal."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g11v1.r30",
+    "g11v1.r09",
+    "g11v1.r19",
+    "g11v1.r21",
+    "g11v1.r24",
+    "g11v1.r29",
+    "g11v1.r33",
+    "g11v1.r27",
+    "g11v1.r11",
+    "g11v1.r07",
+    "g11v1.r12",
+    "g11v1.r26"
+   ],
+   "rationale": "Bulk up (padj 1.9e-6), 5 cohorts up, none down. Adjusted change not significant (padj 0.4), so composition-driven. Surface unknown, vital-enriched, MR q all >0.05. Not up-and-intrinsic, so influx_signal."
+  },
+  {
+   "id": "g09v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g09v1.r18",
+    "g09v1.r07",
+    "g09v1.r08",
+    "g09v1.r11",
+    "g09v1.r16",
+    "g09v1.r17",
+    "g09v1.r19",
+    "g09v1.r26",
+    "g09v1.r28",
+    "g09v1.r05",
+    "g09v1.r04",
+    "g09v1.r09"
+   ],
+   "rationale": "Bulk down (padj 1e-10) with all eight cohorts down. Adjusted change reverses sign, so not intrinsic. Surface unknown, not vital-enriched, no MR records. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g08v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "genetic_support": "insufficient",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g08v1.r04",
+    "g08v1.r09",
+    "g08v1.r12",
+    "g08v1.r16",
+    "g08v1.r18",
+    "g08v1.r19",
+    "g08v1.r21",
+    "g08v1.r23",
+    "g08v1.r24",
+    "g08v1.r17",
+    "g08v1.r20",
+    "g08v1.r03"
+   ],
+   "rationale": "Bulk down (padj 1e-10), eight cohorts down, none up. Adjusted change not significant (padj 0.33). Surface call internal, vital-enriched, no MR records. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g02v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g02v1.r08",
+    "g02v1.r03",
+    "g02v1.r10",
+    "g02v1.r14",
+    "g02v1.r20",
+    "g02v1.r25",
+    "g02v1.r28",
+    "g02v1.r32",
+    "g02v1.r07",
+    "g02v1.r22",
+    "g02v1.r06",
+    "g02v1.r01",
+    "g02v1.r12"
+   ],
+   "rationale": "Bulk up (padj 1.7e-23), 7 cohorts up, none down. Adjusted change not significant (padj 0.4), so composition-driven despite surface call and no vital concern. MR q all >0.05. Result is influx_signal."
+  }
+ ],
+ "elapsed_s": 11.7
+}

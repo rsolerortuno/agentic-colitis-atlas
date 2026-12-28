@@ -1,0 +1,130 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "2eceec3f3718ed31fb4054838e8e0bac0cb3772eb57c69ea444e714920f090ba",
+ "status": "ok",
+ "case_ids": [
+  "g01v1",
+  "g09v1",
+  "g07v1",
+  "g12v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.001572,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5829,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 812,
+  "output_tokens_details": {
+   "thinking_tokens": 349
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5829,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 812,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5829,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5829
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 812,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5829,
+   "webSearchRequests": 0,
+   "costUSD": 0.001572,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 349,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5829,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g01v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record for target ENTITY_37. The two mr_colon records belong to ENTITY_92 and ENTITY_18, which are not evidence for the target. Drug_response records are context only.\"},{\"id\":\"g09v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon records exist in the dossier. The only records are drug_response, which is context only, so there is no genetic evidence for ENTITY_88.\"},{\"id\":\"g07v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g07v1.r09\",\"g07v1.r26\"],\"rationale\":\"Target ENTITY_41 has two MR records: GTEx colon B-cell (q=1.0) and GTEx transverse colon (q=0.83). Neither has q<0.05, so genetic support is no.\"},{\"id\":\"g12v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record for target ENTITY_68. Its only record is drug_response, which is context only and does not count toward genetic support.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g01v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record for target ENTITY_37. The two mr_colon records belong to ENTITY_92 and ENTITY_18, which are not evidence for the target. Drug_response records are context only."
+   },
+   {
+    "id": "g09v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon records exist in the dossier. The only records are drug_response, which is context only, so there is no genetic evidence for ENTITY_88."
+   },
+   {
+    "id": "g07v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g07v1.r09",
+     "g07v1.r26"
+    ],
+    "rationale": "Target ENTITY_41 has two MR records: GTEx colon B-cell (q=1.0) and GTEx transverse colon (q=0.83). Neither has q<0.05, so genetic support is no."
+   },
+   {
+    "id": "g12v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record for target ENTITY_68. Its only record is drug_response, which is context only and does not count toward genetic support."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g01v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record for target ENTITY_37. The two mr_colon records belong to ENTITY_92 and ENTITY_18, which are not evidence for the target. Drug_response records are context only."
+  },
+  {
+   "id": "g09v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon records exist in the dossier. The only records are drug_response, which is context only, so there is no genetic evidence for ENTITY_88."
+  },
+  {
+   "id": "g07v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g07v1.r09",
+    "g07v1.r26"
+   ],
+   "rationale": "Target ENTITY_41 has two MR records: GTEx colon B-cell (q=1.0) and GTEx transverse colon (q=0.83). Neither has q<0.05, so genetic support is no."
+  },
+  {
+   "id": "g12v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record for target ENTITY_68. Its only record is drug_response, which is context only and does not count toward genetic support."
+  }
+ ],
+ "elapsed_s": 5.4
+}

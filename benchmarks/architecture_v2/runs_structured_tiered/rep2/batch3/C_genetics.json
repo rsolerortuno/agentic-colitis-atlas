@@ -1,0 +1,140 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "32799d400b415b9e9fd415cedc465e6fd14ba0511b1a46e59840130f1f75ddf4",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g07v0",
+  "g10v0",
+  "g09v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016041999999999999,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5690,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 932,
+  "output_tokens_details": {
+   "thinking_tokens": 408
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5690,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 932,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5690,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5690
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 932,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5690,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016041999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 408,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5690,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g04v0.r03\"],\"rationale\":\"Target ENTITY_83 has one mr_colon record (enterocyte progenitor, q=0.9003), not significant. The other mr_colon record (r19) concerns ENTITY_89, so it was excluded. No mr_plasma record exists for the target.\"},{\"id\":\"g07v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g07v0.r10\",\"g07v0.r26\"],\"rationale\":\"Target ENTITY_11 has two mr_colon records, GTEx transverse colon (q=0.8294) and B-cell plasmablast (q=1.0). Neither reaches q<0.05. No mr_plasma record exists for the target.\"},{\"id\":\"g10v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g10v0.r23\",\"g10v0.r07\"],\"rationale\":\"Target ENTITY_38 has mr_plasma IVW (q=0.6709) and mr_colon progenitor (q=1.0) records. Neither has q<0.05, so there is no genetic support.\"},{\"id\":\"g09v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"Target ENTITY_28 has only drug_response records. No mr_plasma or mr_colon record exists, so genetic support cannot be assessed and is insufficient, not no.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g04v0.r03"
+    ],
+    "rationale": "Target ENTITY_83 has one mr_colon record (enterocyte progenitor, q=0.9003), not significant. The other mr_colon record (r19) concerns ENTITY_89, so it was excluded. No mr_plasma record exists for the target."
+   },
+   {
+    "id": "g07v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g07v0.r10",
+     "g07v0.r26"
+    ],
+    "rationale": "Target ENTITY_11 has two mr_colon records, GTEx transverse colon (q=0.8294) and B-cell plasmablast (q=1.0). Neither reaches q<0.05. No mr_plasma record exists for the target."
+   },
+   {
+    "id": "g10v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g10v0.r23",
+     "g10v0.r07"
+    ],
+    "rationale": "Target ENTITY_38 has mr_plasma IVW (q=0.6709) and mr_colon progenitor (q=1.0) records. Neither has q<0.05, so there is no genetic support."
+   },
+   {
+    "id": "g09v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "Target ENTITY_28 has only drug_response records. No mr_plasma or mr_colon record exists, so genetic support cannot be assessed and is insufficient, not no."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g04v0.r03"
+   ],
+   "rationale": "Target ENTITY_83 has one mr_colon record (enterocyte progenitor, q=0.9003), not significant. The other mr_colon record (r19) concerns ENTITY_89, so it was excluded. No mr_plasma record exists for the target."
+  },
+  {
+   "id": "g07v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g07v0.r10",
+    "g07v0.r26"
+   ],
+   "rationale": "Target ENTITY_11 has two mr_colon records, GTEx transverse colon (q=0.8294) and B-cell plasmablast (q=1.0). Neither reaches q<0.05. No mr_plasma record exists for the target."
+  },
+  {
+   "id": "g10v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g10v0.r23",
+    "g10v0.r07"
+   ],
+   "rationale": "Target ENTITY_38 has mr_plasma IVW (q=0.6709) and mr_colon progenitor (q=1.0) records. Neither has q<0.05, so there is no genetic support."
+  },
+  {
+   "id": "g09v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "Target ENTITY_28 has only drug_response records. No mr_plasma or mr_colon record exists, so genetic support cannot be assessed and is insufficient, not no."
+  }
+ ],
+ "elapsed_s": 5.6
+}

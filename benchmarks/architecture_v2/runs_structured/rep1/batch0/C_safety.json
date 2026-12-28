@@ -1,0 +1,162 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "b1d387059d9e9765064f208c42b1d476970e0318973c51b4117c1d81ff421d12",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g08v1",
+  "g03v1",
+  "g02v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.022042,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4337,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 469,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4337,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 469,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4337,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4337
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 469,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4337,
+   "webSearchRequests": 0,
+   "costUSD": 0.022042,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4337,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v1.r05\",\"g05v1.r20\"],\"rationale\":\"Target surface call is unknown, so insufficient. Normal proteome record exists with vital_protein_enriched false, so no concern.\"},{\"id\":\"g08v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g08v1.r20\",\"g08v1.r03\"],\"rationale\":\"Surface call is internal, so not accessible. Normal proteome shows vital_protein_enriched true (Brain Cerebellum), so safety concern.\"},{\"id\":\"g03v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g03v1.r07\",\"g03v1.r25\"],\"rationale\":\"Surface call is surface. Vital protein enrichment is false, so no safety concern.\"},{\"id\":\"g02v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g02v1.r22\",\"g02v1.r06\"],\"rationale\":\"Surface call is surface (CSPA high confidence). Vital protein enrichment is false, so no safety concern.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v1.r05",
+     "g05v1.r20"
+    ],
+    "rationale": "Target surface call is unknown, so insufficient. Normal proteome record exists with vital_protein_enriched false, so no concern."
+   },
+   {
+    "id": "g08v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g08v1.r20",
+     "g08v1.r03"
+    ],
+    "rationale": "Surface call is internal, so not accessible. Normal proteome shows vital_protein_enriched true (Brain Cerebellum), so safety concern."
+   },
+   {
+    "id": "g03v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g03v1.r07",
+     "g03v1.r25"
+    ],
+    "rationale": "Surface call is surface. Vital protein enrichment is false, so no safety concern."
+   },
+   {
+    "id": "g02v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g02v1.r22",
+     "g02v1.r06"
+    ],
+    "rationale": "Surface call is surface (CSPA high confidence). Vital protein enrichment is false, so no safety concern."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v1.r05",
+    "g05v1.r20"
+   ],
+   "rationale": "Target surface call is unknown, so insufficient. Normal proteome record exists with vital_protein_enriched false, so no concern."
+  },
+  {
+   "id": "g08v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g08v1.r20",
+    "g08v1.r03"
+   ],
+   "rationale": "Surface call is internal, so not accessible. Normal proteome shows vital_protein_enriched true (Brain Cerebellum), so safety concern."
+  },
+  {
+   "id": "g03v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g03v1.r07",
+    "g03v1.r25"
+   ],
+   "rationale": "Surface call is surface. Vital protein enrichment is false, so no safety concern."
+  },
+  {
+   "id": "g02v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g02v1.r22",
+    "g02v1.r06"
+   ],
+   "rationale": "Surface call is surface (CSPA high confidence). Vital protein enrichment is false, so no safety concern."
+  }
+ ],
+ "elapsed_s": 8.8,
+ "previous_attempt": {
+  "status": "quota",
+  "error": null,
+  "cost_usd": 0,
+  "elapsed_s": 4.0
+ }
+}

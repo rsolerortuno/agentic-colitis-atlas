@@ -1,0 +1,272 @@
+{
+ "study_hash": "e1d2b8b239cd45ff",
+ "prompt_sha256": "6747a84b1b210ff1545d14008d8b9a537b0eb070c9a84d78aebc1dc876e42dd0",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g06v0",
+  "g05v0",
+  "g03v0",
+  "g11v0",
+  "g10v0",
+  "g08v0",
+  "g07v0",
+  "g09v0",
+  "g02v0",
+  "g04v0",
+  "g01v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0034488999999999995,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 12261,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1993,
+  "output_tokens_details": {
+   "thinking_tokens": 747
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12261,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1993,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 12261,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 12261
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1993,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 12261,
+   "webSearchRequests": 0,
+   "costUSD": 0.0034488999999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 747,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12261,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record for target ENTITY_02. The mr_colon record g12v0.r25 belongs to ENTITY_30 and is excluded. Only drug_response records exist for the target.\"},{\"id\":\"g06v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g06v0.r12\",\"g06v0.r24\"],\"rationale\":\"Two mr_colon records for target ENTITY_20 exist, with q=0.9179 and q=0.9844. Neither reaches q<0.05, so genetic support is no.\"},{\"id\":\"g05v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v0.r02\"],\"rationale\":\"One mr_colon record for target ENTITY_42 exists, with q=1.0. It does not reach q<0.05, so genetic support is no.\"},{\"id\":\"g03v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v0.r28\"],\"rationale\":\"One mr_colon record for target ENTITY_08 exists, with q=0.7588. It does not reach q<0.05, so genetic support is no.\"},{\"id\":\"g11v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v0.r09\",\"g11v0.r22\",\"g11v0.r24\"],\"rationale\":\"Target ENTITY_47 has mr_colon records with q=1.0 and q=0.9043 and an mr_plasma record with q=0.7165. None reaches q<0.05, so genetic support is no.\"},{\"id\":\"g10v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g10v0.r07\",\"g10v0.r23\"],\"rationale\":\"Target ENTITY_38 has an mr_colon record with q=1.0 and an mr_plasma record with q=0.6709. Neither reaches q<0.05, so genetic support is no.\"},{\"id\":\"g08v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_24. Only drug_response records are present for it.\"},{\"id\":\"g07v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g07v0.r10\",\"g07v0.r26\"],\"rationale\":\"Target ENTITY_11 has mr_colon records with q=0.8294 and q=1.0. Neither reaches q<0.05, so genetic support is no.\"},{\"id\":\"g09v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_28. Only drug_response records are present for it.\"},{\"id\":\"g02v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g02v0.r01\",\"g02v0.r22\"],\"rationale\":\"Target ENTITY_01 has an mr_plasma record with q=0.8281 and an mr_colon record with q=0.6233. Neither reaches q<0.05. The ENTITY_55 mr_colon record is excluded.\"},{\"id\":\"g04v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g04v0.r03\"],\"rationale\":\"Target ENTITY_83 has one mr_colon record with q=0.9003. It does not reach q<0.05, so genetic support is no. The ENTITY_89 record is excluded.\"},{\"id\":\"g01v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for target ENTITY_95. The target has only drug_response records.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record for target ENTITY_02. The mr_colon record g12v0.r25 belongs to ENTITY_30 and is excluded. Only drug_response records exist for the target."
+   },
+   {
+    "id": "g06v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g06v0.r12",
+     "g06v0.r24"
+    ],
+    "rationale": "Two mr_colon records for target ENTITY_20 exist, with q=0.9179 and q=0.9844. Neither reaches q<0.05, so genetic support is no."
+   },
+   {
+    "id": "g05v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v0.r02"
+    ],
+    "rationale": "One mr_colon record for target ENTITY_42 exists, with q=1.0. It does not reach q<0.05, so genetic support is no."
+   },
+   {
+    "id": "g03v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v0.r28"
+    ],
+    "rationale": "One mr_colon record for target ENTITY_08 exists, with q=0.7588. It does not reach q<0.05, so genetic support is no."
+   },
+   {
+    "id": "g11v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v0.r09",
+     "g11v0.r22",
+     "g11v0.r24"
+    ],
+    "rationale": "Target ENTITY_47 has mr_colon records with q=1.0 and q=0.9043 and an mr_plasma record with q=0.7165. None reaches q<0.05, so genetic support is no."
+   },
+   {
+    "id": "g10v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g10v0.r07",
+     "g10v0.r23"
+    ],
+    "rationale": "Target ENTITY_38 has an mr_colon record with q=1.0 and an mr_plasma record with q=0.6709. Neither reaches q<0.05, so genetic support is no."
+   },
+   {
+    "id": "g08v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_24. Only drug_response records are present for it."
+   },
+   {
+    "id": "g07v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g07v0.r10",
+     "g07v0.r26"
+    ],
+    "rationale": "Target ENTITY_11 has mr_colon records with q=0.8294 and q=1.0. Neither reaches q<0.05, so genetic support is no."
+   },
+   {
+    "id": "g09v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_28. Only drug_response records are present for it."
+   },
+   {
+    "id": "g02v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g02v0.r01",
+     "g02v0.r22"
+    ],
+    "rationale": "Target ENTITY_01 has an mr_plasma record with q=0.8281 and an mr_colon record with q=0.6233. Neither reaches q<0.05. The ENTITY_55 mr_colon record is excluded."
+   },
+   {
+    "id": "g04v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g04v0.r03"
+    ],
+    "rationale": "Target ENTITY_83 has one mr_colon record with q=0.9003. It does not reach q<0.05, so genetic support is no. The ENTITY_89 record is excluded."
+   },
+   {
+    "id": "g01v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_95. The target has only drug_response records."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record for target ENTITY_02. The mr_colon record g12v0.r25 belongs to ENTITY_30 and is excluded. Only drug_response records exist for the target."
+  },
+  {
+   "id": "g06v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g06v0.r12",
+    "g06v0.r24"
+   ],
+   "rationale": "Two mr_colon records for target ENTITY_20 exist, with q=0.9179 and q=0.9844. Neither reaches q<0.05, so genetic support is no."
+  },
+  {
+   "id": "g05v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v0.r02"
+   ],
+   "rationale": "One mr_colon record for target ENTITY_42 exists, with q=1.0. It does not reach q<0.05, so genetic support is no."
+  },
+  {
+   "id": "g03v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v0.r28"
+   ],
+   "rationale": "One mr_colon record for target ENTITY_08 exists, with q=0.7588. It does not reach q<0.05, so genetic support is no."
+  },
+  {
+   "id": "g11v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v0.r09",
+    "g11v0.r22",
+    "g11v0.r24"
+   ],
+   "rationale": "Target ENTITY_47 has mr_colon records with q=1.0 and q=0.9043 and an mr_plasma record with q=0.7165. None reaches q<0.05, so genetic support is no."
+  },
+  {
+   "id": "g10v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g10v0.r07",
+    "g10v0.r23"
+   ],
+   "rationale": "Target ENTITY_38 has an mr_colon record with q=1.0 and an mr_plasma record with q=0.6709. Neither reaches q<0.05, so genetic support is no."
+  },
+  {
+   "id": "g08v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_24. Only drug_response records are present for it."
+  },
+  {
+   "id": "g07v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g07v0.r10",
+    "g07v0.r26"
+   ],
+   "rationale": "Target ENTITY_11 has mr_colon records with q=0.8294 and q=1.0. Neither reaches q<0.05, so genetic support is no."
+  },
+  {
+   "id": "g09v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_28. Only drug_response records are present for it."
+  },
+  {
+   "id": "g02v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g02v0.r01",
+    "g02v0.r22"
+   ],
+   "rationale": "Target ENTITY_01 has an mr_plasma record with q=0.8281 and an mr_colon record with q=0.6233. Neither reaches q<0.05. The ENTITY_55 mr_colon record is excluded."
+  },
+  {
+   "id": "g04v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g04v0.r03"
+   ],
+   "rationale": "Target ENTITY_83 has one mr_colon record with q=0.9003. It does not reach q<0.05, so genetic support is no. The ENTITY_89 record is excluded."
+  },
+  {
+   "id": "g01v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for target ENTITY_95. The target has only drug_response records."
+  }
+ ],
+ "elapsed_s": 8.4
+}

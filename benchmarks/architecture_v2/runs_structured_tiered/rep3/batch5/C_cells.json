@@ -1,0 +1,140 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "d41b1b580b01d967c93747267e2a882af6c6ea5dedf22ec74d921df5d5bc2b18",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0019162,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6015,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1426,
+  "output_tokens_details": {
+   "thinking_tokens": 809
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6015,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1426,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 6015,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6015
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1426,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 6015,
+   "webSearchRequests": 0,
+   "costUSD": 0.0019162,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 809,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 6015,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g11v1.r33\"],\"rationale\":\"ENTITY_05 composition_adjusted record: unadjusted log2fc 0.7872, adjusted 0.1574, adjusted_padj 0.4. Adjusted change is not significant (padj>=0.05), so the bulk change is attributed to cell composition rather than tissue-intrinsic expression.\"},{\"id\":\"g09v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g09v1.r05\"],\"rationale\":\"ENTITY_88 composition_adjusted record: unadjusted log2fc 0.2057, adjusted -0.231, adjusted_padj 0.000863. The adjusted change reverses sign relative to the unadjusted change, so it does not count as significant, giving no.\"},{\"id\":\"g08v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g08v1.r17\"],\"rationale\":\"ENTITY_19 composition_adjusted record: unadjusted log2fc 0.777, adjusted 0.1216, adjusted_padj 0.3335. Adjusted change is not significant, so the bulk change is explained by cell composition rather than a tissue-intrinsic change.\"},{\"id\":\"g02v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g02v1.r07\"],\"rationale\":\"ENTITY_96 composition_adjusted record: unadjusted log2fc 2.675, adjusted 0.535, adjusted_padj 0.4. Adjusted change is not significant (padj>=0.05), so the bulk change is attributed to composition, giving no.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g11v1.r33"
+    ],
+    "rationale": "ENTITY_05 composition_adjusted record: unadjusted log2fc 0.7872, adjusted 0.1574, adjusted_padj 0.4. Adjusted change is not significant (padj>=0.05), so the bulk change is attributed to cell composition rather than tissue-intrinsic expression."
+   },
+   {
+    "id": "g09v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g09v1.r05"
+    ],
+    "rationale": "ENTITY_88 composition_adjusted record: unadjusted log2fc 0.2057, adjusted -0.231, adjusted_padj 0.000863. The adjusted change reverses sign relative to the unadjusted change, so it does not count as significant, giving no."
+   },
+   {
+    "id": "g08v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g08v1.r17"
+    ],
+    "rationale": "ENTITY_19 composition_adjusted record: unadjusted log2fc 0.777, adjusted 0.1216, adjusted_padj 0.3335. Adjusted change is not significant, so the bulk change is explained by cell composition rather than a tissue-intrinsic change."
+   },
+   {
+    "id": "g02v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g02v1.r07"
+    ],
+    "rationale": "ENTITY_96 composition_adjusted record: unadjusted log2fc 2.675, adjusted 0.535, adjusted_padj 0.4. Adjusted change is not significant (padj>=0.05), so the bulk change is attributed to composition, giving no."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g11v1.r33"
+   ],
+   "rationale": "ENTITY_05 composition_adjusted record: unadjusted log2fc 0.7872, adjusted 0.1574, adjusted_padj 0.4. Adjusted change is not significant (padj>=0.05), so the bulk change is attributed to cell composition rather than tissue-intrinsic expression."
+  },
+  {
+   "id": "g09v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g09v1.r05"
+   ],
+   "rationale": "ENTITY_88 composition_adjusted record: unadjusted log2fc 0.2057, adjusted -0.231, adjusted_padj 0.000863. The adjusted change reverses sign relative to the unadjusted change, so it does not count as significant, giving no."
+  },
+  {
+   "id": "g08v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g08v1.r17"
+   ],
+   "rationale": "ENTITY_19 composition_adjusted record: unadjusted log2fc 0.777, adjusted 0.1216, adjusted_padj 0.3335. Adjusted change is not significant, so the bulk change is explained by cell composition rather than a tissue-intrinsic change."
+  },
+  {
+   "id": "g02v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g02v1.r07"
+   ],
+   "rationale": "ENTITY_96 composition_adjusted record: unadjusted log2fc 2.675, adjusted 0.535, adjusted_padj 0.4. Adjusted change is not significant (padj>=0.05), so the bulk change is attributed to composition, giving no."
+  }
+ ],
+ "elapsed_s": 7.6
+}

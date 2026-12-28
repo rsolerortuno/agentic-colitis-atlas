@@ -1,0 +1,156 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "6427ab6544de1391b3dfc98560c0fd72d2feae7d39688852fef43c18c5e7bc29",
+ "status": "ok",
+ "case_ids": [
+  "g08v1",
+  "g10v1",
+  "g02v1",
+  "g04v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.022902,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4387,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 535,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4387,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 535,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4387,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4387
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 535,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4387,
+   "webSearchRequests": 0,
+   "costUSD": 0.022902,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4387,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g08v1\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g08v1.r20\",\"g08v1.r03\"],\"rationale\":\"ENTITY_19 surface_call is internal, so not accessible. Normal proteome shows vital_protein_enriched true (Brain Cerebellum), so safety concern.\"},{\"id\":\"g10v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g10v1.r03\",\"g10v1.r08\"],\"rationale\":\"ENTITY_07 surface_call is unknown, so insufficient. Normal proteome record has vital_protein_enriched false, so no concern.\"},{\"id\":\"g02v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g02v1.r22\",\"g02v1.r06\"],\"rationale\":\"ENTITY_96 surface_call is surface. Normal proteome has vital_protein_enriched false, so no vital safety concern.\"},{\"id\":\"g04v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v1.r04\",\"g04v1.r07\"],\"rationale\":\"ENTITY_60 surface_call is unknown, so insufficient. Normal proteome is vital_protein_enriched true (Pancreas), so safety concern. Surface record for ENTITY_62 ignored.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g08v1",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g08v1.r20",
+     "g08v1.r03"
+    ],
+    "rationale": "ENTITY_19 surface_call is internal, so not accessible. Normal proteome shows vital_protein_enriched true (Brain Cerebellum), so safety concern."
+   },
+   {
+    "id": "g10v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g10v1.r03",
+     "g10v1.r08"
+    ],
+    "rationale": "ENTITY_07 surface_call is unknown, so insufficient. Normal proteome record has vital_protein_enriched false, so no concern."
+   },
+   {
+    "id": "g02v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g02v1.r22",
+     "g02v1.r06"
+    ],
+    "rationale": "ENTITY_96 surface_call is surface. Normal proteome has vital_protein_enriched false, so no vital safety concern."
+   },
+   {
+    "id": "g04v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v1.r04",
+     "g04v1.r07"
+    ],
+    "rationale": "ENTITY_60 surface_call is unknown, so insufficient. Normal proteome is vital_protein_enriched true (Pancreas), so safety concern. Surface record for ENTITY_62 ignored."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g08v1",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g08v1.r20",
+    "g08v1.r03"
+   ],
+   "rationale": "ENTITY_19 surface_call is internal, so not accessible. Normal proteome shows vital_protein_enriched true (Brain Cerebellum), so safety concern."
+  },
+  {
+   "id": "g10v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g10v1.r03",
+    "g10v1.r08"
+   ],
+   "rationale": "ENTITY_07 surface_call is unknown, so insufficient. Normal proteome record has vital_protein_enriched false, so no concern."
+  },
+  {
+   "id": "g02v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g02v1.r22",
+    "g02v1.r06"
+   ],
+   "rationale": "ENTITY_96 surface_call is surface. Normal proteome has vital_protein_enriched false, so no vital safety concern."
+  },
+  {
+   "id": "g04v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v1.r04",
+    "g04v1.r07"
+   ],
+   "rationale": "ENTITY_60 surface_call is unknown, so insufficient. Normal proteome is vital_protein_enriched true (Pancreas), so safety concern. Surface record for ENTITY_62 ignored."
+  }
+ ],
+ "elapsed_s": 5.1
+}

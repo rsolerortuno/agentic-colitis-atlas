@@ -1,0 +1,144 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "9415b91ddaca44bf903ddbdf5485677f03da180d5822dd18aafe91d4467659e8",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g07v1",
+  "g06v1",
+  "g09v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.028806000000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6048,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 461,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6048,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 461,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 6048,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6048
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 461,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 6048,
+   "webSearchRequests": 0,
+   "costUSD": 0.028806000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 6048,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v1.r07\",\"g11v1.r12\",\"g11v1.r26\"],\"rationale\":\"Target has two mr_colon records (q=1.0, 0.904) and one mr_plasma record (q=0.7165). None has q<0.05.\"},{\"id\":\"g07v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g07v1.r09\",\"g07v1.r26\"],\"rationale\":\"Target has two mr_colon records (q=1.0, 0.829) and no mr_plasma record. Neither has q<0.05. The sigmoid colon record belongs to another entity, so I excluded it.\"},{\"id\":\"g06v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g06v1.r07\",\"g06v1.r13\"],\"rationale\":\"Target has two mr_colon records (q=0.918, 0.984), and neither has q<0.05. The transverse colon record belongs to another entity, so I excluded it.\"},{\"id\":\"g09v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"Target has no mr_plasma or mr_colon records. It has only drug_response records, which the genetic_support definition doesn't use.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v1.r07",
+     "g11v1.r12",
+     "g11v1.r26"
+    ],
+    "rationale": "Target has two mr_colon records (q=1.0, 0.904) and one mr_plasma record (q=0.7165). None has q<0.05."
+   },
+   {
+    "id": "g07v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g07v1.r09",
+     "g07v1.r26"
+    ],
+    "rationale": "Target has two mr_colon records (q=1.0, 0.829) and no mr_plasma record. Neither has q<0.05. The sigmoid colon record belongs to another entity, so I excluded it."
+   },
+   {
+    "id": "g06v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g06v1.r07",
+     "g06v1.r13"
+    ],
+    "rationale": "Target has two mr_colon records (q=0.918, 0.984), and neither has q<0.05. The transverse colon record belongs to another entity, so I excluded it."
+   },
+   {
+    "id": "g09v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "Target has no mr_plasma or mr_colon records. It has only drug_response records, which the genetic_support definition doesn't use."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v1.r07",
+    "g11v1.r12",
+    "g11v1.r26"
+   ],
+   "rationale": "Target has two mr_colon records (q=1.0, 0.904) and one mr_plasma record (q=0.7165). None has q<0.05."
+  },
+  {
+   "id": "g07v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g07v1.r09",
+    "g07v1.r26"
+   ],
+   "rationale": "Target has two mr_colon records (q=1.0, 0.829) and no mr_plasma record. Neither has q<0.05. The sigmoid colon record belongs to another entity, so I excluded it."
+  },
+  {
+   "id": "g06v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g06v1.r07",
+    "g06v1.r13"
+   ],
+   "rationale": "Target has two mr_colon records (q=0.918, 0.984), and neither has q<0.05. The transverse colon record belongs to another entity, so I excluded it."
+  },
+  {
+   "id": "g09v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "Target has no mr_plasma or mr_colon records. It has only drug_response records, which the genetic_support definition doesn't use."
+  }
+ ],
+ "elapsed_s": 4.3
+}

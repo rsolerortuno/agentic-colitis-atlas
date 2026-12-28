@@ -1,0 +1,276 @@
+{
+ "study_hash": "e1d2b8b239cd45ff",
+ "prompt_sha256": "31114f99fece44058a04607c3c206d19f9af5f5ce294ceb999efa0fe1b4f1a84",
+ "status": "ok",
+ "case_ids": [
+  "g10v1",
+  "g04v1",
+  "g06v1",
+  "g01v1",
+  "g05v1",
+  "g07v1",
+  "g03v1",
+  "g12v1",
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.00403251,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 12259,
+  "cache_read_input_tokens": 10581,
+  "output_tokens": 2949,
+  "output_tokens_details": {
+   "thinking_tokens": 1294
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12259,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1370,
+    "cache_read_input_tokens": 10581,
+    "cache_creation_input_tokens": 1678,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1678
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 2949,
+   "cacheReadInputTokens": 10581,
+   "cacheCreationInputTokens": 12259,
+   "webSearchRequests": 0,
+   "costUSD": 0.00403251,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1294,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12259,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g10v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g10v1.r20\"],\"rationale\":\"ENTITY_07 composition_adjusted: adjusted_padj 0.4, not below 0.05, so the adjusted change is not significant. The bulk change is attributable to composition.\"},{\"id\":\"g04v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v1.r29\"],\"rationale\":\"ENTITY_60 composition_adjusted: adjusted_padj 3.43e-08, same sign as unadjusted. Retained ratio about 1.04 (>=0.5), so the change is tissue-intrinsic.\"},{\"id\":\"g06v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g06v1.r28\"],\"rationale\":\"ENTITY_73 composition_adjusted: adjusted_padj 2.92e-05, same sign as unadjusted. Retained ratio about 1.05 (>=0.5), so the change is tissue-intrinsic.\"},{\"id\":\"g01v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v1.r17\"],\"rationale\":\"ENTITY_37 composition_adjusted: adjusted_padj 0.0311, same sign as unadjusted. Retained ratio about 0.89 (>=0.5), so the change is tissue-intrinsic.\"},{\"id\":\"g05v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v1.r06\"],\"rationale\":\"ENTITY_46 composition_adjusted: adjusted_padj 8.14e-09, same sign as unadjusted. Retained ratio about 0.61 (>=0.5), so the change is tissue-intrinsic.\"},{\"id\":\"g07v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g07v1.r08\"],\"rationale\":\"ENTITY_41 composition_adjusted: adjusted_padj 0.195, not significant. The bulk change is attributable to composition rather than tissue-intrinsic.\"},{\"id\":\"g03v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v1.r18\"],\"rationale\":\"ENTITY_93 composition_adjusted: adjusted_padj 0.000835, same sign as unadjusted. Retained ratio about 0.67 (>=0.5), so the change is tissue-intrinsic.\"},{\"id\":\"g12v1\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g12v1.r18\"],\"rationale\":\"ENTITY_68 composition_adjusted: adjusted_padj 0.0087, significant and same sign. Retained ratio about 0.30 (<0.5), so only partly independent of composition.\"},{\"id\":\"g11v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g11v1.r33\"],\"rationale\":\"ENTITY_05 composition_adjusted: adjusted_padj 0.4, not significant. The bulk change is attributable to composition.\"},{\"id\":\"g09v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g09v1.r05\"],\"rationale\":\"ENTITY_88 composition_adjusted: adjusted change reverses sign (-0.231 vs unadjusted +0.2057). Reversed changes are not significant by definition, so no.\"},{\"id\":\"g08v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g08v1.r17\"],\"rationale\":\"ENTITY_19 composition_adjusted: adjusted_padj 0.3335, not significant. The bulk change is attributable to composition.\"},{\"id\":\"g02v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g02v1.r07\"],\"rationale\":\"ENTITY_96 composition_adjusted: adjusted_padj 0.4, not significant. The bulk change is attributable to composition.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g10v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g10v1.r20"
+    ],
+    "rationale": "ENTITY_07 composition_adjusted: adjusted_padj 0.4, not below 0.05, so the adjusted change is not significant. The bulk change is attributable to composition."
+   },
+   {
+    "id": "g04v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v1.r29"
+    ],
+    "rationale": "ENTITY_60 composition_adjusted: adjusted_padj 3.43e-08, same sign as unadjusted. Retained ratio about 1.04 (>=0.5), so the change is tissue-intrinsic."
+   },
+   {
+    "id": "g06v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g06v1.r28"
+    ],
+    "rationale": "ENTITY_73 composition_adjusted: adjusted_padj 2.92e-05, same sign as unadjusted. Retained ratio about 1.05 (>=0.5), so the change is tissue-intrinsic."
+   },
+   {
+    "id": "g01v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v1.r17"
+    ],
+    "rationale": "ENTITY_37 composition_adjusted: adjusted_padj 0.0311, same sign as unadjusted. Retained ratio about 0.89 (>=0.5), so the change is tissue-intrinsic."
+   },
+   {
+    "id": "g05v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v1.r06"
+    ],
+    "rationale": "ENTITY_46 composition_adjusted: adjusted_padj 8.14e-09, same sign as unadjusted. Retained ratio about 0.61 (>=0.5), so the change is tissue-intrinsic."
+   },
+   {
+    "id": "g07v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g07v1.r08"
+    ],
+    "rationale": "ENTITY_41 composition_adjusted: adjusted_padj 0.195, not significant. The bulk change is attributable to composition rather than tissue-intrinsic."
+   },
+   {
+    "id": "g03v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v1.r18"
+    ],
+    "rationale": "ENTITY_93 composition_adjusted: adjusted_padj 0.000835, same sign as unadjusted. Retained ratio about 0.67 (>=0.5), so the change is tissue-intrinsic."
+   },
+   {
+    "id": "g12v1",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g12v1.r18"
+    ],
+    "rationale": "ENTITY_68 composition_adjusted: adjusted_padj 0.0087, significant and same sign. Retained ratio about 0.30 (<0.5), so only partly independent of composition."
+   },
+   {
+    "id": "g11v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g11v1.r33"
+    ],
+    "rationale": "ENTITY_05 composition_adjusted: adjusted_padj 0.4, not significant. The bulk change is attributable to composition."
+   },
+   {
+    "id": "g09v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g09v1.r05"
+    ],
+    "rationale": "ENTITY_88 composition_adjusted: adjusted change reverses sign (-0.231 vs unadjusted +0.2057). Reversed changes are not significant by definition, so no."
+   },
+   {
+    "id": "g08v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g08v1.r17"
+    ],
+    "rationale": "ENTITY_19 composition_adjusted: adjusted_padj 0.3335, not significant. The bulk change is attributable to composition."
+   },
+   {
+    "id": "g02v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g02v1.r07"
+    ],
+    "rationale": "ENTITY_96 composition_adjusted: adjusted_padj 0.4, not significant. The bulk change is attributable to composition."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g10v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g10v1.r20"
+   ],
+   "rationale": "ENTITY_07 composition_adjusted: adjusted_padj 0.4, not below 0.05, so the adjusted change is not significant. The bulk change is attributable to composition."
+  },
+  {
+   "id": "g04v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v1.r29"
+   ],
+   "rationale": "ENTITY_60 composition_adjusted: adjusted_padj 3.43e-08, same sign as unadjusted. Retained ratio about 1.04 (>=0.5), so the change is tissue-intrinsic."
+  },
+  {
+   "id": "g06v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g06v1.r28"
+   ],
+   "rationale": "ENTITY_73 composition_adjusted: adjusted_padj 2.92e-05, same sign as unadjusted. Retained ratio about 1.05 (>=0.5), so the change is tissue-intrinsic."
+  },
+  {
+   "id": "g01v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v1.r17"
+   ],
+   "rationale": "ENTITY_37 composition_adjusted: adjusted_padj 0.0311, same sign as unadjusted. Retained ratio about 0.89 (>=0.5), so the change is tissue-intrinsic."
+  },
+  {
+   "id": "g05v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v1.r06"
+   ],
+   "rationale": "ENTITY_46 composition_adjusted: adjusted_padj 8.14e-09, same sign as unadjusted. Retained ratio about 0.61 (>=0.5), so the change is tissue-intrinsic."
+  },
+  {
+   "id": "g07v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g07v1.r08"
+   ],
+   "rationale": "ENTITY_41 composition_adjusted: adjusted_padj 0.195, not significant. The bulk change is attributable to composition rather than tissue-intrinsic."
+  },
+  {
+   "id": "g03v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v1.r18"
+   ],
+   "rationale": "ENTITY_93 composition_adjusted: adjusted_padj 0.000835, same sign as unadjusted. Retained ratio about 0.67 (>=0.5), so the change is tissue-intrinsic."
+  },
+  {
+   "id": "g12v1",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g12v1.r18"
+   ],
+   "rationale": "ENTITY_68 composition_adjusted: adjusted_padj 0.0087, significant and same sign. Retained ratio about 0.30 (<0.5), so only partly independent of composition."
+  },
+  {
+   "id": "g11v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g11v1.r33"
+   ],
+   "rationale": "ENTITY_05 composition_adjusted: adjusted_padj 0.4, not significant. The bulk change is attributable to composition."
+  },
+  {
+   "id": "g09v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g09v1.r05"
+   ],
+   "rationale": "ENTITY_88 composition_adjusted: adjusted change reverses sign (-0.231 vs unadjusted +0.2057). Reversed changes are not significant by definition, so no."
+  },
+  {
+   "id": "g08v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g08v1.r17"
+   ],
+   "rationale": "ENTITY_19 composition_adjusted: adjusted_padj 0.3335, not significant. The bulk change is attributable to composition."
+  },
+  {
+   "id": "g02v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g02v1.r07"
+   ],
+   "rationale": "ENTITY_96 composition_adjusted: adjusted_padj 0.4, not significant. The bulk change is attributable to composition."
+  }
+ ],
+ "elapsed_s": 12.7
+}

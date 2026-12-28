@@ -1,0 +1,264 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "d84e96c9e5a270836d4082f67de911242c0bc658153538b09bbdd64cd3b0c11c",
+ "status": "ok",
+ "case_ids": [
+  "g07v0",
+  "g05v0",
+  "g11v0",
+  "g12v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.081098,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 15146,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2051,
+  "output_tokens_details": {
+   "thinking_tokens": 870
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15146,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2051,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 15146,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 15146
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2051,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 15146,
+   "webSearchRequests": 0,
+   "costUSD": 0.081098,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 870,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 15146,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g07v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g07v0.r09\",\"g07v0.r07\",\"g07v0.r11\",\"g07v0.r16\",\"g07v0.r24\",\"g07v0.r32\",\"g07v0.r18\",\"g07v0.r02\",\"g07v0.r17\",\"g07v0.r10\",\"g07v0.r26\"],\"rationale\":\"Up in bulk (padj 4e-7) with 7 cohorts significantly up and none opposite. Composition-adjusted change is not significant (padj 0.195), so it reflects cell influx. Internal protein, no vital enrichment, MR q>0.05.\"},{\"id\":\"g05v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g05v0.r19\",\"g05v0.r09\",\"g05v0.r12\",\"g05v0.r14\",\"g05v0.r16\",\"g05v0.r21\",\"g05v0.r25\",\"g05v0.r04\",\"g05v0.r01\",\"g05v0.r26\",\"g05v0.r02\"],\"rationale\":\"Down in bulk (padj 9e-5). Six cohorts are significantly down and none are up. The adjusted change is significant and retains 0.61 of its size. Surface call is unknown, vital protein is not enriched, and MR q is 1.0.\"},{\"id\":\"g11v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"insufficient\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g11v0.r17\",\"g11v0.r02\",\"g11v0.r14\",\"g11v0.r26\",\"g11v0.r28\",\"g11v0.r31\",\"g11v0.r25\",\"g11v0.r18\",\"g11v0.r04\",\"g11v0.r09\",\"g11v0.r22\",\"g11v0.r24\"],\"rationale\":\"Up in bulk and replicated in 5 cohorts. The adjusted change is significant but retains only 0.24, so tissue-intrinsic is insufficient. Surface call is unknown, the protein is vital-organ enriched, and MR q>0.05. No rule gives a firmer verdict.\"},{\"id\":\"g12v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"no\",\"tissue_intrinsic\":\"insufficient\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g12v0.r16\",\"g12v0.r03\",\"g12v0.r09\",\"g12v0.r21\",\"g12v0.r23\",\"g12v0.r26\",\"g12v0.r04\",\"g12v0.r22\"],\"rationale\":\"Down in bulk (padj 0.0144), but GSE165512 is significantly up, which is the opposite direction, so replication fails. The adjusted change retains only 0.30, so tissue-intrinsic is insufficient. Surface call is unknown and there are no MR records. No verdict rule applies.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g07v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "no",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g07v0.r09",
+     "g07v0.r07",
+     "g07v0.r11",
+     "g07v0.r16",
+     "g07v0.r24",
+     "g07v0.r32",
+     "g07v0.r18",
+     "g07v0.r02",
+     "g07v0.r17",
+     "g07v0.r10",
+     "g07v0.r26"
+    ],
+    "rationale": "Up in bulk (padj 4e-7) with 7 cohorts significantly up and none opposite. Composition-adjusted change is not significant (padj 0.195), so it reflects cell influx. Internal protein, no vital enrichment, MR q>0.05."
+   },
+   {
+    "id": "g05v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g05v0.r19",
+     "g05v0.r09",
+     "g05v0.r12",
+     "g05v0.r14",
+     "g05v0.r16",
+     "g05v0.r21",
+     "g05v0.r25",
+     "g05v0.r04",
+     "g05v0.r01",
+     "g05v0.r26",
+     "g05v0.r02"
+    ],
+    "rationale": "Down in bulk (padj 9e-5). Six cohorts are significantly down and none are up. The adjusted change is significant and retains 0.61 of its size. Surface call is unknown, vital protein is not enriched, and MR q is 1.0."
+   },
+   {
+    "id": "g11v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "insufficient",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g11v0.r17",
+     "g11v0.r02",
+     "g11v0.r14",
+     "g11v0.r26",
+     "g11v0.r28",
+     "g11v0.r31",
+     "g11v0.r25",
+     "g11v0.r18",
+     "g11v0.r04",
+     "g11v0.r09",
+     "g11v0.r22",
+     "g11v0.r24"
+    ],
+    "rationale": "Up in bulk and replicated in 5 cohorts. The adjusted change is significant but retains only 0.24, so tissue-intrinsic is insufficient. Surface call is unknown, the protein is vital-organ enriched, and MR q>0.05. No rule gives a firmer verdict."
+   },
+   {
+    "id": "g12v0",
+    "up_in_inflamed": "no",
+    "replicated": "no",
+    "tissue_intrinsic": "insufficient",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g12v0.r16",
+     "g12v0.r03",
+     "g12v0.r09",
+     "g12v0.r21",
+     "g12v0.r23",
+     "g12v0.r26",
+     "g12v0.r04",
+     "g12v0.r22"
+    ],
+    "rationale": "Down in bulk (padj 0.0144), but GSE165512 is significantly up, which is the opposite direction, so replication fails. The adjusted change retains only 0.30, so tissue-intrinsic is insufficient. Surface call is unknown and there are no MR records. No verdict rule applies."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g07v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "no",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g07v0.r09",
+    "g07v0.r07",
+    "g07v0.r11",
+    "g07v0.r16",
+    "g07v0.r24",
+    "g07v0.r32",
+    "g07v0.r18",
+    "g07v0.r02",
+    "g07v0.r17",
+    "g07v0.r10",
+    "g07v0.r26"
+   ],
+   "rationale": "Up in bulk (padj 4e-7) with 7 cohorts significantly up and none opposite. Composition-adjusted change is not significant (padj 0.195), so it reflects cell influx. Internal protein, no vital enrichment, MR q>0.05."
+  },
+  {
+   "id": "g05v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g05v0.r19",
+    "g05v0.r09",
+    "g05v0.r12",
+    "g05v0.r14",
+    "g05v0.r16",
+    "g05v0.r21",
+    "g05v0.r25",
+    "g05v0.r04",
+    "g05v0.r01",
+    "g05v0.r26",
+    "g05v0.r02"
+   ],
+   "rationale": "Down in bulk (padj 9e-5). Six cohorts are significantly down and none are up. The adjusted change is significant and retains 0.61 of its size. Surface call is unknown, vital protein is not enriched, and MR q is 1.0."
+  },
+  {
+   "id": "g11v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "insufficient",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g11v0.r17",
+    "g11v0.r02",
+    "g11v0.r14",
+    "g11v0.r26",
+    "g11v0.r28",
+    "g11v0.r31",
+    "g11v0.r25",
+    "g11v0.r18",
+    "g11v0.r04",
+    "g11v0.r09",
+    "g11v0.r22",
+    "g11v0.r24"
+   ],
+   "rationale": "Up in bulk and replicated in 5 cohorts. The adjusted change is significant but retains only 0.24, so tissue-intrinsic is insufficient. Surface call is unknown, the protein is vital-organ enriched, and MR q>0.05. No rule gives a firmer verdict."
+  },
+  {
+   "id": "g12v0",
+   "up_in_inflamed": "no",
+   "replicated": "no",
+   "tissue_intrinsic": "insufficient",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g12v0.r16",
+    "g12v0.r03",
+    "g12v0.r09",
+    "g12v0.r21",
+    "g12v0.r23",
+    "g12v0.r26",
+    "g12v0.r04",
+    "g12v0.r22"
+   ],
+   "rationale": "Down in bulk (padj 0.0144), but GSE165512 is significantly up, which is the opposite direction, so replication fails. The adjusted change retains only 0.30, so tissue-intrinsic is insufficient. Surface call is unknown and there are no MR records. No verdict rule applies."
+  }
+ ],
+ "elapsed_s": 13.5
+}

@@ -1,0 +1,256 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "6e6529f4ad92e7db53d1414b13556ae4901299d5c48e9cd5525b392469e80c52",
+ "status": "ok",
+ "case_ids": [
+  "g01v1",
+  "g12v1",
+  "g04v1",
+  "g10v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0826533,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 15947,
+  "cache_read_input_tokens": 1013,
+  "output_tokens": 1876,
+  "output_tokens_details": {
+   "thinking_tokens": 672
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 15947,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1876,
+    "cache_read_input_tokens": 1013,
+    "cache_creation_input_tokens": 15947,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 15947
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1876,
+   "cacheReadInputTokens": 1013,
+   "cacheCreationInputTokens": 15947,
+   "webSearchRequests": 0,
+   "costUSD": 0.0826533,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 672,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 15947,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g01v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"no\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g01v1.r18\",\"g01v1.r01\",\"g01v1.r05\",\"g01v1.r09\",\"g01v1.r14\",\"g01v1.r19\",\"g01v1.r25\",\"g01v1.r29\",\"g01v1.r17\",\"g01v1.r12\",\"g01v1.r24\"],\"rationale\":\"Bulk meta is up (padj 0.0014), but five cohorts are significantly down, so replication fails. Adjusted change retains 0.88, so it is tissue-intrinsic. The target is surface and not vital-enriched. It has no MR records. No verdict rule is met, so needs_more_data.\"},{\"id\":\"g12v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"insufficient\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"loss_biomarker\",\"evidence_ids\":[\"g12v1.r30\",\"g12v1.r02\",\"g12v1.r03\",\"g12v1.r04\",\"g12v1.r07\",\"g12v1.r12\",\"g12v1.r13\",\"g12v1.r19\",\"g12v1.r28\",\"g12v1.r18\",\"g12v1.r22\",\"g12v1.r08\"],\"rationale\":\"Bulk meta is down (padj 1e-10) and all eight cohorts are significantly down. Retained fraction is 0.30, so tissue_intrinsic is insufficient. Surface call is unknown. Not vital-enriched. No MR records. Down and replicated gives loss_biomarker.\"},{\"id\":\"g04v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"genetic_support\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g04v1.r29\",\"g04v1.r04\",\"g04v1.r07\",\"g04v1.r02\"],\"rationale\":\"There is no bulk_meta record, so up_in_inflamed and replicated are insufficient. The adjusted change retains 1.04, so it is tissue-intrinsic. Surface call is unknown. The protein is vital-enriched (pancreas). The only MR record has q=0.90. No rule is met, so needs_more_data.\"},{\"id\":\"g10v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"no\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"influx_signal\",\"evidence_ids\":[\"g10v1.r13\",\"g10v1.r07\",\"g10v1.r15\",\"g10v1.r29\",\"g10v1.r30\",\"g10v1.r31\",\"g10v1.r20\",\"g10v1.r03\",\"g10v1.r08\",\"g10v1.r06\",\"g10v1.r11\"],\"rationale\":\"Bulk meta is up and five cohorts are significantly up, none down. The composition-adjusted padj is 0.4, so the change reflects cell composition. Surface call is unknown. Not vital-enriched. MR q values are 0.67 and 1.0. Not tissue-intrinsic, so influx_signal.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g01v1",
+    "up_in_inflamed": "yes",
+    "replicated": "no",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g01v1.r18",
+     "g01v1.r01",
+     "g01v1.r05",
+     "g01v1.r09",
+     "g01v1.r14",
+     "g01v1.r19",
+     "g01v1.r25",
+     "g01v1.r29",
+     "g01v1.r17",
+     "g01v1.r12",
+     "g01v1.r24"
+    ],
+    "rationale": "Bulk meta is up (padj 0.0014), but five cohorts are significantly down, so replication fails. Adjusted change retains 0.88, so it is tissue-intrinsic. The target is surface and not vital-enriched. It has no MR records. No verdict rule is met, so needs_more_data."
+   },
+   {
+    "id": "g12v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "tissue_intrinsic": "insufficient",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "loss_biomarker",
+    "evidence_ids": [
+     "g12v1.r30",
+     "g12v1.r02",
+     "g12v1.r03",
+     "g12v1.r04",
+     "g12v1.r07",
+     "g12v1.r12",
+     "g12v1.r13",
+     "g12v1.r19",
+     "g12v1.r28",
+     "g12v1.r18",
+     "g12v1.r22",
+     "g12v1.r08"
+    ],
+    "rationale": "Bulk meta is down (padj 1e-10) and all eight cohorts are significantly down. Retained fraction is 0.30, so tissue_intrinsic is insufficient. Surface call is unknown. Not vital-enriched. No MR records. Down and replicated gives loss_biomarker."
+   },
+   {
+    "id": "g04v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "genetic_support": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g04v1.r29",
+     "g04v1.r04",
+     "g04v1.r07",
+     "g04v1.r02"
+    ],
+    "rationale": "There is no bulk_meta record, so up_in_inflamed and replicated are insufficient. The adjusted change retains 1.04, so it is tissue-intrinsic. Surface call is unknown. The protein is vital-enriched (pancreas). The only MR record has q=0.90. No rule is met, so needs_more_data."
+   },
+   {
+    "id": "g10v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "no",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "influx_signal",
+    "evidence_ids": [
+     "g10v1.r13",
+     "g10v1.r07",
+     "g10v1.r15",
+     "g10v1.r29",
+     "g10v1.r30",
+     "g10v1.r31",
+     "g10v1.r20",
+     "g10v1.r03",
+     "g10v1.r08",
+     "g10v1.r06",
+     "g10v1.r11"
+    ],
+    "rationale": "Bulk meta is up and five cohorts are significantly up, none down. The composition-adjusted padj is 0.4, so the change reflects cell composition. Surface call is unknown. Not vital-enriched. MR q values are 0.67 and 1.0. Not tissue-intrinsic, so influx_signal."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g01v1",
+   "up_in_inflamed": "yes",
+   "replicated": "no",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g01v1.r18",
+    "g01v1.r01",
+    "g01v1.r05",
+    "g01v1.r09",
+    "g01v1.r14",
+    "g01v1.r19",
+    "g01v1.r25",
+    "g01v1.r29",
+    "g01v1.r17",
+    "g01v1.r12",
+    "g01v1.r24"
+   ],
+   "rationale": "Bulk meta is up (padj 0.0014), but five cohorts are significantly down, so replication fails. Adjusted change retains 0.88, so it is tissue-intrinsic. The target is surface and not vital-enriched. It has no MR records. No verdict rule is met, so needs_more_data."
+  },
+  {
+   "id": "g12v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "tissue_intrinsic": "insufficient",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "loss_biomarker",
+   "evidence_ids": [
+    "g12v1.r30",
+    "g12v1.r02",
+    "g12v1.r03",
+    "g12v1.r04",
+    "g12v1.r07",
+    "g12v1.r12",
+    "g12v1.r13",
+    "g12v1.r19",
+    "g12v1.r28",
+    "g12v1.r18",
+    "g12v1.r22",
+    "g12v1.r08"
+   ],
+   "rationale": "Bulk meta is down (padj 1e-10) and all eight cohorts are significantly down. Retained fraction is 0.30, so tissue_intrinsic is insufficient. Surface call is unknown. Not vital-enriched. No MR records. Down and replicated gives loss_biomarker."
+  },
+  {
+   "id": "g04v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "genetic_support": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g04v1.r29",
+    "g04v1.r04",
+    "g04v1.r07",
+    "g04v1.r02"
+   ],
+   "rationale": "There is no bulk_meta record, so up_in_inflamed and replicated are insufficient. The adjusted change retains 1.04, so it is tissue-intrinsic. Surface call is unknown. The protein is vital-enriched (pancreas). The only MR record has q=0.90. No rule is met, so needs_more_data."
+  },
+  {
+   "id": "g10v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "no",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "influx_signal",
+   "evidence_ids": [
+    "g10v1.r13",
+    "g10v1.r07",
+    "g10v1.r15",
+    "g10v1.r29",
+    "g10v1.r30",
+    "g10v1.r31",
+    "g10v1.r20",
+    "g10v1.r03",
+    "g10v1.r08",
+    "g10v1.r06",
+    "g10v1.r11"
+   ],
+   "rationale": "Bulk meta is up and five cohorts are significantly up, none down. The composition-adjusted padj is 0.4, so the change reflects cell composition. Surface call is unknown. Not vital-enriched. MR q values are 0.67 and 1.0. Not tissue-intrinsic, so influx_signal."
+  }
+ ],
+ "elapsed_s": 11.7
+}

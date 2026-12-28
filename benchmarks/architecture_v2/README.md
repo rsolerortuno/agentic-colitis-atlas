@@ -1,6 +1,6 @@
 # Single agent vs multi-agent: the colitis four-option benchmark (Block 18 v2, X2)
 
-The colitis counterpart of Experiment 1 of the ccRCC architecture benchmark. **Status: built and frozen, pre-registered in `evals/history.md` (2026-12-27); results are added to this file when the runs are done.**
+The colitis counterpart of Experiment 1 of the ccRCC architecture benchmark. **Status: built, frozen by hash and pre-registered in `evals/history.md` (2026-12-27); run on 2026-12-27 and 2026-12-28 (results below).**
 
 **Question.** Does splitting the interpretation of gathered evidence across specialist agents, with or without an orchestrator, beat one agent reading everything, and is it worth its cost?
 
@@ -17,3 +17,6 @@ python -m benchmarks.architecture_v2.evaluate structured                  # or s
 ```
 
 Limits: masked dossiers, definitions given explicitly, one disease, two models; it measures integration under stated rules, not open-ended judgement. Nothing here validates any target.
+
+## Results (2026-12-28)
+Every arm of both versions answered every verdict and every sub-question right (3 replicates, 4 and 12 dossiers per context; no call failed in the final files): the benchmark is at the ceiling and does not tell the arms apart in accuracy. Cost per dossier at 4 per context, with the model tiers: B $0.0201, C $0.0019, D $0.0233; with equal power: B $0.0068 (a second run of the same prompts, cheaper by prompt caching), C $0.0310, D $0.0523. Full tables in `runs_*/results.json`; the entry of results is in `evals/history.md`.

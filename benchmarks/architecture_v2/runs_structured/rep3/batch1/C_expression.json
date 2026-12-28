@@ -1,0 +1,164 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "86795e8847b5b7fb1bc5af6cd8ccaa61bfe3196a37edc75bf0c9586b17713657",
+ "status": "ok",
+ "case_ids": [
+  "g10v1",
+  "g04v1",
+  "g06v1",
+  "g01v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.051568100000000006,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 8931,
+  "cache_read_input_tokens": 8021,
+  "output_tokens": 1503,
+  "output_tokens_details": {
+   "thinking_tokens": 280
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8931,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 633,
+    "cache_read_input_tokens": 8021,
+    "cache_creation_input_tokens": 910,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 910
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 1503,
+   "cacheReadInputTokens": 8021,
+   "cacheCreationInputTokens": 8931,
+   "webSearchRequests": 0,
+   "costUSD": 0.051568100000000006,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 280,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8931,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g10v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g10v1.r13\",\"g10v1.r07\",\"g10v1.r15\",\"g10v1.r29\",\"g10v1.r30\",\"g10v1.r31\"],\"rationale\":\"The bulk meta-analysis is up (log2fc 0.205, padj 3.1e-06). Five cohorts are significantly up (GSE193677, GSE109142, GSE92415, GSE73661, GSE206285). None is significantly down.\"},{\"id\":\"g04v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"ENTITY_60 has no bulk_meta record, so the reference direction is missing. Its cohort_de records alone cannot answer either question.\"},{\"id\":\"g06v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"The only bulk_meta record belongs to ENTITY_97, not the target ENTITY_73. With no target bulk_meta record, both answers are insufficient.\"},{\"id\":\"g01v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"no\",\"evidence_ids\":[\"g01v1.r18\",\"g01v1.r01\",\"g01v1.r05\",\"g01v1.r09\",\"g01v1.r14\",\"g01v1.r19\",\"g01v1.r25\",\"g01v1.r29\"],\"rationale\":\"The bulk meta-analysis is up (log2fc 0.211, padj 0.0014). Two cohorts are significantly up. Four cohorts (GSE165512, GSE16879, GSE109142, GSE117993) are significantly down, which is the opposite direction, so replication fails.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g10v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g10v1.r13",
+     "g10v1.r07",
+     "g10v1.r15",
+     "g10v1.r29",
+     "g10v1.r30",
+     "g10v1.r31"
+    ],
+    "rationale": "The bulk meta-analysis is up (log2fc 0.205, padj 3.1e-06). Five cohorts are significantly up (GSE193677, GSE109142, GSE92415, GSE73661, GSE206285). None is significantly down."
+   },
+   {
+    "id": "g04v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "ENTITY_60 has no bulk_meta record, so the reference direction is missing. Its cohort_de records alone cannot answer either question."
+   },
+   {
+    "id": "g06v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "The only bulk_meta record belongs to ENTITY_97, not the target ENTITY_73. With no target bulk_meta record, both answers are insufficient."
+   },
+   {
+    "id": "g01v1",
+    "up_in_inflamed": "yes",
+    "replicated": "no",
+    "evidence_ids": [
+     "g01v1.r18",
+     "g01v1.r01",
+     "g01v1.r05",
+     "g01v1.r09",
+     "g01v1.r14",
+     "g01v1.r19",
+     "g01v1.r25",
+     "g01v1.r29"
+    ],
+    "rationale": "The bulk meta-analysis is up (log2fc 0.211, padj 0.0014). Two cohorts are significantly up. Four cohorts (GSE165512, GSE16879, GSE109142, GSE117993) are significantly down, which is the opposite direction, so replication fails."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g10v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g10v1.r13",
+    "g10v1.r07",
+    "g10v1.r15",
+    "g10v1.r29",
+    "g10v1.r30",
+    "g10v1.r31"
+   ],
+   "rationale": "The bulk meta-analysis is up (log2fc 0.205, padj 3.1e-06). Five cohorts are significantly up (GSE193677, GSE109142, GSE92415, GSE73661, GSE206285). None is significantly down."
+  },
+  {
+   "id": "g04v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "ENTITY_60 has no bulk_meta record, so the reference direction is missing. Its cohort_de records alone cannot answer either question."
+  },
+  {
+   "id": "g06v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "The only bulk_meta record belongs to ENTITY_97, not the target ENTITY_73. With no target bulk_meta record, both answers are insufficient."
+  },
+  {
+   "id": "g01v1",
+   "up_in_inflamed": "yes",
+   "replicated": "no",
+   "evidence_ids": [
+    "g01v1.r18",
+    "g01v1.r01",
+    "g01v1.r05",
+    "g01v1.r09",
+    "g01v1.r14",
+    "g01v1.r19",
+    "g01v1.r25",
+    "g01v1.r29"
+   ],
+   "rationale": "The bulk meta-analysis is up (log2fc 0.211, padj 0.0014). Two cohorts are significantly up. Four cohorts (GSE165512, GSE16879, GSE109142, GSE117993) are significantly down, which is the opposite direction, so replication fails."
+  }
+ ],
+ "elapsed_s": 9.7
+}

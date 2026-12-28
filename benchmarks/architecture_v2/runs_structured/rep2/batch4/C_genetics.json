@@ -1,0 +1,134 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "fdfcb8caaa964171ec3ece388a6c8cfc33703b7ffdc9106128f1dc04204943c0",
+ "status": "ok",
+ "case_ids": [
+  "g12v0",
+  "g08v0",
+  "g02v0",
+  "g03v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0332435,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 6304,
+  "cache_read_input_tokens": 5895,
+  "output_tokens": 743,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6304,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 411,
+    "cache_read_input_tokens": 5895,
+    "cache_creation_input_tokens": 409,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 409
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 743,
+   "cacheReadInputTokens": 5895,
+   "cacheCreationInputTokens": 6304,
+   "webSearchRequests": 0,
+   "costUSD": 0.0332435,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 6304,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g12v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon records for ENTITY_02; the only MR record belongs to ENTITY_30. Drug_response is not used.\"},{\"id\":\"g08v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No MR records for ENTITY_24; only drug_response records, which the definition does not use.\"},{\"id\":\"g02v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g02v0.r01\",\"g02v0.r22\"],\"rationale\":\"ENTITY_01 has mr_plasma (q=0.83) and mr_colon (q=0.62); neither has q<0.05. The ENTITY_55 record (q=0.07) is another entity and not counted.\"},{\"id\":\"g03v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v0.r28\"],\"rationale\":\"ENTITY_08 has one mr_colon record (q=0.76), which is not below 0.05, so there is no genetic support.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g12v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon records for ENTITY_02; the only MR record belongs to ENTITY_30. Drug_response is not used."
+   },
+   {
+    "id": "g08v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No MR records for ENTITY_24; only drug_response records, which the definition does not use."
+   },
+   {
+    "id": "g02v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g02v0.r01",
+     "g02v0.r22"
+    ],
+    "rationale": "ENTITY_01 has mr_plasma (q=0.83) and mr_colon (q=0.62); neither has q<0.05. The ENTITY_55 record (q=0.07) is another entity and not counted."
+   },
+   {
+    "id": "g03v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v0.r28"
+    ],
+    "rationale": "ENTITY_08 has one mr_colon record (q=0.76), which is not below 0.05, so there is no genetic support."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g12v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon records for ENTITY_02; the only MR record belongs to ENTITY_30. Drug_response is not used."
+  },
+  {
+   "id": "g08v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No MR records for ENTITY_24; only drug_response records, which the definition does not use."
+  },
+  {
+   "id": "g02v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g02v0.r01",
+    "g02v0.r22"
+   ],
+   "rationale": "ENTITY_01 has mr_plasma (q=0.83) and mr_colon (q=0.62); neither has q<0.05. The ENTITY_55 record (q=0.07) is another entity and not counted."
+  },
+  {
+   "id": "g03v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v0.r28"
+   ],
+   "rationale": "ENTITY_08 has one mr_colon record (q=0.76), which is not below 0.05, so there is no genetic support."
+  }
+ ],
+ "elapsed_s": 5.9
+}

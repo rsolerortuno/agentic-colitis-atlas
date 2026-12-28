@@ -1,0 +1,184 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "0c9c1f3c7bfc7e75c92b1104936e6e9815170c0e07b3e3704dbbc105d483fb9c",
+ "status": "ok",
+ "case_ids": [
+  "g08v1",
+  "g10v1",
+  "g02v1",
+  "g04v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0026129000000000005,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 7966,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2039,
+  "output_tokens_details": {
+   "thinking_tokens": 1304
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7966,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2039,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 7966,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7966
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2039,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 7966,
+   "webSearchRequests": 0,
+   "costUSD": 0.0026129000000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1304,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7966,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g08v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g08v1.r04\",\"g08v1.r09\",\"g08v1.r12\",\"g08v1.r16\",\"g08v1.r18\",\"g08v1.r19\",\"g08v1.r21\",\"g08v1.r23\",\"g08v1.r24\"],\"rationale\":\"ENTITY_19 bulk_meta padj 1e-10 with log2fc -0.41, so down in inflamed. Eight cohort_de records for ENTITY_19 have padj<0.05 in the down direction, none up. Entity_43 records were excluded.\"},{\"id\":\"g10v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g10v1.r13\",\"g10v1.r07\",\"g10v1.r15\",\"g10v1.r29\",\"g10v1.r30\",\"g10v1.r31\"],\"rationale\":\"ENTITY_07 bulk_meta padj 3.1e-6 with log2fc +0.21, so up in inflamed. Five cohort_de records have padj<0.05 in the up direction, none down. Other entities excluded.\"},{\"id\":\"g02v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g02v1.r08\",\"g02v1.r03\",\"g02v1.r10\",\"g02v1.r14\",\"g02v1.r20\",\"g02v1.r25\",\"g02v1.r28\",\"g02v1.r32\"],\"rationale\":\"ENTITY_96 bulk_meta padj 1.7e-23 with log2fc +2.83, so up in inflamed. Seven cohort_de records for ENTITY_96 have padj<0.05 in the up direction, none down.\"},{\"id\":\"g04v1\",\"up_in_inflamed\":\"insufficient\",\"replicated\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No bulk_meta record exists for ENTITY_60, so the reference direction is missing. Both up_in_inflamed and replicated are insufficient, though ENTITY_60 cohort_de records exist.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g08v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g08v1.r04",
+     "g08v1.r09",
+     "g08v1.r12",
+     "g08v1.r16",
+     "g08v1.r18",
+     "g08v1.r19",
+     "g08v1.r21",
+     "g08v1.r23",
+     "g08v1.r24"
+    ],
+    "rationale": "ENTITY_19 bulk_meta padj 1e-10 with log2fc -0.41, so down in inflamed. Eight cohort_de records for ENTITY_19 have padj<0.05 in the down direction, none up. Entity_43 records were excluded."
+   },
+   {
+    "id": "g10v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g10v1.r13",
+     "g10v1.r07",
+     "g10v1.r15",
+     "g10v1.r29",
+     "g10v1.r30",
+     "g10v1.r31"
+    ],
+    "rationale": "ENTITY_07 bulk_meta padj 3.1e-6 with log2fc +0.21, so up in inflamed. Five cohort_de records have padj<0.05 in the up direction, none down. Other entities excluded."
+   },
+   {
+    "id": "g02v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g02v1.r08",
+     "g02v1.r03",
+     "g02v1.r10",
+     "g02v1.r14",
+     "g02v1.r20",
+     "g02v1.r25",
+     "g02v1.r28",
+     "g02v1.r32"
+    ],
+    "rationale": "ENTITY_96 bulk_meta padj 1.7e-23 with log2fc +2.83, so up in inflamed. Seven cohort_de records for ENTITY_96 have padj<0.05 in the up direction, none down."
+   },
+   {
+    "id": "g04v1",
+    "up_in_inflamed": "insufficient",
+    "replicated": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No bulk_meta record exists for ENTITY_60, so the reference direction is missing. Both up_in_inflamed and replicated are insufficient, though ENTITY_60 cohort_de records exist."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g08v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g08v1.r04",
+    "g08v1.r09",
+    "g08v1.r12",
+    "g08v1.r16",
+    "g08v1.r18",
+    "g08v1.r19",
+    "g08v1.r21",
+    "g08v1.r23",
+    "g08v1.r24"
+   ],
+   "rationale": "ENTITY_19 bulk_meta padj 1e-10 with log2fc -0.41, so down in inflamed. Eight cohort_de records for ENTITY_19 have padj<0.05 in the down direction, none up. Entity_43 records were excluded."
+  },
+  {
+   "id": "g10v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g10v1.r13",
+    "g10v1.r07",
+    "g10v1.r15",
+    "g10v1.r29",
+    "g10v1.r30",
+    "g10v1.r31"
+   ],
+   "rationale": "ENTITY_07 bulk_meta padj 3.1e-6 with log2fc +0.21, so up in inflamed. Five cohort_de records have padj<0.05 in the up direction, none down. Other entities excluded."
+  },
+  {
+   "id": "g02v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g02v1.r08",
+    "g02v1.r03",
+    "g02v1.r10",
+    "g02v1.r14",
+    "g02v1.r20",
+    "g02v1.r25",
+    "g02v1.r28",
+    "g02v1.r32"
+   ],
+   "rationale": "ENTITY_96 bulk_meta padj 1.7e-23 with log2fc +2.83, so up in inflamed. Seven cohort_de records for ENTITY_96 have padj<0.05 in the up direction, none down."
+  },
+  {
+   "id": "g04v1",
+   "up_in_inflamed": "insufficient",
+   "replicated": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No bulk_meta record exists for ENTITY_60, so the reference direction is missing. Both up_in_inflamed and replicated are insufficient, though ENTITY_60 cohort_de records exist."
+  }
+ ],
+ "elapsed_s": 9.3
+}

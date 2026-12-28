@@ -1,0 +1,146 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "3244bda775ecec3ac0e098d6c1173b1548d49e2e6c9a91adb622706b032408ae",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g08v1",
+  "g03v1",
+  "g02v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0318871,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5863,
+  "cache_read_input_tokens": 5371,
+  "output_tokens": 789,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5863,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 428,
+    "cache_read_input_tokens": 5371,
+    "cache_creation_input_tokens": 492,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 492
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 789,
+   "cacheReadInputTokens": 5371,
+   "cacheCreationInputTokens": 5863,
+   "webSearchRequests": 0,
+   "costUSD": 0.0318871,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5863,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v1.r06\"],\"rationale\":\"ENTITY_46 adjusted padj 8.1e-09, same sign as unadjusted; retained = 0.5951/0.9727 = 0.61, at least 0.5.\"},{\"id\":\"g08v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g08v1.r17\"],\"rationale\":\"ENTITY_19 adjusted padj 0.33 is not significant, so the bulk change reflects composition.\"},{\"id\":\"g03v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g03v1.r18\"],\"rationale\":\"ENTITY_93 adjusted padj 0.000835, same sign; retained = 0.1772/0.2655 = 0.67, at least 0.5.\"},{\"id\":\"g02v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g02v1.r07\"],\"rationale\":\"ENTITY_96 adjusted padj 0.4 is not significant, so the change is not tissue-intrinsic.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v1.r06"
+    ],
+    "rationale": "ENTITY_46 adjusted padj 8.1e-09, same sign as unadjusted; retained = 0.5951/0.9727 = 0.61, at least 0.5."
+   },
+   {
+    "id": "g08v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g08v1.r17"
+    ],
+    "rationale": "ENTITY_19 adjusted padj 0.33 is not significant, so the bulk change reflects composition."
+   },
+   {
+    "id": "g03v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g03v1.r18"
+    ],
+    "rationale": "ENTITY_93 adjusted padj 0.000835, same sign; retained = 0.1772/0.2655 = 0.67, at least 0.5."
+   },
+   {
+    "id": "g02v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g02v1.r07"
+    ],
+    "rationale": "ENTITY_96 adjusted padj 0.4 is not significant, so the change is not tissue-intrinsic."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v1.r06"
+   ],
+   "rationale": "ENTITY_46 adjusted padj 8.1e-09, same sign as unadjusted; retained = 0.5951/0.9727 = 0.61, at least 0.5."
+  },
+  {
+   "id": "g08v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g08v1.r17"
+   ],
+   "rationale": "ENTITY_19 adjusted padj 0.33 is not significant, so the bulk change reflects composition."
+  },
+  {
+   "id": "g03v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g03v1.r18"
+   ],
+   "rationale": "ENTITY_93 adjusted padj 0.000835, same sign; retained = 0.1772/0.2655 = 0.67, at least 0.5."
+  },
+  {
+   "id": "g02v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g02v1.r07"
+   ],
+   "rationale": "ENTITY_96 adjusted padj 0.4 is not significant, so the change is not tissue-intrinsic."
+  }
+ ],
+ "elapsed_s": 11.5,
+ "previous_attempt": {
+  "status": "quota",
+  "error": null,
+  "cost_usd": 0,
+  "elapsed_s": 4.3
+ }
+}

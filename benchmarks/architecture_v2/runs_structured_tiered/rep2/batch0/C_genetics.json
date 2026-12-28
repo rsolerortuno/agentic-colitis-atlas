@@ -1,0 +1,142 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "5be5235489b3667d4a5d5d725c2084c811888581306a2af4db3c2f728afcc746",
+ "status": "ok",
+ "case_ids": [
+  "g05v0",
+  "g01v0",
+  "g06v0",
+  "g11v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0017325,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6379,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 913,
+  "output_tokens_details": {
+   "thinking_tokens": 403
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6379,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 913,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 6379,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6379
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 913,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 6379,
+   "webSearchRequests": 0,
+   "costUSD": 0.0017325,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 403,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 6379,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v0.r02\"],\"rationale\":\"One mr_colon record for ENTITY_42 (goblet cells, Wald ratio, q=1.0) exists, and none reaches q<0.05. The other mr_colon record concerns ENTITY_66, so it is excluded.\"},{\"id\":\"g01v0\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon record exists for ENTITY_95. Only drug_response records are present, which are not genetic evidence, so support cannot be assessed.\"},{\"id\":\"g06v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g06v0.r12\",\"g06v0.r24\"],\"rationale\":\"Two mr_colon records for ENTITY_20 exist (RBFOX1+ colonocytes q=0.9179; GTEx sigmoid colon q=0.9844). Neither reaches q<0.05.\"},{\"id\":\"g11v0\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g11v0.r09\",\"g11v0.r22\",\"g11v0.r24\"],\"rationale\":\"ENTITY_47 has mr_colon records (goblet q=1.0; transverse colon q=0.9043) and one mr_plasma record (q=0.7165). None reaches q<0.05.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v0.r02"
+    ],
+    "rationale": "One mr_colon record for ENTITY_42 (goblet cells, Wald ratio, q=1.0) exists, and none reaches q<0.05. The other mr_colon record concerns ENTITY_66, so it is excluded."
+   },
+   {
+    "id": "g01v0",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon record exists for ENTITY_95. Only drug_response records are present, which are not genetic evidence, so support cannot be assessed."
+   },
+   {
+    "id": "g06v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g06v0.r12",
+     "g06v0.r24"
+    ],
+    "rationale": "Two mr_colon records for ENTITY_20 exist (RBFOX1+ colonocytes q=0.9179; GTEx sigmoid colon q=0.9844). Neither reaches q<0.05."
+   },
+   {
+    "id": "g11v0",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g11v0.r09",
+     "g11v0.r22",
+     "g11v0.r24"
+    ],
+    "rationale": "ENTITY_47 has mr_colon records (goblet q=1.0; transverse colon q=0.9043) and one mr_plasma record (q=0.7165). None reaches q<0.05."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v0.r02"
+   ],
+   "rationale": "One mr_colon record for ENTITY_42 (goblet cells, Wald ratio, q=1.0) exists, and none reaches q<0.05. The other mr_colon record concerns ENTITY_66, so it is excluded."
+  },
+  {
+   "id": "g01v0",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon record exists for ENTITY_95. Only drug_response records are present, which are not genetic evidence, so support cannot be assessed."
+  },
+  {
+   "id": "g06v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g06v0.r12",
+    "g06v0.r24"
+   ],
+   "rationale": "Two mr_colon records for ENTITY_20 exist (RBFOX1+ colonocytes q=0.9179; GTEx sigmoid colon q=0.9844). Neither reaches q<0.05."
+  },
+  {
+   "id": "g11v0",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g11v0.r09",
+    "g11v0.r22",
+    "g11v0.r24"
+   ],
+   "rationale": "ENTITY_47 has mr_colon records (goblet q=1.0; transverse colon q=0.9043) and one mr_plasma record (q=0.7165). None reaches q<0.05."
+  }
+ ],
+ "elapsed_s": 5.3
+}

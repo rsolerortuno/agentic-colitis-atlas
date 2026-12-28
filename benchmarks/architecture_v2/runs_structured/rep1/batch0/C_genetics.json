@@ -1,0 +1,144 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "2f42b8e041084ebbacb0782b9b4f7f25d343132c3c7fb8fc2e60ceea5f4822f1",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g08v1",
+  "g03v1",
+  "g02v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.026378000000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5706,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 355,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5706,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 355,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5706,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5706
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 355,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5706,
+   "webSearchRequests": 0,
+   "costUSD": 0.026378000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5706,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v1.r26\"],\"rationale\":\"Only one target MR record (mr_colon, q=1.0), not below 0.05, so no genetic support.\"},{\"id\":\"g08v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"No mr_plasma or mr_colon records for ENTITY_19; drug_response is not used.\"},{\"id\":\"g03v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v1.r19\"],\"rationale\":\"One mr_colon record for the target with q=0.7588, not significant.\"},{\"id\":\"g02v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g02v1.r01\",\"g02v1.r12\"],\"rationale\":\"mr_plasma (q=0.83) and mr_colon (q=0.62) both exist, and neither has q<0.05.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v1.r26"
+    ],
+    "rationale": "Only one target MR record (mr_colon, q=1.0), not below 0.05, so no genetic support."
+   },
+   {
+    "id": "g08v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "No mr_plasma or mr_colon records for ENTITY_19; drug_response is not used."
+   },
+   {
+    "id": "g03v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v1.r19"
+    ],
+    "rationale": "One mr_colon record for the target with q=0.7588, not significant."
+   },
+   {
+    "id": "g02v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g02v1.r01",
+     "g02v1.r12"
+    ],
+    "rationale": "mr_plasma (q=0.83) and mr_colon (q=0.62) both exist, and neither has q<0.05."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v1.r26"
+   ],
+   "rationale": "Only one target MR record (mr_colon, q=1.0), not below 0.05, so no genetic support."
+  },
+  {
+   "id": "g08v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "No mr_plasma or mr_colon records for ENTITY_19; drug_response is not used."
+  },
+  {
+   "id": "g03v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v1.r19"
+   ],
+   "rationale": "One mr_colon record for the target with q=0.7588, not significant."
+  },
+  {
+   "id": "g02v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g02v1.r01",
+    "g02v1.r12"
+   ],
+   "rationale": "mr_plasma (q=0.83) and mr_colon (q=0.62) both exist, and neither has q<0.05."
+  }
+ ],
+ "elapsed_s": 6.3,
+ "previous_attempt": {
+  "status": "quota",
+  "error": null,
+  "cost_usd": 0,
+  "elapsed_s": 2.5
+ }
+}

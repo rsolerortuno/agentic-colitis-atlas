@@ -1,0 +1,192 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "936b69ba795cd014da04e00ee3787f1092520cc2efe602c91fb7e39680d05467",
+ "status": "ok",
+ "case_ids": [
+  "g07v0",
+  "g05v0",
+  "g11v0",
+  "g12v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.04548,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8789,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1032,
+  "output_tokens_details": {
+   "thinking_tokens": 390
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8789,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1032,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8789,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8789
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1032,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 8789,
+   "webSearchRequests": 0,
+   "costUSD": 0.04548,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 390,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8789,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g07v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g07v0.r09\",\"g07v0.r07\",\"g07v0.r11\",\"g07v0.r16\",\"g07v0.r24\",\"g07v0.r29\",\"g07v0.r30\",\"g07v0.r32\"],\"rationale\":\"Bulk meta log2fc 1.27, padj 4e-7. Seven cohorts significantly up, one non-significant (GSE16879), none opposite.\"},{\"id\":\"g05v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g05v0.r19\",\"g05v0.r09\",\"g05v0.r12\",\"g05v0.r14\",\"g05v0.r16\",\"g05v0.r21\",\"g05v0.r25\"],\"rationale\":\"Bulk meta log2fc -0.67, padj 9e-5. Six cohorts significantly down, none significantly up.\"},{\"id\":\"g11v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g11v0.r17\",\"g11v0.r02\",\"g11v0.r14\",\"g11v0.r26\",\"g11v0.r28\",\"g11v0.r31\"],\"rationale\":\"Bulk meta log2fc 0.71, padj 1.9e-6. Five cohorts significantly up, none significantly down.\"},{\"id\":\"g12v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"no\",\"evidence_ids\":[\"g12v0.r16\",\"g12v0.r03\",\"g12v0.r09\",\"g12v0.r21\",\"g12v0.r23\"],\"rationale\":\"Bulk meta log2fc -0.187, padj 0.014 (down). GSE165512 is significantly up (padj 0.0404), opposite to the reference direction, so replication fails.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g07v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g07v0.r09",
+     "g07v0.r07",
+     "g07v0.r11",
+     "g07v0.r16",
+     "g07v0.r24",
+     "g07v0.r29",
+     "g07v0.r30",
+     "g07v0.r32"
+    ],
+    "rationale": "Bulk meta log2fc 1.27, padj 4e-7. Seven cohorts significantly up, one non-significant (GSE16879), none opposite."
+   },
+   {
+    "id": "g05v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g05v0.r19",
+     "g05v0.r09",
+     "g05v0.r12",
+     "g05v0.r14",
+     "g05v0.r16",
+     "g05v0.r21",
+     "g05v0.r25"
+    ],
+    "rationale": "Bulk meta log2fc -0.67, padj 9e-5. Six cohorts significantly down, none significantly up."
+   },
+   {
+    "id": "g11v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g11v0.r17",
+     "g11v0.r02",
+     "g11v0.r14",
+     "g11v0.r26",
+     "g11v0.r28",
+     "g11v0.r31"
+    ],
+    "rationale": "Bulk meta log2fc 0.71, padj 1.9e-6. Five cohorts significantly up, none significantly down."
+   },
+   {
+    "id": "g12v0",
+    "up_in_inflamed": "no",
+    "replicated": "no",
+    "evidence_ids": [
+     "g12v0.r16",
+     "g12v0.r03",
+     "g12v0.r09",
+     "g12v0.r21",
+     "g12v0.r23"
+    ],
+    "rationale": "Bulk meta log2fc -0.187, padj 0.014 (down). GSE165512 is significantly up (padj 0.0404), opposite to the reference direction, so replication fails."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g07v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g07v0.r09",
+    "g07v0.r07",
+    "g07v0.r11",
+    "g07v0.r16",
+    "g07v0.r24",
+    "g07v0.r29",
+    "g07v0.r30",
+    "g07v0.r32"
+   ],
+   "rationale": "Bulk meta log2fc 1.27, padj 4e-7. Seven cohorts significantly up, one non-significant (GSE16879), none opposite."
+  },
+  {
+   "id": "g05v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g05v0.r19",
+    "g05v0.r09",
+    "g05v0.r12",
+    "g05v0.r14",
+    "g05v0.r16",
+    "g05v0.r21",
+    "g05v0.r25"
+   ],
+   "rationale": "Bulk meta log2fc -0.67, padj 9e-5. Six cohorts significantly down, none significantly up."
+  },
+  {
+   "id": "g11v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g11v0.r17",
+    "g11v0.r02",
+    "g11v0.r14",
+    "g11v0.r26",
+    "g11v0.r28",
+    "g11v0.r31"
+   ],
+   "rationale": "Bulk meta log2fc 0.71, padj 1.9e-6. Five cohorts significantly up, none significantly down."
+  },
+  {
+   "id": "g12v0",
+   "up_in_inflamed": "no",
+   "replicated": "no",
+   "evidence_ids": [
+    "g12v0.r16",
+    "g12v0.r03",
+    "g12v0.r09",
+    "g12v0.r21",
+    "g12v0.r23"
+   ],
+   "rationale": "Bulk meta log2fc -0.187, padj 0.014 (down). GSE165512 is significantly up (padj 0.0404), opposite to the reference direction, so replication fails."
+  }
+ ],
+ "elapsed_s": 8.0
+}

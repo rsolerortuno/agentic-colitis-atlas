@@ -1,0 +1,186 @@
+{
+ "tag": "structured_load12_tiered",
+ "replicates": [
+  "rep1",
+  "rep2",
+  "rep3"
+ ],
+ "cases": 24,
+ "arms": {
+  "B": {
+   "case_answers": 72,
+   "answered": 1.0,
+   "verdict_accuracy": 1.0,
+   "subquestion_accuracy": 1.0,
+   "all_seven_correct": 1.0,
+   "per_question": {
+    "up_in_inflamed": 1.0,
+    "replicated": 1.0,
+    "tissue_intrinsic": 1.0,
+    "surface_accessible": 1.0,
+    "vital_safety_concern": 1.0,
+    "genetic_support": 1.0
+   },
+   "native_verdict_accuracy": 1.0,
+   "counterfactual_verdict_accuracy": 1.0,
+   "confident_errors_per_case": 0.0,
+   "over_abstentions_per_case": 0.0,
+   "false_target_candidates": 0,
+   "other_entity_citation_rate": 0.0,
+   "cost_usd_total": 1.268,
+   "cost_usd_per_case": 0.0176,
+   "cost_usd_per_correct_verdict": 0.0176,
+   "output_tokens_per_case": 448.3,
+   "wall_s_per_case": 2.54,
+   "cost_usd_by_model": {
+    "claude-sonnet-5-5": 1.2678
+   },
+   "calls": 6,
+   "failed_calls": 0
+  },
+  "C": {
+   "case_answers": 72,
+   "answered": 1.0,
+   "verdict_accuracy": 1.0,
+   "subquestion_accuracy": 1.0,
+   "all_seven_correct": 1.0,
+   "per_question": {
+    "up_in_inflamed": 1.0,
+    "replicated": 1.0,
+    "tissue_intrinsic": 1.0,
+    "surface_accessible": 1.0,
+    "vital_safety_concern": 1.0,
+    "genetic_support": 1.0
+   },
+   "native_verdict_accuracy": 1.0,
+   "counterfactual_verdict_accuracy": 1.0,
+   "confident_errors_per_case": 0.0,
+   "over_abstentions_per_case": 0.0,
+   "false_target_candidates": 0,
+   "other_entity_citation_rate": 0.0,
+   "cost_usd_total": 0.1,
+   "cost_usd_per_case": 0.0014,
+   "cost_usd_per_correct_verdict": 0.0014,
+   "output_tokens_per_case": 1151.3,
+   "wall_s_per_case": 1.87,
+   "cost_usd_by_model": {
+    "claude-haiku-5-5": 0.1
+   },
+   "calls": 24,
+   "failed_calls": 0
+  },
+  "D": {
+   "case_answers": 72,
+   "answered": 1.0,
+   "verdict_accuracy": 1.0,
+   "subquestion_accuracy": 1.0,
+   "all_seven_correct": 1.0,
+   "per_question": {
+    "up_in_inflamed": 1.0,
+    "replicated": 1.0,
+    "tissue_intrinsic": 1.0,
+    "surface_accessible": 1.0,
+    "vital_safety_concern": 1.0,
+    "genetic_support": 1.0
+   },
+   "native_verdict_accuracy": 1.0,
+   "counterfactual_verdict_accuracy": 1.0,
+   "confident_errors_per_case": 0.0,
+   "over_abstentions_per_case": 0.0,
+   "false_target_candidates": 0,
+   "other_entity_citation_rate": 0.0,
+   "cost_usd_total": 1.434,
+   "cost_usd_per_case": 0.0199,
+   "cost_usd_per_correct_verdict": 0.0199,
+   "output_tokens_per_case": 1518.8,
+   "wall_s_per_case": 3.88,
+   "cost_usd_by_model": {
+    "claude-haiku-5-5": 0.1,
+    "claude-sonnet-5-5": 1.3339
+   },
+   "calls": 30,
+   "failed_calls": 0
+  }
+ },
+ "majority_class_verdict_accuracy": 0.3333,
+ "paired_differences": {
+  "C-B": {
+   "verdict_ok": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "genes": 12
+   },
+   "subq_acc": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "genes": 12
+   },
+   "all_ok": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "genes": 12
+   }
+  },
+  "D-B": {
+   "verdict_ok": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "genes": 12
+   },
+   "subq_acc": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "genes": 12
+   },
+   "all_ok": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "genes": 12
+   }
+  },
+  "D-C": {
+   "verdict_ok": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "genes": 12
+   },
+   "subq_acc": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "genes": 12
+   },
+   "all_ok": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "genes": 12
+   }
+  }
+ }
+}

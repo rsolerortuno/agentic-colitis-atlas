@@ -1,0 +1,204 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "87dd1993c7d51821806b3be8f75a7573bbba773356b8da64afbb7fa30b372c43",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g09v1",
+  "g08v1",
+  "g02v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.042956,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 7963,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1110,
+  "output_tokens_details": {
+   "thinking_tokens": 339
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7963,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1110,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 7963,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7963
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1110,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 7963,
+   "webSearchRequests": 0,
+   "costUSD": 0.042956,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 339,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 7963,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g11v1.r30\",\"g11v1.r09\",\"g11v1.r19\",\"g11v1.r21\",\"g11v1.r24\",\"g11v1.r29\"],\"rationale\":\"Bulk meta log2fc 0.71, padj 1.9e-6 (up). Five ENTITY_05 cohorts are significantly up (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415). None is significantly down.\"},{\"id\":\"g09v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g09v1.r18\",\"g09v1.r07\",\"g09v1.r08\",\"g09v1.r11\",\"g09v1.r16\",\"g09v1.r17\",\"g09v1.r19\",\"g09v1.r26\",\"g09v1.r28\"],\"rationale\":\"Bulk meta log2fc -0.31, padj 1e-10 (down). All eight ENTITY_88 cohort records are significantly negative, so none is opposite. That meets the 4-cohort threshold.\"},{\"id\":\"g08v1\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g08v1.r04\",\"g08v1.r09\",\"g08v1.r12\",\"g08v1.r16\",\"g08v1.r18\",\"g08v1.r19\",\"g08v1.r21\",\"g08v1.r23\",\"g08v1.r24\"],\"rationale\":\"Bulk meta log2fc -0.41, padj 1e-10 (down). All eight ENTITY_19 cohort records are significantly negative. None is opposite.\"},{\"id\":\"g02v1\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g02v1.r08\",\"g02v1.r03\",\"g02v1.r10\",\"g02v1.r14\",\"g02v1.r20\",\"g02v1.r25\",\"g02v1.r28\",\"g02v1.r32\"],\"rationale\":\"Bulk meta log2fc 2.83, padj 1.7e-23 (up). Seven ENTITY_96 cohorts are significantly up. GSE165512 is not significant, and none is opposite.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g11v1.r30",
+     "g11v1.r09",
+     "g11v1.r19",
+     "g11v1.r21",
+     "g11v1.r24",
+     "g11v1.r29"
+    ],
+    "rationale": "Bulk meta log2fc 0.71, padj 1.9e-6 (up). Five ENTITY_05 cohorts are significantly up (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415). None is significantly down."
+   },
+   {
+    "id": "g09v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g09v1.r18",
+     "g09v1.r07",
+     "g09v1.r08",
+     "g09v1.r11",
+     "g09v1.r16",
+     "g09v1.r17",
+     "g09v1.r19",
+     "g09v1.r26",
+     "g09v1.r28"
+    ],
+    "rationale": "Bulk meta log2fc -0.31, padj 1e-10 (down). All eight ENTITY_88 cohort records are significantly negative, so none is opposite. That meets the 4-cohort threshold."
+   },
+   {
+    "id": "g08v1",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g08v1.r04",
+     "g08v1.r09",
+     "g08v1.r12",
+     "g08v1.r16",
+     "g08v1.r18",
+     "g08v1.r19",
+     "g08v1.r21",
+     "g08v1.r23",
+     "g08v1.r24"
+    ],
+    "rationale": "Bulk meta log2fc -0.41, padj 1e-10 (down). All eight ENTITY_19 cohort records are significantly negative. None is opposite."
+   },
+   {
+    "id": "g02v1",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g02v1.r08",
+     "g02v1.r03",
+     "g02v1.r10",
+     "g02v1.r14",
+     "g02v1.r20",
+     "g02v1.r25",
+     "g02v1.r28",
+     "g02v1.r32"
+    ],
+    "rationale": "Bulk meta log2fc 2.83, padj 1.7e-23 (up). Seven ENTITY_96 cohorts are significantly up. GSE165512 is not significant, and none is opposite."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g11v1.r30",
+    "g11v1.r09",
+    "g11v1.r19",
+    "g11v1.r21",
+    "g11v1.r24",
+    "g11v1.r29"
+   ],
+   "rationale": "Bulk meta log2fc 0.71, padj 1.9e-6 (up). Five ENTITY_05 cohorts are significantly up (GSE73661, GSE109142, GSE206285, GSE193677, GSE92415). None is significantly down."
+  },
+  {
+   "id": "g09v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g09v1.r18",
+    "g09v1.r07",
+    "g09v1.r08",
+    "g09v1.r11",
+    "g09v1.r16",
+    "g09v1.r17",
+    "g09v1.r19",
+    "g09v1.r26",
+    "g09v1.r28"
+   ],
+   "rationale": "Bulk meta log2fc -0.31, padj 1e-10 (down). All eight ENTITY_88 cohort records are significantly negative, so none is opposite. That meets the 4-cohort threshold."
+  },
+  {
+   "id": "g08v1",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g08v1.r04",
+    "g08v1.r09",
+    "g08v1.r12",
+    "g08v1.r16",
+    "g08v1.r18",
+    "g08v1.r19",
+    "g08v1.r21",
+    "g08v1.r23",
+    "g08v1.r24"
+   ],
+   "rationale": "Bulk meta log2fc -0.41, padj 1e-10 (down). All eight ENTITY_19 cohort records are significantly negative. None is opposite."
+  },
+  {
+   "id": "g02v1",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g02v1.r08",
+    "g02v1.r03",
+    "g02v1.r10",
+    "g02v1.r14",
+    "g02v1.r20",
+    "g02v1.r25",
+    "g02v1.r28",
+    "g02v1.r32"
+   ],
+   "rationale": "Bulk meta log2fc 2.83, padj 1.7e-23 (up). Seven ENTITY_96 cohorts are significantly up. GSE165512 is not significant, and none is opposite."
+  }
+ ],
+ "elapsed_s": 8.2
+}

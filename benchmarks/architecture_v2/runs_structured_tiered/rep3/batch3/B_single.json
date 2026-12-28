@@ -1,0 +1,268 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "c4df661506092cfa49fea01245b6166ed569ac090fcc6ac1087e93e76b877f92",
+ "status": "ok",
+ "case_ids": [
+  "g03v0",
+  "g02v0",
+  "g01v0",
+  "g10v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.079682,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 14752,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2067,
+  "output_tokens_details": {
+   "thinking_tokens": 813
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14752,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2067,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 14752,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 14752
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2067,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 14752,
+   "webSearchRequests": 0,
+   "costUSD": 0.079682,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 813,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 14752,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g03v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g03v0.r23\",\"g03v0.r16\",\"g03v0.r21\",\"g03v0.r24\",\"g03v0.r26\",\"g03v0.r30\",\"g03v0.r17\",\"g03v0.r01\",\"g03v0.r07\",\"g03v0.r28\"],\"rationale\":\"Bulk meta is up (padj 7e-5). Five cohorts are significantly up and none is down. Adjusted change retains 0.67 and stays significant. SURFY calls it surface. Vital-organ enrichment is false. The only MR record has q=0.76. All criteria for a candidate are met.\"},{\"id\":\"g02v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g02v0.r24\",\"g02v0.r05\",\"g02v0.r07\",\"g02v0.r08\",\"g02v0.r10\",\"g02v0.r13\",\"g02v0.r29\",\"g02v0.r32\",\"g02v0.r23\",\"g02v0.r20\",\"g02v0.r14\",\"g02v0.r01\",\"g02v0.r22\"],\"rationale\":\"Strongly up in bulk. Seven cohorts are significantly up and none is down. Retained fraction is 0.585 and remains significant. CSPA gives a high-confidence surface call. Vital-organ enrichment is false. MR q values are 0.83 and 0.62, so genetics is not supportive. This does not block the candidate verdict.\"},{\"id\":\"g01v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"yes\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"insufficient\",\"verdict\":\"surface_target_candidate\",\"evidence_ids\":[\"g01v0.r08\",\"g01v0.r04\",\"g01v0.r05\",\"g01v0.r13\",\"g01v0.r16\",\"g01v0.r17\",\"g01v0.r19\",\"g01v0.r07\",\"g01v0.r25\",\"g01v0.r26\"],\"rationale\":\"Bulk meta is up. Six cohorts are significantly up and none is down. Retained fraction is 0.89 and significant. SURFY calls it surface. Vital-organ enrichment is false. There are no MR records, so genetic support is insufficient. The candidate criteria are still met.\"},{\"id\":\"g10v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"tissue_intrinsic\":\"insufficient\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"genetic_support\":\"no\",\"verdict\":\"needs_more_data\",\"evidence_ids\":[\"g10v0.r24\",\"g10v0.r06\",\"g10v0.r11\",\"g10v0.r20\",\"g10v0.r30\",\"g10v0.r31\",\"g10v0.r14\",\"g10v0.r19\",\"g10v0.r16\",\"g10v0.r07\",\"g10v0.r23\"],\"rationale\":\"Bulk meta is up and five cohorts are up with none down. The adjusted change is significant but retains only 0.41, so tissue-intrinsic is insufficient. The surface call is unknown. Vital-organ enrichment is false. Both MR records have q>0.05. The candidate criteria are not met, so the verdict is needs_more_data.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g03v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g03v0.r23",
+     "g03v0.r16",
+     "g03v0.r21",
+     "g03v0.r24",
+     "g03v0.r26",
+     "g03v0.r30",
+     "g03v0.r17",
+     "g03v0.r01",
+     "g03v0.r07",
+     "g03v0.r28"
+    ],
+    "rationale": "Bulk meta is up (padj 7e-5). Five cohorts are significantly up and none is down. Adjusted change retains 0.67 and stays significant. SURFY calls it surface. Vital-organ enrichment is false. The only MR record has q=0.76. All criteria for a candidate are met."
+   },
+   {
+    "id": "g02v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g02v0.r24",
+     "g02v0.r05",
+     "g02v0.r07",
+     "g02v0.r08",
+     "g02v0.r10",
+     "g02v0.r13",
+     "g02v0.r29",
+     "g02v0.r32",
+     "g02v0.r23",
+     "g02v0.r20",
+     "g02v0.r14",
+     "g02v0.r01",
+     "g02v0.r22"
+    ],
+    "rationale": "Strongly up in bulk. Seven cohorts are significantly up and none is down. Retained fraction is 0.585 and remains significant. CSPA gives a high-confidence surface call. Vital-organ enrichment is false. MR q values are 0.83 and 0.62, so genetics is not supportive. This does not block the candidate verdict."
+   },
+   {
+    "id": "g01v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "yes",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "genetic_support": "insufficient",
+    "verdict": "surface_target_candidate",
+    "evidence_ids": [
+     "g01v0.r08",
+     "g01v0.r04",
+     "g01v0.r05",
+     "g01v0.r13",
+     "g01v0.r16",
+     "g01v0.r17",
+     "g01v0.r19",
+     "g01v0.r07",
+     "g01v0.r25",
+     "g01v0.r26"
+    ],
+    "rationale": "Bulk meta is up. Six cohorts are significantly up and none is down. Retained fraction is 0.89 and significant. SURFY calls it surface. Vital-organ enrichment is false. There are no MR records, so genetic support is insufficient. The candidate criteria are still met."
+   },
+   {
+    "id": "g10v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "tissue_intrinsic": "insufficient",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "genetic_support": "no",
+    "verdict": "needs_more_data",
+    "evidence_ids": [
+     "g10v0.r24",
+     "g10v0.r06",
+     "g10v0.r11",
+     "g10v0.r20",
+     "g10v0.r30",
+     "g10v0.r31",
+     "g10v0.r14",
+     "g10v0.r19",
+     "g10v0.r16",
+     "g10v0.r07",
+     "g10v0.r23"
+    ],
+    "rationale": "Bulk meta is up and five cohorts are up with none down. The adjusted change is significant but retains only 0.41, so tissue-intrinsic is insufficient. The surface call is unknown. Vital-organ enrichment is false. Both MR records have q>0.05. The candidate criteria are not met, so the verdict is needs_more_data."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g03v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g03v0.r23",
+    "g03v0.r16",
+    "g03v0.r21",
+    "g03v0.r24",
+    "g03v0.r26",
+    "g03v0.r30",
+    "g03v0.r17",
+    "g03v0.r01",
+    "g03v0.r07",
+    "g03v0.r28"
+   ],
+   "rationale": "Bulk meta is up (padj 7e-5). Five cohorts are significantly up and none is down. Adjusted change retains 0.67 and stays significant. SURFY calls it surface. Vital-organ enrichment is false. The only MR record has q=0.76. All criteria for a candidate are met."
+  },
+  {
+   "id": "g02v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g02v0.r24",
+    "g02v0.r05",
+    "g02v0.r07",
+    "g02v0.r08",
+    "g02v0.r10",
+    "g02v0.r13",
+    "g02v0.r29",
+    "g02v0.r32",
+    "g02v0.r23",
+    "g02v0.r20",
+    "g02v0.r14",
+    "g02v0.r01",
+    "g02v0.r22"
+   ],
+   "rationale": "Strongly up in bulk. Seven cohorts are significantly up and none is down. Retained fraction is 0.585 and remains significant. CSPA gives a high-confidence surface call. Vital-organ enrichment is false. MR q values are 0.83 and 0.62, so genetics is not supportive. This does not block the candidate verdict."
+  },
+  {
+   "id": "g01v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "yes",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "genetic_support": "insufficient",
+   "verdict": "surface_target_candidate",
+   "evidence_ids": [
+    "g01v0.r08",
+    "g01v0.r04",
+    "g01v0.r05",
+    "g01v0.r13",
+    "g01v0.r16",
+    "g01v0.r17",
+    "g01v0.r19",
+    "g01v0.r07",
+    "g01v0.r25",
+    "g01v0.r26"
+   ],
+   "rationale": "Bulk meta is up. Six cohorts are significantly up and none is down. Retained fraction is 0.89 and significant. SURFY calls it surface. Vital-organ enrichment is false. There are no MR records, so genetic support is insufficient. The candidate criteria are still met."
+  },
+  {
+   "id": "g10v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "tissue_intrinsic": "insufficient",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "genetic_support": "no",
+   "verdict": "needs_more_data",
+   "evidence_ids": [
+    "g10v0.r24",
+    "g10v0.r06",
+    "g10v0.r11",
+    "g10v0.r20",
+    "g10v0.r30",
+    "g10v0.r31",
+    "g10v0.r14",
+    "g10v0.r19",
+    "g10v0.r16",
+    "g10v0.r07",
+    "g10v0.r23"
+   ],
+   "rationale": "Bulk meta is up and five cohorts are up with none down. The adjusted change is significant but retains only 0.41, so tissue-intrinsic is insufficient. The surface call is unknown. Vital-organ enrichment is false. Both MR records have q>0.05. The candidate criteria are not met, so the verdict is needs_more_data."
+  }
+ ],
+ "elapsed_s": 13.4
+}

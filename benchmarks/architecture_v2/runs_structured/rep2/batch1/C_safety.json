@@ -1,0 +1,156 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "09e0879529f26e88156335b311db53be81c27f9ceab0546cf01e852e07cafd41",
+ "status": "ok",
+ "case_ids": [
+  "g11v1",
+  "g05v1",
+  "g03v1",
+  "g06v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0297029,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 5010,
+  "cache_read_input_tokens": 4249,
+  "output_tokens": 923,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5010,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 549,
+    "cache_read_input_tokens": 4249,
+    "cache_creation_input_tokens": 761,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 761
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 923,
+   "cacheReadInputTokens": 4249,
+   "cacheCreationInputTokens": 5010,
+   "webSearchRequests": 0,
+   "costUSD": 0.0297029,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5010,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g11v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v1.r27\",\"g11v1.r11\"],\"rationale\":\"ENTITY_05 surface call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched true (Brain Cortex), so there is a vital safety concern.\"},{\"id\":\"g05v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v1.r05\",\"g05v1.r20\"],\"rationale\":\"ENTITY_46 surface call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern.\"},{\"id\":\"g03v1\",\"surface_accessible\":\"yes\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g03v1.r07\",\"g03v1.r25\"],\"rationale\":\"ENTITY_93 surface_call is surface, so accessible. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern.\"},{\"id\":\"g06v1\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g06v1.r10\",\"g06v1.r12\"],\"rationale\":\"ENTITY_73 surface call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched true (Heart Ventricle), so there is a vital safety concern.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g11v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v1.r27",
+     "g11v1.r11"
+    ],
+    "rationale": "ENTITY_05 surface call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched true (Brain Cortex), so there is a vital safety concern."
+   },
+   {
+    "id": "g05v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v1.r05",
+     "g05v1.r20"
+    ],
+    "rationale": "ENTITY_46 surface call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern."
+   },
+   {
+    "id": "g03v1",
+    "surface_accessible": "yes",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g03v1.r07",
+     "g03v1.r25"
+    ],
+    "rationale": "ENTITY_93 surface_call is surface, so accessible. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern."
+   },
+   {
+    "id": "g06v1",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g06v1.r10",
+     "g06v1.r12"
+    ],
+    "rationale": "ENTITY_73 surface call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched true (Heart Ventricle), so there is a vital safety concern."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g11v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v1.r27",
+    "g11v1.r11"
+   ],
+   "rationale": "ENTITY_05 surface call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched true (Brain Cortex), so there is a vital safety concern."
+  },
+  {
+   "id": "g05v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v1.r05",
+    "g05v1.r20"
+   ],
+   "rationale": "ENTITY_46 surface call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern."
+  },
+  {
+   "id": "g03v1",
+   "surface_accessible": "yes",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g03v1.r07",
+    "g03v1.r25"
+   ],
+   "rationale": "ENTITY_93 surface_call is surface, so accessible. Its normal_proteome record has vital_protein_enriched false, so no vital safety concern."
+  },
+  {
+   "id": "g06v1",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g06v1.r10",
+    "g06v1.r12"
+   ],
+   "rationale": "ENTITY_73 surface call is unknown, so insufficient. Its normal_proteome record has vital_protein_enriched true (Heart Ventricle), so there is a vital safety concern."
+  }
+ ],
+ "elapsed_s": 7.7
+}

@@ -1,0 +1,156 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "3c3e5c2a0242338d9a00374179d192740edc2f73e5fee1cd0763cb80e6f79b83",
+ "status": "ok",
+ "case_ids": [
+  "g07v0",
+  "g05v0",
+  "g11v0",
+  "g12v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0013217,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4190,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 967,
+  "output_tokens_details": {
+   "thinking_tokens": 333
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4190,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 967,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4190,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4190
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 967,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4190,
+   "webSearchRequests": 0,
+   "costUSD": 0.0013217,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 333,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4190,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g07v0\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g07v0.r02\",\"g07v0.r17\"],\"rationale\":\"ENTITY_11 surface_annotation is internal (nonsurface), so not surface-accessible. Its normal_proteome record shows vital_protein_enriched false, so no vital safety concern. Records for other entities were excluded.\"},{\"id\":\"g05v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g05v0.r01\",\"g05v0.r26\"],\"rationale\":\"ENTITY_42 surface_annotation is unknown (not classified), so surface accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched false, so no vital safety concern.\"},{\"id\":\"g11v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g11v0.r04\",\"g11v0.r18\"],\"rationale\":\"ENTITY_47 surface_annotation is unknown, so surface accessibility is insufficient. Its normal_proteome record shows vital_protein_enriched true (Brain Cortex, max 6.6), giving a vital safety concern. ENTITY_70 records excluded.\"},{\"id\":\"g12v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g12v0.r04\",\"g12v0.r22\"],\"rationale\":\"ENTITY_02 surface_annotation is unknown (not classified), so surface accessibility is insufficient. Its normal_proteome record shows vital_protein_enriched false, so no vital safety concern. ENTITY_52 records excluded.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g07v0",
+    "surface_accessible": "no",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g07v0.r02",
+     "g07v0.r17"
+    ],
+    "rationale": "ENTITY_11 surface_annotation is internal (nonsurface), so not surface-accessible. Its normal_proteome record shows vital_protein_enriched false, so no vital safety concern. Records for other entities were excluded."
+   },
+   {
+    "id": "g05v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g05v0.r01",
+     "g05v0.r26"
+    ],
+    "rationale": "ENTITY_42 surface_annotation is unknown (not classified), so surface accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched false, so no vital safety concern."
+   },
+   {
+    "id": "g11v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g11v0.r04",
+     "g11v0.r18"
+    ],
+    "rationale": "ENTITY_47 surface_annotation is unknown, so surface accessibility is insufficient. Its normal_proteome record shows vital_protein_enriched true (Brain Cortex, max 6.6), giving a vital safety concern. ENTITY_70 records excluded."
+   },
+   {
+    "id": "g12v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g12v0.r04",
+     "g12v0.r22"
+    ],
+    "rationale": "ENTITY_02 surface_annotation is unknown (not classified), so surface accessibility is insufficient. Its normal_proteome record shows vital_protein_enriched false, so no vital safety concern. ENTITY_52 records excluded."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g07v0",
+   "surface_accessible": "no",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g07v0.r02",
+    "g07v0.r17"
+   ],
+   "rationale": "ENTITY_11 surface_annotation is internal (nonsurface), so not surface-accessible. Its normal_proteome record shows vital_protein_enriched false, so no vital safety concern. Records for other entities were excluded."
+  },
+  {
+   "id": "g05v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g05v0.r01",
+    "g05v0.r26"
+   ],
+   "rationale": "ENTITY_42 surface_annotation is unknown (not classified), so surface accessibility cannot be determined. Its normal_proteome record shows vital_protein_enriched false, so no vital safety concern."
+  },
+  {
+   "id": "g11v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g11v0.r04",
+    "g11v0.r18"
+   ],
+   "rationale": "ENTITY_47 surface_annotation is unknown, so surface accessibility is insufficient. Its normal_proteome record shows vital_protein_enriched true (Brain Cortex, max 6.6), giving a vital safety concern. ENTITY_70 records excluded."
+  },
+  {
+   "id": "g12v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g12v0.r04",
+    "g12v0.r22"
+   ],
+   "rationale": "ENTITY_02 surface_annotation is unknown (not classified), so surface accessibility is insufficient. Its normal_proteome record shows vital_protein_enriched false, so no vital safety concern. ENTITY_52 records excluded."
+  }
+ ],
+ "elapsed_s": 5.7
+}

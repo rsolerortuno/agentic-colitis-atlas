@@ -1,0 +1,140 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "3e15d4038c436f293df28361e82b2ee4b24a00d7a06fb637a86c59b19a61f3c4",
+ "status": "ok",
+ "case_ids": [
+  "g05v0",
+  "g01v0",
+  "g06v0",
+  "g11v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0017235,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5214,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1361,
+  "output_tokens_details": {
+   "thinking_tokens": 743
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5214,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1361,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5214,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5214
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1361,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5214,
+   "webSearchRequests": 0,
+   "costUSD": 0.0017235,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 743,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5214,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g05v0.r04\"],\"rationale\":\"Composition-adjusted change for ENTITY_42 is significant (adjusted_padj 8.14e-09) with the same sign as unadjusted. Retained fraction is 0.59 (-0.5951/-0.9727), which is at least 0.5, so this is a tissue change.\"},{\"id\":\"g01v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v0.r07\"],\"rationale\":\"Composition-adjusted change for ENTITY_95 is significant (adjusted_padj 0.0311) with the same sign as unadjusted. Retained fraction is 0.88 (0.0806/0.0911), which is at least 0.5, so this is a tissue change.\"},{\"id\":\"g06v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g06v0.r25\"],\"rationale\":\"Composition-adjusted change for ENTITY_20 is significant (adjusted_padj 2.92e-05) with the same sign as unadjusted. Retained fraction is about 1.05 (-0.1933/-0.1842), capped range within 1.5, which is at least 0.5, so this is a tissue change.\"},{\"id\":\"g11v0\",\"tissue_intrinsic\":\"insufficient\",\"evidence_ids\":[\"g11v0.r25\"],\"rationale\":\"Composition-adjusted change for ENTITY_47 is significant (adjusted_padj 0.0406) with the same sign as unadjusted. Retained fraction is 0.24 (0.1878/0.7872), below 0.5, so it is only partly independent of composition.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g05v0.r04"
+    ],
+    "rationale": "Composition-adjusted change for ENTITY_42 is significant (adjusted_padj 8.14e-09) with the same sign as unadjusted. Retained fraction is 0.59 (-0.5951/-0.9727), which is at least 0.5, so this is a tissue change."
+   },
+   {
+    "id": "g01v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v0.r07"
+    ],
+    "rationale": "Composition-adjusted change for ENTITY_95 is significant (adjusted_padj 0.0311) with the same sign as unadjusted. Retained fraction is 0.88 (0.0806/0.0911), which is at least 0.5, so this is a tissue change."
+   },
+   {
+    "id": "g06v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g06v0.r25"
+    ],
+    "rationale": "Composition-adjusted change for ENTITY_20 is significant (adjusted_padj 2.92e-05) with the same sign as unadjusted. Retained fraction is about 1.05 (-0.1933/-0.1842), capped range within 1.5, which is at least 0.5, so this is a tissue change."
+   },
+   {
+    "id": "g11v0",
+    "tissue_intrinsic": "insufficient",
+    "evidence_ids": [
+     "g11v0.r25"
+    ],
+    "rationale": "Composition-adjusted change for ENTITY_47 is significant (adjusted_padj 0.0406) with the same sign as unadjusted. Retained fraction is 0.24 (0.1878/0.7872), below 0.5, so it is only partly independent of composition."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g05v0.r04"
+   ],
+   "rationale": "Composition-adjusted change for ENTITY_42 is significant (adjusted_padj 8.14e-09) with the same sign as unadjusted. Retained fraction is 0.59 (-0.5951/-0.9727), which is at least 0.5, so this is a tissue change."
+  },
+  {
+   "id": "g01v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v0.r07"
+   ],
+   "rationale": "Composition-adjusted change for ENTITY_95 is significant (adjusted_padj 0.0311) with the same sign as unadjusted. Retained fraction is 0.88 (0.0806/0.0911), which is at least 0.5, so this is a tissue change."
+  },
+  {
+   "id": "g06v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g06v0.r25"
+   ],
+   "rationale": "Composition-adjusted change for ENTITY_20 is significant (adjusted_padj 2.92e-05) with the same sign as unadjusted. Retained fraction is about 1.05 (-0.1933/-0.1842), capped range within 1.5, which is at least 0.5, so this is a tissue change."
+  },
+  {
+   "id": "g11v0",
+   "tissue_intrinsic": "insufficient",
+   "evidence_ids": [
+    "g11v0.r25"
+   ],
+   "rationale": "Composition-adjusted change for ENTITY_47 is significant (adjusted_padj 0.0406) with the same sign as unadjusted. Retained fraction is 0.24 (0.1878/0.7872), below 0.5, so it is only partly independent of composition."
+  }
+ ],
+ "elapsed_s": 7.5
+}

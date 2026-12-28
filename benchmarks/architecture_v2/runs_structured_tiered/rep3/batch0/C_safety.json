@@ -1,0 +1,156 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "2697f58260fca7064d211ae8994be7b729673b35aa9cf1375546695369115d22",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g06v0",
+  "g09v0",
+  "g08v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0013996,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4137,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1144,
+  "output_tokens_details": {
+   "thinking_tokens": 432
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4137,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1144,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4137,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4137
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1144,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4137,
+   "webSearchRequests": 0,
+   "costUSD": 0.0013996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 432,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4137,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v0.r09\",\"g04v0.r29\"],\"rationale\":\"Target ENTITY_83 surface record r29 is 'unknown' (not classified, not observed), so accessibility cannot be determined. Normal proteome r09 shows vital_protein_enriched=true (Pancreas), so vital safety concern is yes. Records for ENTITY_62 were excluded.\"},{\"id\":\"g06v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g06v0.r10\",\"g06v0.r11\"],\"rationale\":\"Target ENTITY_20 surface record r11 is 'unknown', so accessibility is insufficient. Normal proteome r10 for ENTITY_20 shows vital_protein_enriched=true (Heart Ventricle), so vital safety concern is yes. ENTITY_22 record excluded.\"},{\"id\":\"g09v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g09v0.r14\",\"g09v0.r26\"],\"rationale\":\"Target ENTITY_28 surface record r14 is 'unknown', so accessibility is insufficient. Normal proteome r26 exists for ENTITY_28 with vital_protein_enriched=false (Lung), so vital safety concern is no.\"},{\"id\":\"g08v0\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g08v0.r04\",\"g08v0.r29\"],\"rationale\":\"Target ENTITY_24 surface record r29 is 'internal', so surface_accessible is no. Normal proteome r04 for ENTITY_24 shows vital_protein_enriched=true (Brain Cerebellum), so vital safety concern is yes. ENTITY_99 and ENTITY_43 records excluded.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v0.r09",
+     "g04v0.r29"
+    ],
+    "rationale": "Target ENTITY_83 surface record r29 is 'unknown' (not classified, not observed), so accessibility cannot be determined. Normal proteome r09 shows vital_protein_enriched=true (Pancreas), so vital safety concern is yes. Records for ENTITY_62 were excluded."
+   },
+   {
+    "id": "g06v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g06v0.r10",
+     "g06v0.r11"
+    ],
+    "rationale": "Target ENTITY_20 surface record r11 is 'unknown', so accessibility is insufficient. Normal proteome r10 for ENTITY_20 shows vital_protein_enriched=true (Heart Ventricle), so vital safety concern is yes. ENTITY_22 record excluded."
+   },
+   {
+    "id": "g09v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g09v0.r14",
+     "g09v0.r26"
+    ],
+    "rationale": "Target ENTITY_28 surface record r14 is 'unknown', so accessibility is insufficient. Normal proteome r26 exists for ENTITY_28 with vital_protein_enriched=false (Lung), so vital safety concern is no."
+   },
+   {
+    "id": "g08v0",
+    "surface_accessible": "no",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g08v0.r04",
+     "g08v0.r29"
+    ],
+    "rationale": "Target ENTITY_24 surface record r29 is 'internal', so surface_accessible is no. Normal proteome r04 for ENTITY_24 shows vital_protein_enriched=true (Brain Cerebellum), so vital safety concern is yes. ENTITY_99 and ENTITY_43 records excluded."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v0.r09",
+    "g04v0.r29"
+   ],
+   "rationale": "Target ENTITY_83 surface record r29 is 'unknown' (not classified, not observed), so accessibility cannot be determined. Normal proteome r09 shows vital_protein_enriched=true (Pancreas), so vital safety concern is yes. Records for ENTITY_62 were excluded."
+  },
+  {
+   "id": "g06v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g06v0.r10",
+    "g06v0.r11"
+   ],
+   "rationale": "Target ENTITY_20 surface record r11 is 'unknown', so accessibility is insufficient. Normal proteome r10 for ENTITY_20 shows vital_protein_enriched=true (Heart Ventricle), so vital safety concern is yes. ENTITY_22 record excluded."
+  },
+  {
+   "id": "g09v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g09v0.r14",
+    "g09v0.r26"
+   ],
+   "rationale": "Target ENTITY_28 surface record r14 is 'unknown', so accessibility is insufficient. Normal proteome r26 exists for ENTITY_28 with vital_protein_enriched=false (Lung), so vital safety concern is no."
+  },
+  {
+   "id": "g08v0",
+   "surface_accessible": "no",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g08v0.r04",
+    "g08v0.r29"
+   ],
+   "rationale": "Target ENTITY_24 surface record r29 is 'internal', so surface_accessible is no. Normal proteome r04 for ENTITY_24 shows vital_protein_enriched=true (Brain Cerebellum), so vital safety concern is yes. ENTITY_99 and ENTITY_43 records excluded."
+  }
+ ],
+ "elapsed_s": 6.4
+}

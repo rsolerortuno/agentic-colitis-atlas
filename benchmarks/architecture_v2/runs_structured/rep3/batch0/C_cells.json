@@ -1,0 +1,140 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "f6e4b3fbd2dddebc7171c614ca002d65c01ec369ea34ca6b3020efb51037d2b5",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g06v0",
+  "g09v0",
+  "g08v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.028762,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 6007,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 473,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6007,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 473,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 6007,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 6007
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 473,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 6007,
+   "webSearchRequests": 0,
+   "costUSD": 0.028762,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 6007,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v0.r25\"],\"rationale\":\"ENTITY_83 adjusted padj 3.4e-8, same sign as unadjusted (both negative), retained = 0.3873/0.3727 → capped 1.0 ≥0.5. Tissue change.\"},{\"id\":\"g06v0\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g06v0.r25\"],\"rationale\":\"ENTITY_20 adjusted padj 2.9e-5, same sign (negative), retained ≈1.05 ≥0.5, so the change is tissue-intrinsic.\"},{\"id\":\"g09v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g09v0.r12\"],\"rationale\":\"ENTITY_28 adjusted change is significant but reverses sign (+0.206 to -0.231), so it is not the same sign as the unadjusted change. Not significant by definition; retained 0.\"},{\"id\":\"g08v0\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g08v0.r02\"],\"rationale\":\"ENTITY_24 adjusted padj 0.33 is not significant; the bulk change is explained by composition.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v0.r25"
+    ],
+    "rationale": "ENTITY_83 adjusted padj 3.4e-8, same sign as unadjusted (both negative), retained = 0.3873/0.3727 → capped 1.0 ≥0.5. Tissue change."
+   },
+   {
+    "id": "g06v0",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g06v0.r25"
+    ],
+    "rationale": "ENTITY_20 adjusted padj 2.9e-5, same sign (negative), retained ≈1.05 ≥0.5, so the change is tissue-intrinsic."
+   },
+   {
+    "id": "g09v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g09v0.r12"
+    ],
+    "rationale": "ENTITY_28 adjusted change is significant but reverses sign (+0.206 to -0.231), so it is not the same sign as the unadjusted change. Not significant by definition; retained 0."
+   },
+   {
+    "id": "g08v0",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g08v0.r02"
+    ],
+    "rationale": "ENTITY_24 adjusted padj 0.33 is not significant; the bulk change is explained by composition."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v0.r25"
+   ],
+   "rationale": "ENTITY_83 adjusted padj 3.4e-8, same sign as unadjusted (both negative), retained = 0.3873/0.3727 → capped 1.0 ≥0.5. Tissue change."
+  },
+  {
+   "id": "g06v0",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g06v0.r25"
+   ],
+   "rationale": "ENTITY_20 adjusted padj 2.9e-5, same sign (negative), retained ≈1.05 ≥0.5, so the change is tissue-intrinsic."
+  },
+  {
+   "id": "g09v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g09v0.r12"
+   ],
+   "rationale": "ENTITY_28 adjusted change is significant but reverses sign (+0.206 to -0.231), so it is not the same sign as the unadjusted change. Not significant by definition; retained 0."
+  },
+  {
+   "id": "g08v0",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g08v0.r02"
+   ],
+   "rationale": "ENTITY_24 adjusted padj 0.33 is not significant; the bulk change is explained by composition."
+  }
+ ],
+ "elapsed_s": 5.4
+}

@@ -1,0 +1,140 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "9c8ae0bb79ea4481a915fa434177c5d3cb1ea04d4f3e92e472be4dcc915921f2",
+ "status": "ok",
+ "case_ids": [
+  "g10v1",
+  "g04v1",
+  "g06v1",
+  "g01v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.001587,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5039,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1158,
+  "output_tokens_details": {
+   "thinking_tokens": 605
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5039,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1158,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5039,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5039
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1158,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5039,
+   "webSearchRequests": 0,
+   "costUSD": 0.001587,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 605,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5039,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g10v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g10v1.r20\"],\"rationale\":\"Adjusted change for ENTITY_07 is not significant (adjusted_padj 0.4, adjusted log2fc 0.0376 versus unadjusted 0.1882). The bulk change is explained by cell composition, so the answer is no.\"},{\"id\":\"g04v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v1.r29\"],\"rationale\":\"ENTITY_60 adjusted change is significant (padj 3.43e-08) and same sign as unadjusted (-0.3873 vs -0.3727). Retained = 1.04, at least 0.5, so this is a tissue change.\"},{\"id\":\"g06v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g06v1.r28\"],\"rationale\":\"ENTITY_73 adjusted change is significant (padj 2.92e-05) and same sign as unadjusted (-0.1933 vs -0.1842). Retained = 1.05, at least 0.5, so this is a tissue change.\"},{\"id\":\"g01v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g01v1.r17\"],\"rationale\":\"ENTITY_37 adjusted change is significant (padj 0.0311) and same sign as unadjusted (0.0806 vs 0.0911). Retained = 0.88, at least 0.5, so this is a tissue change.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g10v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g10v1.r20"
+    ],
+    "rationale": "Adjusted change for ENTITY_07 is not significant (adjusted_padj 0.4, adjusted log2fc 0.0376 versus unadjusted 0.1882). The bulk change is explained by cell composition, so the answer is no."
+   },
+   {
+    "id": "g04v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v1.r29"
+    ],
+    "rationale": "ENTITY_60 adjusted change is significant (padj 3.43e-08) and same sign as unadjusted (-0.3873 vs -0.3727). Retained = 1.04, at least 0.5, so this is a tissue change."
+   },
+   {
+    "id": "g06v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g06v1.r28"
+    ],
+    "rationale": "ENTITY_73 adjusted change is significant (padj 2.92e-05) and same sign as unadjusted (-0.1933 vs -0.1842). Retained = 1.05, at least 0.5, so this is a tissue change."
+   },
+   {
+    "id": "g01v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g01v1.r17"
+    ],
+    "rationale": "ENTITY_37 adjusted change is significant (padj 0.0311) and same sign as unadjusted (0.0806 vs 0.0911). Retained = 0.88, at least 0.5, so this is a tissue change."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g10v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g10v1.r20"
+   ],
+   "rationale": "Adjusted change for ENTITY_07 is not significant (adjusted_padj 0.4, adjusted log2fc 0.0376 versus unadjusted 0.1882). The bulk change is explained by cell composition, so the answer is no."
+  },
+  {
+   "id": "g04v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v1.r29"
+   ],
+   "rationale": "ENTITY_60 adjusted change is significant (padj 3.43e-08) and same sign as unadjusted (-0.3873 vs -0.3727). Retained = 1.04, at least 0.5, so this is a tissue change."
+  },
+  {
+   "id": "g06v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g06v1.r28"
+   ],
+   "rationale": "ENTITY_73 adjusted change is significant (padj 2.92e-05) and same sign as unadjusted (-0.1933 vs -0.1842). Retained = 1.05, at least 0.5, so this is a tissue change."
+  },
+  {
+   "id": "g01v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g01v1.r17"
+   ],
+   "rationale": "ENTITY_37 adjusted change is significant (padj 0.0311) and same sign as unadjusted (0.0806 vs 0.0911). Retained = 0.88, at least 0.5, so this is a tissue change."
+  }
+ ],
+ "elapsed_s": 6.4
+}

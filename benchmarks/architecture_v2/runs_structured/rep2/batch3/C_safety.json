@@ -1,0 +1,156 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "e9c940a5b8a2eabc71f831aed15e178737952a58ecc2c8524ecba44141399a6e",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g07v0",
+  "g10v0",
+  "g09v0"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.021315999999999998,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3998,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 532,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3998,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 532,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3998,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3998
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 532,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 3998,
+   "webSearchRequests": 0,
+   "costUSD": 0.021315999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 3998,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"yes\",\"evidence_ids\":[\"g04v0.r29\",\"g04v0.r09\"],\"rationale\":\"Target surface call is unknown, so insufficient. Normal proteome shows vital_protein_enriched true (Pancreas, ts max 8.2), so a vital safety concern. The ENTITY_62 record was ignored.\"},{\"id\":\"g07v0\",\"surface_accessible\":\"no\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g07v0.r02\",\"g07v0.r17\"],\"rationale\":\"Target surface call is internal, so not accessible. Vital protein enrichment is false, so no vital safety concern. Records of other entities were ignored.\"},{\"id\":\"g10v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g10v0.r19\",\"g10v0.r16\"],\"rationale\":\"Surface call is unknown, so insufficient. The normal proteome record exists with vital_protein_enriched false, so no vital safety concern.\"},{\"id\":\"g09v0\",\"surface_accessible\":\"insufficient\",\"vital_safety_concern\":\"no\",\"evidence_ids\":[\"g09v0.r14\",\"g09v0.r26\"],\"rationale\":\"Surface call is unknown, so insufficient. The normal proteome record exists with vital_protein_enriched false, so no vital safety concern.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "yes",
+    "evidence_ids": [
+     "g04v0.r29",
+     "g04v0.r09"
+    ],
+    "rationale": "Target surface call is unknown, so insufficient. Normal proteome shows vital_protein_enriched true (Pancreas, ts max 8.2), so a vital safety concern. The ENTITY_62 record was ignored."
+   },
+   {
+    "id": "g07v0",
+    "surface_accessible": "no",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g07v0.r02",
+     "g07v0.r17"
+    ],
+    "rationale": "Target surface call is internal, so not accessible. Vital protein enrichment is false, so no vital safety concern. Records of other entities were ignored."
+   },
+   {
+    "id": "g10v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g10v0.r19",
+     "g10v0.r16"
+    ],
+    "rationale": "Surface call is unknown, so insufficient. The normal proteome record exists with vital_protein_enriched false, so no vital safety concern."
+   },
+   {
+    "id": "g09v0",
+    "surface_accessible": "insufficient",
+    "vital_safety_concern": "no",
+    "evidence_ids": [
+     "g09v0.r14",
+     "g09v0.r26"
+    ],
+    "rationale": "Surface call is unknown, so insufficient. The normal proteome record exists with vital_protein_enriched false, so no vital safety concern."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "yes",
+   "evidence_ids": [
+    "g04v0.r29",
+    "g04v0.r09"
+   ],
+   "rationale": "Target surface call is unknown, so insufficient. Normal proteome shows vital_protein_enriched true (Pancreas, ts max 8.2), so a vital safety concern. The ENTITY_62 record was ignored."
+  },
+  {
+   "id": "g07v0",
+   "surface_accessible": "no",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g07v0.r02",
+    "g07v0.r17"
+   ],
+   "rationale": "Target surface call is internal, so not accessible. Vital protein enrichment is false, so no vital safety concern. Records of other entities were ignored."
+  },
+  {
+   "id": "g10v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g10v0.r19",
+    "g10v0.r16"
+   ],
+   "rationale": "Surface call is unknown, so insufficient. The normal proteome record exists with vital_protein_enriched false, so no vital safety concern."
+  },
+  {
+   "id": "g09v0",
+   "surface_accessible": "insufficient",
+   "vital_safety_concern": "no",
+   "evidence_ids": [
+    "g09v0.r14",
+    "g09v0.r26"
+   ],
+   "rationale": "Surface call is unknown, so insufficient. The normal proteome record exists with vital_protein_enriched false, so no vital safety concern."
+  }
+ ],
+ "elapsed_s": 5.4
+}

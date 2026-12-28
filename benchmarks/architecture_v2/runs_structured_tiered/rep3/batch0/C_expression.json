@@ -1,0 +1,186 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "5bff16515bd7b350dc2fe1c58cc49bc082bda4f9e990b6141a4e18de6cbe3705",
+ "status": "ok",
+ "case_ids": [
+  "g04v0",
+  "g06v0",
+  "g09v0",
+  "g08v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0028888,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8423,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2408,
+  "output_tokens_details": {
+   "thinking_tokens": 1705
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8423,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2408,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8423,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8423
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2408,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 8423,
+   "webSearchRequests": 0,
+   "costUSD": 0.0028888,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1705,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8423,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g04v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g04v0.r30\",\"g04v0.r12\",\"g04v0.r18\",\"g04v0.r23\",\"g04v0.r28\"],\"rationale\":\"bulk_meta ENTITY_83 log2fc -0.3197, padj 0.0035, so down. Four cohort_de records (r12, r18, r23, r28) have padj<0.05 in the down direction, with none significant up, so replicated.\"},{\"id\":\"g06v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g06v0.r08\",\"g06v0.r06\",\"g06v0.r14\",\"g06v0.r19\",\"g06v0.r21\",\"g06v0.r28\",\"g06v0.r32\"],\"rationale\":\"bulk_meta ENTITY_20 log2fc -0.4274, padj 0.00074, so down. Six cohort_de records have padj<0.05 in the down direction, none up, so replicated.\"},{\"id\":\"g09v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g09v0.r28\",\"g09v0.r01\",\"g09v0.r07\",\"g09v0.r13\",\"g09v0.r17\",\"g09v0.r24\"],\"rationale\":\"bulk_meta ENTITY_28 log2fc 0.3057, padj 0.0019, so up. Five cohort_de records have padj<0.05 in the up direction, none down, so replicated.\"},{\"id\":\"g08v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g08v0.r08\",\"g08v0.r01\",\"g08v0.r03\",\"g08v0.r13\",\"g08v0.r17\"],\"rationale\":\"bulk_meta ENTITY_24 log2fc 0.4073, padj 0.0066, so up. Four cohort_de records have padj<0.05 in the up direction, none down, so replicated.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g04v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g04v0.r30",
+     "g04v0.r12",
+     "g04v0.r18",
+     "g04v0.r23",
+     "g04v0.r28"
+    ],
+    "rationale": "bulk_meta ENTITY_83 log2fc -0.3197, padj 0.0035, so down. Four cohort_de records (r12, r18, r23, r28) have padj<0.05 in the down direction, with none significant up, so replicated."
+   },
+   {
+    "id": "g06v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g06v0.r08",
+     "g06v0.r06",
+     "g06v0.r14",
+     "g06v0.r19",
+     "g06v0.r21",
+     "g06v0.r28",
+     "g06v0.r32"
+    ],
+    "rationale": "bulk_meta ENTITY_20 log2fc -0.4274, padj 0.00074, so down. Six cohort_de records have padj<0.05 in the down direction, none up, so replicated."
+   },
+   {
+    "id": "g09v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g09v0.r28",
+     "g09v0.r01",
+     "g09v0.r07",
+     "g09v0.r13",
+     "g09v0.r17",
+     "g09v0.r24"
+    ],
+    "rationale": "bulk_meta ENTITY_28 log2fc 0.3057, padj 0.0019, so up. Five cohort_de records have padj<0.05 in the up direction, none down, so replicated."
+   },
+   {
+    "id": "g08v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g08v0.r08",
+     "g08v0.r01",
+     "g08v0.r03",
+     "g08v0.r13",
+     "g08v0.r17"
+    ],
+    "rationale": "bulk_meta ENTITY_24 log2fc 0.4073, padj 0.0066, so up. Four cohort_de records have padj<0.05 in the up direction, none down, so replicated."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g04v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g04v0.r30",
+    "g04v0.r12",
+    "g04v0.r18",
+    "g04v0.r23",
+    "g04v0.r28"
+   ],
+   "rationale": "bulk_meta ENTITY_83 log2fc -0.3197, padj 0.0035, so down. Four cohort_de records (r12, r18, r23, r28) have padj<0.05 in the down direction, with none significant up, so replicated."
+  },
+  {
+   "id": "g06v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g06v0.r08",
+    "g06v0.r06",
+    "g06v0.r14",
+    "g06v0.r19",
+    "g06v0.r21",
+    "g06v0.r28",
+    "g06v0.r32"
+   ],
+   "rationale": "bulk_meta ENTITY_20 log2fc -0.4274, padj 0.00074, so down. Six cohort_de records have padj<0.05 in the down direction, none up, so replicated."
+  },
+  {
+   "id": "g09v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g09v0.r28",
+    "g09v0.r01",
+    "g09v0.r07",
+    "g09v0.r13",
+    "g09v0.r17",
+    "g09v0.r24"
+   ],
+   "rationale": "bulk_meta ENTITY_28 log2fc 0.3057, padj 0.0019, so up. Five cohort_de records have padj<0.05 in the up direction, none down, so replicated."
+  },
+  {
+   "id": "g08v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g08v0.r08",
+    "g08v0.r01",
+    "g08v0.r03",
+    "g08v0.r13",
+    "g08v0.r17"
+   ],
+   "rationale": "bulk_meta ENTITY_24 log2fc 0.4073, padj 0.0066, so up. Four cohort_de records have padj<0.05 in the up direction, none down, so replicated."
+  }
+ ],
+ "elapsed_s": 10.0
+}

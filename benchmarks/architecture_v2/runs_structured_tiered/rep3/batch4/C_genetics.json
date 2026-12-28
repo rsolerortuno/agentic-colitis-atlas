@@ -1,0 +1,138 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "6aa21c17bbbac547d0bd3d0c0eb6dea9afdca51fa6cf8e277a635c4357dd81e5",
+ "status": "ok",
+ "case_ids": [
+  "g05v1",
+  "g07v1",
+  "g03v1",
+  "g12v1"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0016142,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 5935,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 854,
+  "output_tokens_details": {
+   "thinking_tokens": 310
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5935,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 854,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 5935,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 5935
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 854,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 5935,
+   "webSearchRequests": 0,
+   "costUSD": 0.0016142,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 310,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5935,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g05v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g05v1.r26\"],\"rationale\":\"Only MR record for target ENTITY_46 is mr_colon Colon_Goblet_MUC2+_SPDEF+ with q=1.0. No mr_plasma record exists. No q<0.05, so no genetic support. Drug_response records are not used.\"},{\"id\":\"g07v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g07v1.r09\",\"g07v1.r26\"],\"rationale\":\"Target ENTITY_41 has two mr_colon records: B_Cell_germinal_centre_plasmablast_proliferating (q=1.0) and GTEx transverse colon (q=0.8294). No mr_plasma record. Neither has q<0.05, so no.\"},{\"id\":\"g03v1\",\"genetic_support\":\"no\",\"evidence_ids\":[\"g03v1.r19\"],\"rationale\":\"Target ENTITY_93 has one mr_colon record, Colon_Goblet_MUC2+_SPDEF+, with q=0.7588 (not below 0.05). No mr_plasma record exists. No genetic support.\"},{\"id\":\"g12v1\",\"genetic_support\":\"insufficient\",\"evidence_ids\":[],\"rationale\":\"Target ENTITY_68 has no mr_plasma or mr_colon records; its only entries are drug_response records, which are not genetic evidence. No MR test exists, so the answer is insufficient.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g05v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g05v1.r26"
+    ],
+    "rationale": "Only MR record for target ENTITY_46 is mr_colon Colon_Goblet_MUC2+_SPDEF+ with q=1.0. No mr_plasma record exists. No q<0.05, so no genetic support. Drug_response records are not used."
+   },
+   {
+    "id": "g07v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g07v1.r09",
+     "g07v1.r26"
+    ],
+    "rationale": "Target ENTITY_41 has two mr_colon records: B_Cell_germinal_centre_plasmablast_proliferating (q=1.0) and GTEx transverse colon (q=0.8294). No mr_plasma record. Neither has q<0.05, so no."
+   },
+   {
+    "id": "g03v1",
+    "genetic_support": "no",
+    "evidence_ids": [
+     "g03v1.r19"
+    ],
+    "rationale": "Target ENTITY_93 has one mr_colon record, Colon_Goblet_MUC2+_SPDEF+, with q=0.7588 (not below 0.05). No mr_plasma record exists. No genetic support."
+   },
+   {
+    "id": "g12v1",
+    "genetic_support": "insufficient",
+    "evidence_ids": [],
+    "rationale": "Target ENTITY_68 has no mr_plasma or mr_colon records; its only entries are drug_response records, which are not genetic evidence. No MR test exists, so the answer is insufficient."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g05v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g05v1.r26"
+   ],
+   "rationale": "Only MR record for target ENTITY_46 is mr_colon Colon_Goblet_MUC2+_SPDEF+ with q=1.0. No mr_plasma record exists. No q<0.05, so no genetic support. Drug_response records are not used."
+  },
+  {
+   "id": "g07v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g07v1.r09",
+    "g07v1.r26"
+   ],
+   "rationale": "Target ENTITY_41 has two mr_colon records: B_Cell_germinal_centre_plasmablast_proliferating (q=1.0) and GTEx transverse colon (q=0.8294). No mr_plasma record. Neither has q<0.05, so no."
+  },
+  {
+   "id": "g03v1",
+   "genetic_support": "no",
+   "evidence_ids": [
+    "g03v1.r19"
+   ],
+   "rationale": "Target ENTITY_93 has one mr_colon record, Colon_Goblet_MUC2+_SPDEF+, with q=0.7588 (not below 0.05). No mr_plasma record exists. No genetic support."
+  },
+  {
+   "id": "g12v1",
+   "genetic_support": "insufficient",
+   "evidence_ids": [],
+   "rationale": "Target ENTITY_68 has no mr_plasma or mr_colon records; its only entries are drug_response records, which are not genetic evidence. No MR test exists, so the answer is insufficient."
+  }
+ ],
+ "elapsed_s": 5.1
+}

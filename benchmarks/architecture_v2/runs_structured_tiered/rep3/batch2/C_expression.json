@@ -1,0 +1,206 @@
+{
+ "study_hash": "625fc288e7c1899e",
+ "prompt_sha256": "936b69ba795cd014da04e00ee3787f1092520cc2efe602c91fb7e39680d05467",
+ "status": "ok",
+ "case_ids": [
+  "g07v0",
+  "g05v0",
+  "g11v0",
+  "g12v0"
+ ],
+ "model": "claude-haiku-5-5",
+ "returncode": 0,
+ "cost_usd": 0.0029867,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8810,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2449,
+  "output_tokens_details": {
+   "thinking_tokens": 1614
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8810,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2449,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 8810,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8810
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2449,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 8810,
+   "webSearchRequests": 0,
+   "costUSD": 0.0029867,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1614,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8810,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g07v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g07v0.r09\",\"g07v0.r07\",\"g07v0.r11\",\"g07v0.r16\",\"g07v0.r24\",\"g07v0.r29\",\"g07v0.r30\",\"g07v0.r32\"],\"rationale\":\"Bulk meta for ENTITY_11 has padj 4.0e-07 and log2fc +1.27. Seven of eight cohort_de records are significantly up (padj<0.05), with none significantly down. Reference direction is up, so replicated is yes.\"},{\"id\":\"g05v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"yes\",\"evidence_ids\":[\"g05v0.r19\",\"g05v0.r09\",\"g05v0.r12\",\"g05v0.r14\",\"g05v0.r16\",\"g05v0.r20\",\"g05v0.r21\",\"g05v0.r22\",\"g05v0.r25\"],\"rationale\":\"Bulk meta for ENTITY_42 has padj 9.1e-05 and log2fc -0.67, so it is down. Six cohort_de records are significantly down, none significantly up. Reference direction is down, so replicated is yes.\"},{\"id\":\"g11v0\",\"up_in_inflamed\":\"yes\",\"replicated\":\"yes\",\"evidence_ids\":[\"g11v0.r17\",\"g11v0.r02\",\"g11v0.r14\",\"g11v0.r16\",\"g11v0.r26\",\"g11v0.r27\",\"g11v0.r28\",\"g11v0.r31\",\"g11v0.r32\"],\"rationale\":\"Bulk meta for ENTITY_47 has padj 1.9e-06 and log2fc +0.71. Five cohort_de records are significantly up (padj<0.05), meeting the threshold of at least four. None is significantly down, so replicated is yes.\"},{\"id\":\"g12v0\",\"up_in_inflamed\":\"no\",\"replicated\":\"no\",\"evidence_ids\":[\"g12v0.r16\",\"g12v0.r03\",\"g12v0.r09\",\"g12v0.r11\",\"g12v0.r14\",\"g12v0.r21\",\"g12v0.r23\"],\"rationale\":\"Bulk meta for ENTITY_02 has padj 0.014 and log2fc -0.19, so it is down. GSE165512 shows a significant opposite-direction change (padj 0.040, log2fc +0.56), so replication is no despite several down cohorts.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g07v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g07v0.r09",
+     "g07v0.r07",
+     "g07v0.r11",
+     "g07v0.r16",
+     "g07v0.r24",
+     "g07v0.r29",
+     "g07v0.r30",
+     "g07v0.r32"
+    ],
+    "rationale": "Bulk meta for ENTITY_11 has padj 4.0e-07 and log2fc +1.27. Seven of eight cohort_de records are significantly up (padj<0.05), with none significantly down. Reference direction is up, so replicated is yes."
+   },
+   {
+    "id": "g05v0",
+    "up_in_inflamed": "no",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g05v0.r19",
+     "g05v0.r09",
+     "g05v0.r12",
+     "g05v0.r14",
+     "g05v0.r16",
+     "g05v0.r20",
+     "g05v0.r21",
+     "g05v0.r22",
+     "g05v0.r25"
+    ],
+    "rationale": "Bulk meta for ENTITY_42 has padj 9.1e-05 and log2fc -0.67, so it is down. Six cohort_de records are significantly down, none significantly up. Reference direction is down, so replicated is yes."
+   },
+   {
+    "id": "g11v0",
+    "up_in_inflamed": "yes",
+    "replicated": "yes",
+    "evidence_ids": [
+     "g11v0.r17",
+     "g11v0.r02",
+     "g11v0.r14",
+     "g11v0.r16",
+     "g11v0.r26",
+     "g11v0.r27",
+     "g11v0.r28",
+     "g11v0.r31",
+     "g11v0.r32"
+    ],
+    "rationale": "Bulk meta for ENTITY_47 has padj 1.9e-06 and log2fc +0.71. Five cohort_de records are significantly up (padj<0.05), meeting the threshold of at least four. None is significantly down, so replicated is yes."
+   },
+   {
+    "id": "g12v0",
+    "up_in_inflamed": "no",
+    "replicated": "no",
+    "evidence_ids": [
+     "g12v0.r16",
+     "g12v0.r03",
+     "g12v0.r09",
+     "g12v0.r11",
+     "g12v0.r14",
+     "g12v0.r21",
+     "g12v0.r23"
+    ],
+    "rationale": "Bulk meta for ENTITY_02 has padj 0.014 and log2fc -0.19, so it is down. GSE165512 shows a significant opposite-direction change (padj 0.040, log2fc +0.56), so replication is no despite several down cohorts."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g07v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g07v0.r09",
+    "g07v0.r07",
+    "g07v0.r11",
+    "g07v0.r16",
+    "g07v0.r24",
+    "g07v0.r29",
+    "g07v0.r30",
+    "g07v0.r32"
+   ],
+   "rationale": "Bulk meta for ENTITY_11 has padj 4.0e-07 and log2fc +1.27. Seven of eight cohort_de records are significantly up (padj<0.05), with none significantly down. Reference direction is up, so replicated is yes."
+  },
+  {
+   "id": "g05v0",
+   "up_in_inflamed": "no",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g05v0.r19",
+    "g05v0.r09",
+    "g05v0.r12",
+    "g05v0.r14",
+    "g05v0.r16",
+    "g05v0.r20",
+    "g05v0.r21",
+    "g05v0.r22",
+    "g05v0.r25"
+   ],
+   "rationale": "Bulk meta for ENTITY_42 has padj 9.1e-05 and log2fc -0.67, so it is down. Six cohort_de records are significantly down, none significantly up. Reference direction is down, so replicated is yes."
+  },
+  {
+   "id": "g11v0",
+   "up_in_inflamed": "yes",
+   "replicated": "yes",
+   "evidence_ids": [
+    "g11v0.r17",
+    "g11v0.r02",
+    "g11v0.r14",
+    "g11v0.r16",
+    "g11v0.r26",
+    "g11v0.r27",
+    "g11v0.r28",
+    "g11v0.r31",
+    "g11v0.r32"
+   ],
+   "rationale": "Bulk meta for ENTITY_47 has padj 1.9e-06 and log2fc +0.71. Five cohort_de records are significantly up (padj<0.05), meeting the threshold of at least four. None is significantly down, so replicated is yes."
+  },
+  {
+   "id": "g12v0",
+   "up_in_inflamed": "no",
+   "replicated": "no",
+   "evidence_ids": [
+    "g12v0.r16",
+    "g12v0.r03",
+    "g12v0.r09",
+    "g12v0.r11",
+    "g12v0.r14",
+    "g12v0.r21",
+    "g12v0.r23"
+   ],
+   "rationale": "Bulk meta for ENTITY_02 has padj 0.014 and log2fc -0.19, so it is down. GSE165512 shows a significant opposite-direction change (padj 0.040, log2fc +0.56), so replication is no despite several down cohorts."
+  }
+ ],
+ "elapsed_s": 10.3
+}

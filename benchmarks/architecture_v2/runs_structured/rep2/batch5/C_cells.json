@@ -1,0 +1,140 @@
+{
+ "study_hash": "ba986825b510644e",
+ "prompt_sha256": "403c6e01d0633b901c73747f3774351ee02e26132acb819552946316e371e39b",
+ "status": "ok",
+ "case_ids": [
+  "g08v1",
+  "g10v1",
+  "g02v1",
+  "g04v1"
+ ],
+ "model": "claude-sonnet-5-5",
+ "returncode": 0,
+ "cost_usd": 0.024404000000000002,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 4955,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 458,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 4955,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 458,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4955,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4955
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 458,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 4955,
+   "webSearchRequests": 0,
+   "costUSD": 0.024404000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 4955,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "subtype": "success",
+ "result": "{\"answers\":[{\"id\":\"g08v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g08v1.r17\"],\"rationale\":\"Adjusted padj 0.3335 is not significant (unadjusted 0.777 to adjusted 0.12), so the bulk change reflects cell composition.\"},{\"id\":\"g10v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g10v1.r20\"],\"rationale\":\"Adjusted padj 0.4 is not significant (0.188 to 0.038), so the change is not tissue-intrinsic.\"},{\"id\":\"g02v1\",\"tissue_intrinsic\":\"no\",\"evidence_ids\":[\"g02v1.r07\"],\"rationale\":\"Adjusted padj 0.4 is not significant, even though the adjusted log2fc is 0.535 against 2.675 unadjusted. The change is not tissue-intrinsic.\"},{\"id\":\"g04v1\",\"tissue_intrinsic\":\"yes\",\"evidence_ids\":[\"g04v1.r29\"],\"rationale\":\"Adjusted padj 3.4e-8 has the same sign as the unadjusted change. Retained is about 1.04, which is at least 0.5, so the change is tissue-intrinsic.\"}]}",
+ "stderr": "",
+ "structured_output": {
+  "answers": [
+   {
+    "id": "g08v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g08v1.r17"
+    ],
+    "rationale": "Adjusted padj 0.3335 is not significant (unadjusted 0.777 to adjusted 0.12), so the bulk change reflects cell composition."
+   },
+   {
+    "id": "g10v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g10v1.r20"
+    ],
+    "rationale": "Adjusted padj 0.4 is not significant (0.188 to 0.038), so the change is not tissue-intrinsic."
+   },
+   {
+    "id": "g02v1",
+    "tissue_intrinsic": "no",
+    "evidence_ids": [
+     "g02v1.r07"
+    ],
+    "rationale": "Adjusted padj 0.4 is not significant, even though the adjusted log2fc is 0.535 against 2.675 unadjusted. The change is not tissue-intrinsic."
+   },
+   {
+    "id": "g04v1",
+    "tissue_intrinsic": "yes",
+    "evidence_ids": [
+     "g04v1.r29"
+    ],
+    "rationale": "Adjusted padj 3.4e-8 has the same sign as the unadjusted change. Retained is about 1.04, which is at least 0.5, so the change is tissue-intrinsic."
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "g08v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g08v1.r17"
+   ],
+   "rationale": "Adjusted padj 0.3335 is not significant (unadjusted 0.777 to adjusted 0.12), so the bulk change reflects cell composition."
+  },
+  {
+   "id": "g10v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g10v1.r20"
+   ],
+   "rationale": "Adjusted padj 0.4 is not significant (0.188 to 0.038), so the change is not tissue-intrinsic."
+  },
+  {
+   "id": "g02v1",
+   "tissue_intrinsic": "no",
+   "evidence_ids": [
+    "g02v1.r07"
+   ],
+   "rationale": "Adjusted padj 0.4 is not significant, even though the adjusted log2fc is 0.535 against 2.675 unadjusted. The change is not tissue-intrinsic."
+  },
+  {
+   "id": "g04v1",
+   "tissue_intrinsic": "yes",
+   "evidence_ids": [
+    "g04v1.r29"
+   ],
+   "rationale": "Adjusted padj 3.4e-8 has the same sign as the unadjusted change. Retained is about 1.04, which is at least 0.5, so the change is tissue-intrinsic."
+  }
+ ],
+ "elapsed_s": 5.2
+}
