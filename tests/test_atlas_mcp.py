@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import tomllib
 import sqlite3
 from pathlib import Path
 
@@ -175,17 +176,40 @@ def test_mcp_server_registration_and_client_configs(tmp_path: Path, capsys):
     for client in ("claude-desktop", "claude-code", "antigravity", "generic"):
         cfg = render_mcp_config(client=client, home=tmp_path)
         parsed = json.loads(cfg)
-        assert "agentic-atlas" in parsed["mcpServers"]
-        assert parsed["mcpServers"]["agentic-atlas"]["env"]["ATLAS_HOME"] == str(tmp_path.resolve())
+        entry = parsed["mcpServers"]["colitis-atlas"]
+        assert entry["env"]["ATLAS_HOME"] == str(tmp_path.resolve()) and entry["env"]["PYTHONUNBUFFERED"] == "1"
+        assert entry["args"] == ["-m", "ucatlas.atlas_app.mcp_server"] and Path(entry["command"]).is_absolute()
+        assert (entry.get("type") == "stdio") == (client == "claude-code")
+        legacy = json.loads(render_mcp_config(client=client, home=tmp_path, server_name="agentic-atlas"))       # the name of earlier configurations still works
+        assert list(legacy["mcpServers"]) == ["agentic-atlas"]
 
     codex_cfg = render_mcp_config(client="codex", home=tmp_path)
-    assert "[mcp_servers.agentic_atlas]" in codex_cfg
-    assert "ucatlas.atlas_app.mcp_server" in codex_cfg
+    toml = tomllib.loads(codex_cfg)["mcp_servers"]["colitis_atlas"]
+    assert toml["startup_timeout_sec"] == 30 and toml["args"] == ["-m", "ucatlas.atlas_app.mcp_server"] and toml["env"]["ATLAS_HOME"] == str(tmp_path.resolve())
+    assert "agentic_atlas" in tomllib.loads(render_mcp_config(client="codex", home=tmp_path, server_name="agentic-atlas"))["mcp_servers"]
+    assert render_mcp_config(client="claude-code-command").startswith("claude mcp add colitis-atlas --scope user")
+    with pytest.raises(ValueError):
+        render_mcp_config(client="vscode")
+    assert build_mcp_server(home=tmp_path)._mcp_server.name == "colitis-atlas" and build_mcp_server(home=tmp_path, server_name="agentic-atlas")._mcp_server.name == "agentic-atlas"
 
     rc = atlas_main(["--home", str(tmp_path), "mcp", "config", "--client", "claude-desktop"])
     assert rc == 0
     out = json.loads(capsys.readouterr().out)
-    assert "agentic-atlas" in out["mcpServers"]
+    assert "colitis-atlas" in out["mcpServers"]
+    assert atlas_main(["--home", str(tmp_path), "mcp", "config", "--client", "codex", "--server-name", "agentic-atlas"]) == 0
+    assert tomllib.loads(capsys.readouterr().out)["mcp_servers"]["agentic_atlas"]["startup_timeout_sec"] == 30
+
+
+def test_the_package_scripts_and_the_dependencies_the_atlas_app_really_uses():
+    """`colitis-atlas` is an alias of `atlas`; fastapi, uvicorn and httpx (left behind when the web service was retired in M45) are not direct dependencies and nothing imports them."""
+    root = Path(__file__).resolve().parents[1]
+    project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert project["scripts"]["atlas"] == project["scripts"]["colitis-atlas"] == "ucatlas.atlas_app.cli:main"
+    deps = " ".join(project["dependencies"]).lower()
+    assert not any(name in deps for name in ("fastapi", "uvicorn", "httpx")) and "langgraph" in deps and "mcp" in deps
+    import re
+    code = "\n".join(p.read_text(encoding="utf-8", errors="ignore") for folder in ("src", "tests", "scripts") for p in (root / folder).rglob("*.py") if p.name != Path(__file__).name)
+    assert not re.search(r"^\s*(import|from)\s+(fastapi|uvicorn|httpx)\b", code, re.M)
 
 
 def test_mcp_numeric_annotation_and_structured_numeric_claims(tmp_path: Path):
