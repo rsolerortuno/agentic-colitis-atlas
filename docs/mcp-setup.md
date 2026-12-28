@@ -1,4 +1,4 @@
-# Ask the Atlas · Universal Read-Only MCP Setup (`atlas mcp`)
+# Ask the Atlas · Universal Read-Only MCP Setup (`atlas mcp`, alias `colitis-atlas`)
 
 Connect any MCP-compatible client (**Claude Desktop**, **Claude Code**, **Antigravity**, **Codex CLI**, or generic `stdio` clients) to your installed local atlas packages in under 1 minute — using your own existing client account with **zero extra API billing**, **zero writes to SQLite**, and **strict cross-atlas isolation**.
 
@@ -14,7 +14,8 @@ atlas install colitis --source-kg data/graph/kg.sqlite
 # Optional: private local-only full export (includes all kg.sqlite types; marked redistributable=False)
 atlas install colitis --source-kg data/graph/kg.sqlite --local-full
 
-# Optional: local clear cell renal cell carcinoma query package (read-only export from ccrcc-graphrag)
+# Optional: a ccRCC package exported read-only from a local kg.sqlite of the kidney atlas. The kidney repository has its own, independent
+# server for this (`ccrcc-atlas`, server `kidney-atlas`, its docs/mcp-setup.md); this route is kept for people who only have this repository.
 atlas install ccrcc --source-kg /path/to/ccrcc-graphrag/data/graph/kg.sqlite
 
 # Verify SHA-256 integrity across all installed packages
@@ -26,14 +27,27 @@ Packages are stored outside the git repository under `ATLAS_HOME` (default: `%LO
 ## 2. Generate ready-to-paste client configuration
 
 ```bash
-atlas mcp config --client claude-desktop
-atlas mcp config --client claude-code
-atlas mcp config --client antigravity
-atlas mcp config --client codex
-atlas mcp config --client generic
+atlas mcp config --client claude-desktop        # JSON
+atlas mcp config --client claude-code           # JSON for .mcp.json
+atlas mcp config --client claude-code-command   # the one-line `claude mcp add`
+atlas mcp config --client codex                 # TOML, with startup_timeout_sec = 30
+atlas mcp config --client antigravity           # JSON
+atlas mcp config --client generic               # JSON
 ```
 
-Paste the printed JSON block into your client's MCP configuration file (or TOML block into `~/.codex/config.toml` for Codex CLI) and restart/reload MCP tools.
+`colitis-atlas` is another name of the `atlas` command (`colitis-atlas mcp config ...`). The server is called **`colitis-atlas`** in the printed block; configurations
+written earlier call it `agentic-atlas`, and `--server-name agentic-atlas` prints that name again (the tools of a client are named after this key, so keep the key you
+already use). Every block holds the absolute path of the Python that printed it (run it from this repository's `.venv`) and `PYTHONUNBUFFERED=1`; `ATLAS_HOME` is added
+when you pass `--home`.
+
+Paste the JSON block into your client's MCP configuration file (or the TOML block into `~/.codex/config.toml` for Codex CLI) and restart/reload MCP tools. Claude Desktop
+reads `%APPDATA%\Claude\claude_desktop_config.json`; the Microsoft Store (MSIX) installation reads the copy under
+`%LOCALAPPDATA%\Packages\Claude_<package id>\LocalCache\Roaming\Claude\claude_desktop_config.json` (the folder name ends with the id of your installation). Nothing in this
+repository edits a client's own configuration.
+
+**Both atlases side by side.** The two repositories are independent: colitis serves `colitis-atlas` (`atlas` or `colitis-atlas`), the kidney atlas serves `kidney-atlas`
+(`ccrcc-atlas`, in `agentic-kidney-atlas`). Add both blocks to the same client, each with its own `ATLAS_HOME` (the default folders are different: `agentic-atlas` and
+`agentic-kidney-atlas`), and the client sees both sets of tools under their own names.
 
 ## 3. Available MCP tools and guided prompt
 

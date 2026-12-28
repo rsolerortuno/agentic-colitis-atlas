@@ -211,10 +211,14 @@ class AtlasMCPService:
             return {"error": str(exc), "atlas_id": atlas_id, "all_passed": False}
 
 
-def build_mcp_server(home: Path | None = None) -> FastMCP:
+SERVER_NAME = "colitis-atlas"
+LEGACY_SERVER_NAME = "agentic-atlas"
+
+
+def build_mcp_server(home: Path | None = None, server_name: str = SERVER_NAME) -> FastMCP:
     """Build a FastMCP server bound to ATLAS_HOME (strictly read-only packages)."""
     svc = AtlasMCPService(home=home)
-    server = FastMCP("agentic-atlas")
+    server = FastMCP(server_name)
 
     @server.tool()
     def list_atlases() -> dict[str, Any]:
@@ -321,38 +325,39 @@ def build_mcp_server(home: Path | None = None) -> FastMCP:
     return server
 
 
-def render_mcp_config(client: str = "generic", home: Path | None = None) -> str:
-    """Render ready-to-paste MCP client configuration (JSON or TOML) for 1-minute setup."""
+CLIENTS = ("claude-desktop", "claude-code", "claude-code-command", "codex", "antigravity", "generic")
+
+
+def render_mcp_config(client: str = "generic", home: Path | None = None, server_name: str = SERVER_NAME) -> str:
+    """Ready-to-paste configuration for a client: JSON for Claude Desktop, Claude Code (.mcp.json), Antigravity and generic clients, the one-line `claude mcp add`
+    command for Claude Code, TOML for Codex (startup_timeout_sec = 30). The command is the absolute path of the Python that renders it.
+    `server_name` is the key of the client's configuration: `colitis-atlas` by default, `agentic-atlas` (the name of earlier configurations) still works."""
     py_exe = str(Path(sys.executable).resolve())
     args = ["-m", "ucatlas.atlas_app.mcp_server"]
-    env: dict[str, str] = {}
+    env: dict[str, str] = {"PYTHONUNBUFFERED": "1"}
     if home is not None:
         env["ATLAS_HOME"] = str(Path(home).resolve())
-
     client_norm = client.lower().strip()
+    if client_norm not in CLIENTS:
+        raise ValueError(f"unknown client {client!r}; choose one of {', '.join(CLIENTS)}")
     if client_norm == "codex":
-        lines = [
-            "# Add to ~/.codex/config.toml",
-            "[mcp_servers.agentic_atlas]",
-            f'command = {json.dumps(py_exe)}',
-            f"args = {json.dumps(args)}",
-        ]
-        if env:
-            lines.append("[mcp_servers.agentic_atlas.env]")
-            for k, v in env.items():
-                lines.append(f"{k} = {json.dumps(v)}")
+        key = server_name.replace("-", "_")
+        lines = ["# Add to ~/.codex/config.toml", f"[mcp_servers.{key}]", f"command = {json.dumps(py_exe)}", f"args = {json.dumps(args)}", "startup_timeout_sec = 30",
+                 f"[mcp_servers.{key}.env]"]
+        lines += [f"{k} = {json.dumps(v)}" for k, v in env.items()]
         return "\n".join(lines) + "\n"
+    if client_norm == "claude-code-command":
+        flags = " ".join(f"-e {k}={v}" for k, v in env.items())
+        return f'claude mcp add {server_name} --scope user {flags} -- "{py_exe}" {" ".join(args)}\n'
+    entry: dict[str, Any] = {"command": py_exe, "args": args, "env": env}
+    if client_norm == "claude-code":
+        entry = {"type": "stdio", **entry}
+    return json.dumps({"mcpServers": {server_name: entry}}, indent=2) + "\n"
 
-    entry: dict[str, Any] = {"command": py_exe, "args": args}
-    if env:
-        entry["env"] = env
-    payload = {"mcpServers": {"agentic-atlas": entry}}
-    return json.dumps(payload, indent=2) + "\n"
 
-
-def run_stdio_server(home: Path | None = None) -> None:
+def run_stdio_server(home: Path | None = None, server_name: str = SERVER_NAME) -> None:
     """Start the read-only MCP stdio server."""
-    server = build_mcp_server(home=home)
+    server = build_mcp_server(home=home, server_name=server_name)
     server.run(transport="stdio")
 
 

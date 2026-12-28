@@ -8,7 +8,7 @@ import sys
 
 from .contracts import AnswerResponse, QuestionRequest
 from .graph_flow import ask_atlas
-from .mcp_server import render_mcp_config, run_stdio_server
+from .mcp_server import CLIENTS, SERVER_NAME, render_mcp_config, run_stdio_server
 from .packages import PackageError, PackageManager
 from .traces import PRIVACY_NOTICE, TraceStore
 
@@ -119,14 +119,14 @@ def main(argv: list[str] | None = None) -> int:
     p_trp.add_argument("--days", type=int, default=None)
     p_trp.add_argument("--json", action="store_true", dest="as_json")
 
-    p_mcp = sub.add_parser("mcp", help="Run universal read-only MCP stdio server or print client setup config")
+    p_mcp = sub.add_parser("mcp", help="Run universal read-only MCP stdio server (also `mcp serve`) or print client setup config")
+    p_mcp.add_argument("--server-name", dest="mcp_server_name", default=SERVER_NAME, help="Name the server announces (default colitis-atlas; agentic-atlas is the name of earlier configurations)")
     mcp_sub = p_mcp.add_subparsers(dest="mcp_cmd")
+    p_mcp_srv = mcp_sub.add_parser("serve", help="Run the MCP server over stdio (the same as `mcp` with no subcommand)")
+    p_mcp_srv.add_argument("--server-name", dest="sub_server_name", default=None)
     p_mcp_cfg = mcp_sub.add_parser("config", help="Print ready-to-paste MCP client configuration")
-    p_mcp_cfg.add_argument(
-        "--client",
-        choices=["claude-desktop", "claude-code", "antigravity", "codex", "generic"],
-        default="generic",
-    )
+    p_mcp_cfg.add_argument("--client", choices=list(CLIENTS), default="generic")
+    p_mcp_cfg.add_argument("--server-name", dest="sub_server_name", default=None, help="Key of the server in the client's configuration (default colitis-atlas)")
 
     args = ap.parse_args(argv)
     pm = PackageManager(home=args.home)
@@ -260,9 +260,9 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
         if args.cmd == "mcp":
             if args.mcp_cmd == "config":
-                print(render_mcp_config(client=args.client, home=args.home), end="")
+                print(render_mcp_config(client=args.client, home=args.home, server_name=args.sub_server_name or args.mcp_server_name), end="")
                 return 0
-            run_stdio_server(home=args.home)
+            run_stdio_server(home=args.home, server_name=getattr(args, "sub_server_name", None) or args.mcp_server_name)
             return 0
     except (PackageError, ValueError, PermissionError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
