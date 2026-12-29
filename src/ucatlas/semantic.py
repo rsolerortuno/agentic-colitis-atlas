@@ -28,8 +28,8 @@ EXEMPT_BEFORE = re.compile(r"(\b(phase|rank|ranked|top|grade|stage|tier|version|
 THRESHOLD_BEFORE = re.compile(r"(\bat|<|≤|<=|>|≥|>=|threshold|cut-?off|alpha|α|fdr|bh)\s*$", re.I)
 THRESHOLDS = {0.001, 0.01, 0.05, 0.1, 0.25}   # significance levels written as such ("not significant at 0.05")
 DRUG_AFTER = re.compile(r"^\s+[A-Z][A-Z0-9-]{3,}")   # "IODINE I 124 GIRENTUXIMAB": part of a drug name
-UP = re.compile(r"\b(up(?!\s+to\b)|upregulated|up-regulated|increased|elevated|higher|overexpress\w*|induced|gained|raised|rises?|rising)\b", re.I)
-DOWN = re.compile(r"\b(down|downregulated|down-regulated|decreased|reduced|lower|lowered|depleted|suppressed|underexpress\w*|diminished)\b", re.I)
+UP = re.compile(r"\b(up(?!\s+to\b)|up-?regulation|upregulated|up-regulated|increased|elevated|higher|overexpress\w*|induced|gained|raised|rises?|rising)\b", re.I)
+DOWN = re.compile(r"\b(down|down-?regulation|downregulated|down-regulated|decreased|reduced|lower|lowered|depleted|suppressed|underexpress\w*|diminished)\b", re.I)
 # A negated sentence ("is not higher") states the opposite of its direction word; it is skipped, not read literally.
 NEGATION = re.compile(r"\b(not|no|never|neither|nor|without|n't)\b|n't\b", re.I)
 # ordering words: "placed lower", "listed higher" describe a position in a list, not expression
@@ -624,6 +624,12 @@ def _de_clause(clause: str, sentence: str, de: dict, lit: set[int]) -> tuple[str
     # A survival statement such as "higher expression predicts better survival"
     # is not a claim that expression increased in tumour versus normal tissue.
     # Keep this a narrow DE wording check, not a bag of direction words.
+    # Explicit denial of a measured change is not a claim of the opposite effect.
+    denial = re.search(r"\bnot\s+(increased|decreased|upregulated|downregulated)\s*[.!?]?\s*$", clause, re.I)
+    if denial and not DIRECTION_EXEMPT.search(clause) and not RISK.search(clause):
+        layer = _layer_of(clause) or "*"
+        if de.get(layer) == ({1} if UP.fullmatch(denial[1]) else {-1}):
+            return "contra", "text denies the direction of significant expression evidence"
     if DIRECTION_EXEMPT.search(clause) or _negated(clause) or RISK.search(clause) or _drug_effect(clause):
         return None, ""
     # in a survival sentence only clauses that name the tumour, a layer or a log2FC are about
@@ -727,3 +733,4 @@ def metric_field(before: str, after: str) -> str | None:
     if re.match(r"\s+of (?:its |the )?tumou?r transcripts", after, re.I):
         return "share_of_tumor_transcripts"
     return None
+
