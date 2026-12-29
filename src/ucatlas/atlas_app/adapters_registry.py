@@ -92,7 +92,7 @@ SHARED_BM25_TYPES = frozenset({
 ATLAS_PROFILES: dict[str, AtlasProfile] = {
     "colitis": AtlasProfile(
         atlas_id="colitis",
-        default_version="2026.11.28",
+        default_version="2026.12.29",
         title="Ulcerative Colitis Multi-Omics Atlas (Query Package)",
         disease="ulcerative colitis (MONDO:0005101)",
         contrast_label="in inflamed UC mucosa",

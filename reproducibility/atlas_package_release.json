@@ -1,18 +1,19 @@
 {
- "about": "The clean evidence package of this atlas, published as a GitHub release asset so that it can be installed without rebuilding the graph (`install --source <zip>`). The zip holds manifest.json, chunks.json and kg.sqlite at its root; the installer checks the SHA-256 of each file against the manifest.",
+ "about": "The clean evidence package of this atlas, published as a GitHub release asset so that it can be installed without rebuilding the graph (`install --source <zip>`). The zip holds manifest.json, aliases.json (HGNC alias and previous symbols, so that the package resolves them with no repository), chunks.json and kg.sqlite at its root; the installer checks the SHA-256 of each file against the manifest.",
  "atlas": "colitis",
- "package_version": "2026.11.28",
- "release_tag": "atlas-package-2026.11.28",
- "asset": "colitis-atlas-package-2026.11.28.zip",
- "url": "https://github.com/rsolerortuno/agentic-colitis-atlas/releases/download/atlas-package-2026.11.28/colitis-atlas-package-2026.11.28.zip",
- "asset_bytes": 73143186,
- "asset_sha256": "356e69da7d98d7482f30733f2fffefcf98c94294d58b26c867624400214ebf3f",
- "unpacked_bytes": 431040471,
+ "package_version": "2026.12.29",
+ "release_tag": "atlas-package-2026.12.29",
+ "asset": "colitis-atlas-package-2026.12.29.zip",
+ "url": "https://github.com/rsolerortuno/agentic-colitis-atlas/releases/download/atlas-package-2026.12.29/colitis-atlas-package-2026.12.29.zip",
+ "asset_bytes": 73446493,
+ "asset_sha256": "0f0b38da80065c5bd5ba768e57b4cd7c65f7140d38b58310a42b086ea3f270b6",
+ "unpacked_bytes": 431853836,
  "files_sha256": {
-  "kg.sqlite": "75b2df93b8f89d31feab94b66594821c4f67393f75f1293c70602f5b2f6c14e7",
-  "chunks.json": "c3f5b36b2a019448de31e29c5ce953911c4bfb555ea68f182c2811c827875b4e"
+  "kg.sqlite": "9b22cff79cd2d8616edb135e74b14b05cd33bce9ce9932582418799b1028301c",
+  "chunks.json": "c3f5b36b2a019448de31e29c5ce953911c4bfb555ea68f182c2811c827875b4e",
+  "aliases.json": "f4855f3987e5631000f56234786c20a8ebb2aeefdd9848fb6fe07726233bf0c7"
  },
- "exported_from_graph_sha256": "c1d9a27089219a02258dc467d4e2e5a017e0e0925bdd989b406d45b7b6f108e0",
+ "exported_from_graph_sha256": "ba4c4aee09f720e4d404fa5215345f7803b5a622640329f8497d85ab6742ef19",
  "license": "CC BY 4.0 (original structured outputs; third-party sources retain provider terms)",
  "redistributable": true,
  "excluded_evidence_types": [
@@ -21,6 +22,8 @@
   "pubmed_quote",
   "chunk"
  ],
- "built": "2026-12-28",
- "built_with": "uv run colitis-atlas install colitis (export of the pinned graph, read-only), then a zip of the three files"
+ "built": "2026-12-29",
+ "built_with": "uv run colitis-atlas install colitis (export of the pinned graph, read-only; aliases.json from the HGNC complete set), then a zip of the four files",
+ "graph_version": "v4.1: protein_changed_in has the 3,697 edges that pass the atlas BH threshold (the v4 graph, C1D9A270..., had 6,112)",
+ "not_in_the_package": "The verbatim PubMed sentences (literature_relation, literature_review, pubmed_quote, chunk) and the quote registry pubmed_quotes.json: publisher licences."
 }
