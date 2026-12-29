@@ -625,10 +625,17 @@ def _de_clause(clause: str, sentence: str, de: dict, lit: set[int]) -> tuple[str
     # is not a claim that expression increased in tumour versus normal tissue.
     # Keep this a narrow DE wording check, not a bag of direction words.
     # Explicit denial of a measured change is not a claim of the opposite effect.
-    denial = re.search(r"\bnot\s+(increased|decreased|upregulated|downregulated)\s*[.!?]?\s*$", clause, re.I)
-    if denial and not DIRECTION_EXEMPT.search(clause) and not RISK.search(clause):
+    denial = re.search(
+        r"\b(?:not|never)\s+(?:significantly\s+)?(increased|decreased|upregulated|downregulated)"
+        r"\s*[.!?]?\s*$", clause, re.I)
+    neither = re.search(
+        r"\bneither\s+(increased|decreased|upregulated|downregulated)\s+nor\s+"
+        r"(increased|decreased|upregulated|downregulated)\s*[.!?]?\s*$", clause, re.I)
+    denied = {1 if UP.fullmatch(word) else -1 for word in
+              (denial or neither).groups()} if denial or neither else set()
+    if denied and not DIRECTION_EXEMPT.search(clause) and not RISK.search(clause):
         layer = _layer_of(clause) or "*"
-        if de.get(layer) == ({1} if UP.fullmatch(denial[1]) else {-1}):
+        if (observed := de.get(layer)) and observed <= denied:
             return "contra", "text denies the direction of significant expression evidence"
     if DIRECTION_EXEMPT.search(clause) or _negated(clause) or RISK.search(clause) or _drug_effect(clause):
         return None, ""

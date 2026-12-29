@@ -8,6 +8,7 @@ from datetime import date
 import pandas as pd
 
 from .config import load
+from .integrity import add_expression, expression_origin
 from .graph import GraphStore, evidence_id
 from .literature_entities import is_disease, resolve_gene
 from .paths import LITERATURE, PROCESSED, RAW
@@ -64,6 +65,7 @@ def build(store: GraphStore | None = None) -> dict:
 
         # ---------------------------------------------------------- expression (M2)
         thr = cfg["expression"]
+        origin = expression_origin(PROCESSED / "de_results.parquet")
         de = pd.read_parquet(PROCESSED / "de_results.parquet").dropna(subset=["padj"])
         for r in de.itertuples():
             gid = gene(r.gene)
@@ -71,24 +73,26 @@ def build(store: GraphStore | None = None) -> dict:
                 continue
             sig = r.padj < thr["padj"] and abs(r.log2fc) >= thr["min_abs_log2fc"]
             did = f"DATASET:{r.cohort}"
-            ev = store.add_evidence(evidence_id("omics_de", r.cohort, r.contrast, r.gene), "omics_de", did, TODAY,
+            ev = add_expression(store, evidence_id("omics_de", r.cohort, r.contrast, r.gene), "omics_de", did, TODAY, origin=origin,
+                                    method="paired_t" if r.contrast.endswith("_paired") else "welch_t",
                                     layer="rna", gene=r.gene, cohort=r.cohort, contrast=r.contrast,
-                                    contrast_text=CONTRAST_TEXT[r.contrast], log2fc=round(r.log2fc, 4),
-                                    se=round(r.se, 4), padj=float(f"{r.padj:.3g}"), pvalue=float(f"{r.p:.3g}"),
+                                    contrast_text=CONTRAST_TEXT[r.contrast], log2fc=r.log2fc,
+                                    se=round(r.se, 4), padj=r.padj, pvalue=float(f"{r.p:.3g}"),
                                     n_disease=int(r.n1), n_control=int(r.n2), significant=bool(sig))
             changed = sig
             pred = ("upregulated_in" if r.log2fc > 0 else "downregulated_in") if changed else "not_changed_in"
             store.add_claim(gid, pred, DISEASE, ev)
             store.add_claim(gid, "measured_in", did, ev)
+        origin = expression_origin(PROCESSED / "meta.parquet")
         meta = pd.read_parquet(PROCESSED / "meta.parquet").dropna(subset=["meta_padj"])
         for r in meta.itertuples():
             gid = gene(r.gene)
             if gid is None:
                 continue
             sig = r.meta_padj < thr["padj"] and abs(r.meta_log2fc) >= thr["min_abs_log2fc"]
-            ev = store.add_evidence(evidence_id("expression_meta", r.gene), "expression_meta", "DATASET:META", TODAY,
-                                    gene=r.gene, layer="rna", log2fc=round(r.meta_log2fc, 4), se=round(r.meta_se, 4),
-                                    padj=float(f"{r.meta_padj:.3g}"), i2=round(r.i2, 3), cohorts=int(r.k),
+            ev = add_expression(store, evidence_id("expression_meta", r.gene), "expression_meta", "DATASET:META", TODAY, origin=origin,
+                                    contrast="uc_vs_control", gene=r.gene, layer="rna", log2fc=r.meta_log2fc, se=round(r.meta_se, 4),
+                                    padj=r.meta_padj, i2=round(r.i2, 3), cohorts=int(r.k),
                                     cohorts_significant_up=int(r.n_sig_up), cohorts_significant_down=int(r.n_sig_down),
                                     significant=bool(sig), method="DerSimonian-Laird random effects")
             pred = ("upregulated_in" if r.meta_log2fc > 0 else "downregulated_in") if sig else "not_changed_in"
