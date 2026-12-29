@@ -93,14 +93,17 @@ def test_codex_bug2_expected_boolean_false_rejects_affirmatives_unknowns_and_con
     ("No", "negative_result"),
     ("No.", "negative_result"),
     ("No, it was not measured.", "not_measured"),
-    ("Not detected.", "not_measured"),
     ("Not available.", "not_measured"),
-    ("No evidence of measurement in this proteome.", "no_evidence"),
 ])
 def test_codex_bug2_expected_boolean_false_accepts_clear_negatives_and_classifies_status(ans, expected_kind):
     r = qa.grade_answer_structured(ans, {"expected_boolean": False})
     assert r["correct"], (ans, r)
     assert r["status_classification"] == expected_kind
+    # Absence of evidence and not_detected must NOT be equated with proof of not_measured
+    r_noev = qa.grade_answer_structured("No evidence of measurement in this proteome.", {"expected_boolean": False})
+    assert not r_noev["correct"] and r_noev["status_classification"] == "no_evidence" and r_noev["verdict"] == "abstain_review"
+    r_nodet = qa.grade_answer_structured("Not detected.", {"expected_boolean": False})
+    assert not r_nodet["correct"] and r_nodet["status_classification"] == "not_detected"
 
 
 @pytest.mark.parametrize("ans", [
