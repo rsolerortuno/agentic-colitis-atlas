@@ -2,3 +2,6 @@
 reports/*.html linguist-generated=true
 # the frozen suite of the colitis four-option benchmark keeps its bytes (the manifest holds their SHA-256)
 benchmarks/architecture_v2/frozen/* -text
+
+# B15 is regenerated with newline LF and compared byte for byte on all platforms.
+evals/block13/b15_agent_arms_k20_uc.json text eol=lf

@@ -55,9 +55,58 @@ GWAS = RAW / "gwas" / "GCST90446794_uc_liu2023.h.tsv.gz"
 CACHE = RAW / "alphagenome"
 P_GW, CLUMP_KB, PRIOR_SD, CS = 5e-8, 500, 0.2, 0.95
 MHC = ("6", 25_000_000, 34_000_000)
-# Atlas RNA-seq track groups (biosample names of the Atlas RNA_SEQ tracks)
+# Atlas RNA-seq track groups (biosample names of the Atlas RNA_SEQ tracks).
+# Immortalized cancer/lymphoblastoid cell lines are explicitly excluded so a broad regex (e.g. "T cell")
+# cannot silently pull cell-line tracks into primary tissue or blood groups.
 ATLAS_GROUPS = {"colon tissue": r"colonic mucosa|transverse colon|sigmoid colon|descending colon|left colon",
                 "blood T cells": r"T cell", "blood monocytes": r"CD14-positive monocyte"}
+ATLAS_GROUP_EXCLUDE = (
+    r"HepG2|K562|GM12878|Jurkat|MOLT-4|HCT116|Caco-2|HT-29|SW480|LoVo|RKO|HeLa|A549|MCF-7|"
+    r"carcinoma|leukemia|lymphoma|cell line"
+)
+
+
+def select_atlas_tracks(
+    meta: pd.DataFrame,
+    groups: dict[str, str] = ATLAS_GROUPS,
+    exclude: str = ATLAS_GROUP_EXCLUDE,
+) -> dict[str, dict]:
+    """Deterministically select Atlas RNA_SEQ tracks per group, excluding immortalized cell lines,
+    and returning the exact biosample names and track identifiers for auditability."""
+    names = meta["biosample_name"].astype(str)
+    excluded = names.str.contains(exclude, case=False, regex=True, na=False) if exclude else pd.Series(False, index=meta.index)
+    id_col = next((c for c in ("track_id", "name", "ontology_curie") if c in meta.columns), None)
+    selected: dict[str, dict] = {}
+    for group_name, pat in groups.items():
+        mask = names.str.contains(pat, case=False, regex=True, na=False) & ~excluded
+        idx = np.where(mask.values)[0]
+        selected[group_name] = {
+            "pattern": pat,
+            "exclude_pattern": exclude,
+            "indices": [int(i) for i in idx],
+            "count": int(len(idx)),
+            "biosample_names": sorted(set(names.iloc[idx].tolist())),
+            "track_ids": [str(meta[id_col].iloc[i]) for i in idx] if id_col else [],
+        }
+    return selected
+
+
+def record_atlas_track_groups(
+    meta: pd.DataFrame,
+    out_path=None,
+    groups: dict[str, str] = ATLAS_GROUPS,
+    exclude: str = ATLAS_GROUP_EXCLUDE,
+) -> dict:
+    """Persist the exact matched AlphaGenome Atlas track list per group so biosample selection is auditable."""
+    sel = select_atlas_tracks(meta, groups=groups, exclude=exclude)
+    payload = {
+        "recorded_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "groups": {k: {kk: vv for kk, vv in v.items() if kk != "indices"} for k, v in sel.items()},
+    }
+    target = out_path if out_path is not None else (CACHE / "atlas_track_groups.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return payload
 # AlphaGenome 2 colon cell-type conditions (UBERON colon + Cell Ontology) and the lineage of this atlas they stand for
 AG2_CONDITIONS = {
     "UBERON:0001155_CL:0000584": ("colon enterocyte", "epithelial"),
@@ -155,6 +204,8 @@ def atlas_scores(variants: list[str], chunk: int = 200) -> pd.DataFrame:
             if client is None:
                 client = atlas.create(_key())
                 meta = client.scorer_metadata()["RNA_SEQ"].track_metadata
+                record_atlas_track_groups(meta)
+            selected = select_atlas_tracks(meta)
             ad = client.query_variants([_variant(v) for v in part], requested_scorers=["RNA_SEQ"],
                                        progress_bar=False)["RNA_SEQ"]
             obs = ad.obs.reset_index(drop=True)
@@ -162,8 +213,8 @@ def atlas_scores(variants: list[str], chunk: int = 200) -> pd.DataFrame:
             rows = pd.DataFrame({"variant": obs.variant.astype(str).str.replace("chr", "", regex=False)
                                  .str.replace(":", "_", regex=False).str.replace(">", "_", regex=False),
                                  "gene": obs.gene_name.astype(str)})
-            for name, pat in ATLAS_GROUPS.items():
-                idx = np.where(meta.biosample_name.str.contains(pat, case=False, regex=True).values)[0]
+            for name, info in selected.items():
+                idx = info["indices"]
                 rows[name] = X[:, idx].mean(axis=1) if len(idx) else np.nan
             path.parent.mkdir(parents=True, exist_ok=True)
             rows.to_parquet(path, index=False)
@@ -301,16 +352,45 @@ def interest_genes() -> set[str]:
     return out
 
 
-def _weighted(d: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
-    """PIP-weighted mean of the risk-signed scores per locus and gene, with the variant that contributes most."""
-    w = d.pip / d.groupby(["locus", "gene"]).pip.transform("sum")
-    out = d[["locus", "gene"]].copy()
-    for c in cols:
-        out[c] = d[c] * d.risk_sign * w
-    agg = out.groupby(["locus", "gene"], as_index=False)[cols].sum()
-    top = d.assign(_c=d.pip * d[cols].abs().max(axis=1)).sort_values("_c").groupby(["locus", "gene"]).tail(1)
-    return agg.merge(top[["locus", "gene", "variant", "rsid", "pip"]].rename(
-        columns={"variant": "top_variant", "rsid": "top_rsid", "pip": "top_pip"}), on=["locus", "gene"])
+def _exclude_ambiguous(frame, scores):
+    """Repeated symbols may identify different genes. Keep a missing slot, never pool them."""
+    keys = ["locus", "gene", "variant"]
+    frame = frame.copy()
+    frame["ambiguous"] = frame.duplicated(keys, keep=False)
+    frame.loc[frame.ambiguous, scores] = np.nan
+    return frame.drop_duplicates(keys)
+
+
+def _weighted(d: pd.DataFrame, cols: list[str], expected=None) -> pd.DataFrame:
+    """Conditional mean within one context. Report support against the planned variant set."""
+    if len(cols) != 1:
+        raise ValueError("aggregate one context at a time")
+    col = cols[0]
+    keys = ["locus", "gene"]
+    if d.duplicated(keys + ["variant"]).any():
+        raise ValueError("duplicate variant in locus, gene and context")
+    if not d.pip.between(0, 1).all() or d.pip.isna().any():
+        raise ValueError("invalid PIP")
+    plan = d if expected is None else expected
+    by = keys if expected is None else ["locus"]
+    totals = plan.groupby(by, as_index=False).agg(n_expected=("variant", "size"), planned_pip=("pip", "sum"))
+    valid = np.isfinite(d[col]) & d.risk_sign.isin([-1, 1])
+    x = d.assign(_w=d.pip.where(valid, 0.), _contribution=(d[col] * d.risk_sign * d.pip).where(valid),
+                 _valid=valid)
+    if "ambiguous" not in x:
+        x["ambiguous"] = False
+    grouped = x.groupby(keys, as_index=False)
+    agg = grouped.agg(covered_pip=("_w", "sum"), n_observed=("_valid", "sum"),
+                      n_ambiguous=("ambiguous", "sum"))
+    agg = agg.merge(totals, on=by, validate="many_to_one")
+    numer = grouped["_contribution"].sum(min_count=1)
+    agg = agg.merge(numer, on=keys, validate="one_to_one")
+    agg[col] = agg.pop("_contribution") / agg.covered_pip.where(agg.covered_pip > 0)
+    agg["coverage"] = np.select([agg[col].isna(), agg.n_observed < agg.n_expected],
+                                ["unknown", "partial"], default="complete")
+    top = x[x._w > 0].sort_values("_contribution", key=abs, kind="stable").groupby(keys).tail(1)
+    return agg.merge(top[keys + ["variant", "rsid", "pip"]].rename(
+        columns={"variant": "top_variant", "rsid": "top_rsid", "pip": "top_pip"}), on=keys, how="left")
 
 
 def run() -> dict:
@@ -323,11 +403,12 @@ def run() -> dict:
     s = atlas_scores(cs.variant.tolist())
     m = s.merge(cs[["variant", "locus", "pip", "risk_sign", "rsid"]], on="variant")
     groups = list(ATLAS_GROUPS)
-    atlas = _weighted(m, groups).melt(id_vars=["locus", "gene", "top_variant", "top_rsid", "top_pip"], value_vars=groups,
-                                      var_name="context", value_name="effect")
+    m = _exclude_ambiguous(m, groups)
+    atlas = pd.concat([_weighted(m, [c], cs).rename(columns={c: "effect"}).assign(context=c)
+                       for c in groups], ignore_index=True)
     atlas["source"], atlas["lineage"] = "Atlas", atlas.context.map({"colon tissue": "tissue", "blood T cells": "T/NK",
                                                                      "blood monocytes": "myeloid"})
-    atlas["confident"] = atlas.effect.abs() >= thr_atlas
+    atlas["confident"] = (atlas.effect.abs() >= thr_atlas) & atlas.coverage.eq("complete")
     # AlphaGenome 2 in colon cell types: loci near genes of interest, top credible-set variants
     genes = interest_genes()
     near = set(m.loc[m.gene.isin(genes), "locus"])
@@ -342,9 +423,9 @@ def run() -> dict:
     parts = [atlas]
     if not ag.empty:
         for cond, d in ag.groupby("condition"):
-            e = _weighted(d, ["sc_expression"]).rename(columns={"sc_expression": "effect"})
+            e = _weighted(_exclude_ambiguous(d, ["sc_expression"]), ["sc_expression"], sel).rename(columns={"sc_expression": "effect"})
             e["context"], e["lineage"] = AG2_CONDITIONS[cond]
-            e["source"], e["confident"] = "AlphaGenome 2", e.effect.abs() >= thr_ag2
+            e["source"], e["confident"] = "AlphaGenome 2", (e.effect.abs() >= thr_ag2) & e.coverage.eq("complete")
             parts.append(e)
     out = pd.concat(parts, ignore_index=True)
     lead = g[g.lead].drop_duplicates("locus").set_index("locus")
@@ -352,7 +433,9 @@ def run() -> dict:
     out["lead_p"] = out.locus.map(lead.p)
     out["locus_name"] = out.locus.map(lambda l: f"chr{lead.at[l, 'chrom']}:{lead.at[l, 'pos']:,}")
     out["of_interest"] = out.gene.isin(genes)
-    out["direction"] = np.where(out.effect > 0, "risk allele raises expression", "risk allele lowers expression")
+    out["direction"] = np.select([out.effect > 0, out.effect < 0, out.effect == 0],
+                                 ["risk allele raises expression", "risk allele lowers expression", "zero"],
+                                 default="unknown")
     out.to_parquet(PROCESSED / "alphagenome_uc.parquet", index=False)
     conf = out[out.confident]
     gi = conf[conf.of_interest]
@@ -388,7 +471,12 @@ def load(store=None) -> dict:
                    "variants": "Liu 2023 UC GWAS, approximate fine-mapping (95 % credible sets)",
                    "effects": [{"locus": r.locus_name, "lead": r.lead_rsid, "context": r.context, "source": r.source,
                                 "effect_of_risk_allele": round(float(r.effect), 4), "direction": r.direction,
-                                "top_variant": r.top_rsid, "top_pip": round(float(r.top_pip), 3)} for r in x.itertuples()],
+                                "top_variant": r.top_rsid, "top_pip": round(float(r.top_pip), 3),
+                                "coverage": getattr(r, "coverage", "legacy_unknown"),
+                                "covered_pip": getattr(r, "covered_pip", None),
+                                "planned_pip": getattr(r, "planned_pip", None),
+                                "n_observed": getattr(r, "n_observed", None),
+                                "n_expected": getattr(r, "n_expected", None)} for r in x.itertuples()],
                    "interpretation": "predicted from DNA sequence, not measured; confident = above the top-quarter "
                                      "|score| of the validation against fine-mapped eQTL; non-commercial research use"}
             ev = store.add_evidence(evidence_id("alphagenome_variant_effect", gene), "alphagenome_variant_effect",

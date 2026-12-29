@@ -1,5 +1,7 @@
 # Ulcerative Colitis Target Atlas
 
+[Manuscript validation, corrections and limits of automated checks](docs/manuscript-validation.md)
+
 [![tests](https://github.com/rsolerortuno/agentic-colitis-atlas/actions/workflows/tests.yml/badge.svg)](https://github.com/rsolerortuno/agentic-colitis-atlas/actions/workflows/tests.yml)
 
 **Which genes are worth testing first as ulcerative colitis (UC) drug targets? This atlas ranks them by combining every public omic layer, from biopsy RNA to single cells, tissue sections and human genetics, and checks each sentence it writes against the evidence behind it.**

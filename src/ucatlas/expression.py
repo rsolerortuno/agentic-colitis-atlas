@@ -141,6 +141,23 @@ def welch(x: pd.DataFrame, a: list[str], b: list[str]) -> pd.DataFrame:
 
 
 def paired(x: pd.DataFrame, a: list[str], b: list[str]) -> pd.DataFrame:
+    """Align patient|condition columns by patient; unlabelled pairs require explicit order."""
+    if len(a) != len(b) or len(a) < 2 or not x.columns.is_unique or len(set(a + b)) != 2 * len(a):
+        raise ValueError("two distinct observations per patient and at least two pairs required")
+    if any("|" in label for label in a + b):
+        def by_patient(labels):
+            pairs = [label.partition("|") for label in labels]
+            if any(not patient.strip() or not group.strip() for patient, _, group in pairs):
+                raise ValueError("missing patient or condition")
+            mapping = {patient: label for (patient, _, _), label in zip(pairs, labels)}
+            if len(mapping) != len(labels) or len({group for _, _, group in pairs}) != 1:
+                raise ValueError("duplicate patient or mixed conditions")
+            return mapping
+
+        left, right = by_patient(a), by_patient(b)
+        if left.keys() != right.keys():
+            raise ValueError("paired patient sets differ")
+        b = [right[patient] for patient in left]
     d = x[a].values - x[b].values
     n = d.shape[1]
     md = d.mean(axis=1)

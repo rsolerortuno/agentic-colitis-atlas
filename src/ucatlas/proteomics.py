@@ -88,13 +88,15 @@ def load(store=None) -> int:
             if not node or node["type"] != "Gene":
                 continue
             rec = {"gene": r.gene, "study": STUDY, "contrast": "inflamed UC at diagnosis vs healthy colon mucosa",
-                   "log2_ratio": round(float(r.log2_ratio), 3), "p": float(f"{r.p:.3g}"), "padj": float(f"{r.padj:.3g}"),
+                   "log2_ratio": round(float(r.log2_ratio), 3), "p": float(f"{r.p:.3g}"), "padj": float(r.padj),
+                   "significant_by_atlas_bh": bool(r.padj < 0.05),
                    "significant_by_authors": bool(r.significant_authors), "samples_quantified": int(r.n_samples),
                    "rna_meta_log2fc": None if pd.isna(r.meta_log2fc) else round(float(r.meta_log2fc), 3),
                    "replicates_rna_change": r.replicates or None}
             ev = store.add_evidence(evidence_id("proteomics_de", r.gene), "proteomics_de", "DATASET:PROTEOMICS_SCHNIERS2019",
                                     date.today().isoformat(), **rec)
-            store.add_claim(node["id"], "protein_changed_in", "DATASET:PROTEOMICS_SCHNIERS2019", ev)
+            predicate = "protein_changed_in" if rec["significant_by_atlas_bh"] else "measured_in"
+            store.add_claim(node["id"], predicate, "DATASET:PROTEOMICS_SCHNIERS2019", ev)
             n += 1
     return n
 

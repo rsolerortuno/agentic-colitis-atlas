@@ -2,7 +2,7 @@
 
 Spec: [OBJECTIVE.md](OBJECTIVE.md). A milestone is closed only when its check passes; evidence is recorded below.
 
-**Current milestone:** the agentic parity pass (2026-12-26), merged into `main`. M0-M18 below were closed on 2026-11-10; the sections after them follow in date order, up to Block 16 and the parity pass.
+**Current milestone:** Block 18 v2, independent read-only MCP package release (`atlas-package-2026.11.28`), English unification, and amendment 11 merged into `main` (`8334a72`); scientific integrity audit active on `audit/validate-t00-t03-20261229`. M0-M18 below were closed on 2026-11-10; the sections after them follow in date order.
 
 | Milestone | Status | Evidence |
 |---|---|---|

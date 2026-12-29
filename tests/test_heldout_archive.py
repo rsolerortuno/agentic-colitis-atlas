@@ -32,7 +32,8 @@ def test_protocol_lock_and_provenance_agree():
     lock = json.loads((D / "protocol_lock.json").read_text(encoding="utf-8"))
     assert lock["protocol_sha256"] == prov["protocol_sha256"] and lock["locked_utc"] == prov["protocol_locked_utc"]
     assert prov["verification"]["all_passed"] is True and prov["verification"]["n_checks"] == 32
-    assert prov["protocol_locked_utc"] < min(r["downloaded_utc"] for r in csv.DictReader((D / "cohorts.csv").open(encoding="utf-8")))
+    with (D / "cohorts.csv").open(encoding="utf-8") as fh:
+        assert prov["protocol_locked_utc"] < min(r["downloaded_utc"] for r in csv.DictReader(fh))
 
 
 def test_no_local_path_in_the_archive():
@@ -42,13 +43,15 @@ def test_no_local_path_in_the_archive():
 
 
 def test_downloads_list_url_size_and_checksums():
-    rows = list(csv.DictReader((D / "cohorts.csv").open(encoding="utf-8")))
+    with (D / "cohorts.csv").open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
     assert len(rows) == 20
     assert all(r["url"].startswith(("https://", "http://")) and len(r["sha256"]) == 64 and len(r["md5"]) == 32 and int(r["bytes"]) > 0 for r in rows)
 
 
 def test_summary_is_coherent_and_gives_the_headline_agreement():
-    rows = list(csv.DictReader((D / "results" / "heldout_v4_summary.csv").open(encoding="utf-8")))
+    with (D / "results" / "heldout_v4_summary.csv").open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
     assert len(rows) == 3232
     rho = {(r["contrast"], r["comparator"]): r for r in rows if r["scale"] == "1" and r["metric"] == "spearman_rho"}
     assert all(float(r["ci_low"]) <= float(r["value"]) <= float(r["ci_high"]) for r in rho.values())

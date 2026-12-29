@@ -67,7 +67,15 @@ def meta_analysis(gene: str) -> dict:
 def top_genes(direction: str = "up", n: int = 25, min_cohorts: int = 2) -> list[dict]:
     """Strongest meta-analysis changes (direction 'up' or 'down'), significant in the meta-analysis and in at least
     `min_cohorts` cohorts in the same direction."""
+    direction = direction.strip().lower()
+    if type(n) is not int or n < 1:
+        raise ValueError("n must be a positive integer")
+    if direction not in ("up", "down"):
+        raise ValueError("invalid direction")
+    if type(min_cohorts) is not int or not 1 <= min_cohorts <= len(COHORT_TEXT):
+        raise ValueError("invalid cohort threshold")
     m = _meta().reset_index()
+    m = m[m["meta_log2fc"] > 0] if direction == "up" else m[m["meta_log2fc"] < 0]
     col = "n_sig_up" if direction == "up" else "n_sig_down"
     m = m[(m["meta_padj"] < 0.05) & (m[col] >= min_cohorts)]
     m = m.nlargest(n, "meta_log2fc") if direction == "up" else m.nsmallest(n, "meta_log2fc")

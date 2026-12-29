@@ -1,0 +1,626 @@
+[
+  {
+    "module": "src/ucatlas/atlas_app/mcp_server.py",
+    "line": 224,
+    "name": "list_atlases",
+    "parameters": "",
+    "returns": "dict[str, Any]",
+    "description": "List installed read-only atlas packages, versions, schema, SHA-256 integrity, and redistributable status.",
+    "review": [
+      "return svc.list_atlases()"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/atlas_app/mcp_server.py",
+    "line": 229,
+    "name": "list_cohorts",
+    "parameters": "atlas_id: str='demo', version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "List cohort and dataset provenance records for an installed atlas package.",
+    "review": [
+      "return svc.list_cohorts(atlas_id=atlas_id, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/atlas_app/mcp_server.py",
+    "line": 234,
+    "name": "explore_gene",
+    "parameters": "atlas_id: str, gene: str, limit: int=15, version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Return prioritized multi-omic evidence for a gene (expression, proteomics, genetics/dependency, single-cell, safety, drugs).",
+    "review": [
+      "return svc.explore_gene(atlas_id=atlas_id, gene=gene, limit=limit, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/atlas_app/mcp_server.py",
+    "line": 239,
+    "name": "search_evidence",
+    "parameters": "atlas_id: str, query: str, limit: int=12, version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Search evidence records in an installed atlas using explicit EV IDs, entity resolution, cohorts, and BM25.",
+    "review": [
+      "return svc.search_evidence(atlas_id=atlas_id, query=query, limit=limit, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/atlas_app/mcp_server.py",
+    "line": 244,
+    "name": "get_evidence",
+    "parameters": "atlas_id: str, evidence_ids: list[str], version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Fetch exact evidence records by EV:... IDs in the selected atlas package and report any invalid IDs.",
+    "review": [
+      "return svc.get_evidence(atlas_id=atlas_id, evidence_ids=evidence_ids, version=version)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/atlas_app/mcp_server.py",
+    "line": 249,
+    "name": "plot_data_gene",
+    "parameters": "atlas_id: str, gene: str, version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Return structured, evidence-backed numeric series for plotting a gene without fabricating numbers.",
+    "review": [
+      "return svc.plot_data_gene(atlas_id=atlas_id, gene=gene, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/atlas_app/mcp_server.py",
+    "line": 254,
+    "name": "numeric_annotation",
+    "parameters": "atlas_id: str, evidence_id: str, field: list[str | int], display: str, unit: str='native', version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Build canonical numeric annotation + numeric_claim for metrics outside log2FC/padj/pvalue/log HR (e.g. log2_ratio, i2, retained_fraction, spearman_rho, odds_ratio_per_sd, nested arms). Paste `annotation` once into your statement and pass `numeric_claim` in `claims[*].numeric_claims` to `verify_claims`.",
+    "review": [
+      "return svc.numeric_annotation("
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/atlas_app/mcp_server.py",
+    "line": 273,
+    "name": "verify_claims",
+    "parameters": "atlas_id: str, claims: list[dict[str, Any]], version: str | None=None",
+    "returns": "dict[str, Any]",
+    "description": "Deterministically verify drafted claims ({statement, gene, evidence_ids, optional numeric_claims}) against the active atlas package before answering.",
+    "review": [
+      "return svc.verify_claims(atlas_id=atlas_id, claims=claims, version=version)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/cell.py",
+    "line": 26,
+    "name": "celltype_expression",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Which cell types make a gene's transcripts in UC colon. Smillie 2019 (SCP259; 51 clusters, inflamed,\nnon-inflamed and healthy mucosa; no neutrophils captured): top clusters by share of the gene's transcripts and\n% of cells expressing; dominant lineage in inflamed mucosa and its replication across the three other atlases\n(Garrido-Trigo 2023, Gubatan 2026, and GSE282122 = the anti-TNF atlas of Thomas 2024, typed into lineages here):\nthe dominant lineage in each, how many agree, replicated = at least 2 of 3. Gubatan 2026 (SCP3755; inflamed and\nuninflamed UC, includes five neutrophil states): share of transcripts made by neutrophils and the top cell states.\nGSE282122 has no neutrophil cluster. Shares compare cell types, not tissue abundance (dissociation protocols enrich\nsome fractions).",
+    "review": [
+      "return _record(\"sc_summary\", g) or clean({\"gene\": g, \"message\": \"not measured in the single-cell datasets\"})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/cell.py",
+    "line": 47,
+    "name": "neutrophil_genes",
+    "parameters": "genes: list[str]",
+    "returns": "list[dict]",
+    "description": "For a list of genes: the share of each gene's transcripts made by neutrophils in inflamed UC mucosa\n(Gubatan 2026). A high share means a bulk increase may simply reflect neutrophil influx. Cite the gene's\nsc_summary evidence_id.",
+    "review": [
+      "return clean(out)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/cell.py",
+    "line": 61,
+    "name": "composition_effect",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "M12: does the bulk change survive adjustment for cell composition (neutrophil, myeloid, plasma, T cell,\nepithelial, stromal proportions estimated from the biopsies)? Returns the unadjusted and adjusted log2FC of\ninflamed UC vs control in the discovery cohort, and the verdict ('intrinsic' when the adjusted change stays\nsignificant in the same direction, 'composition' when it does not).",
+    "review": [
+      "return _record(\"composition_effect\", g) or clean({\"gene\": g, \"message\": \"composition effect not computed for this gene\"})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/cell.py",
+    "line": 71,
+    "name": "spatial_context",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "In-situ view of a gene in UC and healthy colon, from two platforms (cite each record's evidence_id).\nxenium: Xenium 5K sections (GSE312420 and GSE339323; single cells): share of the gene's transcripts per cell\nlineage by state, and lineages enriched among the 10 nearest neighbours of expressing cells (permutation p < 0.05,\nenrichment > 1.2); sections with few typed cells are left out and named. Many candidates are not on the panel.\nvisium: Visium whole transcriptome (GSE189184; 55 um spots of several cells; 7 UC inflamed, 2 healthy sections):\nthe lineage whose marker score co-varies most with the gene across spots (median Spearman rho over UC sections,\nand in how many sections it ranks first), and the UC vs healthy ratio of mean CPM. Spot co-variation is weaker\nevidence of the producing cell than single-cell data; absence of enrichment is not evidence of absence.\nvisium_cells: the same Visium spots deconvolved into 12 cell groups with single-cell profiles (NNLS; candidate\ngenes are never deconvolution markers): the cell group that explains the gene's spot expression in situ (share of\nthe in-situ signal), the composition-corrected source, and cell groups enriched around the gene's top-decile spots\n(ring of 6 neighbouring spots, permutation test, BH). This resolves the cell type, not only the compartment.\ncosmx: CosMx single cells (GSE312415, two slides of inflamed UC rectum, 6K and 1K panels): lineage shares of the\ngene's transcripts, enriched neighbours, and whether the gene is detected above background (its best lineage\nexpresses it in >= 2x the cells of the median other lineage). Most candidates are at background on CosMx; say so\nrather than reading lineage shares of a background-level gene.",
+    "review": [
+      "return clean(out)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/cell.py",
+    "line": 97,
+    "name": "discovery_profile",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "M13 discovery screen record of a gene up in UC: composition verdict and retained share, dominant lineage,\nneutrophil share, UC papers in Europe PMC, clinical drug, tractability, highest vital-organ RNA (HPA) and status\n('first-in-class opportunity' when it passes every filter).",
+    "review": [
+      "return _record(\"discovery_profile\", g) or clean({\"gene\": g, \"message\": \"not in the discovery pool (not up in UC)\"})"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/cell.py",
+    "line": 106,
+    "name": "novel_targets",
+    "parameters": "n: int=20",
+    "returns": "list[dict]",
+    "description": "The first-in-class opportunities of the discovery screen, strongest meta-analysis increase first.",
+    "review": [
+      "d = pd.read_parquet(PROCESSED / \"discovery.parquet\")",
+      "return [r for g in d[\"gene\"] if (r := _record(\"discovery_profile\", g))]"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/cell.py",
+    "line": 114,
+    "name": "structure_pockets",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "AlphaFold model quality and the best cavities of the predicted monomer of a gene's protein: model version, mean\npLDDT, fraction of confident residues, number of cavities and, for the three best, volume, depth, mean pLDDT of the\nlining residues and a pocket score in [0, 1]; plus how well the detected cavities cover the experimental ligand-contact\nresidues of PDBe-KB (ligand_site_recall). Only the candidates and ten UC small-molecule targets used as controls have a\nrecord (87 proteins). A pocket is the shape of a predicted monomer: it is not a binding prediction, a degron or a drug.\nCite the evidence_id.",
+    "review": [
+      "return _record(\"protein_structure\", g) or clean({\"gene\": g, \"message\": \"no structural analysis for this gene (only candidates and control targets were modelled)\"})"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 22,
+    "name": "open_targets_association",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Open Targets Platform overall association score between a gene and ulcerative colitis\n(MONDO_0005101), its rank among associated targets, and the evidence_id.",
+    "review": [
+      "ot = pd.read_parquet(PROCESSED / \"external_ot_associations.parquet\").reset_index(drop=True)",
+      "return {\"gene\": g, \"message\": f\"not among the top {len(ot)} Open Targets associations for ulcerative colitis\"}",
+      "r = sub.iloc[0]",
+      "return clean({\"gene\": g, \"score\": round(r[\"score\"], 4), \"rank\": int(sub.index[0]) + 1, \"of\": len(ot),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 36,
+    "name": "open_targets_target",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Open Targets target profile: tractability (small molecule, antibody, PROTAC), known drugs with\nmaximum clinical stage, and Reactome pathways. Includes evidence ids for each drug/tractability record.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"no Ensembl id\"}",
+      "return {\"gene\": g, \"message\": \"not in Open Targets\"}",
+      "return clean(t)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 54,
+    "name": "string_interactions",
+    "parameters": "gene: str, limit: int=10",
+    "returns": "list[dict]",
+    "description": "High-confidence (score >= 0.7) STRING protein interaction partners for a gene.",
+    "review": [
+      "return clean(out)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 64,
+    "name": "uniprot_entry",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "UniProtKB/Swiss-Prot entry for the human gene: accession, protein name, function, subcellular location.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"no reviewed UniProt entry\"}",
+      "return clean(u)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 75,
+    "name": "disease_top_targets",
+    "parameters": "n: int=25",
+    "returns": "list[dict]",
+    "description": "Top Open Targets associated targets for ulcerative colitis (MONDO_0005101), with scores.",
+    "review": [
+      "ot = pd.read_parquet(PROCESSED / \"external_ot_associations.parquet\").head(min(n, 200))",
+      "return clean([{\"gene\": r.symbol, \"score\": round(r.score, 4),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 84,
+    "name": "mendelian_randomization",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Mendelian randomisation of plasma protein level on ulcerative colitis risk: UKB-PPP cis-pQTL instruments (Open\nTargets 26.09 fine-mapped credible sets) on the de Lange 2017 UC GWAS. Returns the Wald ratio or IVW estimate\n(log odds of UC per SD of protein), odds ratio, p, BH q over all tested proteins, number of instruments, and, for\nsignificant proteins, whether the pQTL colocalises with an IBD/UC GWAS signal (coloc H4 >= 0.8 or CLPP >= 0.01).\nbeta > 0: genetically higher protein raises UC risk (inhibition would be protective); beta < 0: it lowers risk.\nA significant estimate without colocalisation may come from a neighbouring causal variant. Cite the evidence_id.\nThe same design is repeated with gut eQTL instruments (gene expression in the colon wall rather than blood):\ncolon_tissue_expression (GTEx v10 transverse/sigmoid colon, CEDAR colon and rectum; per SD of expression) and\ngut_cell_type_expression (IBDverse single-cell eQTL of gut biopsies; the strongest cell type, p Bonferroni-corrected\nfor the number of cell types tested). Each block has its own evidence_id; a gene may be tested in one and not\nin another.",
+    "review": [
+      "return clean({\"gene\": g, \"plasma_protein\": plasma, \"colon_tissue_expression\": gut[\"colon_tissue\"],"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 117,
+    "name": "mr_hits",
+    "parameters": "n: int=25",
+    "returns": "list[dict]",
+    "description": "Proteins with the strongest Mendelian-randomisation evidence for ulcerative colitis (q < 0.05 first, ordered by\np): gene, odds ratio per SD, q, direction, instruments and colocalisation. Each row carries its evidence_id.",
+    "review": [
+      "r = pd.read_parquet(PROCESSED / \"mr_pqtl.parquet\").sort_values(\"p\").head(max(1, min(n, 100)))",
+      "return clean([{\"gene\": x.gene, \"odds_ratio_per_sd\": round(x.or_per_sd, 3), \"p\": float(f\"{x.p:.3g}\"),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 130,
+    "name": "mouse_phenotype",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Mouse models (MGI): single-gene genotypes (conditional knockouts included) with spontaneous colitis, more\nsevere or less severe induced colitis; direction 'loss gives or worsens colitis' (the gene protects the mucosa;\ninhibiting it is a risk) or 'loss protects from colitis' (the gene drives colitis; inhibition is the therapeutic\ndirection). Also returns a literature check (Europe PMC title/abstract: papers perturbing the gene in mouse\ncolitis), which says whether the gene was tested, not with which result. Cite the evidence_ids. No MGI record\nmeans no curated colitis phenotype, which includes genes never tested in colitis models.",
+    "review": [
+      "return clean(out)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 151,
+    "name": "target_safety",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Safety profile of a target: loss-of-function constraint (gnomAD v4.1 LOEUF; < 0.35 strongly constrained, so\nlife-long inhibition may be poorly tolerated), known safety events (Open Targets curated safety liabilities), and\nother conditions sharing the gene's genetic signal (PheWAS by colocalisation of its MR instruments). Also returns\nthe MR sensitivity analyses (heterogeneity, MR-Egger, weighted median, Steiger direction) when the gene has a\nsignificant estimate. Cite each evidence_id. Constraint and pleiotropy flag risks; they do not forbid a drug.",
+    "review": [
+      "return clean(out)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/external.py",
+    "line": 172,
+    "name": "mr_gut_hits",
+    "parameters": "layer: str='colon_tissue', n: int=25",
+    "returns": "list[dict]",
+    "description": "Genes with the strongest Mendelian-randomisation evidence for UC from gut eQTL instruments (layer\n'colon_tissue': GTEx v10 colon and CEDAR; 'gut_cell': IBDverse single-cell eQTL), ordered by p: gene, tissue or\ncell type, odds ratio per SD of expression, q, direction, colocalisation. Each row carries its evidence_id.",
+    "review": [
+      "r = pd.read_parquet(PROCESSED / \"mr_colon.parquet\")",
+      "return clean([{\"gene\": x.gene, \"tissue_or_cell\": x.label, \"odds_ratio_per_sd\": round(x.or_per_sd, 3),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 22,
+    "name": "neighbors",
+    "parameters": "entity: str, predicate: str | None=None, limit: int=50",
+    "returns": "dict",
+    "description": "Neighbors of a graph entity (gene symbol, node id such as 'MONDO:0005005', 'PMID:123', drug name).\nEach neighbor lists the predicate, direction and the evidence_ids supporting the link.\nOptional predicate filter, e.g. 'targets', 'interacts_with', 'in_pathway', 'upregulated_in'.",
+    "review": [
+      "return {\"error\": f\"entity '{entity}' not found\"}",
+      "return clean({\"entity\": {k: n[k] for k in (\"id\", \"type\", \"name\")}, \"neighbors\": nb[:limit],"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 39,
+    "name": "evidence_for",
+    "parameters": "entity: str, evidence_type: str | None=None, limit: int=50",
+    "returns": "dict",
+    "description": "All evidence records attached to an entity's relations (omics statistics, literature sentences with\nPMID, Open Targets scores, drugs, STRING, UniProt). Optional evidence_type filter, e.g.\n'literature_relation', 'omics_de', 'open_targets_drug', 'open_targets_association'.",
+    "review": [
+      "return {\"error\": f\"entity '{entity}' not found\"}",
+      "return clean({\"entity\": {k: n[k] for k in (\"id\", \"type\", \"name\")}, \"evidence\": out[:limit], \"total\": len(out)})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 59,
+    "name": "search_literature",
+    "parameters": "query: str, k: int=10",
+    "returns": "list[dict]",
+    "description": "BM25 search over sentences of the ingested ulcerative colitis abstracts. Returns sentence text, PMID and the\nevidence_id of the sentence chunk (cite it, or cite literature_relation evidence from evidence_for).",
+    "review": [
+      "return hits"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 71,
+    "name": "check_evidence_ids",
+    "parameters": "ids: list[str]",
+    "returns": "dict",
+    "description": "Check which evidence ids exist in the graph. Use before returning findings.",
+    "review": [
+      "return store().check_evidence_ids(ids)"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 77,
+    "name": "get_evidence",
+    "parameters": "ids: list[str]",
+    "returns": "list[dict]",
+    "description": "Full records for a list of evidence ids (max 50).",
+    "review": [
+      "return clean(store().get_evidence(ids[:50]))"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 83,
+    "name": "numeric_annotation",
+    "parameters": "evidence_id: str, field: list, display: str, unit: str='native'",
+    "returns": "dict",
+    "description": "Build the exact annotation a number needs to pass verification (docs/numeric-claims.md). field = path of keys\ninto the cited record, e.g. [\"log2fc\"] or [\"arms\", \"sunitinib\", \"log_hr_per_sd\"]; display = the number as you will\nprint it, e.g. \"2.27\" (sign and decimals must match the record); unit = \"native\", \"percent\" (registered fractions)\nor \"native_percent\" (fields already 0-100). Returns `annotation` (paste it once, unchanged, into the statement where\nthe number goes) and `numeric_claim` (put it in the finding's \"numeric_claims\" list), or `error` explaining why the\nnumber does not match the record. Use it for every number you write.",
+    "review": [
+      "return {\"error\": f\"evidence id {evidence_id} does not exist\"}",
+      "return clean({\"annotation\": numeric_claim_text(claim, recs[0]), \"numeric_claim\": claim})",
+      "except (ValueError, TypeError) as exc:",
+      "return {\"error\": str(exc), \"record\": clean(recs[0])}"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 111,
+    "name": "convergence_ranking",
+    "parameters": "n: int=25, profile: str='convergence'",
+    "returns": "list[dict]",
+    "description": "Deterministic ranking from the latest scripts/integrate.py run.\n\nprofile: 'convergence' (all evidence streams: expression meta-analysis, replication across cohorts, inflamed vs\nnon-inflamed mucosa, genetics, literature, tractability). 'target' (expression up, composition-retained tissue change, genetics, predicted tractability) and 'biomarker'\n(any change, replication, disease activity, inflamed vs non-inflamed) leave out literature and drug history. Each row carries its components, the meta-analysis and paired values, Open Targets scores and the\nevidence ids per stream. When present, `rank_interval_90` gives the 5th-95th percentile rank and probability of\nstaying in the top 10/25/100 when the weights are randomly perturbed (robustness).",
+    "review": [
+      "return [{\"message\": \"no convergence run yet; the orchestrator runs scripts/integrate.py\"}]",
+      "return clean(conv[\"ranking\"][:n])",
+      "return [{\"message\": f\"unknown profile '{profile}'; use convergence, target or biomarker\"}]",
+      "return clean(rows[:n])"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 131,
+    "name": "gene_scores",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Where one gene sits in the convergence ranking and in the target / biomarker profiles (rank, score,\ncomponents, robustness interval). Returns only what the latest run computed; absent = outside the stored top.",
+    "review": [
+      "return {\"message\": \"no convergence run yet\"}",
+      "return clean(out)"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 146,
+    "name": "pubtator_relations",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "PubTator3's machine-extracted relations for a gene in the local literature corpus (585 abstracts): number of\nrelations and publications, relation types to ulcerative colitis / IBD / colitis with their PMIDs, and the most\nfrequent partners. Machine extraction, not verbatim-checked: cite it as literature context, and prefer the\nverbatim-checked relations (evidence_for with evidence_type literature_relation) for specific claims.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"no PubTator3 relation for this gene in the local corpus\"}",
+      "return clean({**{k: v for k, v in r[0].items() if k not in (\"source\", \"date\", \"type\")}, \"evidence_id\": eid})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 160,
+    "name": "pubmed_search",
+    "parameters": "query: str, n: int=10",
+    "returns": "list[dict]",
+    "description": "Search PubMed (NCBI E-utilities) for papers outside the local corpus: PMID, title, journal, year, publication\ntypes, whether it is citable (a peer-reviewed journal article, not retracted) and the abstract. What you read here\ncannot be cited directly: register the sentence you need with `python -m ucatlas.pubmed_quotes add` (orchestrator)\nor put the PMID and a verbatim abstract sentence in your output (reviewer); both are checked against PubMed.",
+    "review": [
+      "return search(query, n=min(n, 20))"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/kg.py",
+    "line": 170,
+    "name": "pubmed_abstract",
+    "parameters": "pmid: int",
+    "returns": "dict",
+    "description": "One PubMed record with its full abstract, publication types and whether it is citable.",
+    "review": [
+      "return {**r, \"citable\": not problems(r, []), \"problems\": problems(r, [])}"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/omics.py",
+    "line": 41,
+    "name": "get_de_results",
+    "parameters": "gene: str",
+    "returns": "list[dict]",
+    "description": "Differential expression of one gene in every cohort and contrast: MSCCR inflamed vs control, non-inflamed vs\ncontrol and inflamed vs non-inflamed in the same patient (paired); UC vs healthy in UNIFI, PURSUIT, GSE16879,\nGSE73661, PROTECT, RISK and GSE165512. log2FC is disease minus control on each cohort's log2 scale (arrays compress fold changes).",
+    "review": [
+      "return clean([{\"gene\": g, \"message\": \"not measured in the cohorts\"}])",
+      "return clean([_de_row(r) for r in rows.itertuples()])"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/omics.py",
+    "line": 53,
+    "name": "meta_analysis",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Random-effects meta-analysis (DerSimonian-Laird) of UC vs control across the eight cohorts: pooled log2FC, BH\npadj, heterogeneity I2, cohorts with a significant change up / down. Cite the returned evidence_id.",
+    "review": [
+      "return clean({\"gene\": g, \"message\": \"not in the meta-analysis\"})",
+      "return clean({\"gene\": g, \"log2fc\": round(r.meta_log2fc, 4), \"se\": round(r.meta_se, 4),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/omics.py",
+    "line": 67,
+    "name": "top_genes",
+    "parameters": "direction: str='up', n: int=25, min_cohorts: int=2",
+    "returns": "list[dict]",
+    "description": "Strongest meta-analysis changes (direction 'up' or 'down'), significant in the meta-analysis and in at least\n`min_cohorts` cohorts in the same direction.",
+    "review": [
+      "return [meta_analysis(g) for g in m[\"gene\"]]"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/omics.py",
+    "line": 78,
+    "name": "replication",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Is the change reproduced across the eight cohorts? Per cohort: direction, significance (padj < 0.05) and\nlog2FC, with the evidence_id of each cohort's record.",
+    "review": [
+      "return clean({\"gene\": g, \"cohorts\": rows, \"significant_up\": sum(r[\"significant\"] and r[\"log2fc\"] > 0 for r in rows),"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/omics.py",
+    "line": 100,
+    "name": "protein_level",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Protein-level replication in UC colon mucosa (Schniers et al. 2019, label-free proteomics, inflamed mucosa of\nuntreated UC at diagnosis vs healthy controls; independent patients): log2 UC/healthy protein ratio, p and BH\npadj, the authors' significance call, and whether the gene's meta-analysis RNA change replicates at protein level\n(same sign, padj < 0.05). Cite the evidence_id. Not measured is not evidence against the gene.",
+    "review": [
+      "return _rec(\"proteomics_de\", g) or clean({\"gene\": g, \"message\": \"protein not quantified in the proteomics study\"})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/omics.py",
+    "line": 110,
+    "name": "adjusted_change",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "MSCCR inflamed vs control change re-estimated on biopsies with colon segment, age and sex as covariates\n(standard errors clustered by patient): adjusted log2FC and padj, the unadjusted log2FC, and whether the change\nholds (same sign, at least half the size, padj < 0.05). Cite the evidence_id.",
+    "review": [
+      "return _rec(\"expression_adjusted\", g) or clean({\"gene\": g, \"message\": \"no adjusted estimate (not significant in the meta-analysis)\"})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/omics.py",
+    "line": 119,
+    "name": "normal_tissue_protein",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Protein in vital normal organs (GTEx proteome, Jiang et al. 2020): in how many vital organs the protein is detected,\nthe organ where its tissue-specificity score is highest and that score, and whether it is enriched there (an on-target,\noff-colon safety concern). The colon is the organ of interest and is not counted as a vital organ; plasma proteins are\nnot tissue-enriched in this table. Absence from this proteome is not proof of absence (detection limit). Cite the\nevidence_id.",
+    "review": [
+      "return _rec(\"normal_tissue_proteome\", g) or clean({\"gene\": g, \"message\": \"not detected in the GTEx normal-tissue proteome\"})"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/pathway.py",
+    "line": 22,
+    "name": "pathway_activity",
+    "parameters": "pathway: str | None=None",
+    "returns": "list[dict]",
+    "description": "PROGENy pathway activity (Androgen, EGFR, Estrogen, Hypoxia, JAK-STAT, MAPK, NFkB, PI3K, TGFb, TNFa, Trail,\nVEGF, WNT, p53), inflamed or UC vs control in each of eight cohorts (t, BH padj) and the number of cohorts with a\nsignificant increase or decrease. Without an argument, all 14 pathways.",
+    "review": [
+      "d = pd.read_parquet(PROCESSED / \"pathway_activity.parquet\")",
+      "return [r for n in names if (r := _rec(evidence_id(\"pathway_activity\", n)))]"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/pathway.py",
+    "line": 37,
+    "name": "tf_activity",
+    "parameters": "tf: str",
+    "returns": "dict",
+    "description": "Transcription-factor activity (CollecTRI regulons, decoupler ulm) of one TF, inflamed or UC vs control in\neight cohorts. Activity is inferred from the TF's target genes, not from its own mRNA.",
+    "review": [
+      "return _rec(evidence_id(\"tf_activity\", g)) or clean({\"tf\": g, \"message\": \"no CollecTRI regulon for this TF\"})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/pathway.py",
+    "line": 45,
+    "name": "top_tfs",
+    "parameters": "direction: str='up', n: int=20",
+    "returns": "list[dict]",
+    "description": "TFs whose inferred activity changes in the most cohorts (then by mean t), up or down.",
+    "review": [
+      "return [r for s in d[\"source\"] if (r := _rec(evidence_id(\"tf_activity\", s)))]"
+    ],
+    "test_name_mentioned": false
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/pathway.py",
+    "line": 59,
+    "name": "communication",
+    "parameters": "gene: str, n: int=10",
+    "returns": "list[dict]",
+    "description": "Ligand-receptor pairs that involve a gene (as ligand or receptor subunit), in inflamed UC mucosa (Gubatan 2026\nsingle cell, includes neutrophils): sender and receiver cell states, score (ligand mean CP10K in sender x receptor\nmean CP10K in receiver), and log2 change vs uninflamed mucosa. A score is co-expression, not proof of signalling.",
+    "review": [
+      "return out or clean([{\"gene\": g, \"message\": \"no ligand-receptor pair with this gene above the expression thresholds\"}])"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/pathway.py",
+    "line": 76,
+    "name": "treatment_response",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Baseline expression of a gene vs response to ustekinumab (UNIFI, mucosal healing week 8), golimumab (PURSUIT,\nresponse week 6), infliximab (GSE16879) and vedolizumab (GSE73661), plus the placebo arms of UNIFI and PURSUIT.\nPer arm: mean difference non-responders minus responders (positive = higher in non-responders) and BH padj;\ndrug-vs-placebo interaction (logistic) for ustekinumab and golimumab. Many genes also separate placebo\nnon-responders, i.e. they mark severity rather than a drug-specific mechanism: compare with the placebo arm.",
+    "review": [
+      "return _rec(evidence_id(\"treatment_response\", g)) or clean({\"gene\": g, \"message\": \"not assessed\"})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/pathway.py",
+    "line": 87,
+    "name": "antitnf_singlecell",
+    "parameters": "gene: str",
+    "returns": "dict",
+    "description": "Anti-TNF single-cell atlas (Thomas et al. 2024, GSE282122; UC patients on adalimumab, 6 remission and 14\nnon-remission): the cell states in which the gene differs at baseline between non-remission and remission\n(coef > 0 = higher in non-remission) and the cell states in which it changes after treatment (coef > 0 = higher\nafter), from the authors' published per-cell-state models. Cite the evidence_id. Small cohort: leads, not\npredictors.",
+    "review": [
+      "return {\"gene\": g, \"message\": \"no significant cell-state difference in the anti-TNF atlas\"}",
+      "return clean({**{k: v for k, v in r[0].items() if k not in (\"source\", \"date\", \"type\")}, \"evidence_id\": eid})"
+    ],
+    "test_name_mentioned": true
+  },
+  {
+    "module": "src/ucatlas/mcp_servers/pathway.py",
+    "line": 104,
+    "name": "response_pathways",
+    "parameters": "name: str, kind: str='pathway'",
+    "returns": "dict",
+    "description": "Pathway (kind='pathway', PROGENy) or TF (kind='tf', CollecTRI) activity in non-responders vs responders per\ndrug arm and placebo arm (t, BH padj). Positive t = more active in non-responders.",
+    "review": [
+      "return _rec(evidence_id(\"response_pathway\", kind, name)) or {\"name\": name, \"message\": \"not assessed\"}"
+    ],
+    "test_name_mentioned": false
+  }
+]

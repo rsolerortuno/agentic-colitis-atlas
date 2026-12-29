@@ -18,6 +18,28 @@ def _resolve(entity: str) -> dict | None:
     return s.resolve(entity) or s.resolve(canonical_gene(entity))
 
 
+def _protein_predicate(record: dict) -> str:
+    """The frozen v4 graph used protein_changed_in even for non-significant measurements."""
+    q = record.get("padj")
+    if record.get("type") == "proteomics_de" and type(q) in (float, int) and 0 <= q < .05:
+        return "protein_changed_in"
+    return "measured_in"
+
+
+def _protein_neighbors(rows):
+    for row in rows:
+        if row["predicate"] != "protein_changed_in":
+            yield row
+            continue
+        records = {e["evidence_id"]: e for e in store().get_evidence(row["evidence_ids"])}
+        grouped = {}
+        for eid in row["evidence_ids"]:
+            if eid in records:
+                grouped.setdefault(_protein_predicate(records[eid]), []).append(eid)
+        for predicate, ids in grouped.items():
+            yield {**row, "predicate": predicate, "evidence_ids": ids}
+
+
 @mcp.tool()
 def neighbors(entity: str, predicate: str | None = None, limit: int = 50) -> dict:
     """Neighbors of a graph entity (gene symbol, node id such as 'MONDO:0005005', 'PMID:123', drug name).
@@ -26,7 +48,7 @@ def neighbors(entity: str, predicate: str | None = None, limit: int = 50) -> dic
     n = _resolve(entity)
     if not n:
         return {"error": f"entity '{entity}' not found"}
-    nb = store().neighbors(n["id"], limit=500)
+    nb = list(_protein_neighbors(store().neighbors(n["id"], limit=500)))
     if predicate:
         nb = [x for x in nb if x["predicate"] == predicate]
     for x in nb:
@@ -44,6 +66,8 @@ def evidence_for(entity: str, evidence_type: str | None = None, limit: int = 50)
     if not n:
         return {"error": f"entity '{entity}' not found"}
     ev = store().evidence_for(n["id"], limit=2000)
+    ev = [{**e, "predicate": _protein_predicate(e)} if e.get("predicate") == "protein_changed_in"
+          else e for e in ev]
     ev = [e for e in ev if e.get("type") not in ("provenance", "pubtator_annotation")]
     if evidence_type:
         ev = [e for e in ev if e.get("type") == evidence_type]
@@ -99,9 +123,10 @@ def numeric_annotation(evidence_id: str, field: list, display: str, unit: str = 
 
 
 def _latest_convergence() -> dict | None:
-    from ..runs import run_dir
-    if os.environ.get("ATLAS_RUN_DIR") and (run_dir() / "convergence.json").exists():
-        return json.loads((run_dir() / "convergence.json").read_text())
+    # Explicit selection is read-only and never falls through to another run.
+    if selected := os.environ.get("ATLAS_RUN_DIR"):
+        path = RUNS / selected / "convergence.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
     from ..runs import current_run
     p = current_run() / "convergence.json"
     return json.loads(p.read_text()) if p.exists() else None

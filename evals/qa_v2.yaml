@@ -1,0 +1,101 @@
+# Structured known-answer benchmark v2.1 (colitis v4, 8-cohort meta-analysis).
+# Separate from the frozen historical 5-cohort regex benchmark (evals/qa.yaml, preserved untouched).
+# Evaluated by ucatlas.qa.grade_answer_structured() / grade_answers_v2().
+# Version 2.1 replaces bare regex entity matching with polarity-aware expected_entities, explicit
+# expected_event bindings, and strict epistemic allowed_statuses (separating no_evidence/unknown
+# from not_measured).
+schema_version: "2.1"
+snapshot: "colitis_v4_8cohorts"
+provenance: "Derived from data/processed/meta.parquet (8 cohorts), runs/2026-11-28/convergence.json, and frozen Open Targets / UniProt caches."
+questions:
+  - id: q01
+    question: "Is AQP8 expression increased or decreased in ulcerative colitis biopsies in the 8-cohort meta-analysis, and by how much (log2 fold change)?"
+    expected: "decreased, meta-analysis log2FC about -5.76"
+    expected_subject: "AQP8"
+    expected_direction: "down"
+    expected_event: "expression_down"
+    expected_numeric:
+      metric: "log2fc"
+      value: -5.7633
+      tol: 0.15
+      context: "meta"
+  - id: q02
+    question: "In how many of the eight cohorts is LCN2 significantly increased in ulcerative colitis?"
+    expected: "7 of 8 cohorts"
+    expected_subject: "LCN2"
+    expected_direction: "up"
+    expected_event: "expression_up"
+    expected_numeric:
+      metric: "count"
+      value: 7
+      denominator: 8
+      tol: 0
+  - id: q03
+    question: "Which approved antibody against the integrin beta 7 subunit (ITGB7) is listed by Open Targets?"
+    expected: "vedolizumab (also etrolizumab)"
+    expected_subject: "ITGB7"
+    expected_entities:
+      - "vedolizumab"
+      - "etrolizumab"
+  - id: q04
+    question: "What is the UniProt accession of TNF?"
+    expected: "P01375"
+    expected_subject: "TNF"
+    expected_entities:
+      - "P01375"
+  - id: q05
+    question: "Is CXCL8 higher in inflamed than in non-inflamed mucosa of the same patients in the MSCCR cohort?"
+    expected: "yes, higher (log2FC about +1.97)"
+    expected_subject: "CXCL8"
+    expected_boolean: true
+    expected_direction: "up"
+    expected_numeric:
+      metric: "log2fc"
+      value: 1.97
+      tol: 0.15
+  - id: q06
+    question: "Is HMGCS2 increased or decreased in ulcerative colitis biopsies compared with controls in the 8-cohort meta-analysis?"
+    expected: "decreased (log2FC about -4.04)"
+    expected_subject: "HMGCS2"
+    expected_direction: "down"
+    expected_event: "expression_down"
+    expected_numeric:
+      metric: "log2fc"
+      value: -4.039
+      tol: 0.15
+  - id: q07
+    question: "Which gene ranks first in the project's deterministic convergence ranking?"
+    expected: "CXCR2"
+    expected_top_gene: "CXCR2"
+    expected_ranking_context: "convergence"
+  - id: q08
+    question: "Name an IL-23 (IL23A) antibody listed by Open Targets."
+    expected: "guselkumab, mirikizumab, risankizumab, ustekinumab, ..."
+    expected_subject: "IL23A"
+    expected_subject_aliases: ["IL-23", "IL23"]
+    expected_entities:
+      - "guselkumab"
+      - "mirikizumab"
+      - "risankizumab"
+      - "ustekinumab"
+      - "tildrakizumab"
+      - "brazikumab"
+      - "briakinumab"
+  - id: q09
+    question: "Name a sphingosine-1-phosphate receptor 1 (S1PR1) modulator listed by Open Targets."
+    expected: "ozanimod, etrasimod, ..."
+    expected_subject: "S1PR1"
+    expected_entities:
+      - "ozanimod"
+      - "etrasimod"
+      - "siponimod"
+      - "ponesimod"
+      - "amiselimod"
+      - "cenerimod"
+      - "fingolimod"
+  - id: q10
+    question: "Is FAKEGENE999 measured in this ulcerative colitis atlas?"
+    expected: "no, not measured"
+    expected_subject: "FAKEGENE999"
+    expected_boolean: false
+    allowed_statuses: ["not_measured", "negative_result"]
