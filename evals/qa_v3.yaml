@@ -1,0 +1,137 @@
+# Structured scientific claim benchmark v3.0 (colitis v4, 8-cohort meta-analysis).
+# Preserves evals/qa.yaml (legacy regex), evals/qa_answers.json, and evals/qa_v2.yaml untouched.
+# Evaluated by ucatlas.qa_v3.grade_answer_v3() / grade_answers_v3() with explicit ScientificClaim
+# subject-relation-object binding, contrast orientation equivalence, strict context checks, and
+# three-state verdicts (correct / incorrect / abstain_review) with stable reason codes.
+schema_version: "3.0"
+snapshot: "colitis_v4_8cohorts"
+provenance: "Derived from data/processed/meta.parquet (8 human UC cohorts), runs/2026-11-28/convergence.json, and frozen Open Targets / UniProt caches."
+questions:
+  - id: q01
+    question: "Is AQP8 expression increased or decreased in ulcerative colitis biopsies in the 8-cohort meta-analysis, and by how much (log2 fold change)?"
+    expected: "decreased, meta-analysis log2FC about -5.76"
+    expected_claim:
+      subject: "AQP8"
+      relation: "expression_change"
+      species: "human"
+      disease: "ulcerative_colitis"
+      modality: "rna"
+      exposed_group: "uc"
+      reference_group: "healthy"
+      direction: "down"
+      event: "expression_down"
+      metric: "log2fc"
+      value: -5.7633
+      tol: 0.15
+      context: "meta"
+  - id: q02
+    question: "In how many of the eight human UC cohorts is LCN2 significantly increased in ulcerative colitis?"
+    expected: "7 of 8 human cohorts"
+    expected_claim:
+      subject: "LCN2"
+      relation: "expression_change"
+      species: "human"
+      disease: "ulcerative_colitis"
+      direction: "up"
+      event: "expression_up"
+      metric: "count"
+      value: 7
+      denominator: 8
+      tol: 0
+  - id: q03
+    question: "Which approved antibody against the integrin beta 7 subunit (ITGB7) is listed by Open Targets?"
+    expected: "vedolizumab (also etrolizumab)"
+    expected_claim:
+      subject: "ITGB7"
+      relation: "targets"
+      entities: ["vedolizumab", "etrolizumab"]
+      entity_role: "antibody"
+  - id: q04
+    question: "What is the UniProt accession of TNF?"
+    expected: "P01375"
+    expected_claim:
+      subject: "TNF"
+      relation: "has_uniprot_accession"
+      entities: ["P01375"]
+      entity_role: "accession"
+  - id: q05
+    question: "Is CXCL8 higher in inflamed than in non-inflamed mucosa of the same patients in the MSCCR cohort?"
+    expected: "yes, higher in inflamed vs non-inflamed (log2FC about +1.97)"
+    expected_claim:
+      subject: "CXCL8"
+      subject_aliases: ["IL8"]
+      relation: "expression_change"
+      species: "human"
+      disease: "ulcerative_colitis"
+      cohort: "msccr"
+      exposed_group: "inflamed"
+      reference_group: "non_inflamed"
+      boolean: true
+      direction: "up"
+      metric: "log2fc"
+      value: 1.97
+      tol: 0.15
+  - id: q06
+    question: "Is HMGCS2 increased or decreased in ulcerative colitis biopsies compared with controls in the 8-cohort meta-analysis?"
+    expected: "decreased in colitis vs controls (log2FC about -4.04)"
+    expected_claim:
+      subject: "HMGCS2"
+      relation: "expression_change"
+      species: "human"
+      disease: "ulcerative_colitis"
+      exposed_group: "uc"
+      reference_group: "healthy"
+      direction: "down"
+      event: "expression_down"
+      metric: "log2fc"
+      value: -4.039
+      tol: 0.15
+  - id: q07
+    question: "Which gene ranks first in the project's deterministic convergence ranking?"
+    expected: "CXCR2"
+    expected_claim:
+      relation: "ranks_first"
+      disease: "ulcerative_colitis"
+      top_gene: "CXCR2"
+      ranking_profile: "convergence"
+      comparison_operator: "highest"
+  - id: q08
+    question: "Name an IL-23 (IL23A) antibody listed by Open Targets."
+    expected: "guselkumab, mirikizumab, risankizumab, ustekinumab, ..."
+    expected_claim:
+      subject: "IL23A"
+      subject_aliases: ["IL-23", "IL23"]
+      relation: "targets"
+      entities:
+        - "guselkumab"
+        - "mirikizumab"
+        - "risankizumab"
+        - "ustekinumab"
+        - "tildrakizumab"
+        - "brazikumab"
+        - "briakinumab"
+      entity_role: "antibody"
+  - id: q09
+    question: "Name a sphingosine-1-phosphate receptor 1 (S1PR1) modulator listed by Open Targets."
+    expected: "ozanimod, etrasimod, ..."
+    expected_claim:
+      subject: "S1PR1"
+      relation: "modulates"
+      entities:
+        - "ozanimod"
+        - "etrasimod"
+        - "siponimod"
+        - "ponesimod"
+        - "amiselimod"
+        - "cenerimod"
+        - "fingolimod"
+      entity_role: "modulator"
+  - id: q10
+    question: "Is FAKEGENE999 measured in this ulcerative colitis atlas?"
+    expected: "no, FAKEGENE999 was not measured"
+    expected_claim:
+      subject: "FAKEGENE999"
+      relation: "measurement_status"
+      disease: "ulcerative_colitis"
+      boolean: false
+      allowed_statuses: ["not_measured", "negative_result"]
