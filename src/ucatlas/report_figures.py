@@ -135,7 +135,7 @@ def volcano(contrast: str, highlight: set[str], title: str, xlab: str) -> str:
 def cohort_scatter(a: str, b: str, highlight: set[str], title: str | None = None) -> tuple[str, float, int]:
     de = _p("de_results.parquet")
     pick = lambda c: de[(de.cohort == c) & de.contrast.isin(["inflamed_vs_control", "uc_vs_control"])].set_index("gene")
-    j = pick(a)[["log2fc", "padj"]].join(pick(b)[["log2fc", "padj"]], rsuffix="_b", how="inner").dropna()
+    j = pick(a)[["log2fc", "padj"]].merge(pick(b)[["log2fc", "padj"]], left_index=True, right_index=True, suffixes=("", "_b"), how="inner").dropna()
     rho = float(j.log2fc.corr(j.log2fc_b, method="spearman"))
     s = j.sample(min(len(j), 6000), random_state=1)
     fig = go.Figure(go.Scattergl(x=s.log2fc, y=s.log2fc_b, mode="markers", name="genes",
@@ -605,7 +605,7 @@ def genetics_agreement() -> str | None:
     p = _p("mr_pqtl.parquet").set_index("gene")
     c = _p("mr_colon.parquet")
     c = c[c.layer == "colon_tissue"].set_index("gene")
-    j = p[["beta", "q"]].join(c[["beta", "q"]], rsuffix="_colon", how="inner")
+    j = p[["beta", "q"]].merge(c[["beta", "q"]], left_index=True, right_index=True, suffixes=("", "_colon"), how="inner")
     if j.empty:
         return None
     sig = (j.q < 0.05) | (j.q_colon < 0.05)
