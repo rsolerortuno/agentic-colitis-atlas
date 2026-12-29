@@ -58,3 +58,7 @@ def test_the_picture_numbers_match_the_committed_json_and_csv_artifacts():
     rho = {(r["contrast"], r["comparator"]): float(r["value"]) for r in rows if r["scale"] == "1" and r["metric"] == "spearman_rho"}
     assert f"{rho[('U1', 'meta_log2fc')]:.2f}" in spec["heldout"]
     assert f"{rho[('U4', 'meta_log2fc')]:.2f}" in spec["heldout"]
+    # Pin SHA-256 of the visually audited illustrated PNG so any silent pixel edit requires re-auditing its numbers
+    import hashlib
+    png_sha = hashlib.sha256((ROOT / "assets" / "architecture.png").read_bytes()).hexdigest()
+    assert png_sha == "1e0a5a29c6e64e10917f715ed9dc5fbf0f12146a77c53ca7d0d2c3d6c0092c19"
