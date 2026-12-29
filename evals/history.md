@@ -1087,3 +1087,27 @@ The complete colitis run `runs/2026-12-28_v2decision2` of amendment 11 was launc
 | Cost | 11.29 USD | 15.69 USD (cut before the end of step 6) |
 
 Reading: the repair removed every dropped finding at the end (15 at the first pass, 0 at the end, against 21 left in X6c), which is what steps 3b (twice) and 3c were built for; the duplicate-number rule did not act in this run (the specialists did not write plain copies). The claims flagged by the final reading check, the other target of the amendment, cannot be compared for colitis. One run each does not say how much is the repair and how much the run. The PubMed quotes registered by the run changed seven entries of the registry that earlier runs read; the registry keeps them as the earlier runs saw them and `runs/2026-12-29_v2decision2b/pubmed_quotes_at_run.json` is the registry as this run saw it (`provenance.run_store` reads the snapshot). The published report is still the one of X6c.
+
+
+## 2026-12-29 | Block 18 v2 Codex pre-registration (UC, A and B only)
+
+Base 3371b6a. Graph BA4C4AEE09F720E4D404FA5215345F7803B5A622640329F8497D85AB6742EF19.
+After offline tests and one excluded smoke per launcher, run sequentially in fresh dated directories.
+X1 follows B15 front_page at k=20. Run report_k20 v2k20codexhteam1, v2k20codexhteam2,
+v2k20codexhteam3 then report_single_k20 v2k20codexsingle. Orchestrator and single
+use gpt-6.3-astra (low, light), each specialist a separate codex exec gpt-6.2-sol (medium).
+Wall caps 10800 s per team, 3600 s single, 2400 s per specialist. Subscription quota,
+no monetary cap or inferred prices. Workspace-write for reports, read-only where possible,
+no external network tools, only assigned MCP tools for specialists. No privilege escalation.
+Use arms_k20_agents.py on actual k including short lists. Record clinical hits, recall,
+enrichment, composition-confounded and top-500 shares, deterministic and between-run
+Jaccard, unsupported claims, per-role tokens, turns, minutes and cost where available.
+Report individual runs and unpooled means. Only nonoverlap of 95% Wilson intervals
+counts as a detectable difference. Overlap does not establish equivalence.
+
+X5 follows run_b18v2_blinding.py unchanged prompts, seed 42, v2codexnormal1 through
+v2codexnormal3 then v2codexblind1 through v2codexblind3. All sessions in both conditions
+use gpt-6.3-astra (low), 2400 s per call. Compare driver scores and overlap after
+unblinding, audit tool replies for leakage, exclude transcripts from version control.
+Record failures and missing measures. One retry only for death before output in a fresh
+directory with suffix retry1. Stop on safeguards or graph drift. Verify graph after each run.
