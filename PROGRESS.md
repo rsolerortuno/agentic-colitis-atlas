@@ -156,7 +156,7 @@ Merged into `main` and pushed on 2026-12-24 with the author's approval (M72 belo
 | M64 Mendelian-randomisation engine and colon sQTL, tuQTL | `b6155dd`, `4e5c597`, `b2ca25a`, `89cb9be` | ✅ passed | Engine reproduces the v3 layers exactly (max difference 0.0); S1 met (odds ratios 131 and 146). 157 and 133 genes at q < 0.05, 31 and 34 colocalising (22 and 21 windows, post hoc). |
 | M55 deterministic arm at k = 20 | `bef108e`, `047692f` | ✅ passed | k = 14 reproduces Block 12 exactly; target profile 3 of 14 to 6 of 20; the agent arms are not extended. |
 | M69 two-atlas parity table | `177f8fa`, `4e2342d` | ✅ passed | Six pre-registered controls not met and two not testable are listed in section 4. |
-| M70 graph rebuild and v4 | `962975e`, `6fb698e` | ✅ passed | v4 equals v3 (displacement 0 of 16). Graph v3 `CA780631...` kept; v4 `C1D9A270...`, 26,820 records added. Pending author action: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo or OSF. |
+| M70 graph rebuild and v4 | `962975e`, `6fb698e` | ✅ passed | v4 equals v3 (displacement 0 of 16). Graph v3 `CA780631...` kept; v4 `C1D9A270...`, 26,820 records added; v4.1 `BA4C4AEE...` since 2026-12-29 (2,415 protein edges `measured_in`). Pending author action: deposit `preregistration.json` (`44ecf2aa...`) on Zenodo or OSF. |
 | M71 report | `71ba939` | ✅ passed | Two new tabs; 872 claims, 0 external resources, `PUB_OK`, 268 tests pass. |
 | M72 tags, merge, push | `cb94451` (merge), tag `archive/v3-frozen` (`49a2d00`) | ✅ passed | Done on 2026-12-24 with the author's approval: Block 13 merged into `main`, tag on the published `main`, pushed. |
 
@@ -245,3 +245,6 @@ The deterministic part is built and tested (no model call): `semantic.strip_adja
 
 ## The colitis run of the repair, v2decision2b (2026-12-29)
 One complete run, 132 statements, 0 unsupported, 15 findings dropped at the first pass and 0 at the end; the final reading check was cut by the usage limit and is not summarised. Results in `evals/history.md` (amendment 11, result). Not published: the report is still the one of X6c.
+
+## Graph v4.1 of the colitis atlas, option B of the audit (2026-12-29)
+`protein_changed_in` goes from 6,112 to 3,697 edges: the 2,415 protein results that do not pass the atlas BH threshold (padj < 0.05) are `measured_in`, as the corrected `proteomics.load` writes them. `scripts/rebuild_graph_v41.py` (offline, deterministic: it starts from the saved v4 copy and changes only those predicates) gives SHA-256 `BA4C4AEE09F720E4D404FA5215345F7803B5A622640329F8497D85AB6742EF19` (v4: `C1D9A27089219A02258DC467D4E2E5A017E0E0925BDD989B406D45B7B6F108E0`). Checked with SQL on the new file: no node, no evidence row and no other edge changed; the published report is byte-identical (`test_report_is_fresh`) and `verify.py final 2026-11-28` still has 0 unsupported and 0 stale. The held-out V4 check outside the repository pins the v4 graph hash and has to be given the v4.1 one.

@@ -29,3 +29,16 @@ concordant = np.sign(tested.meta_log2fc) == np.sign(tested.log2_ratio)
 counts = (len(tested), int((concordant & (tested.padj < 0.05)).sum()), int((concordant & tested.significant_authors).sum()))
 print('Eligible, atlas BH, source significance', counts)
 assert counts == (381, 293, 171)
+import hashlib, sqlite3
+# the graph of the paper: v4.1 (audit 2026-12-29). v4, with 6,112 raw protein_changed_in edges, had SHA-256 C1D9A27089219A02258DC467D4E2E5A017E0E0925BDD989B406D45B7B6F108E0.
+GRAPH_V41 = "BA4C4AEE09F720E4D404FA5215345F7803B5A622640329F8497D85AB6742EF19"
+h = hashlib.sha256()
+with open('data/graph/kg.sqlite', 'rb') as f:
+    for chunk in iter(lambda: f.read(1 << 24), b''):
+        h.update(chunk)
+assert h.hexdigest().upper() == GRAPH_V41, 'data/graph/kg.sqlite is not the graph v4.1: run scripts/rebuild_graph_v41.py'
+con = sqlite3.connect('file:data/graph/kg.sqlite?mode=ro', uri=True)
+n_changed = con.execute("select count(*) from claims where predicate = 'protein_changed_in'").fetchone()[0]
+n_weak = con.execute("select count(*) from claims c join evidence e on e.id = c.evidence_id where c.predicate = 'protein_changed_in' and json_extract(e.props, '$.padj') >= 0.05").fetchone()[0]
+print('protein_changed_in edges, of them without a change at the atlas BH threshold', n_changed, n_weak)
+assert (n_changed, n_weak) == (3697, 0)
