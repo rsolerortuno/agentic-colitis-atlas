@@ -301,16 +301,45 @@ def interest_genes() -> set[str]:
     return out
 
 
-def _weighted(d: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
-    """PIP-weighted mean of the risk-signed scores per locus and gene, with the variant that contributes most."""
-    w = d.pip / d.groupby(["locus", "gene"]).pip.transform("sum")
-    out = d[["locus", "gene"]].copy()
-    for c in cols:
-        out[c] = d[c] * d.risk_sign * w
-    agg = out.groupby(["locus", "gene"], as_index=False)[cols].sum()
-    top = d.assign(_c=d.pip * d[cols].abs().max(axis=1)).sort_values("_c").groupby(["locus", "gene"]).tail(1)
-    return agg.merge(top[["locus", "gene", "variant", "rsid", "pip"]].rename(
-        columns={"variant": "top_variant", "rsid": "top_rsid", "pip": "top_pip"}), on=["locus", "gene"])
+def _exclude_ambiguous(frame, scores):
+    """Repeated symbols may identify different genes. Keep a missing slot, never pool them."""
+    keys = ["locus", "gene", "variant"]
+    frame = frame.copy()
+    frame["ambiguous"] = frame.duplicated(keys, keep=False)
+    frame.loc[frame.ambiguous, scores] = np.nan
+    return frame.drop_duplicates(keys)
+
+
+def _weighted(d: pd.DataFrame, cols: list[str], expected=None) -> pd.DataFrame:
+    """Conditional mean within one context. Report support against the planned variant set."""
+    if len(cols) != 1:
+        raise ValueError("aggregate one context at a time")
+    col = cols[0]
+    keys = ["locus", "gene"]
+    if d.duplicated(keys + ["variant"]).any():
+        raise ValueError("duplicate variant in locus, gene and context")
+    if not d.pip.between(0, 1).all() or d.pip.isna().any():
+        raise ValueError("invalid PIP")
+    plan = d if expected is None else expected
+    by = keys if expected is None else ["locus"]
+    totals = plan.groupby(by, as_index=False).agg(n_expected=("variant", "size"), planned_pip=("pip", "sum"))
+    valid = np.isfinite(d[col]) & d.risk_sign.isin([-1, 1])
+    x = d.assign(_w=d.pip.where(valid, 0.), _contribution=(d[col] * d.risk_sign * d.pip).where(valid),
+                 _valid=valid)
+    if "ambiguous" not in x:
+        x["ambiguous"] = False
+    grouped = x.groupby(keys, as_index=False)
+    agg = grouped.agg(covered_pip=("_w", "sum"), n_observed=("_valid", "sum"),
+                      n_ambiguous=("ambiguous", "sum"))
+    agg = agg.merge(totals, on=by, validate="many_to_one")
+    numer = grouped["_contribution"].sum(min_count=1)
+    agg = agg.merge(numer, on=keys, validate="one_to_one")
+    agg[col] = agg.pop("_contribution") / agg.covered_pip.where(agg.covered_pip > 0)
+    agg["coverage"] = np.select([agg[col].isna(), agg.n_observed < agg.n_expected],
+                                ["unknown", "partial"], default="complete")
+    top = x[x._w > 0].sort_values("_contribution", key=abs, kind="stable").groupby(keys).tail(1)
+    return agg.merge(top[keys + ["variant", "rsid", "pip"]].rename(
+        columns={"variant": "top_variant", "rsid": "top_rsid", "pip": "top_pip"}), on=keys, how="left")
 
 
 def run() -> dict:
@@ -323,11 +352,12 @@ def run() -> dict:
     s = atlas_scores(cs.variant.tolist())
     m = s.merge(cs[["variant", "locus", "pip", "risk_sign", "rsid"]], on="variant")
     groups = list(ATLAS_GROUPS)
-    atlas = _weighted(m, groups).melt(id_vars=["locus", "gene", "top_variant", "top_rsid", "top_pip"], value_vars=groups,
-                                      var_name="context", value_name="effect")
+    m = _exclude_ambiguous(m, groups)
+    atlas = pd.concat([_weighted(m, [c], cs).rename(columns={c: "effect"}).assign(context=c)
+                       for c in groups], ignore_index=True)
     atlas["source"], atlas["lineage"] = "Atlas", atlas.context.map({"colon tissue": "tissue", "blood T cells": "T/NK",
                                                                      "blood monocytes": "myeloid"})
-    atlas["confident"] = atlas.effect.abs() >= thr_atlas
+    atlas["confident"] = (atlas.effect.abs() >= thr_atlas) & atlas.coverage.eq("complete")
     # AlphaGenome 2 in colon cell types: loci near genes of interest, top credible-set variants
     genes = interest_genes()
     near = set(m.loc[m.gene.isin(genes), "locus"])
@@ -342,9 +372,9 @@ def run() -> dict:
     parts = [atlas]
     if not ag.empty:
         for cond, d in ag.groupby("condition"):
-            e = _weighted(d, ["sc_expression"]).rename(columns={"sc_expression": "effect"})
+            e = _weighted(_exclude_ambiguous(d, ["sc_expression"]), ["sc_expression"], sel).rename(columns={"sc_expression": "effect"})
             e["context"], e["lineage"] = AG2_CONDITIONS[cond]
-            e["source"], e["confident"] = "AlphaGenome 2", e.effect.abs() >= thr_ag2
+            e["source"], e["confident"] = "AlphaGenome 2", (e.effect.abs() >= thr_ag2) & e.coverage.eq("complete")
             parts.append(e)
     out = pd.concat(parts, ignore_index=True)
     lead = g[g.lead].drop_duplicates("locus").set_index("locus")
@@ -352,7 +382,9 @@ def run() -> dict:
     out["lead_p"] = out.locus.map(lead.p)
     out["locus_name"] = out.locus.map(lambda l: f"chr{lead.at[l, 'chrom']}:{lead.at[l, 'pos']:,}")
     out["of_interest"] = out.gene.isin(genes)
-    out["direction"] = np.where(out.effect > 0, "risk allele raises expression", "risk allele lowers expression")
+    out["direction"] = np.select([out.effect > 0, out.effect < 0, out.effect == 0],
+                                 ["risk allele raises expression", "risk allele lowers expression", "zero"],
+                                 default="unknown")
     out.to_parquet(PROCESSED / "alphagenome_uc.parquet", index=False)
     conf = out[out.confident]
     gi = conf[conf.of_interest]
@@ -388,7 +420,12 @@ def load(store=None) -> dict:
                    "variants": "Liu 2023 UC GWAS, approximate fine-mapping (95 % credible sets)",
                    "effects": [{"locus": r.locus_name, "lead": r.lead_rsid, "context": r.context, "source": r.source,
                                 "effect_of_risk_allele": round(float(r.effect), 4), "direction": r.direction,
-                                "top_variant": r.top_rsid, "top_pip": round(float(r.top_pip), 3)} for r in x.itertuples()],
+                                "top_variant": r.top_rsid, "top_pip": round(float(r.top_pip), 3),
+                                "coverage": getattr(r, "coverage", "legacy_unknown"),
+                                "covered_pip": getattr(r, "covered_pip", None),
+                                "planned_pip": getattr(r, "planned_pip", None),
+                                "n_observed": getattr(r, "n_observed", None),
+                                "n_expected": getattr(r, "n_expected", None)} for r in x.itertuples()],
                    "interpretation": "predicted from DNA sequence, not measured; confident = above the top-quarter "
                                      "|score| of the validation against fine-mapped eQTL; non-commercial research use"}
             ev = store.add_evidence(evidence_id("alphagenome_variant_effect", gene), "alphagenome_variant_effect",

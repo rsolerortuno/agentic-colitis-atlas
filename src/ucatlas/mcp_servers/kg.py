@@ -99,9 +99,10 @@ def numeric_annotation(evidence_id: str, field: list, display: str, unit: str = 
 
 
 def _latest_convergence() -> dict | None:
-    from ..runs import run_dir
-    if os.environ.get("ATLAS_RUN_DIR") and (run_dir() / "convergence.json").exists():
-        return json.loads((run_dir() / "convergence.json").read_text())
+    # Explicit selection is read-only and never falls through to another run.
+    if selected := os.environ.get("ATLAS_RUN_DIR"):
+        path = RUNS / selected / "convergence.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
     from ..runs import current_run
     p = current_run() / "convergence.json"
     return json.loads(p.read_text()) if p.exists() else None
