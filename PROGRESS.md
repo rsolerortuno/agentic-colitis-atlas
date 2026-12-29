@@ -251,3 +251,21 @@ One complete run, 132 statements, 0 unsupported, 15 findings dropped at the firs
 
 ## The public colitis package is rebuilt, version 2026.12.29 (2026-12-29)
 The clean package is exported again from the consolidated `main`: `colitis-atlas-package-2026.12.29.zip`, 73,446,493 bytes, SHA-256 `0f0b38da80065c5bd5ba768e57b4cd7c65f7140d38b58310a42b086ea3f270b6`, with `aliases.json` (the unambiguous HGNC alias and previous symbols of its genes, written by `packages.hgnc_aliases`), so that a standalone zip resolves an old gene name with no repository (checked with the repository table disabled: NGAL gives LCN2). Graph v4.1 inside (3,697 `protein_changed_in` edges, checked in the package with SQL). It still leaves out the verbatim PubMed sentences and the registry `pubmed_quotes.json` (publisher licences). `reproducibility/atlas_package_release.json`, the README and `docs/mcp-setup.md` give the new asset, size and hash. Not published: no tag and no release yet (the earlier release `atlas-package-2026.11.28` stays online). The CI workflow checks out the other atlas and runs the audit, contract and package tests.
+
+## 2026-12-30 | UC Codex A/B checkpoint, blocked before integration
+
+Pre-registration cb62ade. Baseline python -X utf8 -m pytest -q -rs --tb=short exited 0
+(683 passed, two cross-atlas skips, 8 subtests, 24 warnings). Excluded no-tool smoke calls
+for team, single and omics returned OK. These do not test execution or data access.
+See runs/2026-12-30_v2k20codexhteam1/session.json. The orchestrator exited 0 but the
+launcher exited 1. Windows rejected shell creation before integration. No specialist,
+scientific file or estimate. codex doctor --json reported incomplete or outdated elevated
+Windows sandbox provisioning. codex sandbox windows --help reproduced the provisioning
+failure. Graph SHA-256 verified against the pre-registration with Get-FileHash.
+Transcripts remain local. No retry used.
+
+Resume only after sandbox provisioning works. Check MCP responses and the external
+held-out validation, then use a fresh dated v2k20codexhteam1retry1, teams 2 and 3,
+single and arms_k20_agents.py. Complete the X5 driver adapter and seed-42 map checks,
+then three normal and three blinded runs, reply audits and scoring. No Codex aggregate
+files exist. Repeat checks and complete UC before entering ccRCC. No merge.
