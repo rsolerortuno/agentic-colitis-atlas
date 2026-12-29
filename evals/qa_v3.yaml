@@ -1,9 +1,9 @@
-# Structured scientific claim benchmark v3.0 (colitis v4, 8-cohort meta-analysis).
+# Structured scientific claim benchmark v3.1 (colitis v4, 8-cohort meta-analysis).
 # Preserves evals/qa.yaml (legacy regex), evals/qa_answers.json, and evals/qa_v2.yaml untouched.
 # Evaluated by ucatlas.qa_v3.grade_answer_v3() / grade_answers_v3() with explicit ScientificClaim
 # subject-relation-object binding, contrast orientation equivalence, strict context checks, and
 # three-state verdicts (correct / incorrect / abstain_review) with stable reason codes.
-schema_version: "3.0"
+schema_version: "3.1"
 snapshot: "colitis_v4_8cohorts"
 provenance: "Derived from data/processed/meta.parquet (8 human UC cohorts), runs/2026-11-28/convergence.json, and frozen Open Targets / UniProt caches."
 questions:
@@ -34,17 +34,19 @@ questions:
       disease: "ulcerative_colitis"
       direction: "up"
       event: "expression_up"
+      significant: true
       metric: "count"
       value: 7
       denominator: 8
       tol: 0
   - id: q03
     question: "Which approved antibody against the integrin beta 7 subunit (ITGB7) is listed by Open Targets?"
-    expected: "vedolizumab (also etrolizumab)"
+    expected: "vedolizumab"
     expected_claim:
       subject: "ITGB7"
       relation: "targets"
-      entities: ["vedolizumab", "etrolizumab"]
+      entities: ["vedolizumab"]
+      approved: true
       entity_role: "antibody"
   - id: q04
     question: "What is the UniProt accession of TNF?"
@@ -63,6 +65,7 @@ questions:
       relation: "expression_change"
       species: "human"
       disease: "ulcerative_colitis"
+      paired: true
       cohort: "msccr"
       exposed_group: "inflamed"
       reference_group: "non_inflamed"
