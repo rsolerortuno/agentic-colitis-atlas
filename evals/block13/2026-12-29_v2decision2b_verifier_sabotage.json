@@ -1,0 +1,56 @@
+{
+ "run": "2026-12-29_v2decision2b",
+ "statements_passing": 132,
+ "seed": 7,
+ "corruptions": {
+  "number": {
+   "applied": 63,
+   "caught": 63,
+   "missed_examples": [],
+   "rate": 1.0
+  },
+  "direction": {
+   "applied": 48,
+   "caught": 38,
+   "missed_examples": [
+    {
+     "location": "agent_findings.literature[8]",
+     "text": "SELP literature is expression-only: endothelial P-selectin was markedly lower in inflamed Crohn's and UC gut and the authors suggest P-selectin blocking for active IBD (PMID 7535284); platelet CD62P is higher in UC blood (PMID 16941615). No"
+    },
+    {
+     "location": "agent_findings.literature[13]",
+     "text": "LILRA1 is only reported as downregulated and highly enriched in non-classical monocytes in an IBD exome and expression analysis (PMID 37215724); the paper's main variant findings concern other genes. No functional data."
+    },
+    {
+     "location": "agent_findings.literature[16]",
+     "text": "RORC is a genetics-first candidate where the risk allele is predicted to higher expression in blood monocytes, giving an activate-or-restore hypothesis; the effect is predicted from DNA sequence and MR is not significant or not testable."
+    },
+    {
+     "location": "agent_findings.external[1]",
+     "text": "CEBPB has one gut cell-type eQTL instrument (progenitor enterocytes) that points to lower expression lowering UC risk, but it is not significant after correction and does not replicate in FinnGen. This is the opposite direction to the pool'"
+    },
+    {
+     "location": "agent_findings.external[6]",
+     "text": "CHI3L1 is raised in UC biopsies and has no drug, but plasma MR is null (p [gene=CHI3L1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.14]) and colon-eQTL MR is not significant either and does not replicate; the sign of both"
+    }
+   ],
+   "applied_with_de_evidence": 7,
+   "caught_with_de_evidence": 7,
+   "rate": 0.792,
+   "rate_with_de_evidence": 1.0
+  },
+  "gene": {
+   "applied": 103,
+   "caught": 103,
+   "missed_examples": [],
+   "rate": 1.0
+  },
+  "evidence": {
+   "applied": 103,
+   "caught": 103,
+   "missed_examples": [],
+   "rate": 1.0
+  }
+ },
+ "scope": "Detection of deliberately corrupted copies of statements that pass verification; a missed corruption is a statement the automatic checks would accept although it is wrong."
+}

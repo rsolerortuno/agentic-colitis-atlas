@@ -1,0 +1,33 @@
+{
+ "agent_file": "agent_external.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 6,
+   "statement": "CHI3L1 is among the most strongly raised genes in UC biopsies and ranks high in the convergence profile with no drug, but plasma MR is null (p [gene=CHI3L1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.14]) and colon-eQTL MR is not significant either and does not replicate; the sign of both estimates (higher levels lower risk) and the mouse literature (knockout colitis worse in one paper) argue it may be protective, so inhibition is not clearly the right direction.",
+   "claims": [
+    {
+     "claim": "CHI3L1 is among the most strongly raised genes in UC biopsies",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only its own log2fc 4.91 is given; no comparison with other genes."
+    }
+   ]
+  },
+  {
+   "finding": 10,
+   "statement": "CPXM1 is a reproducible stromal secreted gene (antibody route) in the discovery screen; the evidence is expression-only in my records.",
+   "claims": [
+    {
+     "claim": "secreted",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record does not say the gene product is secreted."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": []
+}

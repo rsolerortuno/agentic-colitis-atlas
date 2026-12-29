@@ -1,0 +1,152 @@
+{
+ "agent_file": "agent_pathways.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 0,
+   "statement": "NFkB pathway activity is raised in inflamed UC mucosa vs control, up in [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8] cohorts with none going down. TNFa and JAK-STAT are likewise raised in every cohort. These are the most consistent pathway signals, but they are broad and many pathways rise together, so they do not single out a circuit.",
+   "claims": [
+    {
+     "claim": "These are the most consistent pathway signals",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record compares consistency across all pathways."
+    }
+   ]
+  },
+  {
+   "finding": 1,
+   "statement": "EGFR and TGFb activity also rise in every cohort, while WNT rises in most cohorts (not significant in GSE73661). Androgen goes down in a minority of cohorts and p53 shows no consistent change, so these two do not support an inflammation-wide signature.",
+   "claims": [
+    {
+     "claim": "Androgen goes down in a minority of cohorts",
+     "verdict": "contradicted",
+     "quote": "\"cohorts_up\": 1, \"cohorts_down\": 4",
+     "evidence_id": "EV:pathway_activity:26c4b49f5c57",
+     "reason": "Down in 4 of 8 cohorts, exactly half, not a minority."
+    }
+   ]
+  },
+  {
+   "finding": 3,
+   "statement": "In inflamed UC mucosa (Gubatan 2026) the CXCL1 to CXCR2 co-expression pair runs from inflammatory fibroblasts to neutrophils, and its score rose against uninflamed mucosa. The same fibroblast ligand also pairs with ACKR1 on ACKR1 endothelial cells. CXCL1 is also raised in the bulk cohorts. This is co-expression, not proof of signalling. Pool status: CXCR2 is already drug-targeted in UC, so the untargeted part is the stromal ligand.",
+   "claims": [
+    {
+     "claim": "CXCR2 is already drug-targeted in UC",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record covers CXCR2 drugs."
+    }
+   ]
+  },
+  {
+   "finding": 4,
+   "statement": "CXCL3 co-expression with CXCR2 is sent by monocyte-derived macrophages to neutrophils, and the change against uninflamed mucosa is modest and varies by neutrophil state. The sender here differs from CXCL1 (macrophage, not fibroblast) and the pair is a shared neutrophil chemokine axis, so it adds little independent support beyond CXCL1 and CXCR2.",
+   "claims": [
+    {
+     "claim": "The sender here differs from CXCL1 (macrophage, not fibroblast)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "CXCL1 record is not among the cited evidence."
+    }
+   ]
+  },
+  {
+   "finding": 5,
+   "statement": "INHBA (activin A) is sent by inflammatory fibroblasts to TGFBR3-expressing SMC-2, NK and ACKR1 endothelial cells, present only in inflamed mucosa and absent in uninflamed. The scores are low and TGFBR3 is not the classical activin receptor, so this is a weak co-expression signal. Its single-cell cell source is not replicated in the other atlases, per the pool dossier.",
+   "claims": [
+    {
+     "claim": "INHBA is sent to TGFBR3-expressing NK cells",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited communication record has NK cells as receiver."
+    },
+    {
+     "claim": "Its single-cell cell source is not replicated in the other atlases, per the pool dossier",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record gives replication across atlases for INHBA."
+    }
+   ]
+  },
+  {
+   "finding": 7,
+   "statement": "LILRA1 has no ligand-receptor pair above the expression thresholds in the Gubatan atlas, so the circuit tools give no sender or receiver for it. The dossier shows neutrophils make about half of its transcripts, with a per-neutrophil change that is not increased, so the bulk rise is mainly neutrophil influx rather than a change within cells; the pathway data do not support it beyond that.",
+   "claims": [
+    {
+     "claim": "with a per-neutrophil change that is not increased",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No per-neutrophil change is given in the cited record."
+    }
+   ]
+  },
+  {
+   "finding": 9,
+   "statement": "Broad pathways (TNFa, NFkB, JAK-STAT) are raised in every cohort but are not circuit-specific, whereas the CXCL1 fibroblast to neutrophil CXCR2 pair and the SELP endothelium to neutrophil SELPLG pair are specific sender-receiver circuits seen only as co-expression. The first-in-class genes are not covered by the pathway or communication tools in this run and no claim is made for them.",
+   "claims": [
+    {
+     "claim": "TNFa is raised in every cohort",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No TNFa pathway record is cited."
+    },
+    {
+     "claim": "the CXCL1 fibroblast to neutrophil CXCR2 pair is a sender-receiver circuit",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only a CXCL1-ACKR1 fibroblast to endothelial record is cited, no CXCR2 neutrophil pair."
+    },
+    {
+     "claim": "the SELP endothelium to neutrophil SELPLG pair is a sender-receiver circuit",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No SELP record is cited in this statement."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "CEBPB",
+   "text_start": "CEBPB regulon activity is up in [type=tf_activity; source=ANALYSIS:pathways; cohorts_up=8] cohorts, which supports the genetic-list candidate in direction. This",
+   "why": {
+    "unmatched_numbers": [
+     "8"
+    ],
+    "numeric_binding_errors": [
+     "numeric_claims[0]: claim must reference cited evidence for the same gene"
+    ]
+   },
+   "how_to_fix": [
+    "These numbers are written in plain text and are not bound to a cited record: 8. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.",
+    "numeric_claims[0]: claim must reference cited evidence for the same gene. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it."
+   ]
+  },
+  {
+   "gene": "RORC",
+   "text_start": "RORC regulon activity is up in inflamed mucosa (up in [type=tf_activity; source=ANALYSIS:pathways; cohorts_up=7] cohorts), but the genetic list proposes to acti",
+   "why": {
+    "unmatched_numbers": [
+     "7"
+    ],
+    "numeric_binding_errors": [
+     "numeric_claims[0]: claim must reference cited evidence for the same gene"
+    ]
+   },
+   "how_to_fix": [
+    "These numbers are written in plain text and are not bound to a cited record: 7. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.",
+    "numeric_claims[0]: claim must reference cited evidence for the same gene. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it."
+   ]
+  }
+ ]
+}

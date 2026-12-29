@@ -1,0 +1,206 @@
+{
+ "agent": "literature-agent",
+ "findings": [
+  {
+   "gene": "SERPINB5",
+   "role": "target",
+   "key": true,
+   "statement": "SERPINB5 has functional literature in UC: knockdown relieved symptoms in a mouse UC model and repressed M1 macrophage polarisation (PMID 41485180), and genetic ablation of SERPINB5 recapitulated the protective effect of trichostatin A in colitis (PMID 42735487). Both point to a pathogenic role; a correction notice for the first paper (PMID 41961123) carries no data. These are two recent single studies, not replicated trials.",
+   "evidence_ids": [
+    "EV:known_literature:8e8276a3179a"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "CHI3L1 is strongly up in the meta-analysis (log2FC [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.91]) and the literature reports it upregulated in UC patients and promoting macrophage pyroptosis via BCAT1/NF-kappaB, but the mouse data conflict: an anti-CHI3L1 antibody reduced DSS colitis (PMID 16472595) whereas Chi3l1 knockout mice developed more severe colitis with less colitis-associated cancer (PMID 26431492). Blocking it may therefore harm the epithelium.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:known_literature:b3f7b3e784f8",
+    "EV:literature:2fc20563c788",
+    "EV:literature:b362caea066b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.91",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "MMP10",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "MMP10 is a biomarker candidate (plasma MMP10 up in preclinical UC, PMID 34298022; one of eight machine-learning signature genes, PMID 38070204), but its mouse role conflicts: MMP10-deficient mice had worse DSS colitis and failed to resolve inflammation (PMID 23044923), while elevated MMP10 and MMP13 in knockout mice of the miR-148 and miR-152 family worsened colitis without MMP10 being perturbed directly (PMID 34979166). Inhibiting it is risky.",
+   "evidence_ids": [
+    "EV:known_literature:43ccd4c18cba",
+    "EV:literature:12aa37a7bfcb",
+    "EV:literature:b862a1588f55"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "REG1B",
+   "role": "biomarker",
+   "key": false,
+   "statement": "REG1B is a recurrent biomarker/hub gene in bioinformatic and machine-learning panels (UC biopsy diagnostic model, PMID 34731452; plasma protein model predicting incident Crohn's disease, PMID 41387681; relapse after anti-TNF withdrawal in UC biopsies), with no functional study in the corpus; evidence is correlative only.",
+   "evidence_ids": [
+    "EV:known_literature:75d5350d923d"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "key": true,
+   "statement": "CXCR2 (rank 1 in the convergence ranking) has supporting literature from genetics-based studies: a Mendelian randomization, colocalization and transcriptomic analysis proposes CXCR1 and CXCR2 as neutrophil extracellular trap-related treatment targets in UC, and an eQTL/pQTL/transcriptome analysis links the CXCL5/CXCR2 axis to neutrophil chemotaxis in UC. These are bioinformatic studies, not clinical UC results.",
+   "evidence_ids": [
+    "EV:chunk:ccd7cc761771",
+    "EV:chunk:a93c0a9b8786"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CXCL8",
+   "role": "target_and_biomarker",
+   "key": false,
+   "statement": "The literature describes the CXCL8 axis with CXCR1 and CXCR2 as participating in UC pathogenesis through PI3K/Akt, MAPK and NF-kappaB signalling, and CXCL8 had diagnostic performance in blood RNA-seq for IBD.",
+   "evidence_ids": [
+    "EV:literature:c7d52659876e",
+    "EV:literature:91f0ff7ebee0"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "IDO1",
+   "role": "target",
+   "key": false,
+   "statement": "IDO1 is up in UC patients and correlates with M1 macrophage polarisation; in DSS colitis the inhibitor methyltryptophan ameliorated weight loss, colonic shortening and disease severity, supporting a pathogenic role in one study (PMID 40370742).",
+   "evidence_ids": [
+    "EV:literature:d1d97e1a9042",
+    "EV:literature:bf184fc9a3bd",
+    "EV:literature:f2ede5da8622"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "INHBA",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "INHBA (repurposing pool) has no UC functional study: the evidence is biomarker-type, as it was overexpressed in baseline biopsies of UC patients failing anti-TNF (PMID 37928018), while in paediatric IBD blood it was not among the validated predictors (PMID 38401525). The pathogenic evidence (Th17, orchitis fibrosis) is outside the gut. An approved inhibitor exists for pulmonary hypertension and has never been tried in UC or IBD.",
+   "evidence_ids": [
+    "EV:repurposing_literature:7c68a6ae5c9a",
+    "EV:clinical_indications:7c68a6ae5c9a"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "SELP",
+   "role": "target_and_biomarker",
+   "key": false,
+   "statement": "SELP literature is expression-only: endothelial P-selectin was markedly higher in inflamed Crohn's and UC gut and the authors suggest P-selectin blocking for active IBD (PMID 7535284); platelet CD62P is higher in UC blood (PMID 16941615). No functional UC study; an approved inhibitor exists for sickle cell anaemia and has not been tried in UC or IBD.",
+   "evidence_ids": [
+    "EV:repurposing_literature:aa9a1b387402",
+    "EV:clinical_indications:aa9a1b387402"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "LY96",
+   "role": "target",
+   "key": true,
+   "statement": "LY96 (MD-2) has mouse colitis literature in the repurposing pool, but it is mixed: a TLR4/MD-2 antibody inhibited colitis-associated neoplasia (PMID 21674704) and baicalein, binding MD-2, alleviated TNBS colitis (PMID 29180692), yet an anti-TLR4/MD-2 antibody lessened DSS colitis early but may interfere with mucosal healing (PMID 19359427). The inhibitor is phase 3 for sepsis and covid-19, not in UC.",
+   "evidence_ids": [
+    "EV:repurposing_literature:2934bc5c46fd",
+    "EV:clinical_indications:2934bc5c46fd"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CFB",
+   "role": "mechanism",
+   "key": false,
+   "statement": "CFB literature is genetic only: a UC GWAS signal at the CFB locus (PMID 24837172), and a CFB coding variant associated with perianal Crohn's disease is loss-of-function, which implies protective function (PMID 37080587), opposite to the inhibit hypothesis. An approved inhibitor exists for IgA glomerulonephritis and PNH, never tried in UC. This weighs against testing CFB first.",
+   "evidence_ids": [
+    "EV:repurposing_literature:d0a797252888",
+    "EV:clinical_indications:d0a797252888"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CPXM1",
+   "role": "mechanism",
+   "key": false,
+   "statement": "CPXM1 has almost no literature: one report lists it among proteins secreted by IFN-gamma-stimulated human intestinal endothelial cells, with its role in IBD little known. Support is from expression only.",
+   "evidence_ids": [
+    "EV:shortlist_literature:79bd85b07bd0"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "LAIR2",
+   "role": "mechanism",
+   "key": false,
+   "statement": "LAIR2 has no UC paper; the only functional hint is outside the gut (Lair1 knockout mice, modelling LAIR2 decoy overexpression, had exaggerated inflammation in skin infection, PMID 41231542), suggesting LAIR2 would be pro-inflammatory but not shown in colitis.",
+   "evidence_ids": [
+    "EV:shortlist_literature:d24c4db29165"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "LILRA1",
+   "role": "biomarker",
+   "key": false,
+   "statement": "LILRA1 is only reported as upregulated and highly enriched in non-classical monocytes in an IBD exome and expression analysis (PMID 37215724); the paper's main variant findings concern other genes. No functional data.",
+   "evidence_ids": [
+    "EV:shortlist_literature:d3bb818acc2e"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "LYPD5",
+   "role": "mechanism",
+   "key": true,
+   "statement": "LYPD5 has no paper about the gene in UC or IBD in this corpus, so its candidacy rests entirely on expression; the literature is silent.",
+   "evidence_ids": [
+    "EV:shortlist_literature:f8e4842e4de5"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CEBPB",
+   "role": "mechanism",
+   "key": false,
+   "statement": "CEBPB is a genetics-first candidate: the fine-mapped IBD signal predicts that the risk allele raises expression in colon dendritic cells (predicted from sequence, not measured), and a study in the corpus reports that C/EBPbeta activates CXCR2 ligands (CXCL1, CXCL2, CXCL5) to drive neutrophil recruitment.",
+   "evidence_ids": [
+    "EV:genetic_target:542343dc839a",
+    "EV:chunk:2aad6b0ab75a"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "RORC",
+   "role": "mechanism",
+   "key": false,
+   "statement": "RORC is a genetics-first candidate where the risk allele is predicted to lower expression in blood monocytes, giving an activate-or-restore hypothesis; the effect is predicted from DNA sequence and MR is not significant or not testable.",
+   "evidence_ids": [
+    "EV:genetic_target:0f6f1dd80011"
+   ],
+   "numeric_claims": []
+  }
+ ],
+ "caveats": [
+  "Most first-in-class pool genes (CPXM1, CHRDL2, PCDH17, LAIR2, LYPD5, FIBIN, XKR9, CYP4X1, SDR16C5, CEACAM4) have no or only list-level UC literature; their support is expression-based, so absence of papers is not evidence of safety or efficacy.",
+  "Genetics-first genes TUFM, CFAP90 and FIGNL1 were not covered by the literature tools.",
+  "No drug_literature records exist for the repurposing genes, so drug names are not cited; drug stage comes from the clinical-indications records only.",
+  "Machine-extracted relations (PubTator3) were not used; all quoted relations are verbatim-validated records or search sentences.",
+  "CXCR2 and CXCR1 rank first in the convergence ranking but have no verbatim-validated literature relations in this corpus; support is from MR/transcriptomic studies found by search.",
+  "No UC-specific functional paper for RORC was seen by the literature tools, and mouse colitis testing of CPXM1 was not found; absence in this corpus is not proof of absence."
+ ]
+}

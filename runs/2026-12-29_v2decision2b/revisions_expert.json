@@ -1,0 +1,110 @@
+{
+ "run": "2026-12-29_v2decision2b",
+ "kept": [
+  {
+   "id": "C01",
+   "kind": "framing",
+   "claim": "two mouse colitis studies report a pathogenic role",
+   "objection": "One of the two mouse papers carries a correction notice (stated on the card) and both are 2026 knockdown studies; the summary presents them as independent confirmation without this caveat.",
+   "suggestion": "State that the two mouse reports are recent knockdown studies, one with a correction notice, and not yet independently replicated.",
+   "location": "narrative.summary[0]",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C02",
+   "kind": "framing",
+   "claim": "none has a genetic instrument",
+   "objection": "The cards show genetic testing for XKR9 (colon), CPXM1 (plasma and colon) and CHRDL2 (plasma), all with no causal effect; only SDR16C5 and CYP4X1 had no instrument. The statement is inaccurate.",
+   "suggestion": "Reword to: none has genetic support (two have no instrument, three were tested with no causal effect).",
+   "location": "narrative.summary[1]",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C02",
+   "kind": "framing",
+   "claim": "They are reproducible changes of epithelium or fibroblasts that are not just cells arriving",
+   "objection": "XKR9 is up in only 4 of 8 cohorts, and only 28% (CHRDL2) and 41% (CPXM1) of the bulk change is kept after adjustment; the cards themselves call these partly composition.",
+   "suggestion": "Say the changes are largely intrinsic for SDR16C5, CYP4X1 and XKR9, and partly composition for CHRDL2 and CPXM1.",
+   "location": "narrative.summary[1]",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C03",
+   "kind": "framing",
+   "claim": "In the genetics-first list TUFM has the clearest causal support",
+   "objection": "TUFM's own card states the cell and tissue evidence do not match, biopsies show no change or a small fall, and no drug route exists; 'clearest causal support' reads as a recommendation it does not earn.",
+   "suggestion": "Reword: TUFM is the only genetics-first gene with agreeing Mendelian randomisation, but its cell and tissue evidence do not match.",
+   "location": "narrative.summary[2]",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C10",
+   "kind": "factual",
+   "claim": "no Mendelian disease from its loss",
+   "objection": "Absence of a human Mendelian disease is read as a safety clearance, yet the mouse knockout is embryonic lethal and maspin is a tumour-suppressor serpin; this omission misleads for an inhibitor.",
+   "suggestion": "Add that full maspin loss is lethal in mice and that inhibition would need a partial or conditional design.",
+   "pmid": 14985257,
+   "quote": "In this study, we showed that homozygous loss of maspin expression was lethal at the peri-implantation stage.",
+   "genes": [
+    "SERPINB5"
+   ],
+   "location": "targets.SERPINB5",
+   "evidence_ids": [
+    "EV:pubmed_quote:1de15c32cee6"
+   ]
+  },
+  {
+   "id": "C10",
+   "kind": "framing",
+   "claim": "repeat the conditional knockout in DSS colitis",
+   "objection": "The two cited mouse papers used knockdown, not a conditional knockout, so 'repeat the conditional knockout' misdescribes what was done; it is a new experiment.",
+   "suggestion": "Reword to: repeat the knockdown in DSS colitis with an epithelium-specific model.",
+   "location": "targets.SERPINB5",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C12",
+   "kind": "framing",
+   "claim": "A biomarker role is supported by the dossier papers.",
+   "objection": "The dossier papers measure D2-40 lymphatic vessel density, mostly in Crohn's disease; none measures PDPN as a UC biomarker, so the sentence overstates the support.",
+   "suggestion": "Reword to: the dossier papers show increased lymphatic vessel density in IBD, which supports a biomarker role only indirectly.",
+   "location": "targets.PDPN",
+   "rule": "framing: reword, reorder or remove what the text already says; add no fact"
+  },
+  {
+   "id": "C17",
+   "kind": "factual",
+   "claim": "never tested in mouse colitis",
+   "objection": "The gene itself may not have been knocked out, but the activin pathway has been tested in two mouse colitis models, where follistatin reduced inflammation. 'Never tested' omits this directly relevant evidence.",
+   "suggestion": "Say Inhba was not tested genetically but activin blockade with follistatin has been tested in DSS and mdr1a colitis.",
+   "pmid": 19643954,
+   "quote": "Overall, our results reveal that activin signaling may play an important role in the pathogenesis and resolution of colitis.",
+   "genes": [
+    "INHBA"
+   ],
+   "location": "targets.INHBA",
+   "evidence_ids": [
+    "EV:pubmed_quote:2e8ed53b231b"
+   ]
+  },
+  {
+   "id": "C19",
+   "kind": "factual",
+   "claim": "eritoran is in phase three for sepsis and covid-19",
+   "objection": "The phase 3 sepsis trial (ACCESS) was negative; 'in phase three' implies an active drug, while eritoran failed its primary endpoint and is not an established clinical agent.",
+   "suggestion": "State that eritoran reached phase 3 for sepsis but did not reduce mortality.",
+   "pmid": 23512062,
+   "quote": "Among patients with severe sepsis, the use of eritoran, compared with placebo, did not result in reduced 28-day mortality.",
+   "genes": [
+    "LY96"
+   ],
+   "drug": "Eritoran",
+   "location": "targets.LY96",
+   "evidence_ids": [
+    "EV:pubmed_quote:8d24bf1aeb16"
+   ]
+  }
+ ],
+ "discarded": [],
+ "instruction": "For each kept objection, correct the text at `location` in narrative.json once: a factual objection is fixed citing its evidence_ids (or by removing the claim it disputes); a framing objection only rewords, reorders or removes. Then continue with the reading check."
+}

@@ -1,0 +1,194 @@
+{
+ "agent": "external-agent",
+ "findings": [
+  {
+   "gene": "TUFM",
+   "role": "target",
+   "statement": "Colon-tissue eQTL Mendelian randomisation says higher TUFM expression raises UC risk (OR per SD [gene=TUFM; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; odds_ratio_per_sd=1.191]); it colocalises with an IBD GWAS signal and replicates in FinnGen, and the gut cell-type layer points the same way (plasma B cells). The Steiger direction check is correct (single instrument, so no Egger or weighted median). This suggests the genetic case is strong, but my tools show no biopsy change or clinical drug for it.",
+   "evidence_ids": [
+    "EV:mendelian_randomization_gut:889be2060c1c",
+    "EV:mendelian_randomization_gut:3a9c7ad63d29",
+    "EV:mr_sensitivity:889be2060c1c",
+    "EV:genetic_target:f61ba7796bc7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization_gut:889be2060c1c",
+     "field": [
+      "odds_ratio_per_sd"
+     ],
+     "display": "1.191",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CEBPB",
+   "role": "target",
+   "statement": "CEBPB has one gut cell-type eQTL instrument (progenitor enterocytes) that points to higher expression lowering UC risk, but it is not significant after correction and does not replicate in FinnGen. This is the opposite direction to the pool's 'inhibit' call, so the gut-eQTL data do not support CEBPB as a genetics-first target.",
+   "evidence_ids": [
+    "EV:mendelian_randomization_gut:314b0e9f3c03",
+    "EV:genetic_target:542343dc839a"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "RORC",
+   "role": "target",
+   "statement": "RORC has no plasma, colon-tissue or gut cell-type MR instrument (not tested, which is not evidence against it). The pool entry is a restore-function call with a biopsy decrease in the same direction; my tools add no genetic confirmation.",
+   "evidence_ids": [
+    "EV:genetic_target:0f6f1dd80011"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CFB",
+   "role": "target",
+   "statement": "CFB is up in the UC biopsies, mostly in epithelium, and has an approved complement factor B inhibitor never tried in UC, Crohn's or IBD (clinical_indications record). My tools return no plasma or gut MR instrument and no MGI colitis phenotype, so the genetics and mouse evidence are absent; target_safety shows LOEUF [gene=CFB; type=target_safety; source=DATASET:SAFETY; loeuf=0.719] with no curated safety events.",
+   "evidence_ids": [
+    "EV:discovery_profile:d0a797252888",
+    "EV:clinical_indications:d0a797252888",
+    "EV:target_safety:d0a797252888",
+    "EV:open_targets_drug:036a8da41883"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:target_safety:d0a797252888",
+     "field": [
+      "loeuf"
+     ],
+     "display": "0.719",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "INHBA",
+   "role": "target",
+   "statement": "INHBA rises in UC biopsies and has an approved activin ligand trap for pulmonary hypertension never tried in IBD (clinical_indications record). My tools show no MR instrument for plasma, colon or gut cells (not tested).",
+   "evidence_ids": [
+    "EV:discovery_profile:7c68a6ae5c9a",
+    "EV:clinical_indications:7c68a6ae5c9a",
+    "EV:open_targets_drug:a8056cdaca95"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "SELP",
+   "role": "target",
+   "statement": "SELP is up in UC biopsies and stromal in lineage, with an approved anti-P-selectin antibody for sickle cell disease never tried in IBD. Plasma MR shows no causal effect (p [gene=SELP; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.484]), not replicated in FinnGen, so human genetics does not support it; it is a biopsy-led repurposing candidate only.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:aa9a1b387402",
+    "EV:discovery_profile:aa9a1b387402",
+    "EV:clinical_indications:aa9a1b387402"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:aa9a1b387402",
+     "field": [
+      "p"
+     ],
+     "display": "0.484",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "statement": "CHI3L1 is raised in UC biopsies and has no drug, but plasma MR is null (p [gene=CHI3L1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; p=0.14]) and colon-eQTL MR is not significant either and does not replicate; the sign of both estimates (higher levels lower risk) and the mouse literature (knockout colitis worse in one paper) argue it may be protective, so inhibition is not clearly the right direction.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:b3f7b3e784f8",
+    "EV:mendelian_randomization_gut:c948a9db82a6",
+    "EV:discovery_profile:b3f7b3e784f8",
+    "EV:known_literature:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:b3f7b3e784f8",
+     "field": [
+      "p"
+     ],
+     "display": "0.14",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "SERPINB5",
+   "role": "target",
+   "statement": "SERPINB5 is a strongly raised epithelial gene with no genetic instrument; support comes from two recent mouse and cell studies reporting a pathogenic role in colitis, though a correction notice exists for one. Genetics is untested, so this is expression plus functional-literature evidence.",
+   "evidence_ids": [
+    "EV:discovery_profile:8e8276a3179a",
+    "EV:known_literature:8e8276a3179a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "LILRA1",
+   "role": "target",
+   "statement": "LILRA1 is raised in UC biopsies, but the composition analysis classifies the bulk change as composition, with only a small fraction retained after adjustment (retained fraction [gene=LILRA1; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.131]). It is myeloid in four atlases and the discovery screen records a neutrophil share of the signal, so the signal looks like myeloid and neutrophil influx rather than a gene change within cells.",
+   "evidence_ids": [
+    "EV:discovery_profile:d3bb818acc2e",
+    "EV:composition_effect:d3bb818acc2e",
+    "EV:sc_replication_4atlas:d3bb818acc2e"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:d3bb818acc2e",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.131",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CEACAM4",
+   "role": "biomarker",
+   "statement": "CEACAM4 is neutrophil-derived with no genetic instrument and mostly composition-driven bulk change; it is better read as a neutrophil-influx marker than a target.",
+   "evidence_ids": [
+    "EV:discovery_profile:828b3c277e38"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CPXM1",
+   "role": "target",
+   "statement": "CPXM1 is a reproducible stromal gene in the discovery screen; the evidence is expression-only in my records.",
+   "evidence_ids": [
+    "EV:discovery_profile:79bd85b07bd0"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CD274",
+   "role": "mechanism",
+   "statement": "CD274 (PD-L1) is among the genes significant in plasma pQTL Mendelian randomisation for UC and colocalises with an IBD GWAS signal (rank_context record); higher plasma protein lowers UC risk, so PD-L1 inhibition would be expected to raise, not lower, UC risk. It is outside the pool but a caution for checkpoint-related repurposing.",
+   "evidence_ids": [
+    "EV:mendelian_randomization:822a01cbf7e8",
+    "EV:rank_context:82a157cdbb9c"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Most pool genes (expression-led first-in-class and known lists) have no cis-pQTL or eQTL instrument, so 'not tested' is not evidence against them.",
+  "Drug names for repurposing candidates are not repeated because no drug_literature record was retrieved.",
+  "Only a subset of pool genes was queried with MR, safety and mouse tools; other pool genes rely on the supplied dossier records.",
+  "Plasma protein MR is not mucosal protein; gut eQTL layers were used where available."
+ ]
+}
