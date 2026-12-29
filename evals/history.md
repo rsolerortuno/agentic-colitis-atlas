@@ -1070,3 +1070,20 @@ Measures, all from files: the findings dropped at the first pass (`dropped_first
 ### Block 18 v2, amendment 12: the first attempt of the colitis run v2decision2 was interrupted (2026-12-29)
 
 The complete colitis run `runs/2026-12-28_v2decision2` of amendment 11 was launched at 20:27 on 2026-12-28 and stopped about two minutes later, after it had written `agent_external.json` (no model refusal, no usage-limit message; `session.json` is empty; every Claude process of the machine had restarted by 09:07 the next morning, so the machine or the application was interrupted). The folder is kept as the record of the attempt and is not reused. The launcher had not restored the graph: the file was put back from the launcher's own copy (`kg.sqlite.before_2026-12-28_v2decision2`) and its SHA-256 is again the audited one (`c1d9a270…6f108e0`); the two protected result files had not been touched. By the rule of amendment 6 (one retry when a run died before it finished writing its output) the run is repeated once as `runs/2026-12-29_v2decision2b`. The ccRCC run of amendment 11 is launched first, as `runs/2026-12-29_v2decision2` (the date in the name is the date of the launch); nothing else of the design changes.
+
+### Block 18 v2, amendment 11, result: the retry v2decision2b of the complete colitis run (2026-12-29)
+
+`runs/2026-12-29_v2decision2b`, launched at 09:47 and stopped at 10:18 on 2026-12-29 (retry of the interrupted attempt of amendment 12), `scripts/run_report_k20.ps1 -Mode full`, Sonnet 5.5 for every role. The orchestrator reached the usage limit in step 6: the readers of the final reading check had written 19 batches, one of them cut (`batch_12`: 10 of 11 rows), so the final reading check **was not summarised** (no model call was allowed to finish it) and the claims it would have flagged are not counted. Everything before step 6 is complete. The graph SHA-256 is unchanged (`c1d9a270…6f108e0`).
+
+| Measure (all from files) | X6c | v2decision2b |
+|---|---|---|
+| Statements checked, unsupported at the end (`verify.py final`) | 104, 0 in the text (21 dropped findings counted apart) | 132, 0 (no dropped finding) |
+| Findings dropped at the first pass (`dropped_first_pass.json`) | not kept | 15 (literature 3, external 1, cells 2, pathways 6, applied 3) |
+| Findings dropped at the end | 21 | 0: step 3c repaired all of them |
+| Statements the duplicate-number rule changed | not applicable | 0 |
+| Claims flagged at the first loops (specialists 22, narrative 59, one loop each) | 84 | 83 |
+| Claims flagged by the final reading check | 29 of 471 | not measured (cut by the usage limit) |
+| Expert review (support / concerns / against) | 1 / 11 / 8 | 1 / 11 / 8 |
+| Cost | 11.29 USD | 15.69 USD (cut before the end of step 6) |
+
+Reading: the repair removed every dropped finding at the end (15 at the first pass, 0 at the end, against 21 left in X6c), which is what steps 3b (twice) and 3c were built for; the duplicate-number rule did not act in this run (the specialists did not write plain copies). The claims flagged by the final reading check, the other target of the amendment, cannot be compared for colitis. One run each does not say how much is the repair and how much the run. The PubMed quotes registered by the run changed seven entries of the registry that earlier runs read; the registry keeps them as the earlier runs saw them and `runs/2026-12-29_v2decision2b/pubmed_quotes_at_run.json` is the registry as this run saw it (`provenance.run_store` reads the snapshot). The published report is still the one of X6c.

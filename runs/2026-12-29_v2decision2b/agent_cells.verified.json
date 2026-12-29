@@ -1,0 +1,324 @@
+{
+ "agent": "cell-agent",
+ "findings": [
+  {
+   "gene": "SERPINB5",
+   "role": "target",
+   "key": true,
+   "statement": "SERPINB5 is made almost entirely by epithelial cells in Smillie 2019 (share of transcripts [gene=SERPINB5; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.953]), the lineage is dominant in all three other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122), and the bulk rise survives composition adjustment (retained fraction [gene=SERPINB5; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.683], verdict intrinsic), so it is an in-tissue epithelial change and the best-supported cell-level target of the pool.",
+   "evidence_ids": [
+    "EV:sc_summary:8e8276a3179a",
+    "EV:composition_effect:8e8276a3179a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:8e8276a3179a",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.953",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:8e8276a3179a",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.683",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "XKR9",
+   "role": "target",
+   "key": true,
+   "statement": "XKR9 keeps most of its bulk increase after adjustment for cell proportions (retained fraction [gene=XKR9; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.798], verdict intrinsic). Its attribution is weaker: epithelial lineage share [gene=XKR9; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.717] in Smillie 2019, but plasma cells are the top inflamed cluster and Garrido-Trigo 2023 calls plasma; the epithelial call replicates only in Gubatan 2026 and GSE282122.",
+   "evidence_ids": [
+    "EV:sc_summary:6eb069569835",
+    "EV:composition_effect:6eb069569835"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:6eb069569835",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.798",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_summary:6eb069569835",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.717",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CHRDL2",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "CHRDL2 is stromal (Inflammatory Fibroblasts the top inflamed cluster; lineage share [gene=CHRDL2; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.939]) and the attribution replicates in all three other atlases, but only a minority of the bulk rise is retained after composition adjustment ([gene=CHRDL2; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.276], partly_composition). It stays significant after adjustment, so it is both a fibroblast-state marker and a possible fibroblast target; the adjustment may over-correct because fibroblast activation also raises lineage scores.",
+   "evidence_ids": [
+    "EV:sc_summary:c77baf64a62b",
+    "EV:composition_effect:c77baf64a62b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:c77baf64a62b",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.939",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:c77baf64a62b",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.276",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CPXM1",
+   "role": "target_and_biomarker",
+   "statement": "CPXM1 is a stromal gene (lineage share [gene=CPXM1; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.873]) replicated in Garrido-Trigo 2023 and GSE282122 but not in Gubatan 2026, where the epithelial lineage dominates. Less than half of the bulk change is kept after adjustment ([gene=CPXM1; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.414], partly_composition) and remains significant, so it is a fibroblast-state change plus some influx.",
+   "evidence_ids": [
+    "EV:sc_summary:79bd85b07bd0",
+    "EV:composition_effect:79bd85b07bd0"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:79bd85b07bd0",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.873",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:79bd85b07bd0",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.414",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "LAIR2",
+   "role": "target_and_biomarker",
+   "statement": "LAIR2 is made by T/NK cells, mainly Tregs, with lineage share [gene=LAIR2; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.894] and agreement in all three other atlases. Only about a third of the bulk rise is kept after adjustment ([gene=LAIR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.335], partly_composition), so much of it reflects T-cell arrival; the target case rests on the remaining intrinsic part and on Treg biology.",
+   "evidence_ids": [
+    "EV:sc_summary:d24c4db29165",
+    "EV:composition_effect:d24c4db29165"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:d24c4db29165",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.894",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:d24c4db29165",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.335",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CEACAM4",
+   "role": "biomarker",
+   "key": true,
+   "statement": "CEACAM4 is mostly a neutrophil transcript (share of transcripts in inflamed Gubatan 2026 [gene=CEACAM4; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.87]). My interpretation is that its bulk rise is best read as a marker of neutrophil influx, not a tissue-intrinsic target.",
+   "evidence_ids": [
+    "EV:sc_summary:828b3c277e38"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:828b3c277e38",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.87",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "LY96",
+   "role": "composition",
+   "key": true,
+   "statement": "LY96 loses its bulk change after adjustment (retained fraction [gene=LY96; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.146], verdict composition) and neutrophils make [gene=LY96; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.689] of its inflamed-mucosa transcripts; the Smillie lineage is plasma. The rise mainly tracks influx of neutrophils and plasma cells, which weakens it as a repurposing target for UC (caveat: adjustment can over-correct).",
+   "evidence_ids": [
+    "EV:sc_summary:2934bc5c46fd",
+    "EV:composition_effect:2934bc5c46fd"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:2934bc5c46fd",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.146",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_summary:2934bc5c46fd",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.689",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "INHBA",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "INHBA does not replicate: Smillie 2019 calls stromal with a thin lineage share ([gene=INHBA; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.503]), macrophages are the top inflamed cluster, and all three other atlases (Garrido-Trigo 2023, Gubatan 2026, GSE282122) call myeloid. About a third of the bulk change is kept after adjustment ([gene=INHBA; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.306], partly_composition), so the producing cell is mixed fibroblast and macrophage.",
+   "evidence_ids": [
+    "EV:sc_summary:7c68a6ae5c9a",
+    "EV:composition_effect:7c68a6ae5c9a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:7c68a6ae5c9a",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.503",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:7c68a6ae5c9a",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.306",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CFB",
+   "role": "target_and_biomarker",
+   "statement": "CFB is mainly epithelial in Smillie 2019 (share [gene=CFB; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.612]; Gubatan 2026 and GSE282122 agree, Garrido-Trigo 2023 calls stromal), with little neutrophil contribution. Over half of the bulk rise is kept after adjustment ([gene=CFB; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.548], verdict intrinsic), so the cell data support an in-tissue epithelial and fibroblast change.",
+   "evidence_ids": [
+    "EV:sc_summary:d0a797252888",
+    "EV:composition_effect:d0a797252888"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:d0a797252888",
+     "field": [
+      "dominant_lineage_share"
+     ],
+     "display": "0.612",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:d0a797252888",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.548",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "target_and_biomarker",
+   "statement": "CHI3L1 is a fibroblast transcript in Smillie 2019 (Inflammatory Fibroblasts the top inflamed cluster), but in Gubatan 2026 neutrophils make [gene=CHI3L1; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.466] of its inflamed transcripts and that atlas calls myeloid. About a third of the bulk rise is kept after adjustment ([gene=CHI3L1; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.366], partly_composition), so it is both a fibroblast-state change and an influx marker.",
+   "evidence_ids": [
+    "EV:sc_summary:b3f7b3e784f8",
+    "EV:composition_effect:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:b3f7b3e784f8",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.466",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:b3f7b3e784f8",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.366",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CEBPB",
+   "role": "composition",
+   "statement": "Neutrophils make [gene=CEBPB; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.698] of CEBPB inflamed transcripts, the myeloid call has a low lineage share, and little of the bulk rise is retained after adjustment ([gene=CEBPB; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.19], partly_composition). The cell data do not isolate one cell type to target, which weakens the genetics-first case.",
+   "evidence_ids": [
+    "EV:sc_summary:542343dc839a",
+    "EV:composition_effect:542343dc839a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:542343dc839a",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.698",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:composition_effect:542343dc839a",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.19",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "TUFM",
+   "role": "mechanism",
+   "statement": "TUFM is placed by single cells in epithelium, and neutrophils make [gene=TUFM; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.038] of its inflamed transcripts. My interpretation is that the cell evidence gives no support to a neutrophil or myeloid site of action for this gene.",
+   "evidence_ids": [
+    "EV:sc_summary:f61ba7796bc7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:f61ba7796bc7",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.038",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "Shares compare cell types, not tissue abundance; dissociation protocols enrich some fractions.",
+  "The composition adjustment can over-correct when resident cells become activated; a loss of significance is not proof of pure influx, and a retained change is strong evidence of a tissue change.",
+  "Gubatan 2026 is the only atlas with neutrophils, so neutrophil attributions (CEACAM4, LILRA1, LY96, CXCL1) cannot replicate across atlases.",
+  "I did not run cell or composition tools for FIBIN, SGIP1, LYPD5, CYP4X1, SDR16C5, OLFML2B, PCDH17, KLK10, REG1B, MMP10, CXCL1, CXCL3, PDPN, SELP, GUCY1A1, RORC, CFAP90 or FIGNL1 (budget); the pool's own lights are the only information on them here.",
+  "Spatial (Xenium, Visium, CosMx) and AlphaFold pocket data were not queried; no statement here is a binding prediction."
+ ]
+}

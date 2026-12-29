@@ -1,0 +1,234 @@
+{
+ "about": "The findings the verifier dropped at the first pass (verify.py agents), before any repair.",
+ "dropped": {
+  "agent_literature.json": 3,
+  "agent_external.json": 1,
+  "agent_cells.json": 2,
+  "agent_pathways.json": 6,
+  "agent_applied.json": 3
+ },
+ "detail": {
+  "agent_literature.json": [
+   {
+    "gene": "MMP10",
+    "text_start": "MMP10 is a biomarker candidate (plasma MMP10 up in preclinical UC, PMID 34298022; one of eight machine-learning signature genes, PMID 38070204; up in active UC ",
+    "why": {
+     "unmatched_numbers": [
+      "152"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 152. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   },
+   {
+    "gene": "CXCL8",
+    "text_start": "The literature describes the CXCL8-CXCR1/2 axis as participating in UC pathogenesis through PI3K/Akt, MAPK and NF-kappaB signalling, and CXCL8 had diagnostic pe",
+    "why": {
+     "unmatched_numbers": [
+      "2"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 2. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   },
+   {
+    "gene": "IDO1",
+    "text_start": "IDO1 is up in UC patients and correlates with M1 macrophage polarisation; in DSS colitis the inhibitor 1-MT ameliorated weight loss, colonic shortening and dise",
+    "why": {
+     "unmatched_numbers": [
+      "1"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 1. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   }
+  ],
+  "agent_external.json": [
+   {
+    "gene": "SERPINB5",
+    "text_start": "SERPINB5 is a strongly raised epithelial gene with no genetic instrument; support comes from two recent mouse and cell studies reporting a pathogenic role (knoc",
+    "why": {
+     "direction_contradiction": "text says down, cited omics evidence says up"
+    },
+    "how_to_fix": [
+     "Direction: text says down, cited omics evidence says up. Word the direction as the cited record states it, or cite a record that says what you write."
+    ]
+   }
+  ],
+  "agent_cells.json": [
+   {
+    "gene": "CPXM1",
+    "text_start": "CPXM1 is a stromal gene (lineage share [gene=CPXM1; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.873]) replicated in Garrido-Trigo 2023 and ",
+    "why": {
+     "unmatched_numbers": [
+      "40"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 40. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   },
+   {
+    "gene": "TUFM",
+    "text_start": "TUFM is placed by single cells in epithelium while its genetic prediction points to blood neutrophils and colon myeloid cells (the pool marks the cell match as ",
+    "why": {
+     "unmatched_numbers": [
+      "0.038"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 0.038. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   }
+  ],
+  "agent_pathways.json": [
+   {
+    "gene": null,
+    "text_start": "NFkB and TNFa pathway activity are raised in inflamed UC mucosa vs control in all eight cohorts (NFkB: [type=pathway_activity; source=ANALYSIS:pathways; cohorts",
+    "why": {
+     "unmatched_numbers": [
+      "8",
+      "8"
+     ],
+     "numeric_binding_errors": [
+      "numeric_claims[0]: canonical metric/context annotation must occur exactly once",
+      "numeric_claims[1]: canonical metric/context annotation must occur exactly once"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 8, 8. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.",
+     "numeric_claims[0]: canonical metric/context annotation must occur exactly once. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it.",
+     "numeric_claims[1]: canonical metric/context annotation must occur exactly once. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it."
+    ]
+   },
+   {
+    "gene": "CXCL1",
+    "text_start": "In inflamed UC mucosa (Gubatan 2026) the CXCL1 to CXCR2 co-expression pair runs from inflammatory fibroblasts to neutrophils, and its score rose against uninfla",
+    "why": {
+     "unmatched_numbers": [
+      "3.871"
+     ],
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 3.871. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.",
+     "numeric_claims[0]: claim must reference cited evidence for the same gene. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it."
+    ]
+   },
+   {
+    "gene": "CXCL3",
+    "text_start": "CXCL3 co-expression with CXCR2 is sent by monocyte-derived macrophages to neutrophils, and the change against uninflamed mucosa is modest and varies by neutroph",
+    "why": {
+     "unmatched_numbers": [
+      "1.584"
+     ],
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 1.584. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.",
+     "numeric_claims[0]: claim must reference cited evidence for the same gene. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it."
+    ]
+   },
+   {
+    "gene": "INHBA",
+    "text_start": "INHBA (activin A) is sent by inflammatory fibroblasts to TGFBR3-expressing SMC-2, NK and ACKR1 endothelial cells, present only in inflamed mucosa (SMC-2 pair sc",
+    "why": {
+     "unmatched_numbers": [
+      "66.463"
+     ],
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ],
+     "not_linked_to_gene": [
+      "EV:pathway_activity:c1edd8eab753"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 66.463. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.",
+     "numeric_claims[0]: claim must reference cited evidence for the same gene. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it.",
+     "These cited records are not linked to the gene of the finding: EV:pathway_activity:c1edd8eab753. Cite records of that gene (evidence_for) or remove the claim."
+    ]
+   },
+   {
+    "gene": "CEBPB",
+    "text_start": "CEBPB regulon activity is up in all eight cohorts ([type=tf_activity; source=ANALYSIS:pathways; cohorts_up=8]), which supports the genetic-list candidate in dir",
+    "why": {
+     "unmatched_numbers": [
+      "8"
+     ],
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 8. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.",
+     "numeric_claims[0]: claim must reference cited evidence for the same gene. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it."
+    ]
+   },
+   {
+    "gene": "RORC",
+    "text_start": "RORC regulon activity goes UP in inflamed mucosa (up in [type=tf_activity; source=ANALYSIS:pathways; cohorts_up=7] of eight cohorts), but the genetic list propo",
+    "why": {
+     "unmatched_numbers": [
+      "7"
+     ],
+     "direction_contradiction": "text says down, cited omics evidence says up",
+     "numeric_binding_errors": [
+      "numeric_claims[0]: claim must reference cited evidence for the same gene"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 7. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number.",
+     "numeric_claims[0]: claim must reference cited evidence for the same gene. Bind a number only to a record whose gene is the gene of the finding; if the record you have belongs to a pair or to another gene, describe it without the number and cite it.",
+     "Direction: text says down, cited omics evidence says up. Word the direction as the cited record states it, or cite a record that says what you write."
+    ]
+   }
+  ],
+  "agent_applied.json": [
+   {
+    "gene": "TNFa",
+    "text_start": "TNFa pathway activity is higher in non-responders to ustekinumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000484]) a",
+    "why": {
+     "not_linked_to_gene": [
+      "EV:response_pathway:fc27db5790e8"
+     ]
+    },
+    "how_to_fix": [
+     "These cited records are not linked to the gene of the finding: EV:response_pathway:fc27db5790e8. Cite records of that gene (evidence_for) or remove the claim."
+    ]
+   },
+   {
+    "gene": "JAK-STAT",
+    "text_start": "JAK-STAT pathway activity is higher in non-responders to ustekinumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0124]) ",
+    "why": {
+     "not_linked_to_gene": [
+      "EV:response_pathway:c77a5b95ab65"
+     ]
+    },
+    "how_to_fix": [
+     "These cited records are not linked to the gene of the finding: EV:response_pathway:c77a5b95ab65. Cite records of that gene (evidence_for) or remove the claim."
+    ]
+   },
+   {
+    "gene": "INHBA",
+    "text_start": "In the adalimumab single-cell atlas (GSE282122) INHBA shows no baseline difference between remitters and non-remitters, but it rises after treatment in SOX6pos ",
+    "why": {
+     "unmatched_numbers": [
+      "6",
+      "14"
+     ]
+    },
+    "how_to_fix": [
+     "These numbers are written in plain text and are not bound to a cited record: 6, 14. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+    ]
+   }
+  ]
+ }
+}

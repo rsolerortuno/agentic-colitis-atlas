@@ -1,0 +1,130 @@
+{
+ "agent_file": "agent_applied.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 3,
+   "statement": "OSM is higher in ustekinumab non-responders (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000264]) and does not significantly separate UNIFI placebo non-responders (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.116]), the most drug-leaning pattern among the genes checked; the drug-versus-placebo interaction is still not significant, and no other drug arm survives correction.",
+   "claims": [
+    {
+     "claim": "no other drug arm survives correction",
+     "verdict": "contradicted",
+     "quote": "\"corticosteroids (PROTECT)\": {\"diff_nr_minus_r\": 0.78, \"padj\": 0.0382",
+     "evidence_id": "EV:treatment_response:59a56a600884",
+     "reason": "Corticosteroids (PROTECT) arm has padj 0.0382, significant."
+    }
+   ]
+  },
+  {
+   "finding": 6,
+   "statement": "CPXM1 (first-in-class pool) is made mostly by stromal cells in Smillie 2019, and the lineage is replicated in Garrido-Trigo 2023 and GSE282122; it is tractable by antibody and not treated by any drug. Baseline CPXM1 is only weakly higher in ustekinumab non-responders (BH padj [gene=CPXM1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0232]) and the UNIFI placebo difference is not significant (BH padj [gene=CPXM1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.101]). Bulk change is only partly intrinsic, and it was never tested in mouse colitis.",
+   "claims": [
+    {
+     "claim": "it was never tested in mouse colitis",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No mouse data in cited records."
+    }
+   ]
+  },
+  {
+   "finding": 8,
+   "statement": "LAIR2 (first-in-class pool, T/NK lineage) shows no association with response in any arm; ustekinumab BH padj [gene=LAIR2; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.667]. Its case therefore rests on the disease-expression increase only, with no genetics, no UC-specific literature and no mouse colitis test.",
+   "claims": [
+    {
+     "claim": "LAIR2 has no UC-specific literature",
+     "verdict": "contradicted",
+     "quote": "\"uc_papers\": 11",
+     "evidence_id": "EV:discovery_profile:d24c4db29165",
+     "reason": "Record lists 11 UC papers."
+    },
+    {
+     "claim": "LAIR2 has no genetics and no mouse colitis test",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No genetics or mouse data in cited records."
+    }
+   ]
+  },
+  {
+   "finding": 9,
+   "statement": "CEACAM4 (first-in-class pool) is mostly neutrophil RNA in Gubatan 2026, the only atlas with neutrophils, so it cannot be replicated; the bulk signal is largely neutrophil influx. It is not associated with response (ustekinumab BH padj [gene=CEACAM4; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.346]). Treat it as an infiltrating-cell marker rather than a tissue target.",
+   "claims": [
+    {
+     "claim": "Gubatan 2026 is the only atlas with neutrophils, so it cannot be replicated",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No atlas coverage information for CEACAM4 cited."
+    }
+   ]
+  },
+  {
+   "finding": 10,
+   "statement": "CFB (repurposing pool) is not associated with ustekinumab response after correction (BH padj [gene=CFB; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.165]). The discovery record flags a red safety light (very high vital-organ RNA and a deficiency disorder when the gene is lost), which weighs against testing it first.",
+   "claims": [
+    {
+     "claim": "the discovery record flags a red safety light with a deficiency disorder when the gene is lost",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Record has only vital_max_ntpm 2370.8, no light or deficiency disorder."
+    }
+   ]
+  },
+  {
+   "finding": 11,
+   "statement": "SELP (repurposing pool, endothelial) is higher in ustekinumab non-responders (BH padj [gene=SELP; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00192]) and equally in UNIFI placebo non-responders (BH padj [gene=SELP; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00197]), so it marks severity, not a drug mechanism.",
+   "claims": [
+    {
+     "claim": "SELP is endothelial",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Cited treatment record has no cell type."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": [
+  {
+   "gene": "TNFa",
+   "text_start": "TNFa pathway activity is higher in non-responders to ustekinumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000484]) a",
+   "why": {
+    "not_linked_to_gene": [
+     "EV:response_pathway:fc27db5790e8"
+    ]
+   },
+   "how_to_fix": [
+    "These cited records are not linked to the gene of the finding: EV:response_pathway:fc27db5790e8. Cite records of that gene (evidence_for) or remove the claim."
+   ]
+  },
+  {
+   "gene": "JAK-STAT",
+   "text_start": "JAK-STAT pathway activity is higher in non-responders to ustekinumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0124]) ",
+   "why": {
+    "not_linked_to_gene": [
+     "EV:response_pathway:c77a5b95ab65"
+    ]
+   },
+   "how_to_fix": [
+    "These cited records are not linked to the gene of the finding: EV:response_pathway:c77a5b95ab65. Cite records of that gene (evidence_for) or remove the claim."
+   ]
+  },
+  {
+   "gene": "INHBA",
+   "text_start": "In the adalimumab single-cell atlas (GSE282122) INHBA shows no baseline difference between remitters and non-remitters, but it rises after treatment in SOX6pos ",
+   "why": {
+    "unmatched_numbers": [
+     "6",
+     "14"
+    ]
+   },
+   "how_to_fix": [
+    "These numbers are written in plain text and are not bound to a cited record: 6, 14. Write each number once, only inside its annotation (the text numeric_annotation returned), and delete every plain copy; if no cited record holds it, cite the record that does or delete the number. Write gene-family names in full (CXCR1 and CXCR2, not CXCR1/2): a digit after a slash is read as a number."
+   ]
+  }
+ ]
+}

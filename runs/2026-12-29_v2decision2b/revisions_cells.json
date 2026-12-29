@@ -1,0 +1,33 @@
+{
+ "agent_file": "agent_cells.json",
+ "findings_verified_by_index": "index into the verified file",
+ "claims_to_fix": [
+  {
+   "finding": 8,
+   "statement": "CFB is mainly epithelial in Smillie 2019 (share [gene=CFB; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.612]; Gubatan 2026 and GSE282122 agree, Garrido-Trigo 2023 calls stromal), with little neutrophil contribution. Over half of the bulk rise is kept after adjustment ([gene=CFB; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.548], verdict intrinsic), so the cell data support an in-tissue epithelial and fibroblast change; the pool lists a red safety light for this gene.",
+   "claims": [
+    {
+     "claim": "the pool lists a red safety light for this gene",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "No cited record has a safety light."
+    }
+   ]
+  },
+  {
+   "finding": 11,
+   "statement": "TUFM is placed by single cells in epithelium while its genetic prediction points to blood neutrophils and colon myeloid cells (the pool marks the cell match as false); neutrophils make [gene=TUFM; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.038] of its inflamed transcripts, so the cell evidence does not support the genetically predicted site of action.",
+   "claims": [
+    {
+     "claim": "its genetic prediction points to blood neutrophils and colon myeloid cells (the pool marks the cell match as false)",
+     "verdict": "not_in_evidence",
+     "quote": "",
+     "evidence_id": null,
+     "reason": "Only the single-cell record is cited; no genetic prediction or cell match flag."
+    }
+   ]
+  }
+ ],
+ "dropped_by_verifier": []
+}

@@ -242,3 +242,6 @@ Three documents, the same in both atlas repositories: `docs/objective-b18-v2.md`
 
 ## Repair of what the checks drop and flag, ready to run (colitis, 2026-12-28)
 The deterministic part is built and tested (no model call): `semantic.strip_adjacent_duplicates` in `verify.py agents`, the fix hints and the kept first pass in `claim_check revisions`, `scripts/replay_dropped.py` and `scripts/analyse_flagged_claims.py`, the steps 3b (twice), 3c and 4d (twice) of `/report`, the lessons in the agents, the contract slot `step.agents_repair`. The pre-registration is amendment 11 of `evals/history.md`. The complete run `2026-12-28_v2decision2` has not been launched.
+
+## The colitis run of the repair, v2decision2b (2026-12-29)
+One complete run, 132 statements, 0 unsupported, 15 findings dropped at the first pass and 0 at the end; the final reading check was cut by the usage limit and is not summarised. Results in `evals/history.md` (amendment 11, result). Not published: the report is still the one of X6c.

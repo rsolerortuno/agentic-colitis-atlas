@@ -1,0 +1,560 @@
+{
+ "narrative.summary[0]": {
+  "statement": "The decision names twenty genes, five from each of the four lists of targets with no drug tried or approved in ulcerative colitis or Crohn's disease. The best supported single candidate is SERPINB5: it is epithelial in all four single-cell atlases, its bulk rise survives the adjustment for cell proportions, and two mouse colitis reports of a pathogenic role exist; they are recent knockdown studies, one with a correction notice, and not yet independently replicated. It is the first gene to test among the well known genes with no drug.",
+  "claims": [
+   {
+    "claim": "they are not yet independently replicated",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Replication status of the mouse studies is not stated in the records."
+   }
+  ]
+ },
+ "narrative.summary[1]": {
+  "statement": "In the first-in-class list the atlas recommends XKR9, CPXM1, CHRDL2, SDR16C5 and CYP4X1. They are changes of epithelium or fibroblasts with an antibody or small-molecule route: largely intrinsic for SDR16C5, CYP4X1 and XKR9, and partly composition for CHRDL2 and CPXM1. Their support is expression only: none has been tested in mouse colitis and none has genetic support (two have no instrument, three were tested with no causal effect), and the cell attribution of XKR9 is the weakest link.",
+  "claims": [
+   {
+    "claim": "none has been tested in mouse colitis and none has genetic support",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No mouse or Mendelian randomisation records cited for these five genes."
+   }
+  ]
+ },
+ "narrative.summary[2]": {
+  "statement": "The repurposing list is the weakest: SELP and GUCY1A1 have approved inhibitors for other diseases and a stromal or endothelial source, but plasma Mendelian randomisation does not support SELP, a loss-of-function variant argues against inhibiting CFB, INHBA does not replicate across atlases and LY96 is mostly neutrophil influx. In the genetics-first list TUFM is the only gene with agreeing Mendelian randomisation, but its cell and tissue evidence do not match, and the biopsy change of RORC does not support restoring it.",
+  "claims": [
+   {
+    "claim": "SELP and GUCY1A1 have approved inhibitors for other diseases",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No clinical-indication record for SELP or GUCY1A1 is cited."
+   },
+   {
+    "claim": "LY96 is mostly neutrophil influx",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "LY96 is composition-driven but no neutrophil attribution is cited."
+   }
+  ]
+ },
+ "narrative.sections.cells[1]": {
+  "statement": "Among the first-in-class genes, XKR9 keeps most of its bulk increase after adjustment (retained fraction [gene=XKR9; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.798], verdict intrinsic), but its attribution is weaker: epithelial lineage share [gene=XKR9; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.717] in Smillie 2019, while Garrido-Trigo 2023 calls plasma cells and the epithelial call replicates only in Gubatan 2026 and GSE282122. CHRDL2 is stromal (lineage share [gene=CHRDL2; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.939]) and replicates in all three other atlases, but only a minority of its bulk rise is retained ([gene=CHRDL2; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.276], partly composition); the adjustment may over-correct because fibroblast activation also raises lineage scores.",
+  "claims": [
+   {
+    "claim": "the adjustment may over-correct because fibroblast activation also raises lineage scores",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record addresses over-correction."
+   }
+  ]
+ },
+ "narrative.sections.cells[2]": {
+  "statement": "Several leading genes are influx markers rather than tissue targets. LY96 loses its bulk change after adjustment (retained fraction [gene=LY96; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.146], verdict composition) and CEACAM4 is mostly a neutrophil transcript (neutrophil share in inflamed Gubatan 2026 [gene=CEACAM4; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.87]). INHBA does not replicate: Smillie 2019 calls stromal with a thin lineage share ([gene=INHBA; type=sc_summary; source=DATASET:SCP259; dominant_lineage_share=0.503]) and all three other atlases call myeloid. Gubatan 2026 is the only atlas with neutrophils, so neutrophil attributions cannot replicate across atlases.",
+  "claims": [
+   {
+    "claim": "Gubatan 2026 is the only atlas with neutrophils",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Atlas neutrophil content is not described in the records."
+   }
+  ]
+ },
+ "narrative.sections.pathways[1]": {
+  "statement": "The most specific circuits are sender-receiver pairs seen only as co-expression in one atlas (Gubatan 2026): the CXCL1 to CXCR2 pair runs from inflammatory fibroblasts to neutrophils, and SELP from ACKR1 endothelial cells to SELPLG on neutrophil states, absent in uninflamed mucosa. INHBA from inflammatory fibroblasts to TGFBR3-expressing cells is a weak signal because TGFBR3 is not the classical activin receptor. LILRA1 and CHI3L1 have no ligand-receptor pair above the thresholds. Co-expression is not proof of signalling.",
+  "claims": [
+   {
+    "claim": "TGFBR3 is not the classical activin receptor",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Receptor classification is not in the records."
+   }
+  ]
+ },
+ "narrative.sections.spatial[0]": {
+  "statement": "The cell specialist did not query the spatial tools in this run, so the in-situ view is limited to the in-situ labels of the discovery profiles: SERPINB5 is placed in epithelium in situ, CHRDL2 and INHBA in smooth muscle. This agrees with the single-cell call for SERPINB5 and not for INHBA, whose single-cell call is stromal in one atlas and myeloid in the others.",
+  "claims": [
+   {
+    "claim": "SERPINB5 is placed in epithelium in situ",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No in-situ label in the cited records, only discovery lineage."
+   },
+   {
+    "claim": "CHRDL2 and INHBA are placed in smooth muscle in situ",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No in-situ smooth muscle label in cited records."
+   }
+  ]
+ },
+ "narrative.sections.discovery[0]": {
+  "statement": "The first-in-class screen picks genes that rise reproducibly in biopsies, keep a tissue-intrinsic part of the change after composition adjustment, and have an antibody or small-molecule route. Its leading genes share a stromal or epithelial source (CPXM1, CHRDL2 and PCDH17 stromal or endothelial; XKR9, CYP4X1 and SDR16C5 epithelial), little or no literature in UC, and no mouse colitis testing. CPXM1 shows the pattern: a stromal gene replicated in Garrido-Trigo 2023 and GSE282122 but not in Gubatan 2026, with less than half of its bulk change kept after adjustment (retained fraction [gene=CPXM1; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.414]).",
+  "claims": [
+   {
+    "claim": "the leading genes have no mouse colitis testing",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record covers mouse colitis testing."
+   }
+  ]
+ },
+ "narrative.sections.integration[0]": {
+  "statement": "Expression, cells and literature agree on SERPINB5: a large, reproducible epithelial gain that is intrinsic to the tissue, with mouse studies that point to a pathogenic role. They disagree on CHI3L1, which is the strongest biomarker but conflicts in mouse data, has null plasma genetics and is partly neutrophil, so the atlas treats it as a biomarker first. They also disagree on INHBA, which is raised and has an approved activin inhibitor for another disease but does not replicate in cell attribution.",
+  "claims": [
+   {
+    "claim": "CHI3L1 is partly neutrophil",
+    "verdict": "not_in_evidence",
+    "quote": "\"neutrophil_share_inflamed\": 0.466",
+    "evidence_id": "EV:sc_summary:b3f7b3e784f8",
+    "reason": "quote not verbatim in the cited evidence; Neutrophil share 0.466 in inflamed tissue."
+   },
+   {
+    "claim": "CHI3L1 is the strongest biomarker",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited record compares biomarker strength."
+   },
+   {
+    "claim": "INHBA is raised",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cited INHBA expression record."
+   }
+  ]
+ },
+ "narrative.sections.decision[0]": {
+  "statement": "Of the fourteen first-in-class genes, nine were not chosen. PCDH17 keeps only a small part of its bulk rise after composition adjustment and its cell call splits between endothelial and stromal. LAIR2 is mostly T-cell arrival, with no response-cohort support. LYPD5 has the weakest cell call and no paper in UC or IBD. LILRA1 and CEACAM4 are neutrophil and myeloid influx markers. SGIP1 has no extracellular part, so no antibody route. FIBIN has the poorest predicted pocket. FJX1 keeps little of its bulk change after adjustment. OLFML2B has the thinnest stromal share and replicates in one other atlas only.",
+  "claims": [
+   {
+    "claim": "PCDH17's cell call splits between endothelial and stromal",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only stromal lineage is recorded; no endothelial call."
+   },
+   {
+    "claim": "LYPD5 has the weakest cell call",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cell call comparison cited."
+   },
+   {
+    "claim": "SGIP1 has no extracellular part, so no antibody route",
+    "verdict": "contradicted",
+    "quote": "\"tractable\": [\"AB\"]",
+    "evidence_id": "EV:discovery_profile:912846ea3990",
+    "reason": "Record lists antibody tractability for SGIP1."
+   },
+   {
+    "claim": "FIBIN has the poorest predicted pocket",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No pocket data cited."
+   },
+   {
+    "claim": "OLFML2B has the thinnest stromal share and replicates in one other atlas only",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No stromal share or replication data cited."
+   }
+  ]
+ },
+ "narrative.sections.decision[1]": {
+  "statement": "Of the eight well known genes, three were not chosen. CHI3L1 has conflicting mouse colitis results, null plasma and colon genetics whose sign suggests protection, and a partly neutrophil source, so it stays a biomarker. MMP10 has conflicting mouse data in which its loss worsened colitis, and its dossier carries known safety events. CXCL3 adds little independent support beyond CXCL1 in the same neutrophil chemokine axis.",
+  "claims": [
+   {
+    "claim": "CHI3L1 has null colon genetics",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No colon genetics record cited."
+   },
+   {
+    "claim": "MMP10's dossier carries known safety events",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No safety data cited."
+   }
+  ]
+ },
+ "narrative.sections.decision[2]": {
+  "statement": "The repurposing pool holds exactly five genes, so all five are listed and the ranking is the decision: SELP and GUCY1A1 first because their approved inhibitors exist and their cells are endothelial or stromal; INHBA next despite its failed cell replication; CFB and LY96 last because a loss-of-function variant argues against inhibiting CFB and the rise of LY96 is mostly neutrophil influx.",
+  "claims": [
+   {
+    "claim": "the cells of SELP and GUCY1A1 are endothelial or stromal",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cell data for these genes cited."
+   },
+   {
+    "claim": "the rise of LY96 is mostly neutrophil influx",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No neutrophil data for LY96 cited."
+   }
+  ]
+ },
+ "narrative.sections.decision[3]": {
+  "statement": "The genetics-first pool holds exactly five genes, so all five are listed. TUFM leads because of its causal support, CEBPB follows because its biopsy change and cell call agree with the genetic direction, CFAP90 and FIGNL1 have a cell call that matches the genetic prediction but no biopsy change, and RORC is last because its biopsy change agrees with restoring it but its regulon activity does not.",
+  "claims": [
+   {
+    "claim": "CEBPB's cell call agrees with the genetic direction",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cell call record for CEBPB."
+   },
+   {
+    "claim": "CFAP90 and FIGNL1 have a cell call that matches the genetic prediction",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only predicted context given, no observed cell call."
+   }
+  ]
+ },
+ "targets.XKR9": {
+  "statement": "Direction: inhibit, since it rises in UC. Cell: epithelial, and the bulk change is intrinsic to the tissue after composition adjustment, although Garrido-Trigo 2023 calls plasma cells, so the attribution is the weak link. Drug route: an antibody against its extracellular domain, with a well-formed predicted pocket; no drug exists. Safety: low levels in vital organs, not constrained, no Mendelian disease from its loss. First experiment: silence it in epithelial cells from inflamed UC and test a blocking antibody, then a DSS colitis model, since it was never tested in mouse colitis.",
+  "claims": [
+   {
+    "claim": "XKR9 has a well-formed predicted pocket",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No pocket data cited."
+   },
+   {
+    "claim": "XKR9 is not constrained and has no Mendelian disease from its loss",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No constraint or Mendelian data cited."
+   },
+   {
+    "claim": "XKR9 was never tested in mouse colitis",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Literature record says only named in lists; no mouse colitis statement."
+   }
+  ]
+ },
+ "targets.CPXM1": {
+  "statement": "Direction: inhibit, since it rises in UC. Cell: stromal fibroblasts, replicated in Garrido-Trigo 2023 and GSE282122 but not in Gubatan 2026; less than half of the bulk change is kept after adjustment, so it is a fibroblast-state change plus some influx. Drug route: an antibody, since the protein is secreted; no drug exists. Safety: low levels in vital organs, not constrained, no Mendelian disease from its loss. First experiment: silence it in primary colonic fibroblasts from inflamed UC stimulated with OSM and IL-1 beta, reading IL-6, CXCL1 and MMP release and neutrophil attraction in co-culture, then a mouse colitis model, as it was never tested there.",
+  "claims": [
+   {
+    "claim": "CPXM1 is not constrained and has no Mendelian disease from its loss",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No constraint or Mendelian data cited."
+   },
+   {
+    "claim": "CPXM1 was never tested in a mouse colitis model",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Two literature papers listed, none speaks to mouse colitis absence."
+   }
+  ]
+ },
+ "targets.CHRDL2": {
+  "statement": "Direction: inhibit, since it rises in UC. Cell: stromal, with the attribution replicated in all three other atlases and an in-situ smooth muscle label, but only a minority of the bulk rise is retained and it equally separates placebo non-responders, so it is partly a fibroblast-state and severity marker. Drug route: an antibody, since the protein is secreted; no drug exists. Safety: low levels in vital organs, not constrained, no Mendelian disease from its loss. First experiment: silence or block it in primary colonic fibroblasts from inflamed UC, then a DSS colitis model, as it was never tested in mouse colitis.",
+  "claims": [
+   {
+    "claim": "CHRDL2 has an in-situ smooth muscle label",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No in-situ record cited."
+   },
+   {
+    "claim": "CHRDL2 was never tested in mouse colitis",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No mouse colitis record cited."
+   }
+  ]
+ },
+ "targets.SDR16C5": {
+  "statement": "Direction: inhibit, since it rises in UC. Cell: epithelial, in every atlas, and a good part of the bulk change is intrinsic after adjustment. Drug route: it has no extracellular part, so an antibody is unlikely and a small molecule would be needed; the dossier predicts a good pocket and no drug exists. Safety: low levels in vital organs, not constrained, no Mendelian disease from its loss. First experiment: silence it in epithelial cells from inflamed UC, reading proliferation and barrier function, before any compound is tried; it was never tested in mouse colitis.",
+  "claims": [
+   {
+    "claim": "SDR16C5 is epithelial in every atlas",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only a single lineage call is cited, no per-atlas data."
+   },
+   {
+    "claim": "SDR16C5 has no extracellular part, so an antibody is unlikely",
+    "verdict": "contradicted",
+    "quote": "\"tractable\": [\"AB\"]",
+    "evidence_id": "EV:discovery_profile:8818d4515313",
+    "reason": "Record lists antibody tractability only."
+   },
+   {
+    "claim": "the dossier predicts a good pocket for SDR16C5",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No pocket data cited."
+   },
+   {
+    "claim": "SDR16C5 was never tested in mouse colitis",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Literature says only named in lists; no mouse statement."
+   }
+  ]
+ },
+ "targets.CYP4X1": {
+  "statement": "Direction: inhibit, since it rises in UC, with the caution that most of its epithelial RNA sits in the crypt zone and rises there, a possible repair programme that inhibition could harm. Cell: epithelial, in every atlas, and about half of the bulk change is intrinsic. Drug route: it has no extracellular part and Open Targets lists it in a druggable family, so a small molecule would be needed; no drug exists. Safety: low levels in vital organs, not constrained, no Mendelian disease from its loss. First experiment: silence it in epithelial organoids reading proliferation and barrier repair first, since a worse repair would end the idea.",
+  "claims": [
+   {
+    "claim": "most CYP4X1 epithelial RNA sits in the crypt zone and rises there",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No zone data cited."
+   },
+   {
+    "claim": "CYP4X1 is epithelial in every atlas",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only a single lineage call cited."
+   },
+   {
+    "claim": "CYP4X1 has no extracellular part, so a small molecule would be needed",
+    "verdict": "contradicted",
+    "quote": "\"tractable\": [\"AB\", \"SM\"]",
+    "evidence_id": "EV:discovery_profile:71f501753be5",
+    "reason": "Record lists antibody tractability as well as small molecule."
+   }
+  ]
+ },
+ "targets.SERPINB5": {
+  "statement": "Direction: inhibit, since it rises in UC and two mouse studies report a pathogenic role. Cell: epithelial in all four atlases and an in-situ epithelial label, and the bulk rise is intrinsic to the tissue, not cells arriving. Drug route: an antibody, since the protein is secreted, with a high-quality pocket in Open Targets; no drug exists. Safety: no detectable levels in vital organs, not constrained, no Mendelian disease from its loss, but that is not a safety clearance, since homozygous loss of maspin was lethal at the peri-implantation stage in mice, so an inhibitor would need a partial or conditional design; one of the two mouse papers carries a correction notice. First experiment: knock it down in epithelial cells and organoids from inflamed UC and repeat the knockdown in DSS colitis with an epithelium-specific model, since the two mouse papers used knockdown; it is also higher in ustekinumab non-responders without a placebo difference, a modest drug-leaning signal.",
+  "claims": [
+   {
+    "claim": "SERPINB5 has an in-situ epithelial label",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No in-situ record cited."
+   },
+   {
+    "claim": "SERPINB5 has a high-quality pocket in Open Targets",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No pocket data cited."
+   },
+   {
+    "claim": "SERPINB5 has no detectable levels in vital organs",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only vital_max_ntpm 0.3 given, not undetectable."
+   }
+  ]
+ },
+ "targets.CXCL1": {
+  "statement": "Direction: inhibit, since it rises in all cohorts. Cell: neutrophils make about half of its transcripts in the one atlas that has them, and the bulk change is partly composition, so part is cells arriving; its co-expression pair runs from inflammatory fibroblasts to CXCR2 on neutrophils (co-expression, not proof of signalling). Drug route: an antibody, since the protein is secreted. Safety: neutrophil recruitment is also host defence (interpretation); levels in vital organs are low and there is no Mendelian disease from its loss. First experiment: an anti-CXCL1 antibody in DSS colitis reading neutrophil recruitment and healing; the dossier lists many mouse colitis papers.",
+  "claims": [
+   {
+    "claim": "levels of CXCL1 in vital organs are low",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only vital_max_ntpm 47.2 given, no threshold for low."
+   },
+   {
+    "claim": "there is no Mendelian disease from CXCL1 loss",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No Mendelian data cited."
+   },
+   {
+    "claim": "the dossier lists many mouse colitis papers for CXCL1",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Dossier lists 7 papers, 0 functional; count of mouse colitis papers not given."
+   }
+  ]
+ },
+ "targets.PDPN": {
+  "statement": "Direction: inhibit, since it rises in all cohorts. Cell: stromal in every atlas and smooth muscle in situ, with about a third of the bulk change retained after adjustment. Drug route: an antibody against its extracellular domain; no drug exists. Safety: low levels in vital organs, not constrained; a protective role in cells outside IBD is reported, so blocking may harm. A biomarker role is supported only indirectly by the dossier papers, which show increased lymphatic vessel density in IBD, and serum podoplanin correlates with disease activity in UC. The reviewer is against it as a first target, as it is a biomarker first and blocking it would hit lymphatic endothelium too; it is kept because the other known genes are weaker. First experiment: block it in primary colonic fibroblasts from inflamed UC, then test in a DSS colitis model; it was not searched in mouse colitis.",
+  "claims": [
+   {
+    "claim": "PDPN is stromal in every atlas and smooth muscle in situ",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only a single stromal lineage call, no atlas or in-situ data."
+   },
+   {
+    "claim": "PDPN was not searched in mouse colitis",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No search record cited."
+   }
+  ]
+ },
+ "targets.KLK10": {
+  "statement": "Direction: inhibit, since it rises in every cohort. Cell: epithelial in every atlas and in situ, but only a minority of the bulk change is retained after adjustment, so part tracks epithelial turnover; it is a reproducible biomarker candidate rather than a validated target, and the dossier has no paper about the gene in UC or IBD. Drug route: an antibody, since the protein is secreted. Safety: low levels in vital organs, not constrained, no Mendelian disease from its loss. First experiment: neutralise it in epithelial cell cultures from inflamed UC reading barrier function, and measure it as a marker before any colitis model.",
+  "claims": [
+   {
+    "claim": "KLK10 is epithelial in every atlas and in situ",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only a single epithelial lineage call, no atlas or in-situ data."
+   }
+  ]
+ },
+ "targets.REG1B": {
+  "statement": "Direction: inhibit, since it rises in most cohorts, with a strong caution: most of its epithelial RNA sits in the crypt zone and rises there, a possible repair programme. Cell: epithelial in every atlas and in situ, and about half of the bulk change is intrinsic. Its stronger role is as a biomarker in diagnostic and prediction panels (correlative only). Drug route: an antibody, since the protein is secreted. Safety: low levels in vital organs, not constrained, no Mendelian disease from its loss, but inhibiting a repair programme could harm. First experiment: measure it as a biomarker in biopsies and blood first, and silence it in epithelial organoids reading repair.",
+  "claims": [
+   {
+    "claim": "most of its epithelial RNA sits in the crypt zone and rises there",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No crypt-zone data in cited records."
+   },
+   {
+    "claim": "Cell: epithelial in every atlas and in situ",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Record gives epithelial lineage only; no per-atlas or in situ replication cited."
+   },
+   {
+    "claim": "not constrained, no Mendelian disease from its loss",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No constraint or Mendelian record cited."
+   }
+  ]
+ },
+ "targets.SELP": {
+  "statement": "Direction: inhibit, since it rises in all cohorts. Cell: endothelial (post-capillary venules), with the stromal lineage replicated in all three other atlases and an in-situ endothelial label; about a quarter of the bulk change is retained, so much of it marks inflammation. Drug route: an approved anti-P-selectin antibody for sickle cell disease exists and has never been tried in UC, Crohn's disease or IBD. Safety: the dossier lists known safety events. Human genetics does not support it (plasma Mendelian randomisation is null) and it marks severity, since it equally separates placebo non-responders. First experiment: start with the leukocyte-adhesion assay on inflamed endothelium, because the approved antibody is humanised and may not cross-react with mouse P-selectin, and its own phase three trial in sickle cell disease showed no significant difference in efficacy against placebo, so its efficacy is unsettled.",
+  "claims": [
+   {
+    "claim": "stromal lineage replicated in all three other atlases and an in-situ endothelial label",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Only stromal lineage given; no replication or in situ data."
+   },
+   {
+    "claim": "the approved antibody is humanised and may not cross-react with mouse P-selectin",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No cross-reactivity information cited."
+   }
+  ]
+ },
+ "targets.GUCY1A1": {
+  "statement": "Direction: inhibit, since it rises in most cohorts. Cell: stromal in every atlas, with about a quarter of the bulk change retained. Drug route: methylthioninium chloride is approved for colorectal neoplasms and methemoglobinemia and has never been tried in UC, Crohn's disease or IBD. Safety: loss of the gene causes Moyamoya disease with or without achalasia per the dossier, so a vascular risk must be examined. Evidence is thin, with one genetic paper. The reviewer is against it, since soluble guanylate cyclase activity is described as promoting mucosal healing in colitis, which puts the inhibit direction in doubt, and methylene blue can cause serotonin syndrome through monoamine oxidase inhibition; it is kept because the pool holds only five repurposing genes, fifth in rank after the others. First experiment: test a selective probe in colonic fibroblast cultures from inflamed UC, then in DSS colitis.",
+  "claims": [
+   {
+    "claim": "Cell: stromal in every atlas",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Record gives stromal lineage only; no per-atlas replication."
+   },
+   {
+    "claim": "loss of the gene causes Moyamoya disease with or without achalasia",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No Mendelian disease record cited."
+   }
+  ]
+ },
+ "targets.INHBA": {
+  "statement": "Direction: inhibit, since it rises in most cohorts. Cell: mixed fibroblast and macrophage and it does not replicate, since the other three atlases call myeloid; about a third of the bulk change is retained. Drug route: an approved activin ligand trap for pulmonary hypertension exists and has never been tried in UC, Crohn's disease or IBD. Safety: the gene is constrained, so blocking it may harm, and the approved trap causes epistaxis and telangiectasia, which needs a bleeding-risk plan in a bleeding disease. It marks severity, since it is also higher in placebo and corticosteroid non-responders. First experiment: neutralise activin A in a fibroblast and macrophage co-culture, then test in DSS colitis; the gene itself was not tested genetically, but activin blockade with follistatin attenuated inflammatory cell infiltration in mouse colitis.",
+  "claims": [
+   {
+    "claim": "the gene is constrained",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No constraint data cited."
+   },
+   {
+    "claim": "activin blockade with follistatin attenuated inflammatory cell infiltration in mouse colitis",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "Follistatin evidence is in mouse orchitis, not colitis."
+   }
+  ]
+ },
+ "targets.CFAP90": {
+  "statement": "Direction: inhibit, since the risk allele raises expression; the predicted site is colon goblet cells and the single-cell call is epithelial, so the cell matches. There is no change in biopsy expression and Mendelian randomisation is not significant or not testable. Drug route: no clinical drug exists and no route is given. Safety: not assessed in the records. The reviewer is against it, since nothing besides a sequence-based prediction supports a first experiment; it is kept because the pool holds only five genetic genes, third in rank. First experiment: knock it down in goblet-cell organoids and read mucus and barrier function.",
+  "claims": [
+   {
+    "claim": "the single-cell call is epithelial, so the cell matches",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No single-cell record cited."
+   }
+  ]
+ },
+ "targets.FIGNL1": {
+  "statement": "Direction: inhibit, since the risk allele raises expression; the predicted site is colon NK cells and the single-cell call is T/NK, so the cell matches. There is no change in biopsy expression and Mendelian randomisation is not significant or not testable. Drug route: no clinical drug exists and no route is given. Safety: it is an anti-recombinase that facilitates RAD51 disassembly, so inhibiting it risks genome instability in dividing cells. The reviewer is against it; it is kept because the pool holds only five genetic genes, fourth in rank. First experiment: knock it down in NK cells and read cytokine release.",
+  "claims": [
+   {
+    "claim": "the single-cell call is T/NK, so the cell matches",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No single-cell record cited."
+   }
+  ]
+ },
+ "targets.RORC": {
+  "statement": "Direction: activate or restore, since the risk allele lowers expression and the biopsy change falls in the same direction; no route to restore it is known and no clinical drug exists. Cell: the prediction points to blood monocytes while single cells place it in epithelium. A negative result: its regulon activity is up in inflamed mucosa, which gives no support to restoring it. Safety: not assessed in the records. The reviewer is against it, as the cell and regulon evidence give no support to restoring it; it is kept only because the pool holds five genetic genes, last in rank. First experiment: first resolve which cell loses RORC, by single-cell measurement of RORC in monocytes and epithelium, before any restoration is attempted.",
+  "claims": [
+   {
+    "claim": "single cells place it in epithelium",
+    "verdict": "not_in_evidence",
+    "quote": "",
+    "evidence_id": null,
+    "reason": "No single-cell record cited."
+   }
+  ]
+ }
+}

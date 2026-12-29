@@ -123,8 +123,9 @@ def run_store(run: Path):
         day = basis.get("started_utc", "")[:10] or None
         for which in shortlist_literature.SETS:
             shortlist_literature.load(store, which, day=day)
-    if "quotes" in kinds:
-        pubmed_quotes.load(store)
+    if "quotes" in kinds:      # the registry as the run saw it, when the run kept a snapshot (a later run may re-register an entry with its own run and date)
+        snap = run / "pubmed_quotes_at_run.json"
+        pubmed_quotes.load(store, path=snap if snap.exists() else None)
     if present:      # a record the pinned graph already holds keeps the values it has there: the loaders must not rewrite it
         with sqlite3.connect(f"file:{GRAPH_DB.as_posix()}?mode=ro", uri=True) as src:
             rows = src.execute(f"SELECT id, type, source, date, props FROM evidence WHERE id IN ({','.join('?' * len(present))})", sorted(present)).fetchall()
