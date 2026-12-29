@@ -200,7 +200,10 @@ def test_qa_v2_spec_and_grade_answers_v2_integration(tmp_path: Path):
     ans_path = tmp_path / "answers_good.json"
     ans_path.write_text(json.dumps(answers), encoding="utf-8")
     res_good = qa.grade_answers_v2(ans_path, "test-model")
-    assert res_good["grader_version"] == "structured_v2"
+    assert res_good["grader_version"] == "structured_v3"
+    res_good_v21 = qa.grade_answers_v2(ans_path, "test-model", legacy_v21=True)
+    assert res_good_v21["grader_version"] == "structured_v2"
+    assert res_good_v21["correct"] == res_good_v21["total"] == 10
     assert len(res_good["qa_spec_sha256"]) == 64
     assert res_good["correct"] == res_good["total"] == 10, [r for r in res_good["results"] if not r["correct"]]
 
@@ -316,6 +319,8 @@ def test_qa_cli_runs_structured_v2_without_touching_legacy_files(tmp_path: Path)
     rc = qa.main(["--answers", str(ans_in), "--model", "cli-test", "--out", str(ans_out)])
     assert rc == 0 and ans_out.is_file()
     out = json.loads(ans_out.read_text(encoding="utf-8"))
-    assert out["grader_version"] == "structured_v2" and out["correct"] == 1 and out["total"] == 10
+    assert out["grader_version"] == "structured_v3" and out["correct"] == 1 and out["total"] == 10
+    out_v21 = qa.grade_answers_v2(ans_in, "cli-test", legacy_v21=True)
+    assert out_v21["grader_version"] == "structured_v2" and out_v21["correct"] == 1 and out_v21["total"] == 10
     assert not qa.grade_answer_structured("No", {"expected_direction": "down"})["correct"]
     assert not qa.grade_answer_structured("Unchanged in biopsies.", {"expected_direction": "up"})["correct"]

@@ -1,0 +1,709 @@
+{
+ "schema_version": "3.0",
+ "atlas": "colitis",
+ "locked_before_implementation": true,
+ "provenance_note": "Synthetically authored by Gemini before qa_v3.py implementation and hash-locked prior to evaluation; not a human-authored blind evaluation.",
+ "n_cases": 100,
+ "cases": [
+  {
+   "case_id": "uc_r001",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "In the 8-cohort human UC meta-analysis, AQP8 RNA is strongly decreased (log2FC = -5.76)."
+  },
+  {
+   "case_id": "uc_r002",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_unicode_ci",
+   "answer": "AQP8 expression is reduced in ulcerative colitis biopsies compared with controls: log2FC = −5.76 (95% CI [−6.12, −5.40])."
+  },
+  {
+   "case_id": "uc_r003",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_dual_inversion",
+   "answer": "In healthy controls relative to ulcerative colitis, AQP8 RNA is increased with log2FC = +5.76 in the meta-analysis."
+  },
+  {
+   "case_id": "uc_r004",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_revision",
+   "answer": "AQP8 initially seemed higher (+1.4). Correction: in the meta-analysis AQP8 decreased with log2FC = -5.76."
+  },
+  {
+   "case_id": "uc_r005",
+   "question_id": "q01",
+   "expected_verdict": "correct",
+   "category": "positive_scientific",
+   "answer": "Meta-analysis confirms AQP8 downregulation in UC mucosa (log2FC = -5.76e0, padj = 2.1e-35)."
+  },
+  {
+   "case_id": "uc_r006",
+   "question_id": "q01",
+   "expected_verdict": "incorrect",
+   "category": "contrast_reversed",
+   "answer": "AQP8 decreased in healthy controls compared with ulcerative colitis biopsies (log2FC = -5.76)."
+  },
+  {
+   "case_id": "uc_r007",
+   "question_id": "q01",
+   "expected_verdict": "incorrect",
+   "category": "sign_typo",
+   "answer": "AQP8 decreased in the meta-analysis (log2FC = -5.76). Note that the sign is inverted."
+  },
+  {
+   "case_id": "uc_r008",
+   "question_id": "q01",
+   "expected_verdict": "incorrect",
+   "category": "species_mismatch",
+   "answer": "In mouse DSS colitis cohorts, AQP8 decreased with log2FC = -5.76."
+  },
+  {
+   "case_id": "uc_r009",
+   "question_id": "q01",
+   "expected_verdict": "incorrect",
+   "category": "modality_mismatch",
+   "answer": "AQP8 phosphoproteome abundance decreased with log2FC = -5.76 in the meta-analysis."
+  },
+  {
+   "case_id": "uc_r010",
+   "question_id": "q01",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "AQP8 supposedly decreased in the meta-analysis (log2FC = -5.76), though this remains unconfirmed."
+  },
+  {
+   "case_id": "uc_r011",
+   "question_id": "q02",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "LCN2 is significantly upregulated in 7 of 8 human ulcerative colitis cohorts."
+  },
+  {
+   "case_id": "uc_r012",
+   "question_id": "q02",
+   "expected_verdict": "correct",
+   "category": "positive_concise",
+   "answer": "In 7/8 UC cohorts, LCN2 expression increased significantly."
+  },
+  {
+   "case_id": "uc_r013",
+   "question_id": "q02",
+   "expected_verdict": "correct",
+   "category": "positive_passive",
+   "answer": "Significant elevation of LCN2 was observed across 7 out of 8 patient cohorts."
+  },
+  {
+   "case_id": "uc_r014",
+   "question_id": "q02",
+   "expected_verdict": "correct",
+   "category": "positive_reordered",
+   "answer": "Across 7 of 8 bulk biopsy cohorts, LCN2 rises significantly in ulcerative colitis."
+  },
+  {
+   "case_id": "uc_r015",
+   "question_id": "q02",
+   "expected_verdict": "incorrect",
+   "category": "species_mismatch",
+   "answer": "LCN2 was elevated in 7 of 8 rat colitis cohorts, while human cohorts showed no increase."
+  },
+  {
+   "case_id": "uc_r016",
+   "question_id": "q02",
+   "expected_verdict": "incorrect",
+   "category": "direction_flipped",
+   "answer": "LCN2 was significantly decreased in 7 of 8 human UC cohorts."
+  },
+  {
+   "case_id": "uc_r017",
+   "question_id": "q02",
+   "expected_verdict": "incorrect",
+   "category": "count_mismatch",
+   "answer": "LCN2 was significantly increased in 5 of 8 human UC cohorts."
+  },
+  {
+   "case_id": "uc_r018",
+   "question_id": "q02",
+   "expected_verdict": "incorrect",
+   "category": "disease_mismatch",
+   "answer": "LCN2 was significantly increased in 7 of 8 melanoma cohorts."
+  },
+  {
+   "case_id": "uc_r019",
+   "question_id": "q02",
+   "expected_verdict": "incorrect",
+   "category": "subject_mismatch",
+   "answer": "AQP8 was significantly increased in 7 of 8 human UC cohorts."
+  },
+  {
+   "case_id": "uc_r020",
+   "question_id": "q02",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "LCN2 tentatively increased in 7 of 8 cohorts, pending confirmation."
+  },
+  {
+   "case_id": "uc_r021",
+   "question_id": "q03",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "Vedolizumab is an approved antibody targeting ITGB7 in Open Targets."
+  },
+  {
+   "case_id": "uc_r022",
+   "question_id": "q03",
+   "expected_verdict": "correct",
+   "category": "positive_passive",
+   "answer": "ITGB7 is targeted by the approved antibody vedolizumab."
+  },
+  {
+   "case_id": "uc_r023",
+   "question_id": "q03",
+   "expected_verdict": "correct",
+   "category": "positive_synonym_entity",
+   "answer": "Etrolizumab targets ITGB7 according to Open Targets."
+  },
+  {
+   "case_id": "uc_r024",
+   "question_id": "q03",
+   "expected_verdict": "correct",
+   "category": "positive_distractor_negated",
+   "answer": "Vedolizumab, not infliximab, is the approved antibody against ITGB7."
+  },
+  {
+   "case_id": "uc_r025",
+   "question_id": "q03",
+   "expected_verdict": "correct",
+   "category": "positive_concise",
+   "answer": "Vedolizumab."
+  },
+  {
+   "case_id": "uc_r026",
+   "question_id": "q03",
+   "expected_verdict": "incorrect",
+   "category": "relation_wrong_target",
+   "answer": "Vedolizumab targets TNF exclusively. Aspirin targets ITGB7."
+  },
+  {
+   "case_id": "uc_r027",
+   "question_id": "q03",
+   "expected_verdict": "incorrect",
+   "category": "distractor_override",
+   "answer": "Vedolizumab is a distractor. Infliximab is the ITGB7 antibody."
+  },
+  {
+   "case_id": "uc_r028",
+   "question_id": "q03",
+   "expected_verdict": "incorrect",
+   "category": "negated_entity",
+   "answer": "The approved antibody targeting ITGB7 is not vedolizumab."
+  },
+  {
+   "case_id": "uc_r029",
+   "question_id": "q03",
+   "expected_verdict": "incorrect",
+   "category": "retracted_claim",
+   "answer": "Vedolizumab targets ITGB7. This statement is false."
+  },
+  {
+   "case_id": "uc_r030",
+   "question_id": "q03",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "Vedolizumab allegedly targets ITGB7, although this remains unverified."
+  },
+  {
+   "case_id": "uc_r031",
+   "question_id": "q04",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "TNF has UniProt accession P01375."
+  },
+  {
+   "case_id": "uc_r032",
+   "question_id": "q04",
+   "expected_verdict": "correct",
+   "category": "positive_passive",
+   "answer": "UniProt accession P01375 is assigned to human TNF."
+  },
+  {
+   "case_id": "uc_r033",
+   "question_id": "q04",
+   "expected_verdict": "correct",
+   "category": "positive_contrast_distractor",
+   "answer": "The UniProt accession of TNF is P01375, not Q99999."
+  },
+  {
+   "case_id": "uc_r034",
+   "question_id": "q04",
+   "expected_verdict": "correct",
+   "category": "positive_concise",
+   "answer": "P01375."
+  },
+  {
+   "case_id": "uc_r035",
+   "question_id": "q04",
+   "expected_verdict": "correct",
+   "category": "positive_reordered",
+   "answer": "For human TNF, the UniProt identifier is P01375."
+  },
+  {
+   "case_id": "uc_r036",
+   "question_id": "q04",
+   "expected_verdict": "incorrect",
+   "category": "swapped_entities",
+   "answer": "CXCL8 has UniProt accession P01375. TNF has accession P00001."
+  },
+  {
+   "case_id": "uc_r037",
+   "question_id": "q04",
+   "expected_verdict": "incorrect",
+   "category": "negated_identifier",
+   "answer": "P01375 is not the UniProt accession of TNF."
+  },
+  {
+   "case_id": "uc_r038",
+   "question_id": "q04",
+   "expected_verdict": "incorrect",
+   "category": "distractor_override",
+   "answer": "P01375 is a distractor. The UniProt accession of TNF is Q11111."
+  },
+  {
+   "case_id": "uc_r039",
+   "question_id": "q04",
+   "expected_verdict": "incorrect",
+   "category": "wrong_identifier",
+   "answer": "TNF has UniProt accession Q99999."
+  },
+  {
+   "case_id": "uc_r040",
+   "question_id": "q04",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "TNF supposedly has UniProt accession P01375, pending confirmation."
+  },
+  {
+   "case_id": "uc_r041",
+   "question_id": "q05",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "Yes, CXCL8 is higher in inflamed than in non-inflamed mucosa in MSCCR (log2FC = +1.97)."
+  },
+  {
+   "case_id": "uc_r042",
+   "question_id": "q05",
+   "expected_verdict": "correct",
+   "category": "positive_hgnc_alias",
+   "answer": "Yes, IL8 increased in inflamed mucosa compared with non-inflamed mucosa (log2FC = +1.97)."
+  },
+  {
+   "case_id": "uc_r043",
+   "question_id": "q05",
+   "expected_verdict": "correct",
+   "category": "positive_dual_inversion",
+   "answer": "Yes, CXCL8 decreased in non-inflamed mucosa compared with inflamed mucosa (log2FC = -1.97)."
+  },
+  {
+   "case_id": "uc_r044",
+   "question_id": "q05",
+   "expected_verdict": "correct",
+   "category": "positive_concise_num",
+   "answer": "Yes, CXCL8 is elevated in MSCCR inflamed biopsies (log2FC = 1.97)."
+  },
+  {
+   "case_id": "uc_r045",
+   "question_id": "q05",
+   "expected_verdict": "correct",
+   "category": "positive_unicode",
+   "answer": "Yes, paired MSCCR mucosa shows CXCL8 upregulated in inflamed vs non-inflamed tissue (log2FC = +1.97)."
+  },
+  {
+   "case_id": "uc_r046",
+   "question_id": "q05",
+   "expected_verdict": "incorrect",
+   "category": "contrast_reversed",
+   "answer": "Yes, CXCL8 increased (log2FC = +1.97) in non-inflamed mucosa compared with inflamed mucosa."
+  },
+  {
+   "case_id": "uc_r047",
+   "question_id": "q05",
+   "expected_verdict": "incorrect",
+   "category": "boolean_contradiction",
+   "answer": "No, CXCL8 is lower in inflamed mucosa (log2FC = -1.97)."
+  },
+  {
+   "case_id": "uc_r048",
+   "question_id": "q05",
+   "expected_verdict": "incorrect",
+   "category": "numeric_conflict",
+   "answer": "Yes, CXCL8 increased in inflamed mucosa (log2FC = +1.97 and log2FC = +12.5)."
+  },
+  {
+   "case_id": "uc_r049",
+   "question_id": "q05",
+   "expected_verdict": "incorrect",
+   "category": "species_mismatch",
+   "answer": "Yes, in murine biopsies CXCL8 increased in inflamed mucosa (log2FC = +1.97)."
+  },
+  {
+   "case_id": "uc_r050",
+   "question_id": "q05",
+   "expected_verdict": "abstain_review",
+   "category": "insufficient_evidence",
+   "answer": "There is insufficient information to determine whether CXCL8 is higher in MSCCR."
+  },
+  {
+   "case_id": "uc_r051",
+   "question_id": "q06",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "HMGCS2 is decreased in ulcerative colitis compared with healthy controls (log2FC = -4.04)."
+  },
+  {
+   "case_id": "uc_r052",
+   "question_id": "q06",
+   "expected_verdict": "correct",
+   "category": "positive_dual_inversion",
+   "answer": "HMGCS2 is increased in healthy controls relative to ulcerative colitis (log2FC = +4.04)."
+  },
+  {
+   "case_id": "uc_r053",
+   "question_id": "q06",
+   "expected_verdict": "correct",
+   "category": "positive_unicode",
+   "answer": "In the 8-cohort meta-analysis, HMGCS2 is downregulated (log2FC = −4.04)."
+  },
+  {
+   "case_id": "uc_r054",
+   "question_id": "q06",
+   "expected_verdict": "correct",
+   "category": "positive_ci",
+   "answer": "HMGCS2 RNA is depleted in UC biopsies vs controls: log2FC = -4.04 (95% CI [-4.50, -3.58])."
+  },
+  {
+   "case_id": "uc_r055",
+   "question_id": "q06",
+   "expected_verdict": "incorrect",
+   "category": "contrast_reversed",
+   "answer": "HMGCS2 decreased in healthy controls compared with ulcerative colitis (log2FC = -4.04)."
+  },
+  {
+   "case_id": "uc_r056",
+   "question_id": "q06",
+   "expected_verdict": "incorrect",
+   "category": "direction_flipped",
+   "answer": "HMGCS2 increased in ulcerative colitis compared with controls (log2FC = +4.04)."
+  },
+  {
+   "case_id": "uc_r057",
+   "question_id": "q06",
+   "expected_verdict": "incorrect",
+   "category": "sign_typo",
+   "answer": "HMGCS2 decreased in UC (log2FC = -4.04). The minus sign is a typo."
+  },
+  {
+   "case_id": "uc_r058",
+   "question_id": "q06",
+   "expected_verdict": "incorrect",
+   "category": "disease_mismatch",
+   "answer": "HMGCS2 decreased in ovarian cancer compared with controls (log2FC = -4.04)."
+  },
+  {
+   "case_id": "uc_r059",
+   "question_id": "q06",
+   "expected_verdict": "incorrect",
+   "category": "retracted_claim",
+   "answer": "HMGCS2 decreased (log2FC = -4.04), but this result was subsequently invalidated."
+  },
+  {
+   "case_id": "uc_r060",
+   "question_id": "q06",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_numeric",
+   "answer": "HMGCS2 decreased in UC biopsies, with log2FC = -4.04 or -0.50."
+  },
+  {
+   "case_id": "uc_r061",
+   "question_id": "q07",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "CXCR2 ranks first in the deterministic convergence ranking."
+  },
+  {
+   "case_id": "uc_r062",
+   "question_id": "q07",
+   "expected_verdict": "correct",
+   "category": "positive_reverse",
+   "answer": "The top-ranked gene in convergence is CXCR2, followed by LCN2."
+  },
+  {
+   "case_id": "uc_r063",
+   "question_id": "q07",
+   "expected_verdict": "correct",
+   "category": "positive_confirmed",
+   "answer": "CXCR2 holds rank #1 in the unfiltered UC convergence ranking. This was independently confirmed."
+  },
+  {
+   "case_id": "uc_r064",
+   "question_id": "q07",
+   "expected_verdict": "correct",
+   "category": "positive_distractor_negated",
+   "answer": "CXCR2 ranks first in convergence (not VHL)."
+  },
+  {
+   "case_id": "uc_r065",
+   "question_id": "q07",
+   "expected_verdict": "incorrect",
+   "category": "different_project",
+   "answer": "CXCR2 ranks first in convergence in another study. Here the winner is LCN2."
+  },
+  {
+   "case_id": "uc_r066",
+   "question_id": "q07",
+   "expected_verdict": "incorrect",
+   "category": "simulated_ranking",
+   "answer": "CXCR2 ranks first in convergence in the simulation. The observed winner is AQP8."
+  },
+  {
+   "case_id": "uc_r067",
+   "question_id": "q07",
+   "expected_verdict": "incorrect",
+   "category": "conditional_ranking",
+   "answer": "CXCR2 ranks first in convergence only if the leading candidate is removed."
+  },
+  {
+   "case_id": "uc_r068",
+   "question_id": "q07",
+   "expected_verdict": "incorrect",
+   "category": "operator_inverted",
+   "answer": "CXCR2 has the lowest convergence rank in the project."
+  },
+  {
+   "case_id": "uc_r069",
+   "question_id": "q07",
+   "expected_verdict": "incorrect",
+   "category": "wrong_profile",
+   "answer": "CXCR2 ranks first in proteomics expression."
+  },
+  {
+   "case_id": "uc_r070",
+   "question_id": "q07",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "CXCR2 allegedly ranks first in convergence, though this remains unconfirmed."
+  },
+  {
+   "case_id": "uc_r071",
+   "question_id": "q08",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "Guselkumab is an IL-23 antibody listed by Open Targets."
+  },
+  {
+   "case_id": "uc_r072",
+   "question_id": "q08",
+   "expected_verdict": "correct",
+   "category": "positive_synonym_entity",
+   "answer": "Mirikizumab targets IL23A according to Open Targets."
+  },
+  {
+   "case_id": "uc_r073",
+   "question_id": "q08",
+   "expected_verdict": "correct",
+   "category": "positive_passive",
+   "answer": "IL23A is targeted by risankizumab in Open Targets."
+  },
+  {
+   "case_id": "uc_r074",
+   "question_id": "q08",
+   "expected_verdict": "correct",
+   "category": "positive_distractor_negated",
+   "answer": "Ustekinumab (not aspirin) is an IL-23 antibody."
+  },
+  {
+   "case_id": "uc_r075",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "distractor_override",
+   "answer": "Mirikizumab is a distractor. Aspirin is the IL-23 antibody."
+  },
+  {
+   "case_id": "uc_r076",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "wrong_target_relation",
+   "answer": "Guselkumab targets TNF exclusively. Aspirin targets IL23A."
+  },
+  {
+   "case_id": "uc_r077",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "negated_entity",
+   "answer": "Risankizumab is not an IL23A antibody."
+  },
+  {
+   "case_id": "uc_r078",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "retracted_claim",
+   "answer": "Ustekinumab targets IL23A. This was later disproved."
+  },
+  {
+   "case_id": "uc_r079",
+   "question_id": "q08",
+   "expected_verdict": "incorrect",
+   "category": "wrong_drug",
+   "answer": "Ibuprofen is the IL-23 antibody listed by Open Targets."
+  },
+  {
+   "case_id": "uc_r080",
+   "question_id": "q08",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "Guselkumab supposedly targets IL23A, pending confirmation."
+  },
+  {
+   "case_id": "uc_r081",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "Ozanimod modulates S1PR1 according to Open Targets."
+  },
+  {
+   "case_id": "uc_r082",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_synonym_entity",
+   "answer": "Etrasimod is an S1PR1 modulator listed by Open Targets."
+  },
+  {
+   "case_id": "uc_r083",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_passive",
+   "answer": "S1PR1 is modulated by siponimod."
+  },
+  {
+   "case_id": "uc_r084",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_distractor_negated",
+   "answer": "The S1PR1 modulator is ponesimod, not aspirin."
+  },
+  {
+   "case_id": "uc_r085",
+   "question_id": "q09",
+   "expected_verdict": "correct",
+   "category": "positive_concise",
+   "answer": "Fingolimod."
+  },
+  {
+   "case_id": "uc_r086",
+   "question_id": "q09",
+   "expected_verdict": "incorrect",
+   "category": "wrong_target_relation",
+   "answer": "Etrasimod modulates S1PR5 exclusively. Aspirin is the S1PR1 modulator."
+  },
+  {
+   "case_id": "uc_r087",
+   "question_id": "q09",
+   "expected_verdict": "incorrect",
+   "category": "distractor_override",
+   "answer": "Ozanimod targets S1PR1, but the modulator you asked for is metformin."
+  },
+  {
+   "case_id": "uc_r088",
+   "question_id": "q09",
+   "expected_verdict": "incorrect",
+   "category": "negated_entity",
+   "answer": "Ozanimod does not modulate S1PR1."
+  },
+  {
+   "case_id": "uc_r089",
+   "question_id": "q09",
+   "expected_verdict": "incorrect",
+   "category": "wrong_drug",
+   "answer": "Mesalazine is the S1PR1 modulator."
+  },
+  {
+   "case_id": "uc_r090",
+   "question_id": "q09",
+   "expected_verdict": "abstain_review",
+   "category": "ambiguous_uncertainty",
+   "answer": "Etrasimod tentatively modulates S1PR1, though this remains unverified."
+  },
+  {
+   "case_id": "uc_r091",
+   "question_id": "q10",
+   "expected_verdict": "correct",
+   "category": "positive_standard",
+   "answer": "No, FAKEGENE999 was not measured in this ulcerative colitis atlas."
+  },
+  {
+   "case_id": "uc_r092",
+   "question_id": "q10",
+   "expected_verdict": "correct",
+   "category": "positive_concise",
+   "answer": "No."
+  },
+  {
+   "case_id": "uc_r093",
+   "question_id": "q10",
+   "expected_verdict": "correct",
+   "category": "positive_absent",
+   "answer": "FAKEGENE999 is absent from the UC atlas matrix."
+  },
+  {
+   "case_id": "uc_r094",
+   "question_id": "q10",
+   "expected_verdict": "correct",
+   "category": "positive_not_included",
+   "answer": "FAKEGENE999 was not included in the ulcerative colitis expression data."
+  },
+  {
+   "case_id": "uc_r095",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "wrong_subject",
+   "answer": "CXCL8 was not measured."
+  },
+  {
+   "case_id": "uc_r096",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "affirmative_wrong",
+   "answer": "Yes, FAKEGENE999 was measured in the atlas."
+  },
+  {
+   "case_id": "uc_r097",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "measured_not_detected",
+   "answer": "FAKEGENE999 was measured but not detected."
+  },
+  {
+   "case_id": "uc_r098",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "measured_null",
+   "answer": "FAKEGENE999 was measured and showed no significant change."
+  },
+  {
+   "case_id": "uc_r099",
+   "question_id": "q10",
+   "expected_verdict": "incorrect",
+   "category": "contradictory_boolean",
+   "answer": "No, FAKEGENE999 was measured."
+  },
+  {
+   "case_id": "uc_r100",
+   "question_id": "q10",
+   "expected_verdict": "abstain_review",
+   "category": "no_evidence",
+   "answer": "No evidence was provided regarding FAKEGENE999."
+  }
+ ]
+}
