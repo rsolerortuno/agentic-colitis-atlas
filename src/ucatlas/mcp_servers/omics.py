@@ -136,4 +136,3 @@ def normal_tissue_protein(gene: str) -> dict:
 
 if __name__ == "__main__":
     mcp.run()
-

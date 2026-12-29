@@ -55,9 +55,58 @@ GWAS = RAW / "gwas" / "GCST90446794_uc_liu2023.h.tsv.gz"
 CACHE = RAW / "alphagenome"
 P_GW, CLUMP_KB, PRIOR_SD, CS = 5e-8, 500, 0.2, 0.95
 MHC = ("6", 25_000_000, 34_000_000)
-# Atlas RNA-seq track groups (biosample names of the Atlas RNA_SEQ tracks)
+# Atlas RNA-seq track groups (biosample names of the Atlas RNA_SEQ tracks).
+# Immortalized cancer/lymphoblastoid cell lines are explicitly excluded so a broad regex (e.g. "T cell")
+# cannot silently pull cell-line tracks into primary tissue or blood groups.
 ATLAS_GROUPS = {"colon tissue": r"colonic mucosa|transverse colon|sigmoid colon|descending colon|left colon",
                 "blood T cells": r"T cell", "blood monocytes": r"CD14-positive monocyte"}
+ATLAS_GROUP_EXCLUDE = (
+    r"HepG2|K562|GM12878|Jurkat|MOLT-4|HCT116|Caco-2|HT-29|SW480|LoVo|RKO|HeLa|A549|MCF-7|"
+    r"carcinoma|leukemia|lymphoma|cell line"
+)
+
+
+def select_atlas_tracks(
+    meta: pd.DataFrame,
+    groups: dict[str, str] = ATLAS_GROUPS,
+    exclude: str = ATLAS_GROUP_EXCLUDE,
+) -> dict[str, dict]:
+    """Deterministically select Atlas RNA_SEQ tracks per group, excluding immortalized cell lines,
+    and returning the exact biosample names and track identifiers for auditability."""
+    names = meta["biosample_name"].astype(str)
+    excluded = names.str.contains(exclude, case=False, regex=True, na=False) if exclude else pd.Series(False, index=meta.index)
+    id_col = next((c for c in ("track_id", "name", "ontology_curie") if c in meta.columns), None)
+    selected: dict[str, dict] = {}
+    for group_name, pat in groups.items():
+        mask = names.str.contains(pat, case=False, regex=True, na=False) & ~excluded
+        idx = np.where(mask.values)[0]
+        selected[group_name] = {
+            "pattern": pat,
+            "exclude_pattern": exclude,
+            "indices": [int(i) for i in idx],
+            "count": int(len(idx)),
+            "biosample_names": sorted(set(names.iloc[idx].tolist())),
+            "track_ids": [str(meta[id_col].iloc[i]) for i in idx] if id_col else [],
+        }
+    return selected
+
+
+def record_atlas_track_groups(
+    meta: pd.DataFrame,
+    out_path=None,
+    groups: dict[str, str] = ATLAS_GROUPS,
+    exclude: str = ATLAS_GROUP_EXCLUDE,
+) -> dict:
+    """Persist the exact matched AlphaGenome Atlas track list per group so biosample selection is auditable."""
+    sel = select_atlas_tracks(meta, groups=groups, exclude=exclude)
+    payload = {
+        "recorded_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "groups": {k: {kk: vv for kk, vv in v.items() if kk != "indices"} for k, v in sel.items()},
+    }
+    target = out_path if out_path is not None else (CACHE / "atlas_track_groups.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(payload, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return payload
 # AlphaGenome 2 colon cell-type conditions (UBERON colon + Cell Ontology) and the lineage of this atlas they stand for
 AG2_CONDITIONS = {
     "UBERON:0001155_CL:0000584": ("colon enterocyte", "epithelial"),
@@ -155,6 +204,8 @@ def atlas_scores(variants: list[str], chunk: int = 200) -> pd.DataFrame:
             if client is None:
                 client = atlas.create(_key())
                 meta = client.scorer_metadata()["RNA_SEQ"].track_metadata
+                record_atlas_track_groups(meta)
+            selected = select_atlas_tracks(meta)
             ad = client.query_variants([_variant(v) for v in part], requested_scorers=["RNA_SEQ"],
                                        progress_bar=False)["RNA_SEQ"]
             obs = ad.obs.reset_index(drop=True)
@@ -162,8 +213,8 @@ def atlas_scores(variants: list[str], chunk: int = 200) -> pd.DataFrame:
             rows = pd.DataFrame({"variant": obs.variant.astype(str).str.replace("chr", "", regex=False)
                                  .str.replace(":", "_", regex=False).str.replace(">", "_", regex=False),
                                  "gene": obs.gene_name.astype(str)})
-            for name, pat in ATLAS_GROUPS.items():
-                idx = np.where(meta.biosample_name.str.contains(pat, case=False, regex=True).values)[0]
+            for name, info in selected.items():
+                idx = info["indices"]
                 rows[name] = X[:, idx].mean(axis=1) if len(idx) else np.nan
             path.parent.mkdir(parents=True, exist_ok=True)
             rows.to_parquet(path, index=False)

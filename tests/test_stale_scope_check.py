@@ -116,7 +116,7 @@ def test_properly_attributed_single_cohort_or_meta_passes(tmp_path: Path, monkey
 
 @pytest.mark.skipif(not GRAPH_DB.exists() or GRAPH_DB.stat().st_size == 0, reason="Local kg.sqlite required")
 def test_zero_false_alarms_on_archived_2026_11_28_findings():
-    rep = verify.verify_final(ROOT / "runs" / "2026-11-28" / "findings.json")
+    rep = verify.verify_final(ROOT / "runs" / "2026-11-28" / "findings.json", write=False)
     assert rep["statements"] == 140
     assert rep["unsupported"] == 0, rep["detail"]
     assert rep["stale"] == 0

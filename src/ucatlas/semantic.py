@@ -740,4 +740,3 @@ def metric_field(before: str, after: str) -> str | None:
     if re.match(r"\s+of (?:its |the )?tumou?r transcripts", after, re.I):
         return "share_of_tumor_transcripts"
     return None
-

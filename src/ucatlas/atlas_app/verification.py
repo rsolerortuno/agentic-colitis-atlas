@@ -50,8 +50,9 @@ def verify_claims_against_store(
         stmt_dict: dict = {"gene": claim.gene, "statement": claim.statement, "evidence_ids": valid_ids}
         if claim.numeric_claims:
             stmt_dict["numeric_claims"] = claim.numeric_claims
-        if claim.gene and store.resolve(claim.gene):
-            uc_verify.resolve_gene = lambda g: g  # type: ignore[assignment]
+        if claim.gene and (resolved_node := store.resolve(claim.gene)):
+            canonical_name = resolved_node["name"]
+            uc_verify.resolve_gene = lambda g, _c=canonical_name, _q=claim.gene: _c if g == _q else ((n := store.resolve(g))["name"] if n else g)  # type: ignore[assignment]
         try:
             ok, log = verifier.check_statement(stmt_dict)
         finally:
@@ -67,6 +68,8 @@ def verify_claims_against_store(
             c_errors.append(f"claim[{idx}]: direction contradiction ({log['direction_contradiction']})")
         if log.get("numeric_binding_errors"):
             c_errors.append(f"claim[{idx}]: numeric binding errors {log['numeric_binding_errors']}")
+        if log.get("scope_mismatch"):
+            c_errors.append(f"claim[{idx}]: cohort scope mismatch ({log['scope_mismatch']})")
         if log.get("uncited_drugs"):
             c_errors.append(f"claim[{idx}]: uncited drugs {log['uncited_drugs']}")
         if ok is None and not c_errors:
