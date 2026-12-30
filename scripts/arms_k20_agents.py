@@ -133,7 +133,7 @@ def main(runs: dict | None = None, out_path: Path | None = None, preregistered: 
             hits = [out["runs"][n]["clinical_hits"]["k"] for n in names]
             out[f"{arm}_mean_clinical_hits"] = {"mean": round(float(np.mean(hits)), 2), "per_run": hits, "k": [out["runs"][n]["k"] for n in names]}
     costs = [r["session"]["cost_usd"] for r in out["runs"].values() if r.get("session", {}).get("status") == "ok"]
-    out["total_cost_usd"] = round(float(sum(costs)), 2) if costs else None
+    out["total_cost_usd"] = None if any(r.get("session", {}).get("status") == "subscription" for r in out["runs"].values()) else round(float(sum(costs)), 2)
     out_path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     return out
 

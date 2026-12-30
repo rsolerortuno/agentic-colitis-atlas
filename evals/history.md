@@ -1183,3 +1183,10 @@ Full python -X utf8 -m pytest -q -rs --tb=short returned 0 with 686 passed, two
 cross-atlas skips, 8 subtests and 24 warnings. Archive tests passed. The separate
 12-check held-out program was not available in the worktree. No external pass claimed.
 Do not merge. No model prices or internal turn counts were provided.
+
+### 2026-12-30 cross-atlas checks
+After the kidney worktree was available, the parity test passed with ATLAS_PEER_REPO.
+The portability and isolation test also passed separately in an untracked copy changing
+only CCRCC_KG from the hard-coded sibling name to ../ccrcc/data/graph/kg.sqlite.
+The original suite still has its original path condition. Deterministic-only scoring
+retains a zero price. Subscription run prices remain unknown.
