@@ -1156,3 +1156,30 @@ b18v2_agent_arms_k20_uc_codex.json excludes team 1 and its retry. No USD price o
   registered digest before writing session.json. A later check during concurrent Gemini
   activity found a different hash. Wait for the registered graph before normal2, normal3
   and blind1 through blind3. Never restore over another live experiment. ccRCC untouched.
+
+## 2026-12-30 | UC Codex A and B attempt ledger closed, incomplete design
+
+See evals/block13/b18v2_agent_arms_k20_uc_all_codex.json and the post hoc subset
+b18v2_agent_arms_k20_uc_codex.json. The two compliant teams have Jaccard 0.6.
+No single list, so no architecture effect can be measured. The first team retry is
+descriptive only. No further retries are eligible.
+
+Source for X5: evals/block13/b18v2_blinding_uc_codex.json from scripts/b18v2_blinding_score.py.
+All folders below are under runs/2026-12-30_v2codex with the suffix shown.
+normal1 failed on quota after output. normal2 and normal3 each hit 5/20, with 9/79
+and 7/79 unsupported statements. blind1 and blind2 each hit 2/20, with 14/85 and
+19/76 unsupported. blind3 stopped at cell-agent after omics output because no ranking
+was available. Neither failure was rerun. Raw model assertions are not validated claims.
+Intervals overlap. Mean Jaccard across conditions 0.3579, within normal 0.7391,
+within blinded 0.6667. The completed lists are unbalanced by replicate index.
+All transcripts including partial runs were audited locally. Blinded atlas replies
+flagged 0/1223, file and shell replies 12/25. Normal controls 1329/1379 and 21/24.
+This tests the scrubber, not model knowledge. Avoid causal claims.
+
+Final graph digest matched BA4C4AEE09F720E4D404FA5215345F7803B5A622640329F8497D85AB6742EF19
+using Python hashlib.file_digest. A concurrent external run was observed during the
+normal-control window. Keep this caveat with the interrupted normal1 graph warning.
+Full python -X utf8 -m pytest -q -rs --tb=short returned 0 with 686 passed, two
+cross-atlas skips, 8 subtests and 24 warnings. Archive tests passed. The separate
+12-check held-out program was not available in the worktree. No external pass claimed.
+Do not merge. No model prices or internal turn counts were provided.

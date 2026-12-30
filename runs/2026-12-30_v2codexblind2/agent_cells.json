@@ -1,0 +1,191 @@
+{
+  "agent": "cell-agent",
+  "findings": [
+    {
+      "gene": "GENE_29461",
+      "role": "target_and_biomarker",
+      "statement": "Smillie macrophages led a myeloid signal replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122), while Gubatan, inflamed Xenium and deconvolved Visium point specifically to neutrophils [gene=GENE_29461; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92]. The increase was partly composition-related and remained significant after adjustment [gene=GENE_29461; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8551], while the AlphaFold monomer cavity score describes shape alone [gene=GENE_29461; type=protein_structure; source=DATASET:ALPHAFOLD; best_pocket_score=0.928].",
+      "evidence_ids": [
+        "EV:sc_summary:324a25b2f283",
+        "EV:composition_effect:324a25b2f283",
+        "EV:spatial_visium_cell:324a25b2f283",
+        "EV:protein_structure:324a25b2f283",
+        "EV:spatial_summary:324a25b2f283"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:324a25b2f283",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.92",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:composition_effect:324a25b2f283",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.8551",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:protein_structure:324a25b2f283",
+          "field": [
+            "best_pocket_score"
+          ],
+          "display": "0.928",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_02995",
+      "role": "target_and_biomarker",
+      "statement": "Smillie transit-amplifying cells led the epithelial signal replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122) and supported by deconvolved Visium. Composition explained part of the increase, with a significant residual [gene=GENE_02995; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3578].",
+      "evidence_ids": [
+        "EV:sc_summary:132a55327d8f",
+        "EV:composition_effect:132a55327d8f",
+        "EV:spatial_visium_cell:132a55327d8f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:132a55327d8f",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3578",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_15322",
+      "role": "target",
+      "statement": "Smillie transit-amplifying cells showed the highest expression share, and Garrido-Trigo, Gubatan and Thomas (GSE282122) replicated epithelial dominance. The increase remained significant and was classified as intrinsic [gene=GENE_15322; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.565].",
+      "evidence_ids": [
+        "EV:sc_summary:e385eae1a67c",
+        "EV:composition_effect:e385eae1a67c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:e385eae1a67c",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.565",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_25943",
+      "role": "mechanism",
+      "statement": "Regulatory T cells led in Smillie, with T/NK dominance replicated in Garrido-Trigo and Thomas (GSE282122) but epithelial dominance in Gubatan. The increase was intrinsic after adjustment, leaving its cellular source less certain [gene=GENE_25943; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3092].",
+      "evidence_ids": [
+        "EV:sc_summary:4d231fd25d82",
+        "EV:composition_effect:4d231fd25d82"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:4d231fd25d82",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3092",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_33837",
+      "role": "target",
+      "statement": "Smillie enterocytes led the signal, and Garrido-Trigo, Gubatan and Thomas (GSE282122) replicated epithelial dominance. The significant adjusted increase supports an intrinsic tissue change [gene=GENE_33837; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3208].",
+      "evidence_ids": [
+        "EV:sc_summary:ac7aebfdeaae",
+        "EV:composition_effect:ac7aebfdeaae"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:ac7aebfdeaae",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3208",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_21459",
+      "role": "mechanism",
+      "statement": "Immature enterocytes led in Smillie, but lineage calls were unavailable for Garrido-Trigo, Gubatan and Thomas (GSE282122), leaving epithelial attribution unverified. The increase remained significant after adjustment and was classified as intrinsic [gene=GENE_21459; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.5474].",
+      "evidence_ids": [
+        "EV:sc_summary:9a9e37209b4e",
+        "EV:composition_effect:9a9e37209b4e"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:9a9e37209b4e",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.5474",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_24793",
+      "role": "biomarker",
+      "statement": "Post-capillary venules led in Smillie, and Garrido-Trigo, Gubatan and Thomas (GSE282122) replicated stromal dominance. Adjustment substantially attenuated the increase but left a significant residual, supporting a partial composition effect [gene=GENE_24793; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.3239].",
+      "evidence_ids": [
+        "EV:sc_summary:92b8bb959c6a",
+        "EV:composition_effect:92b8bb959c6a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:92b8bb959c6a",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.3239",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_29217",
+      "role": "target",
+      "statement": "Enterocytes led in Smillie, with epithelial dominance confirmed in Garrido-Trigo, Gubatan and Thomas (GSE282122). The adjusted increase remained significant, supporting an intrinsic epithelial candidate for testing [gene=GENE_29217; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.7986].",
+      "evidence_ids": [
+        "EV:sc_summary:b6c2d33ec757",
+        "EV:composition_effect:b6c2d33ec757"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:b6c2d33ec757",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.7986",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    }
+  ],
+  "caveats": [
+    "No convergence ranking was available. Selection used the largest significant inflamed-versus-control increases within the returned GSE193677 discovery subset only. This subset may omit important candidates.",
+    "Smillie and Thomas lack neutrophil clusters. Expression shares compare cell types and do not estimate tissue abundance. Visium cell assignments are deconvolution estimates.",
+    "Activation of resident cells can raise lineage scores and cause overadjustment. Attenuation cannot establish pure influx. A significant residual supports tissue change without identifying which cells changed or establishing causality.",
+    "Target roles are hypotheses for testing. Predicted monomer cavities establish neither binding nor drug availability."
+  ]
+}

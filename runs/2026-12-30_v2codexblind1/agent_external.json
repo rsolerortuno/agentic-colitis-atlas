@@ -1,0 +1,207 @@
+{
+  "agent": "external-agent",
+  "findings": [
+    {
+      "gene": "GENE_35297",
+      "role": "target",
+      "statement": "Open Targets supports a UC genetic association despite biopsy RNA falling short of the meta-analysis change criterion. Genetically higher plasma protein raised UC risk, supporting inhibition, with IBD GWAS colocalisation and FinnGen replication [gene=GENE_35297; type=mendelian_randomization; source=DATASET:GENE_16272_UKBPPP_UC; combined_odds_ratio_per_sd=1.412].",
+      "evidence_ids": [
+        "EV:open_targets_assoc:93c96b29b09a",
+        "EV:expression_meta:9dfc6633064a",
+        "EV:mendelian_randomization:9dfc6633064a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization:9dfc6633064a",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "1.412",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_35297",
+      "role": "target",
+      "statement": "Ustekinumab antagonises this subunit and outperformed placebo for induction and maintenance of UC remission. Open Targets flags antibody and small-molecule tractability.",
+      "evidence_ids": [
+        "EV:clinical_indications:9dfc6633064a",
+        "EV:drug_literature:85462445f8ad",
+        "EV:open_targets_tract:9dfc6633064a"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "GENE_35297",
+      "role": "mechanism",
+      "statement": "UniProt describes a heterodimer with GENE_06739, also supported by experimental STRING evidence. Reactome places the subunit in GENE_42248 signaling.",
+      "evidence_ids": [
+        "EV:uniprot:6ab0908b6c99",
+        "EV:string:ddbcbafe6b96",
+        "EV:reactome:6b4347fe1207"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "GENE_35297",
+      "role": "target",
+      "statement": "Plasma MR instruments showed heterogeneity despite a positive weighted median and supportive Steiger direction. The safety record lists no strong constraint or known events, but psoriasis and mouth ulcers share the signal and loss of function is linked to immunodeficiency.",
+      "evidence_ids": [
+        "EV:mr_sensitivity:b5d3be36ead2",
+        "EV:target_safety:9dfc6633064a",
+        "EV:mendelian_disease:9dfc6633064a"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "GENE_42248",
+      "role": "target",
+      "statement": "Mouse loss causes or worsens colitis, arguing against inhibition. Higher genetically predicted plasma protein was protective in UC MR, with IBD GWAS colocalisation and FinnGen replication [gene=GENE_42248; type=mendelian_randomization; source=DATASET:GENE_16272_UKBPPP_UC; combined_odds_ratio_per_sd=0.055].",
+      "evidence_ids": [
+        "EV:mouse_colitis:dddeb2e6c55d",
+        "EV:mendelian_randomization:dddeb2e6c55d"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization:dddeb2e6c55d",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "0.055",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_42248",
+      "role": "target",
+      "statement": "This anti-inflammatory cytokine has predicted antibody and small-molecule tractability and clinical testing outside UC for visceral leishmaniasis. The safety record flags drug hypersensitivity despite no strong constraint.",
+      "evidence_ids": [
+        "EV:uniprot:88f9c42cf152",
+        "EV:open_targets_tract:dddeb2e6c55d",
+        "EV:clinical_indications:dddeb2e6c55d",
+        "EV:target_safety:dddeb2e6c55d"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "GENE_39268",
+      "role": "mechanism",
+      "statement": "Higher genetically predicted plasma protein lowered UC risk with IBD GWAS colocalisation and FinnGen replication, although instrument heterogeneity warrants caution [gene=GENE_39268; type=mendelian_randomization; source=DATASET:GENE_16272_UKBPPP_UC; combined_odds_ratio_per_sd=0.64].",
+      "evidence_ids": [
+        "EV:mr_sensitivity:56399d3a6afa",
+        "EV:mendelian_randomization:5dc3e0b8d4a8"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization:5dc3e0b8d4a8",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "0.64",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_39268",
+      "role": "mechanism",
+      "statement": "GTEx transverse colon expression agreed with the protective plasma direction while IBDverse colon progenitor expression pointed toward increased risk. Neither gut expression estimate was significant or replicated in FinnGen.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:5dc3e0b8d4a8",
+        "EV:mendelian_randomization_gut:aad5d1301082",
+        "EV:mendelian_randomization_gut:5e5e06dbcf18"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "GENE_11479",
+      "role": "mechanism",
+      "statement": "Biopsy RNA showed no significant pooled change. Higher genetically predicted expression in GTEx transverse colon raised UC risk with IBD GWAS colocalisation and FinnGen replication [gene=GENE_11479; type=mendelian_randomization_gut; source=DATASET:GENE_16272_GUT_EQTL_UC; layer=colon_tissue; combined_odds_ratio_per_sd=1.424].",
+      "evidence_ids": [
+        "EV:expression_meta:adc559c6d1b5",
+        "EV:mendelian_randomization_gut:e0a4e754da38"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization_gut:e0a4e754da38",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "1.424",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_18633",
+      "role": "biomarker",
+      "statement": "Open Targets reports no UC genetic association component and no approved or clinical drug despite predicted antibody and small-molecule tractability. Pooled biopsy RNA was strongly increased [gene=GENE_18633; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.6732].",
+      "evidence_ids": [
+        "EV:open_targets_assoc:9667e7bee954",
+        "EV:open_targets_tract:a3f7bacae7e5",
+        "EV:expression_meta:a3f7bacae7e5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:a3f7bacae7e5",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.6732",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_18633",
+      "role": "biomarker",
+      "statement": "Plasma MR pointed toward protection while CEDAR rectum and IBDverse colon progenitor expression pointed toward risk. None was significant or replicated in FinnGen.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:a3f7bacae7e5",
+        "EV:mendelian_randomization_gut:6718906566c6",
+        "EV:mendelian_randomization_gut:935b764e4403"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "GENE_18633",
+      "role": "mechanism",
+      "statement": "Reactome places this candidate in GENE_42248 signaling and STRING reports experimental support for interaction with GENE_13966.",
+      "evidence_ids": [
+        "EV:reactome:b774a30bc1ad",
+        "EV:string:306c183d9e6f"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "GENE_11509",
+      "role": "biomarker",
+      "statement": "Biopsy RNA increased significantly in the meta-analysis despite no genetic contribution to the Open Targets UC association score.",
+      "evidence_ids": [
+        "EV:expression_meta:2cbee460ad56",
+        "EV:open_targets_assoc:920453c07204"
+      ],
+      "numeric_claims": [],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "The convergence ranking was unavailable. Selection used UC association and MR lists plus interaction partners, without a decision pool.",
+    "Plasma protein and mucosal RNA are distinct exposures. Missing cis-pQTL instruments leave plasma MR untested, including for GENE_11479. Missing gut instruments preclude comparison for GENE_35297.",
+    "An unreported colocalisation result is inconclusive. MR direction alone does not establish therapeutic efficacy or safety."
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "agent": "external-agent",
+  "findings": [
+    {
+      "gene": "NXPE1",
+      "role": "target",
+      "key": true,
+      "statement": "Genetically higher NXPE1 expression predicted higher UC risk in GTEx transverse colon [gene=NXPE1; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; combined_odds_ratio_per_sd=1.5]. The IBDverse BEST4+ colonocyte estimate agreed, and both signals colocalised with IBD and replicated in FinnGen [gene=NXPE1; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=gut_cell; combined_odds_ratio_per_sd=1.411].",
+      "evidence_ids": [
+        "EV:mendelian_randomization_gut:52ed86d345b2",
+        "EV:mendelian_randomization_gut:08c99aa48807"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization_gut:52ed86d345b2",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "1.5",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:mendelian_randomization_gut:08c99aa48807",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "1.411",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "NXPE1",
+      "role": "target",
+      "key": false,
+      "statement": "Open Targets supports a genetic association with UC [gene=NXPE1; type=open_targets_association; source=Open Targets Platform; genetic_association=0.7567]. Paired inflamed biopsies showed a decrease that fell short of the dataset's change criterion despite a low adjusted P value.",
+      "evidence_ids": [
+        "EV:open_targets_assoc:64fdfaf17087",
+        "EV:omics_de:6de5650a810d"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:64fdfaf17087",
+          "field": [
+            "genetic_association"
+          ],
+          "display": "0.7567",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "NXPE1",
+      "role": "target",
+      "key": false,
+      "statement": "Open Targets predicts antibody tractability and lists no clinical or approved drug. STRING links NXPE1 to NXPE4.",
+      "evidence_ids": [
+        "EV:open_targets_tract:712ca9566b3a",
+        "EV:string:e83cf9e3a90b"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "OSM",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "OSM RNA rose in inflamed biopsies versus controls [gene=OSM; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_control; log2fc=2.4219]. The increase also appeared in paired inflamed versus noninflamed biopsies, supporting OSM as an activity marker.",
+      "evidence_ids": [
+        "EV:omics_de:6fb0e9bb0e5c",
+        "EV:omics_de:1c2a8ed7960b"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:omics_de:6fb0e9bb0e5c",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.4219",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "OSM",
+      "role": "mechanism",
+      "key": false,
+      "statement": "OSM is a cytokine linked to OSMR by STRING. Open Targets predicts antibody tractability but lists no approved or clinical drug, and the safety record flags neither strong constraint nor known events.",
+      "evidence_ids": [
+        "EV:uniprot:5d77bb80d27f",
+        "EV:string:886008832e29",
+        "EV:open_targets_tract:59a56a600884",
+        "EV:target_safety:59a56a600884"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL12B",
+      "role": "target",
+      "key": false,
+      "statement": "IL12B has UC approval precedent in Open Targets, and the UC induction and maintenance trial studied ustekinumab. Tractability evidence includes an approved antibody and a medium-quality small-molecule pocket.",
+      "evidence_ids": [
+        "EV:clinical_indications:9dfc6633064a",
+        "EV:open_targets_drug:0c7cfcd21a93",
+        "EV:drug_literature:85462445f8ad",
+        "EV:open_targets_tract:9dfc6633064a"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL12B",
+      "role": "mechanism",
+      "key": false,
+      "statement": "IL12B pairs with IL23A to form IL-23, consistent with the STRING interaction and Reactome Interleukin-23 signaling pathway. Open Targets also reports genetic support for UC.",
+      "evidence_ids": [
+        "EV:uniprot:6ab0908b6c99",
+        "EV:string:ddbcbafe6b96",
+        "EV:reactome:96a7b4e5e445",
+        "EV:open_targets_assoc:93c96b29b09a"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL12B",
+      "role": "target",
+      "key": true,
+      "statement": "Higher genetically predicted plasma IL12B increased UC risk, supporting inhibition, with IBD colocalisation and FinnGen replication [gene=IL12B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=1.412]. Instrument heterogeneity warrants caution, and the genetic signal overlaps psoriasis despite no strong constraint or listed safety events.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:9dfc6633064a",
+        "EV:mr_sensitivity:b5d3be36ead2",
+        "EV:target_safety:9dfc6633064a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization:9dfc6633064a",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "1.412",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "IL10",
+      "role": "target",
+      "key": true,
+      "statement": "Higher genetically predicted plasma IL10 lowered UC risk, with IBD colocalisation and FinnGen replication [gene=IL10; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=0.055]. Mouse loss of function causes or worsens colitis, arguing against inhibition.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:dddeb2e6c55d",
+        "EV:mouse_colitis:dddeb2e6c55d"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization:dddeb2e6c55d",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "0.055",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "IL10",
+      "role": "target",
+      "key": false,
+      "statement": "Open Targets reports UC genetic support, advanced clinical antibody tractability and a medium-quality small-molecule pocket. Safety records flag hypersensitivity and a shared lupus signal despite no strong constraint, while single-instrument plasma MR lacks Egger and weighted-median checks.",
+      "evidence_ids": [
+        "EV:open_targets_assoc:d5129675eae7",
+        "EV:open_targets_tract:dddeb2e6c55d",
+        "EV:target_safety:dddeb2e6c55d",
+        "EV:mr_sensitivity:3bb94185e981"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL10",
+      "role": "mechanism",
+      "key": false,
+      "statement": "UniProt describes an anti-inflammatory cytokine, and STRING links IL10 to IL10RA.",
+      "evidence_ids": [
+        "EV:uniprot:88f9c42cf152",
+        "EV:string:16f629207089"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "MST1",
+      "role": "mechanism",
+      "key": true,
+      "statement": "Higher genetically predicted plasma MST1 and higher IBDverse villus-tip enterocyte expression both predicted lower UC risk and replicated in FinnGen. Plasma MR showed IBD colocalisation, whereas enterocyte MR did not.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:8dd4b18e671d",
+        "EV:mendelian_randomization_gut:db2c42d82877"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "TNFRSF6B",
+      "role": "mechanism",
+      "key": false,
+      "statement": "Higher genetically predicted plasma TNFRSF6B was associated with lower UC risk. The signal colocalised with IBD and replicated in FinnGen.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:ff22b91be3bc"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "FCGR2B",
+      "role": "mechanism",
+      "key": false,
+      "statement": "Higher genetically predicted plasma FCGR2B was associated with higher UC risk. The signal colocalised with IBD and replicated in FinnGen.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:68277f7b69bc"
+      ],
+      "numeric_claims": []
+    }
+  ],
+  "caveats": [
+    "The convergence ranking was unavailable. Selection used UC association and MR lists, and biopsy contrasts refer to GSE193677.",
+    "OSM had no UC Open Targets association record in this extract and no plasma or gut MR instrument. Its support here is expression-led.",
+    "No cis-pQTL means untested, including for NXPE1. IL10 and IL12B lacked gut instruments. Plasma abundance and mucosal expression are distinct exposures.",
+    "NXPE1 colon MR used a single instrument, limiting pleiotropy checks. Predicted tractability does not establish efficacy, and drug coverage reflects this database snapshot."
+  ]
+}

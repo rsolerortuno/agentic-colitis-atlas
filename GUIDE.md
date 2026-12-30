@@ -555,9 +555,8 @@ tests/               automated tests
 | Knowledge graph | A database of claims, each linked to the evidence behind it |
 | MCP server | A program that gives an AI agent a fixed set of tools (here: queries of the graph and the data) |
 
-## Block 18 v2 Codex (experimental, blocked)
-See PROGRESS.md before launching. The UC profile b18v2uc.config.toml uses the five
-specialist modules from .mcp.json with the worktree interpreter. Run from the root with
-python scripts/b18_codex.py YYYY-MM-DD_v2k20codexhteam1retry1 only after the Windows
-sandbox check succeeds. Never reuse a run name. Only a complete session with verified
-artifacts can enter scoring. Keep transcripts local.
+## Block 18 v2 Codex
+See PROGRESS.md for failed and incomplete attempts and evals/block13/b18v2_*_codex.json
+for measures. scripts/b18_codex.py --dry-run RUN prints the X1 commands. X5 uses
+scripts/b18_codex_x5.py with the original paired driver. Never reuse run names.
+Keep the seed map and transcripts local. These runs are closed to further retries.

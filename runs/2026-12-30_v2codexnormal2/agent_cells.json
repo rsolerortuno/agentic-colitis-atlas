@@ -1,0 +1,218 @@
+{
+  "agent": "cell-agent",
+  "findings": [
+    {
+      "gene": "OSM",
+      "role": "target_and_biomarker",
+      "statement": "Smillie's T/NK attribution matched GSE282122 but failed replication because Garrido-Trigo and Gubatan favored myeloid cells, with Gubatan's inflamed neutrophil share [gene=OSM; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92]. Deconvolved Visium favored neutrophils even after composition correction, while the bulk increase remained significant but attenuated (partly_composition).",
+      "evidence_ids": [
+        "EV:sc_summary:59a56a600884",
+        "EV:composition_effect:59a56a600884",
+        "EV:spatial_visium_cell:59a56a600884"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:59a56a600884",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.92",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "IL1B",
+      "role": "biomarker",
+      "statement": "Smillie's myeloid attribution replicated in Garrido-Trigo, Gubatan and GSE282122, with macrophages leading in Smillie and neutrophils in Gubatan. The bulk increase lost significance after adjustment (composition), suggesting a possible influx marker despite potential overcorrection for activation, with adjusted P [gene=IL1B; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0732].",
+      "evidence_ids": [
+        "EV:sc_summary:8fc39aea69af",
+        "EV:composition_effect:8fc39aea69af"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:8fc39aea69af",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.0732",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "CXCL8",
+      "role": "biomarker",
+      "statement": "Smillie's myeloid attribution replicated in Garrido-Trigo, Gubatan and GSE282122, and deconvolved Visium favored neutrophils before correction and myeloid cells after correction, while AlphaFold cavities describe predicted monomer shape only. The bulk increase lost significance after adjustment (composition), suggesting a possible influx marker despite potential overcorrection for activation, with adjusted P [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0525].",
+      "evidence_ids": [
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:composition_effect:1e78b2f07f0c",
+        "EV:spatial_visium_cell:1e78b2f07f0c",
+        "EV:protein_structure:1e78b2f07f0c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:1e78b2f07f0c",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.0525",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "S100A8",
+      "role": "biomarker",
+      "statement": "Smillie's myeloid attribution replicated in Garrido-Trigo, Gubatan and GSE282122, with neutrophils accounting for most of the Gubatan signal. The bulk increase weakened but remained significant after adjustment (partly_composition), with adjusted log fold change on the base-two scale [gene=S100A8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.9231].",
+      "evidence_ids": [
+        "EV:sc_summary:6ff831ae12f7",
+        "EV:composition_effect:6ff831ae12f7"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:6ff831ae12f7",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.9231",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "S100A9",
+      "role": "biomarker",
+      "statement": "Smillie's myeloid attribution replicated in Garrido-Trigo, Gubatan and GSE282122, with macrophages leading in Smillie and neutrophils in Gubatan. The bulk increase weakened but remained significant after adjustment (partly_composition), with adjusted log fold change on the base-two scale [gene=S100A9; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.6786].",
+      "evidence_ids": [
+        "EV:sc_summary:c1e379ec7e4a",
+        "EV:composition_effect:c1e379ec7e4a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:c1e379ec7e4a",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.6786",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "MMP3",
+      "role": "target_and_biomarker",
+      "statement": "Smillie's stromal attribution replicated in Garrido-Trigo, Gubatan and GSE282122, and Smillie, Gubatan and deconvolved Visium implicated inflammatory fibroblasts, while AlphaFold cavities describe predicted monomer shape only. The bulk increase weakened but remained significant after adjustment (partly_composition), with adjusted log fold change on the base-two scale [gene=MMP3; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8727].",
+      "evidence_ids": [
+        "EV:sc_summary:de1e9e07b063",
+        "EV:composition_effect:de1e9e07b063",
+        "EV:spatial_visium_cell:de1e9e07b063",
+        "EV:protein_structure:de1e9e07b063"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:de1e9e07b063",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.8727",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "DUOX2",
+      "role": "target",
+      "statement": "Smillie's epithelial attribution replicated in Garrido-Trigo, Gubatan and GSE282122, with enterocytes leading in Smillie and Gubatan and epithelial enrichment around high Visium spots, while AlphaFold cavities describe predicted monomer shape only. The bulk increase weakened but remained significant after adjustment (partly_composition), with adjusted log fold change on the base-two scale [gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3161].",
+      "evidence_ids": [
+        "EV:sc_summary:69eb34ed119c",
+        "EV:composition_effect:69eb34ed119c",
+        "EV:spatial_visium_cell:69eb34ed119c",
+        "EV:protein_structure:69eb34ed119c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:69eb34ed119c",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3161",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "REG1A",
+      "role": "mechanism",
+      "statement": "Smillie's epithelial attribution replicated in Garrido-Trigo, Gubatan and GSE282122, with cycling transit-amplifying cells leading in Smillie. The bulk increase persisted after adjustment (intrinsic), with adjusted log fold change on the base-two scale [gene=REG1A; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.7842].",
+      "evidence_ids": [
+        "EV:sc_summary:e47ac58985af",
+        "EV:composition_effect:e47ac58985af"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:e47ac58985af",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.7842",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCL1",
+      "role": "biomarker",
+      "statement": "Smillie's stromal attribution replicated in Garrido-Trigo and GSE282122, but Gubatan favored myeloid cells and neutrophils contributed a substantial share of the signal. The bulk increase weakened but remained significant after adjustment (partly_composition), with adjusted log fold change on the base-two scale [gene=CXCL1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.3314].",
+      "evidence_ids": [
+        "EV:sc_summary:b36f0e2e423a",
+        "EV:composition_effect:b36f0e2e423a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:b36f0e2e423a",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.3314",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "IL11",
+      "role": "composition",
+      "statement": "Smillie's stromal attribution replicated in Garrido-Trigo, Gubatan and GSE282122, with inflammatory fibroblasts leading in Smillie and Gubatan. The bulk increase lost significance after adjustment (composition), suggesting a possible influx marker despite potential overcorrection for activation, with adjusted P [gene=IL11; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.261].",
+      "evidence_ids": [
+        "EV:sc_summary:618a7a503c7f",
+        "EV:composition_effect:618a7a503c7f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:618a7a503c7f",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.261",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "No convergence run was available. This provisional panel was selected to cover immune, stromal and epithelial sources and does not establish candidate rank.",
+    "Smillie and GSE282122 lack a neutrophil cluster. Shares compare cell types and do not estimate tissue abundance. Visium sources are inferred from mixed spots.",
+    "Activated resident cells can raise lineage scores. Adjustment may remove genuine activation, so loss of significance cannot establish pure influx. Residual changes support tissue regulation without proving a specific cellular mechanism or therapeutic benefit.",
+    "The cited AlphaFold cavities for CXCL8, MMP3 and DUOX2 describe predicted monomer geometry only. They predict neither binding nor the existence of a drug."
+  ]
+}
