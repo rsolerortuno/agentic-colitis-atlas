@@ -1,0 +1,305 @@
+{
+ "agent": "external-agent",
+ "findings": [
+  {
+   "gene": "IL12B",
+   "role": "target",
+   "statement": "Open Targets records UC approval and antibody tractability for IL12B, with a predicted small-molecule pocket and shared genetic signals for psoriasis and hypothyroidism. Higher genetically predicted plasma IL12B raised UC risk, colocalised with an IBD GWAS signal and replicated in FinnGen, with substantial instrument heterogeneity [gene=IL12B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=1.412] [gene=IL12B; type=mr_sensitivity; source=DATASET:MR_UKBPPP_UC; layer=plasma_protein; heterogeneity_p=0].",
+   "evidence_ids": [
+    "EV:clinical_indications:9dfc6633064a",
+    "EV:open_targets_tract:9dfc6633064a",
+    "EV:target_safety:9dfc6633064a",
+    "EV:mendelian_randomization:9dfc6633064a",
+    "EV:mr_sensitivity:b5d3be36ead2"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:9dfc6633064a",
+     "field": [
+      "combined_odds_ratio_per_sd"
+     ],
+     "display": "1.412",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mr_sensitivity:b5d3be36ead2",
+     "field": [
+      "heterogeneity_p"
+     ],
+     "display": "0",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target_and_biomarker",
+   "statement": "CXCR2 rose in UC biopsies and had Open Targets genetic support, with antibody and small-molecule tractability, a role in neutrophil degranulation and a STRING interaction with CXCL8 [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381] [gene=CXCR2; type=open_targets_association; source=Open Targets Platform; genetic_association=0.8171]. The phase two UC candidate SCH-527123, also called MK-7123, was associated with a fall in absolute neutrophil counts in a COPD trial and low counts led to discontinuations at greater doses.",
+   "evidence_ids": [
+    "EV:clinical_indications:1fce9fb2531f",
+    "EV:open_targets_tract:1fce9fb2531f",
+    "EV:drug_literature:98efb743d8b2",
+    "EV:drug_literature:a2bfb9f668cb",
+    "EV:uniprot:c6719b228ca6",
+    "EV:reactome:22c973ff3166",
+    "EV:string:9bf5af659675",
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:open_targets_assoc:7d06375723b1"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.8381",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:7d06375723b1",
+     "field": [
+      "genetic_association"
+     ],
+     "display": "0.8171",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CD274",
+   "role": "target_and_biomarker",
+   "statement": "CD274 rose in UC biopsies, had genetic support and interacted with PDCD1 and CD80 in STRING, with approved antibody drugs in other indications and no UC trial listed [gene=CD274; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.9365] [gene=CD274; type=open_targets_association; source=Open Targets Platform; genetic_association=0.5911]. Higher genetically predicted plasma CD274 lowered UC risk and colocalised with an IBD GWAS signal, with FinnGen replication and instrument heterogeneity that warrants caution when considering checkpoint blockade [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=0.657] [gene=CD274; type=mr_sensitivity; source=DATASET:MR_UKBPPP_UC; layer=plasma_protein; heterogeneity_p=0.0259].",
+   "evidence_ids": [
+    "EV:clinical_indications:822a01cbf7e8",
+    "EV:open_targets_tract:822a01cbf7e8",
+    "EV:reactome:ec0a57c1a651",
+    "EV:string:180c25e40aac",
+    "EV:string:14e1e8a88715",
+    "EV:expression_meta:822a01cbf7e8",
+    "EV:open_targets_assoc:3cad6fefb485",
+    "EV:mendelian_randomization:822a01cbf7e8",
+    "EV:mr_sensitivity:27fd0fb9cfeb"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:822a01cbf7e8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.9365",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:3cad6fefb485",
+     "field": [
+      "genetic_association"
+     ],
+     "display": "0.5911",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+     "field": [
+      "combined_odds_ratio_per_sd"
+     ],
+     "display": "0.657",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mr_sensitivity:27fd0fb9cfeb",
+     "field": [
+      "heterogeneity_p"
+     ],
+     "display": "0.0259",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "TNFRSF6B",
+   "role": "target_and_biomarker",
+   "statement": "TNFRSF6B rose in UC biopsies, had genetic support and mapped to TNFs bind their physiological receptors, with predicted antibody tractability and no approved or clinical drug listed [gene=TNFRSF6B; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.2012] [gene=TNFRSF6B; type=open_targets_association; source=Open Targets Platform; genetic_association=0.5561]. Higher genetically predicted plasma TNFRSF6B lowered UC risk, colocalised with an IBD GWAS signal and replicated in FinnGen despite instrument heterogeneity, suggesting a case for testing augmentation [gene=TNFRSF6B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=0.554] [gene=TNFRSF6B; type=mr_sensitivity; source=DATASET:MR_UKBPPP_UC; layer=plasma_protein; heterogeneity_p=0.0191].",
+   "evidence_ids": [
+    "EV:open_targets_tract:ff22b91be3bc",
+    "EV:reactome:f6674aff7edd",
+    "EV:expression_meta:ff22b91be3bc",
+    "EV:open_targets_assoc:8cc08f4c1d61",
+    "EV:mendelian_randomization:ff22b91be3bc",
+    "EV:mr_sensitivity:dbcb55b623df"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:ff22b91be3bc",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.2012",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:8cc08f4c1d61",
+     "field": [
+      "genetic_association"
+     ],
+     "display": "0.5561",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:ff22b91be3bc",
+     "field": [
+      "combined_odds_ratio_per_sd"
+     ],
+     "display": "0.554",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mr_sensitivity:dbcb55b623df",
+     "field": [
+      "heterogeneity_p"
+     ],
+     "display": "0.0191",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "IL10",
+   "role": "mechanism",
+   "statement": "Higher genetically predicted plasma IL10 lowered UC risk and colocalised with an IBD GWAS signal, with FinnGen replication but only one instrument, while mouse loss caused or worsened colitis [gene=IL10; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=0.055]. The biopsy meta-analysis classified IL10 as unchanged, and the safety record lists drug hypersensitivity and a shared genetic signal with systemic lupus erythematosus.",
+   "evidence_ids": [
+    "EV:mouse_colitis:dddeb2e6c55d",
+    "EV:target_safety:dddeb2e6c55d",
+    "EV:mr_sensitivity:3bb94185e981",
+    "EV:reactome:99c4f52d97da",
+    "EV:expression_meta:dddeb2e6c55d",
+    "EV:mendelian_randomization:dddeb2e6c55d"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:dddeb2e6c55d",
+     "field": [
+      "combined_odds_ratio_per_sd"
+     ],
+     "display": "0.055",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL5",
+   "role": "biomarker",
+   "statement": "CXCL5 rose in UC biopsies and interacted with CXCL3 in STRING, with predicted antibody tractability and no approved or clinical drug listed [gene=CXCL5; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.4917]. Higher genetically predicted plasma CXCL5 lowered UC risk and replicated in FinnGen, but the analysis used a tag variant and reported no IBD GWAS colocalisation [gene=CXCL5; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=0.704].",
+   "evidence_ids": [
+    "EV:open_targets_tract:f16933725bec",
+    "EV:string:664e0e744cde",
+    "EV:expression_meta:f16933725bec",
+    "EV:mendelian_randomization:f16933725bec"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:f16933725bec",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.4917",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization:f16933725bec",
+     "field": [
+      "combined_odds_ratio_per_sd"
+     ],
+     "display": "0.704",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "DUOX2",
+   "role": "biomarker",
+   "statement": "DUOX2 rose strongly in UC biopsies with no Open Targets genetic support, predicted antibody tractability and no approved or clinical drug listed [gene=DUOX2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.3033] [gene=DUOX2; type=open_targets_association; source=Open Targets Platform; genetic_association=0]. DUOX2 supports lactoperoxidase-mediated mucosal antimicrobial defence and interacts with DUOXA2 in STRING, suggesting caution with inhibition.",
+   "evidence_ids": [
+    "EV:open_targets_tract:69eb34ed119c",
+    "EV:uniprot:b00bb6f65ce1",
+    "EV:string:3a9edfecae7b",
+    "EV:expression_meta:69eb34ed119c",
+    "EV:open_targets_assoc:821c7ebca523"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:69eb34ed119c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.3033",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:open_targets_assoc:821c7ebca523",
+     "field": [
+      "genetic_association"
+     ],
+     "display": "0",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "GSDMA",
+   "role": "mechanism",
+   "statement": "Higher genetically predicted GSDMA expression in GTEx transverse colon raised UC risk and replicated in FinnGen without IBD GWAS colocalisation, while the biopsy meta-analysis found no significant change [gene=GSDMA; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; combined_odds_ratio_per_sd=1.125] [gene=GSDMA; type=expression_meta; source=DATASET:META; layer=rna; log2fc=0.0994]. The IBDverse colon goblet-cell estimate was nonsignificant and failed to replicate in FinnGen [gene=GSDMA; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=gut_cell; combined_odds_ratio_per_sd=0.997].",
+   "evidence_ids": [
+    "EV:mendelian_randomization_gut:1665cf9a19ef",
+    "EV:expression_meta:01d6cdcb9b88",
+    "EV:mendelian_randomization_gut:76ba00760bee"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization_gut:1665cf9a19ef",
+     "field": [
+      "combined_odds_ratio_per_sd"
+     ],
+     "display": "1.125",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:expression_meta:01d6cdcb9b88",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.0994",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:mendelian_randomization_gut:76ba00760bee",
+     "field": [
+      "combined_odds_ratio_per_sd"
+     ],
+     "display": "0.997",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "TNF",
+   "role": "target",
+   "statement": "TNF is an approved UC target and a positive control for clinical translation.",
+   "evidence_ids": [
+    "EV:clinical_indications:da329296dfdf"
+   ]
+  }
+ ],
+ "caveats": [
+  "The decision pool file was unavailable at the requested run path. Candidate selection used the convergence and target rankings, known UC targets and MR results.",
+  "Plasma protein and mucosal expression are distinct exposures. A missing cis-pQTL leaves plasma MR untested and provides no evidence against a gene. CXCR2 lacked instruments for plasma and both gut layers. The plasma signals for IL12B, IL10, CD274, TNFRSF6B and CXCL5 lacked corresponding gut instruments, so blood and gut agreement could not be assessed. GSDMA lacked a plasma instrument.",
+  "Biopsy changes can reflect shifts in cell composition. Genetic estimates describe lifelong differences and may differ from drug effects."
+ ]
+}

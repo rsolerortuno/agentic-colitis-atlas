@@ -1,0 +1,256 @@
+{
+ "agent": "pathway-agent",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 RNA increased significantly in every cohort and in paired inflamed versus uninflamed UC biopsies [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381]. Open Targets reports genetic association with UC and phase two clinical development in UC.",
+   "evidence_ids": [
+    "EV:omics_de:8110a38ac4fd",
+    "EV:open_targets_assoc:7d06375723b1",
+    "EV:clinical_indications:1fce9fb2531f",
+    "EV:expression_meta:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.8381",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "mechanism",
+   "statement": "Neutrophils accounted for most CXCR2 transcripts in inflamed mucosa in the Gubatan atlas. The increase remained significant after adjusting for cell composition, but only a small fraction of the original effect remained [gene=CXCR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; retained_fraction=0.17].",
+   "evidence_ids": [
+    "EV:sc_summary:1fce9fb2531f",
+    "EV:composition_effect:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:composition_effect:1fce9fb2531f",
+     "field": [
+      "retained_fraction"
+     ],
+     "display": "0.17",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCR2",
+   "role": "mechanism",
+   "statement": "CXCR2 expression correlated positively with Mayo endoscopic score in the Mount Sinai cohort [gene=CXCR2; type=disease_activity; source=DATASET:GSE193677; cohort=GSE193677; spearman_rho=0.463]. The association failed to reach significance in the Leuven cohort, limiting support for CXCR2 as a severity biomarker [gene=CXCR2; type=disease_activity; source=DATASET:GSE73661; cohort=GSE73661; spearman_rho=0.193].",
+   "evidence_ids": [
+    "EV:disease_activity:8912c1b661b4",
+    "EV:disease_activity:e4198acd6e5c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:disease_activity:8912c1b661b4",
+     "field": [
+      "spearman_rho"
+     ],
+     "display": "0.463",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:disease_activity:e4198acd6e5c",
+     "field": [
+      "spearman_rho"
+     ],
+     "display": "0.193",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL8",
+   "role": "mechanism",
+   "statement": "CXCL8 RNA increased significantly in every cohort and in paired inflamed versus uninflamed UC biopsies [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6868]. Neutrophils accounted for most CXCL8 transcripts in the Gubatan atlas, where co-expression increased from CXCR4 neutrophils to CXCR2-expressing PADI4 neutrophils and ACKR1-expressing endothelial cells.",
+   "evidence_ids": [
+    "EV:expression_meta:1e78b2f07f0c",
+    "EV:omics_de:4b4308ba9576",
+    "EV:sc_summary:1e78b2f07f0c",
+    "EV:communication:5e24424d19bf",
+    "EV:communication:c62b6bd3666d"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1e78b2f07f0c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.6868",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL1",
+   "role": "mechanism",
+   "statement": "CXCL1 RNA increased significantly in every cohort [gene=CXCL1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6892]. Inflammatory fibroblast CXCL1 and PADI4 neutrophil CXCR2 showed higher co-expression in inflamed mucosa, although neutrophils accounted for just over half of CXCL1 transcripts in the Gubatan atlas.",
+   "evidence_ids": [
+    "EV:sc_summary:b36f0e2e423a",
+    "EV:communication:32cb55a48806",
+    "EV:expression_meta:b36f0e2e423a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b36f0e2e423a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.6892",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CXCL5",
+   "role": "mechanism",
+   "statement": "CXCL5 RNA increased significantly in every cohort and in paired inflamed versus uninflamed UC biopsies. The co-expression score for inflammatory fibroblast CXCL5 and PADI4 neutrophil CXCR2 rose from zero in uninflamed mucosa, making the fold change sensitive to the baseline.",
+   "evidence_ids": [
+    "EV:expression_meta:f16933725bec",
+    "EV:omics_de:919544421e99",
+    "EV:communication:e6a8bbf34dde"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "role": "mechanism",
+   "statement": "Neutrophils accounted for most OSM transcripts in inflamed mucosa in the Gubatan atlas. OSM\u2013IL6ST co-expression with lamina propria fibroblasts fell for the OSM neutrophil state [type=cell_communication; source=ANALYSIS:communication; log2_change=-0.709], whereas it rose from zero for the PADI4 neutrophil state.",
+   "evidence_ids": [
+    "EV:sc_summary:59a56a600884",
+    "EV:communication:4d0d45341a1c",
+    "EV:communication:df2dc588b586"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:communication:df2dc588b586",
+     "field": [
+      "log2_change"
+     ],
+     "display": "-0.709",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "IL1B",
+   "role": "mechanism",
+   "statement": "IL1B RNA increased significantly in every cohort, and myeloid cells were the dominant lineage across all four atlases. In inflamed UC, co-expression increased between monocyte-derived macrophage IL1B and PADI4 neutrophil IL1R2.",
+   "evidence_ids": [
+    "EV:expression_meta:8fc39aea69af",
+    "EV:sc_summary:8fc39aea69af",
+    "EV:communication:6e1b2d237823"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "PROGENy inferred significantly higher JAK-STAT activity in every cohort [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8]. TNFa, NFkB, MAPK, PI3K, EGFR, TGFb and Hypoxia activity also increased significantly in every cohort.",
+   "evidence_ids": [
+    "EV:pathway_activity:354d06d55f30",
+    "EV:pathway_activity:83609ee9d45c",
+    "EV:pathway_activity:760b4b053494",
+    "EV:pathway_activity:3eaa6c455429",
+    "EV:pathway_activity:6bce27c2d6df",
+    "EV:pathway_activity:c1edd8eab753",
+    "EV:pathway_activity:2dff0fb8bf66",
+    "EV:pathway_activity:857e4a238866"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:pathway_activity:857e4a238866",
+     "field": [
+      "cohorts_up"
+     ],
+     "display": "8",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "STAT3",
+   "role": "pathway",
+   "statement": "CollecTRI inferred significantly higher STAT3 activity in every cohort of inflamed or UC mucosa versus controls.",
+   "evidence_ids": [
+    "EV:tf_activity:3872bb7e4170"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CEBPD",
+   "role": "pathway",
+   "statement": "CollecTRI inferred significantly higher CEBPD activity in every cohort of inflamed or UC mucosa versus controls.",
+   "evidence_ids": [
+    "EV:tf_activity:cc68aedb9daa"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "JAK1",
+   "role": "target",
+   "statement": "Open Targets lists approved UC therapies targeting JAK1.",
+   "evidence_ids": [
+    "EV:clinical_indications:b9846e425250"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "TNF",
+   "role": "target",
+   "statement": "TNF is an approved therapeutic target in UC. Co-expression increased between monocyte-derived macrophage TNF and CXCR4 neutrophil TNFRSF1B in inflamed mucosa.",
+   "evidence_ids": [
+    "EV:clinical_indications:da329296dfdf",
+    "EV:communication:d026d6f8640a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "IL23A",
+   "role": "target",
+   "statement": "IL23A is an approved therapeutic target in UC. The co-expression score for MDC-derived IL23A and IL12RB1 in CD4 IL17 T cells rose from zero in uninflamed mucosa.",
+   "evidence_ids": [
+    "EV:clinical_indications:97ffcb2862ee",
+    "EV:communication:e72468ffc890"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "ITGA4",
+   "role": "target",
+   "statement": "The integrin target ITGA4 has approved UC therapies. Co-expression increased between crypt-bottom fibroblast THBS1 and ITGA4 in CD4 IL17 T cells in inflamed mucosa.",
+   "evidence_ids": [
+    "EV:clinical_indications:3123b7a7e571",
+    "EV:communication:196c84696695"
+   ],
+   "numeric_claims": [],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Co-expression scores combine mean ligand and receptor transcript abundance in separate cell states. They cannot establish protein binding, signalling or therapeutic benefit.",
+  "Cell-state comparisons come from a single UC atlas. Transcript shares depend on cell recovery, and a zero baseline can magnify apparent changes.",
+  "Pathway and transcription-factor activity are inferred from target transcripts in bulk biopsies. Changes in cellular composition can contribute to these signals."
+ ]
+}

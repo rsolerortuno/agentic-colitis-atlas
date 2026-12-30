@@ -269,3 +269,24 @@ held-out validation, then use a fresh dated v2k20codexhteam1retry1, teams 2 and 
 single and arms_k20_agents.py. Complete the X5 driver adapter and seed-42 map checks,
 then three normal and three blinded runs, reply audits and scoring. No Codex aggregate
 files exist. Repeat checks and complete UC before entering ccRCC. No merge.
+
+## 2026-12-30 | UC Codex X1 results and X5 interruption
+
+Source: evals/block13/b18v2_agent_arms_k20_uc_all_codex.json from scripts/arms_k20_agents.py
+with all 2026-12-30_v2k20codex team attempts and the single. The post hoc subset
+b18v2_agent_arms_k20_uc_codex.json excludes team 1 and its retry. No USD price observed.
+
+- hteam1 failed before integration. hteam1retry1 yielded 4/20 clinical hits, 0 unsupported.
+  The orchestrator supplied the two missing specialist files. This deviates from the design.
+- hteam2 and hteam3 each yielded 7/20 hits, Wilson interval [0.1812, 0.5671], 0 unsupported.
+  Composition flags affect 20/20 and 19/20 respectively. Intervals overlap the deterministic
+  target profile (6/20). No detectable advantage. Team 3 had an early empty verification
+  from a duplicated runs path, preserved locally. Scoring uses the final verification.
+- single stopped after integration and preliminary calls when Read access to specialist
+  instructions was unclear. No target list. No team versus single estimate or repeat.
+- session.json records graph restoration after each X1 attempt. Model usage is subscription.
+- 2026-12-30_v2codexnormal1 stopped at cell-agent on quota after agent_expression.json.
+  No retry. Driver detected graph drift before wrapper restoration. The wrapper verified the
+  registered digest before writing session.json. A later check during concurrent Gemini
+  activity found a different hash. Wait for the registered graph before normal2, normal3
+  and blind1 through blind3. Never restore over another live experiment. ccRCC untouched.

@@ -6,8 +6,8 @@ import subprocess
 import time
 from pathlib import Path
 
-STRONG = "gpt-6.3-astra"
-WEAK = "gpt-6.2-sol"
+TIERS = json.loads((Path(__file__).resolve().parents[1]/"docs/model-tiers.json").read_text(encoding="utf-8"))["families"]["codex"]
+STRONG, WEAK = TIERS["strong"], TIERS["weak"]
 SHA = "BA4C4AEE09F720E4D404FA5215345F7803B5A622640329F8497D85AB6742EF19"
 SERVERS = ("cell-mcp", "external-mcp", "kg-mcp", "omics-mcp", "pathway-mcp")
 
@@ -25,7 +25,7 @@ def agent_spec(name):
 
 def command(role, run, weak=False):
     model, effort = (WEAK, "medium") if weak else (STRONG, "low")
-    cmd = ["codex", "exec", "-p", "b18v2uc", "--ephemeral", "--json",
+    cmd = [os.environ.get("B18_CLI","codex"), "exec", "-p", "b18v2uc", "--ephemeral", "--json",
            "-s", "workspace-write", "-m", model, "-c", f'model_reasoning_effort="{effort}"',
            "-c", "features.multi_agent=false", "-c", "features.apps=false"]
     allowed = agent_spec(role)[0] if role.endswith("-agent") else {}
@@ -49,6 +49,12 @@ def collect(raw, transcript):
             if ev["type"] == "turn.completed":
                 usage = ev.get("usage")
             item = ev.get("item", {})
+            if ev["type"]=="item.completed" and item.get("type")=="command_execution":
+                replies += 1
+                blocks = [{"type":"tool_use","id":item["id"],"name":"shell"},
+                          {"type":"tool_result","tool_use_id":item["id"],
+                           "content":item.get("aggregated_output",""),"is_error":bool(item.get("exit_code"))}]
+                print(json.dumps({"message":{"content":blocks}}),file=out)
             if ev["type"] != "item.completed" or item.get("type") != "mcp_tool_call":
                 continue
             replies += 1
@@ -65,6 +71,12 @@ def collect(raw, transcript):
 def session(role, run, prompt, transcript, env, timeout, weak=False):
     if role.endswith("-agent"):
         prompt = agent_spec(role)[1] + "\n" + prompt
+    if role.endswith("-agent") or role=="synthesis":
+        prompt = ("Codex tool mapping: Read = shell Get-Content of the specified run input files only. "
+                  "Write = apply_patch or PowerShell Set-Content for the requested output JSON only. "
+                  "Use relative paths from the repository root. No other shell actions. "
+                  "Use these equivalents even if literal Read or Write tools are absent. "
+                  "This run has no decision_pool.json. Do not access files outside this run.\n" + prompt)
     raw = transcript.with_suffix(".raw")
     started = time.monotonic()
     with raw.open("xb") as out, transcript.with_suffix(".stderr").open("xb") as err:
@@ -111,6 +123,11 @@ def run_x1(run):
     env = dict(os.environ, ATLAS_RUN_DIR=run, ATLAS_TARGET_RULE="front_page", UV_OFFLINE="1")
     env.pop("ATLAS_BLINDING_MAP", None)
     env.pop("ATLAS_EVAL_TASKS", None)
+    env.update(UV_NO_CACHE="1", UV_NO_SYNC="1", UV_PROJECT_ENVIRONMENT=str(Path(".venv/b18/local").resolve()))
+    table = Path("data/processed/convergence_table.parquet")
+    table_backup = tr / "table.bak"
+    if table.exists():
+        shutil.copyfile(table, table_backup)
     team = "hteam" in run
     role = "orchestrator" if team else "single"
     filename = "report_k20" if team else "report_single_k20"
@@ -130,6 +147,14 @@ If done.txt contains FAILED, stop. Otherwise continue at step 3. Never inspect t
         task = f"Question: {question}. Write your output to {folder.absolute().as_posix()}/{output}."
         return session(name, run, task, tr / (name+".jsonl"), env, 2400, True)
     try:
+        import sys
+        with (tr/"integration.log").open("xb") as log:
+            subprocess.run([sys.executable, "scripts/integrate.py"], env=env, stdout=log,
+                           stderr=subprocess.STDOUT, check=True, timeout=600)
+        prompt += f"""
+Step 1 was executed exactly once by the launcher before this session. Its output follows.
+{(tr/"integration.log").read_text(encoding="utf-8")}
+Start with step 2. Never run integration again. Use uv run python as specified."""
         with ThreadPoolExecutor(max_workers=7) as pool:
             lead = pool.submit(session, role, run, prompt, tr / (role+".jsonl"), env, 10800 if team else 3600)
             if team:
@@ -139,18 +164,23 @@ If done.txt contains FAILED, stop. Otherwise continue at step 3. Never inspect t
                         if len(names) != 6:
                             raise ValueError(names)
                         attempts.extend(pool.map(specialist, names))
-                        ok = all(c["exit_code"] == 0 for c in attempts)
+                        ok = all(c["exit_code"] == 0 for c in attempts) and all((folder/n).exists() for n in re.findall(r"RUN/(agent_\w+.json)", prompt))
                         (folder/"done.txt").write_text("OK" if ok else "FAILED")
                         break
                     time.sleep(2)
             attempts.append(lead.result())
     finally:
+        if table_backup.exists():
+            if not table.exists() or table.read_bytes()!=table_backup.read_bytes():
+                shutil.copyfile(table_backup, table)
+            table_backup.unlink()
         if digest() != SHA:
             shutil.copyfile(backup, graph)
         record["graph_unchanged"] = digest() == SHA
         if record["graph_unchanged"]:
             backup.unlink()
-        record["complete"] = (folder/"verification_final.json").exists() and len(attempts)==(7 if team else 1) and all(c["exit_code"]==0 for c in attempts)
+        record["missing_specialists"] = [n for n in re.findall(r"RUN/(agent_\w+.json)", prompt) if not (folder/n).exists()] if team else []
+        record["complete"] = not record["missing_specialists"] and (folder/"verification_final.json").exists() and len(attempts)==(7 if team else 1) and all(c["exit_code"]==0 for c in attempts)
         (folder/"session.json").write_text(json.dumps(record, indent=2)+"\n")
         print(record)
     return 0 if record["complete"] and record["graph_unchanged"] else 1
@@ -158,4 +188,19 @@ If done.txt contains FAILED, stop. Otherwise continue at step 3. Never inspect t
 
 if __name__ == "__main__":
     import sys
-    sys.exit(run_x1(sys.argv[1]))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("run")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--strong", default=STRONG)
+    parser.add_argument("--weak", default=WEAK)
+    args = parser.parse_args()
+    if (args.strong,args.weak)!=(STRONG,WEAK):
+        parser.error("Amend the registered tiers before changing models")
+    if args.dry_run:
+        roles = ["single"] if "single" in args.run else ["orchestrator"] + re.findall(
+            r"- .([\w-]+-agent).: ",Path(".claude/commands/report_k20.md").read_text(encoding="utf-8"))
+        for role in roles:
+            print(json.dumps(command(role,args.run,role.endswith("-agent"))))
+    else:
+        sys.exit(run_x1(args.run))

@@ -1,0 +1,131 @@
+{
+  "run": "2026-12-30_v2k20codexhteam1retry1",
+  "strong": "gpt-6.3-astra",
+  "weak": "gpt-6.2-sol",
+  "calls": [
+    {
+      "role": "omics-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 3.984,
+      "tokens": {
+        "input_tokens": 765603,
+        "cached_input_tokens": 742771,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4806,
+        "reasoning_output_tokens": 161
+      },
+      "tool_replies": 125,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "literature-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 2.372,
+      "tokens": {
+        "input_tokens": 412806,
+        "cached_input_tokens": 393937,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3058,
+        "reasoning_output_tokens": 171
+      },
+      "tool_replies": 35,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "external-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 3.672,
+      "tokens": {
+        "input_tokens": 713983,
+        "cached_input_tokens": 684905,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4567,
+        "reasoning_output_tokens": 200
+      },
+      "tool_replies": 75,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "cell-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 4.542,
+      "tokens": {
+        "input_tokens": 604294,
+        "cached_input_tokens": 585721,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3603,
+        "reasoning_output_tokens": 120
+      },
+      "tool_replies": 46,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "pathway-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 3.815,
+      "tokens": {
+        "input_tokens": 784673,
+        "cached_input_tokens": 752241,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5046,
+        "reasoning_output_tokens": 337
+      },
+      "tool_replies": 41,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "applied-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 3.471,
+      "tokens": {
+        "input_tokens": 479597,
+        "cached_input_tokens": 458152,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4063,
+        "reasoning_output_tokens": 280
+      },
+      "tool_replies": 53,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "orchestrator",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "exit_code": 0,
+      "minutes": 14.76,
+      "tokens": {
+        "input_tokens": 1459989,
+        "cached_input_tokens": 1416210,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10805,
+        "reasoning_output_tokens": 212
+      },
+      "tool_replies": 15,
+      "turns": null,
+      "cost_usd": null
+    }
+  ],
+  "billing": "subscription",
+  "graph_unchanged": true,
+  "complete": true,
+  "protocol_complete": false,
+  "deviation": "Orchestrator supplied missing literature and pathway files. Ranking evidence matched read-only graph. Exclude from primary comparison."
+}
