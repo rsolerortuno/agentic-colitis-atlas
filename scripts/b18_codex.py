@@ -110,7 +110,7 @@ def run_x1(run):
     def digest():
         with graph.open("rb") as stream:
             return hashlib.file_digest(stream, "sha256").hexdigest().upper()
-    if not re.fullmatch(r"\d{4}-\d\d-\d\d_v2k20codex(hteam[123]|single)(retry1)?", run):
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d_v2k20codex(?:(?:hteam[123]|single)(?:retry1)?|hteam4|singleS1)", run):
         raise ValueError(run)
     if digest() != SHA:
         raise RuntimeError("Graph drift")
@@ -133,6 +133,10 @@ def run_x1(run):
     filename = "report_k20" if team else "report_single_k20"
     prompt = Path(f".claude/commands/{filename}.md").read_text(encoding="utf-8")
     prompt += f"\nRun only {folder.as_posix()}. Do not edit code or other runs. Do not use web or external apps."
+    if run.endswith("singleS1"):
+        prompt += "\nHere are the six specialist instructions. Apply them yourself to the single output only. Read and Write map to Get-Content and Set-Content or apply_patch inside this run. No decision pool is provided.\n"
+        for name in ("omics","literature","external","cell","pathway","applied"):
+            prompt += agent_spec(name+"-agent")[1]+"\n"
     if team:
         prompt += f"""
 Codex step 2 dispatch protocol: after step 1 create {folder.as_posix()}/dispatch.txt containing START.

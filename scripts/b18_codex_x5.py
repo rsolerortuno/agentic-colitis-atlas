@@ -13,7 +13,7 @@ from b18_codex import session, STRONG, WEAK, SHA
 
 
 def run(name):
-    if not re.fullmatch(r"\d{4}-\d\d-\d\d_v2codex(?:normal|blind)[123](?:retry1)?", name):
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d_v2codex(?:normal|blind)[1234](?:retry1)?", name):
         raise ValueError(name)
     condition = "blinded" if "blind" in name else "normal"
     folder = Path("runs") / name

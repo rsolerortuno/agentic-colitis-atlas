@@ -1190,3 +1190,33 @@ The portability and isolation test also passed separately in an untracked copy c
 only CCRCC_KG from the hard-coded sibling name to ../ccrcc/data/graph/kg.sqlite.
 The original suite still has its original path condition. Deterministic-only scoring
 retains a zero price. Subscription run prices remain unknown.
+
+## 2026-12-30 | Prospective supplemental cohort after original results were known
+
+The author requested additional independent runs to address missing technical outcomes.
+This amendment does not revise the closed original design or reclassify failures. The
+original JSONs, attempts, deviations and raw outputs remain as recorded. Supplemental
+runs use the original caps, exact models (gpt-6.3-astra low lead, single and all X5 calls,
+gpt-6.2-sol medium team specialists), k=20, evidence and clinical scoring, seed 42,
+Wilson non-overlap rule and no new data. No selection by score. Report every attempt.
+One run at a time in a fresh dated folder. After a quota interruption, stop and log.
+Do not start a new run for a completed low score or an unsupported statement.
+An incomplete new slot may receive a new independently labelled supplemental cohort
+only after a further written amendment. No pooling as original confirmatory data.
+
+External validation is the joint 12 checks of verify_heldout_v4.repos(). Record both
+the original external result and its unchanged equality test with paths redirected
+to the study worktrees. A worktree-specific secondary run uses the pre-run clean
+inventory (empty in both worktrees), leaving all scientific hashes, snapshots,
+commit ancestry and scoring tests unchanged. Preserve both outcomes. No edits to
+the external verifier or its manifests. Check original 12 after each new attempt.
+
+UC order: v2k20codexsingleS1 then v2k20codexhteam4, then v2codexnormal4
+and v2codexblind4 as a new matched pair. Single receives the original six definitions
+inline, as in kidney, to avoid the conflicting shell instructions. The team uses
+the existing six-specialist dispatch. X5 driver, model, instructions and masking
+stay identical in both conditions. Show supplemental-only and exploratory combined
+results separately. The latter uses compliant teams 2, 3 and 4 and the new single,
+and X5 normal 2, 3, 4 and blind 1, 2, 4. Compare the original index-matched pair
+(normal2, blind2) and the additional pair explicitly. Report the other complete
+lists without implying paired random seeds. No new runs for the other X5 cells.
