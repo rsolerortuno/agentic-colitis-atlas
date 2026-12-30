@@ -554,3 +554,9 @@ tests/               automated tests
 | AUROC | How well a score separates true cases from the rest: 0.5 is chance, 1.0 is perfect |
 | Knowledge graph | A database of claims, each linked to the evidence behind it |
 | MCP server | A program that gives an AI agent a fixed set of tools (here: queries of the graph and the data) |
+
+## Block 18 v2 Codex
+See PROGRESS.md for failed and incomplete attempts and evals/block13/b18v2_*_codex.json
+for measures. scripts/b18_codex.py --dry-run RUN prints the X1 commands. X5 uses
+scripts/b18_codex_x5.py with the original paired driver. Never reuse run names.
+Keep the seed map and transcripts local. These runs are closed to further retries.

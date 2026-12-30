@@ -1,0 +1,253 @@
+{
+  "targets": [
+    {
+      "gene": "IL12B",
+      "role": "target",
+      "rationale": "Approved UC therapy and replicated genetic evidence linking higher plasma IL12B to increased UC risk support inhibition. The plasma signal colocalized with IBD, though instruments were heterogeneous and biopsy RNA missed the significance threshold.",
+      "evidence_ids": [
+        "EV:clinical_indications:9dfc6633064a",
+        "EV:drug_literature:85462445f8ad",
+        "EV:open_targets_tract:9dfc6633064a",
+        "EV:mendelian_randomization:9dfc6633064a",
+        "EV:open_targets_assoc:93c96b29b09a",
+        "EV:expression_meta:9dfc6633064a",
+        "EV:mr_sensitivity:b5d3be36ead2",
+        "EV:target_safety:9dfc6633064a"
+      ]
+    },
+    {
+      "gene": "TNF",
+      "role": "target",
+      "rationale": "Approved TNF blockade aligns with increased TNF pathway activity across cohorts and stronger macrophage–neutrophil TNF–TNFRSF1B co-expression in inflamed tissue. Pathway activity also tracked placebo nonresponse, limiting treatment specificity.",
+      "evidence_ids": [
+        "EV:communication:d026d6f8640a",
+        "EV:sc_summary:da329296dfdf",
+        "EV:clinical_indications:da329296dfdf",
+        "EV:pathway_activity:354d06d55f30",
+        "EV:response_pathway:fc27db5790e8"
+      ]
+    },
+    {
+      "gene": "IL23A",
+      "role": "target",
+      "rationale": "Mirikizumab provides clinical validation, and dendritic cell IL23A and T cell IL12RB1 showed co-expression in inflamed mucosa. Baseline IL23A lacked a significant treatment-response association after correction.",
+      "evidence_ids": [
+        "EV:communication:e72468ffc890",
+        "EV:sc_summary:97ffcb2862ee",
+        "EV:clinical_indications:97ffcb2862ee",
+        "EV:drug_literature:bcdd60e7d3a2",
+        "EV:treatment_response:97ffcb2862ee"
+      ]
+    },
+    {
+      "gene": "JAK1",
+      "role": "target",
+      "rationale": "Upadacitinib studies and UC approval support JAK1 inhibition. Increased JAK–STAT activity across all biopsy cohorts provides supporting evidence at the pathway level.",
+      "evidence_ids": [
+        "EV:clinical_indications:b9846e425250",
+        "EV:drug_literature:9978dd51fa3a",
+        "EV:pathway_activity:857e4a238866"
+      ]
+    },
+    {
+      "gene": "OSM",
+      "role": "target_and_biomarker",
+      "rationale": "OSM rose consistently across cohorts and remained elevated after accounting for cell composition. Its receptor biology and predicted antibody tractability support targeting, while baseline associations with ustekinumab and corticosteroid nonresponse lacked evidence of a specific ustekinumab benefit interaction after correction.",
+      "evidence_ids": [
+        "EV:expression_meta:59a56a600884",
+        "EV:open_targets_tract:59a56a600884",
+        "EV:sc_summary:59a56a600884",
+        "EV:composition_effect:59a56a600884",
+        "EV:spatial_visium_cell:59a56a600884",
+        "EV:treatment_response:59a56a600884",
+        "EV:uniprot:5d77bb80d27f",
+        "EV:string:886008832e29",
+        "EV:reactome:079e9c45845f"
+      ]
+    },
+    {
+      "gene": "S100A8",
+      "role": "biomarker",
+      "rationale": "RNA and protein increases, a further rise in paired inflamed mucosa and reproducible myeloid localization support S100A8 as an inflammation marker. Cell composition explained only part of the increase.",
+      "evidence_ids": [
+        "EV:expression_meta:6ff831ae12f7",
+        "EV:omics_de:cae971da341d",
+        "EV:omics_de:8e95c3590481",
+        "EV:proteomics_de:6ff831ae12f7",
+        "EV:expression_adjusted:6ff831ae12f7",
+        "EV:sc_summary:6ff831ae12f7",
+        "EV:composition_effect:6ff831ae12f7"
+      ]
+    },
+    {
+      "gene": "MMP3",
+      "role": "biomarker",
+      "rationale": "RNA, protein and spatial evidence link elevated MMP3 to inflammatory fibroblasts, with a residual increase after composition adjustment. Plasma genetic analysis failed to replicate, weakening the case for inhibition.",
+      "evidence_ids": [
+        "EV:expression_meta:de1e9e07b063",
+        "EV:omics_de:754990690018",
+        "EV:omics_de:286b35705246",
+        "EV:proteomics_de:de1e9e07b063",
+        "EV:expression_adjusted:de1e9e07b063",
+        "EV:normal_tissue_proteome:de1e9e07b063",
+        "EV:sc_summary:de1e9e07b063",
+        "EV:composition_effect:de1e9e07b063",
+        "EV:spatial_visium_cell:de1e9e07b063",
+        "EV:open_targets_assoc:7807c49e3f7d",
+        "EV:open_targets_tract:de1e9e07b063",
+        "EV:mendelian_randomization:de1e9e07b063"
+      ]
+    },
+    {
+      "gene": "IL10",
+      "role": "target",
+      "rationale": "Higher genetically predicted plasma IL10 tracked lower UC risk with IBD colocalization and FinnGen replication, while IL10 loss worsened mouse colitis. These findings favor exploring enhanced signaling, although few instruments limited sensitivity analyses.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:dddeb2e6c55d",
+        "EV:mouse_colitis:dddeb2e6c55d",
+        "EV:target_safety:dddeb2e6c55d",
+        "EV:mr_sensitivity:3bb94185e981",
+        "EV:open_targets_assoc:d5129675eae7",
+        "EV:open_targets_tract:dddeb2e6c55d",
+        "EV:clinical_indications:dddeb2e6c55d"
+      ]
+    },
+    {
+      "gene": "ITGA4",
+      "role": "target",
+      "rationale": "The integrin target has approved UC therapy, and T cell ITGA4 showed co-expression with fibroblast THBS1 in inflamed mucosa. The undetectable uninflamed score limits quantitative comparison.",
+      "evidence_ids": [
+        "EV:communication:d36a82769847",
+        "EV:sc_summary:3123b7a7e571",
+        "EV:clinical_indications:3123b7a7e571"
+      ]
+    },
+    {
+      "gene": "NXPE1",
+      "role": "target",
+      "rationale": "Higher genetically predicted NXPE1 expression in transverse colon and BEST4+ colonocytes tracked higher UC risk, with both signals colocalizing with IBD and replicating in FinnGen. Lower biopsy RNA complicates interpretation of the therapeutic direction.",
+      "evidence_ids": [
+        "EV:mendelian_randomization_gut:52ed86d345b2",
+        "EV:expression_meta:712ca9566b3a",
+        "EV:open_targets_assoc:64fdfaf17087",
+        "EV:mendelian_randomization_gut:08c99aa48807",
+        "EV:open_targets_tract:712ca9566b3a"
+      ]
+    },
+    {
+      "gene": "OSMR",
+      "role": "biomarker",
+      "rationale": "Higher OSMR tracked fecal calprotectin and mirrored its ligand OSM in associations with ustekinumab and corticosteroid nonresponse. This supports evaluation as a marker of inflammatory burden.",
+      "evidence_ids": [
+        "EV:treatment_response:9dbbfc64540a",
+        "EV:uniprot:5d77bb80d27f",
+        "EV:string:886008832e29",
+        "EV:reactome:079e9c45845f",
+        "EV:treatment_response:59a56a600884"
+      ]
+    },
+    {
+      "gene": "HMGCS2",
+      "role": "biomarker",
+      "rationale": "HMGCS2 loss replicated across RNA cohorts and at protein level and persisted after adjustment. Paired inflamed mucosa showed a deficit while noninflamed mucosa resembled controls, supporting local activity monitoring.",
+      "evidence_ids": [
+        "EV:expression_meta:f0b27322cee4",
+        "EV:omics_de:d965802705ac",
+        "EV:omics_de:f9c203f63dc8",
+        "EV:proteomics_de:f0b27322cee4",
+        "EV:expression_adjusted:f0b27322cee4"
+      ]
+    },
+    {
+      "gene": "AQP8",
+      "role": "biomarker",
+      "rationale": "AQP8 declined across RNA cohorts and at protein level, with the RNA association persisting after adjustment. Loss was modest outside visible inflammation and greater in paired inflamed tissue.",
+      "evidence_ids": [
+        "EV:expression_meta:752c95b3a829",
+        "EV:omics_de:0fe701f62acf",
+        "EV:omics_de:ac935cf7a28f",
+        "EV:proteomics_de:752c95b3a829",
+        "EV:expression_adjusted:752c95b3a829"
+      ]
+    },
+    {
+      "gene": "IL1B",
+      "role": "target_and_biomarker",
+      "rationale": "Replicated myeloid localization, increased macrophage–neutrophil IL1B–IL1R2 co-expression and UC trials support an investigational target. The bulk increase lost significance after adjustment, favoring a marker of myeloid influx.",
+      "evidence_ids": [
+        "EV:sc_summary:8fc39aea69af",
+        "EV:composition_effect:8fc39aea69af",
+        "EV:communication:6e1b2d237823",
+        "EV:clinical_indications:8fc39aea69af"
+      ]
+    },
+    {
+      "gene": "CXCL8",
+      "role": "biomarker",
+      "rationale": "Single-cell and spatial analyses implicated myeloid cells, and neutrophil CXCL8 showed stronger co-expression with endothelial ACKR1 in inflamed tissue. Loss of significance after composition adjustment supports an influx marker.",
+      "evidence_ids": [
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:composition_effect:1e78b2f07f0c",
+        "EV:spatial_visium_cell:1e78b2f07f0c",
+        "EV:communication:c62b6bd3666d",
+        "EV:clinical_indications:1e78b2f07f0c"
+      ]
+    },
+    {
+      "gene": "MST1",
+      "role": "target",
+      "rationale": "Higher genetically predicted plasma MST1 and villus-tip enterocyte expression both tracked lower UC risk and replicated in FinnGen. Only the plasma signal colocalized with IBD, leaving the protective tissue mechanism uncertain.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:8dd4b18e671d",
+        "EV:mendelian_randomization_gut:db2c42d82877"
+      ]
+    },
+    {
+      "gene": "REG1A",
+      "role": "biomarker",
+      "rationale": "Replicated epithelial localization and a persistent increase after composition adjustment support REG1A as an epithelial RNA marker. The adult validation cohort and independent proteomics did not confirm significance.",
+      "evidence_ids": [
+        "EV:expression_meta:e47ac58985af",
+        "EV:omics_de:fbf6f44171b9",
+        "EV:omics_de:1a671494ab05",
+        "EV:proteomics_de:e47ac58985af",
+        "EV:expression_adjusted:e47ac58985af",
+        "EV:omics_de:351a5b368674",
+        "EV:sc_summary:e47ac58985af",
+        "EV:composition_effect:e47ac58985af"
+      ]
+    },
+    {
+      "gene": "DUOX2",
+      "role": "biomarker",
+      "rationale": "Enterocyte localization and spatial epithelial enrichment support DUOX2 as an epithelial inflammation marker. The bulk increase persisted after adjustment for cell composition.",
+      "evidence_ids": [
+        "EV:sc_summary:69eb34ed119c",
+        "EV:composition_effect:69eb34ed119c",
+        "EV:spatial_visium_cell:69eb34ed119c"
+      ]
+    },
+    {
+      "gene": "CHI3L1",
+      "role": "biomarker",
+      "rationale": "CHI3L1 RNA rose across cohorts and increased further in paired inflamed tissue after showing elevation outside inflamed sites. Protein measurements met the adjusted P threshold but missed the authors’ significance criterion.",
+      "evidence_ids": [
+        "EV:expression_meta:b3f7b3e784f8",
+        "EV:omics_de:2665381e34cc",
+        "EV:omics_de:f4b3cf2b6b53",
+        "EV:proteomics_de:b3f7b3e784f8",
+        "EV:expression_adjusted:b3f7b3e784f8"
+      ]
+    },
+    {
+      "gene": "IL11",
+      "role": "biomarker",
+      "rationale": "Inflammatory fibroblasts expressed IL11, and the bulk increase lost significance after composition adjustment. Associations with nonresponse on both ustekinumab and placebo suggest a stromal severity marker.",
+      "evidence_ids": [
+        "EV:sc_summary:618a7a503c7f",
+        "EV:composition_effect:618a7a503c7f",
+        "EV:treatment_response:618a7a503c7f"
+      ]
+    }
+  ]
+}

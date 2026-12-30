@@ -1,0 +1,170 @@
+{
+  "agent": "external-agent",
+  "findings": [
+    {
+      "gene": "CXCR2",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "CXCR2 rose in UC biopsies and has strong Open Targets genetic support for UC [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.838]. Open Targets lists UC clinical trials, advanced clinical small molecules and predicted antibody tractability.",
+      "evidence_ids": [
+        "EV:expression_meta:1fce9fb2531f",
+        "EV:open_targets_assoc:7d06375723b1",
+        "EV:clinical_indications:1fce9fb2531f",
+        "EV:open_targets_tract:1fce9fb2531f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:1fce9fb2531f",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.838",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CXCR2",
+      "role": "mechanism",
+      "key": false,
+      "statement": "CXCR2 activates neutrophils upon binding CXCL8, and STRING links it to CXCL8, CXCL1 and CXCL5. The mouse colitis literature includes a study reporting that receptor antagonism ameliorated acute experimental colitis.",
+      "evidence_ids": [
+        "EV:uniprot:c6719b228ca6",
+        "EV:string:9bf5af659675",
+        "EV:string:89938ac4f309",
+        "EV:string:e94634c350b3",
+        "EV:mouse_colitis_literature:1fce9fb2531f"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL12B",
+      "role": "target",
+      "key": true,
+      "statement": "IL12B has approved UC therapies and strong Open Targets genetic support despite no qualifying bulk biopsy change. Higher genetically predicted plasma protein raised UC risk, colocalised with an IBD GWAS signal and replicated in FinnGen, supporting inhibition.",
+      "evidence_ids": [
+        "EV:clinical_indications:9dfc6633064a",
+        "EV:open_targets_assoc:93c96b29b09a",
+        "EV:expression_meta:9dfc6633064a",
+        "EV:mendelian_randomization:9dfc6633064a"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL12B",
+      "role": "mechanism",
+      "key": false,
+      "statement": "IL12B pairs with IL23A to form a cytokine that activates JAK–STAT signalling. Plasma MR showed instrument heterogeneity despite agreement in direction with the weighted median, and the genetic signal also overlaps psoriasis, vasculitis and hypothyroidism.",
+      "evidence_ids": [
+        "EV:uniprot:6ab0908b6c99",
+        "EV:mr_sensitivity:b5d3be36ead2",
+        "EV:mendelian_randomization:9dfc6633064a",
+        "EV:target_safety:9dfc6633064a"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL23R",
+      "role": "mechanism",
+      "key": false,
+      "statement": "Open Targets shows strong genetic association with UC, while the biopsy meta-analysis classified IL23R as unchanged despite a downward estimate.",
+      "evidence_ids": [
+        "EV:open_targets_assoc:4c94f023aa82",
+        "EV:expression_meta:b99a8d0e6d89"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CD274",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "CD274 rose in UC biopsies, yet higher genetically predicted plasma protein lowered UC risk in a signal that colocalised with IBD and replicated in FinnGen. Instrument heterogeneity weakens confidence in the effect size, and the direction argues against inhibition.",
+      "evidence_ids": [
+        "EV:expression_meta:822a01cbf7e8",
+        "EV:mendelian_randomization:822a01cbf7e8",
+        "EV:mr_sensitivity:27fd0fb9cfeb"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CD274",
+      "role": "mechanism",
+      "key": false,
+      "statement": "CD274 engagement of PDCD1 inhibits cytotoxic T-cell effector function. Open Targets lists approved antibodies and small-molecule tractability, with approvals in cancer and no UC indication.",
+      "evidence_ids": [
+        "EV:uniprot:f4f1f89c6505",
+        "EV:open_targets_tract:822a01cbf7e8",
+        "EV:clinical_indications:822a01cbf7e8"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CXCL5",
+      "role": "biomarker",
+      "key": true,
+      "statement": "CXCL5 rose in UC biopsies and participates in neutrophil activation. Higher genetically predicted plasma protein lowered UC risk in a FinnGen-replicated analysis, but the instrument used a tag variant and colocalisation with IBD was unconfirmed.",
+      "evidence_ids": [
+        "EV:expression_meta:f16933725bec",
+        "EV:uniprot:4dfc86e54049",
+        "EV:mendelian_randomization:f16933725bec"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CXCL5",
+      "role": "mechanism",
+      "key": false,
+      "statement": "Open Targets predicts antibody tractability for CXCL5, lists no approved or clinical drug and reports no UC genetic association signal. The plasma MR sensitivity analysis lacked enough instruments for Egger and weighted median estimates.",
+      "evidence_ids": [
+        "EV:open_targets_tract:f16933725bec",
+        "EV:open_targets_assoc:0f5c56873c13",
+        "EV:mr_sensitivity:7730f486b032"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "GSDMA",
+      "role": "target",
+      "key": true,
+      "statement": "Higher genetically predicted GSDMA expression in GTEx transverse colon raised UC risk and replicated in FinnGen, but the signal did not colocalise with IBD. The IBDverse colon goblet-cell estimate was nonsignificant and failed to replicate in FinnGen.",
+      "evidence_ids": [
+        "EV:mendelian_randomization_gut:1665cf9a19ef",
+        "EV:mendelian_randomization_gut:76ba00760bee"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "S100A8",
+      "role": "biomarker",
+      "key": false,
+      "statement": "S100A8 rose significantly in every biopsy cohort and maps to neutrophil degranulation and metal sequestration by antimicrobial proteins. Open Targets reports no UC genetic support and no clinical drug despite predicted antibody and small-molecule tractability.",
+      "evidence_ids": [
+        "EV:expression_meta:6ff831ae12f7",
+        "EV:reactome:040e3caaa1b1",
+        "EV:reactome:b33f94c6d71f",
+        "EV:open_targets_assoc:1891ead8ab9c",
+        "EV:open_targets_tract:6ff831ae12f7"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "FCGR2A",
+      "role": "target_and_biomarker",
+      "key": false,
+      "statement": "FCGR2A rose in UC biopsies and has strong Open Targets genetic support for UC. This IgG receptor promotes phagocytosis of opsonised antigens and has predicted antibody and small-molecule tractability with no clinical drug listed.",
+      "evidence_ids": [
+        "EV:expression_meta:532320c14455",
+        "EV:open_targets_assoc:cb2f72bdfb24",
+        "EV:uniprot:02ab6c806ff7",
+        "EV:open_targets_tract:532320c14455"
+      ],
+      "numeric_claims": []
+    }
+  ],
+  "caveats": [
+    "Plasma protein and mucosal expression measure different exposures. A missing cis-pQTL leaves plasma MR untested and provides no evidence against a gene.",
+    "CXCR2 lacked instruments across the tested MR layers. The plasma results for IL12B, CD274 and CXCL5 lacked corresponding gut instruments, and GSDMA lacked a plasma instrument.",
+    "The mouse lookups for CXCR2, CD274, CXCL5 and IL12B returned no curated single-gene colitis phenotype. Literature mentions alone cannot establish knockout direction.",
+    "Bulk biopsy changes may reflect shifts in cell abundance. Predicted tractability does not establish therapeutic efficacy or safety."
+  ]
+}

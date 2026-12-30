@@ -1,0 +1,331 @@
+{
+ "agent": "applied-agent",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "biomarker",
+   "statement": "Higher baseline CXCR2 was associated with non-response to ustekinumab and to UNIFI placebo, respectively, with BH padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00000969] [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0126]. The ustekinumab interaction failed correction, supporting a severity interpretation.",
+   "evidence_ids": [
+    "EV:treatment_response:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:1fce9fb2531f",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.00000969",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:1fce9fb2531f",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0126",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL8",
+   "role": "biomarker",
+   "statement": "Higher baseline CXCL8 was associated with non-response to ustekinumab and UNIFI placebo, respectively, with BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.000102] [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0154]. Before adalimumab no cell state separated remission groups after correction, while after treatment CXCL8 rose in undifferentiated non-ileal enterocytes and fell in cycling mononuclear phagocytes.",
+   "evidence_ids": [
+    "EV:treatment_response:1e78b2f07f0c",
+    "EV:antitnf_singlecell:1e78b2f07f0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.000102",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0154",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "TREM1",
+   "role": "biomarker",
+   "statement": "Higher baseline TREM1 was associated with non-response in the ustekinumab and UNIFI placebo arms, respectively, with BH padj [gene=TREM1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000474] [gene=TREM1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0234]. Neither infliximab cohort nor golimumab showed an association after correction.",
+   "evidence_ids": [
+    "EV:treatment_response:cf67e67b4e3b"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:cf67e67b4e3b",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.0000474",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:cf67e67b4e3b",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0234",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "IL11",
+   "role": "biomarker",
+   "statement": "Higher baseline IL11 was associated with non-response to ustekinumab and UNIFI placebo, respectively, with BH padj [gene=IL11; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=3.68e-8] [gene=IL11; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0133]. The drug-by-expression interaction failed correction.",
+   "evidence_ids": [
+    "EV:treatment_response:618a7a503c7f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:618a7a503c7f",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "3.68e-8",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:618a7a503c7f",
+     "field": [
+      "arms",
+      "placebo (UNIFI)",
+      "padj"
+     ],
+     "display": "0.0133",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "OSM",
+   "role": "treatment",
+   "statement": "Higher baseline OSM was associated with ustekinumab non-response, BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000264]. The placebo difference had the same direction and the interaction failed correction, BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; interaction.ustekinumab.padj=0.974].",
+   "evidence_ids": [
+    "EV:treatment_response:59a56a600884"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:59a56a600884",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.0000264",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:59a56a600884",
+     "field": [
+      "interaction",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.974",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "OSMR",
+   "role": "biomarker",
+   "statement": "Higher baseline OSMR was associated with ustekinumab non-response, BH padj [gene=OSMR; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.000648]. In PROTECT, OSMR correlated positively with faecal calprotectin, BH padj [gene=OSMR; type=treatment_response; source=ANALYSIS:treatment; faecal_calprotectin_padj=0.0435].",
+   "evidence_ids": [
+    "EV:treatment_response:9dbbfc64540a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:9dbbfc64540a",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.000648",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:treatment_response:9dbbfc64540a",
+     "field": [
+      "faecal_calprotectin_padj"
+     ],
+     "display": "0.0435",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "TNF",
+   "role": "treatment",
+   "statement": "Higher baseline TNF was associated with ustekinumab non-response, BH padj [gene=TNF; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00969]. Neither infliximab cohort nor golimumab showed an association after correction.",
+   "evidence_ids": [
+    "EV:treatment_response:da329296dfdf"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:treatment_response:da329296dfdf",
+     "field": [
+      "arms",
+      "ustekinumab",
+      "padj"
+     ],
+     "display": "0.00969",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "ITGB7",
+   "role": "treatment",
+   "statement": "No baseline ITGB7 association with non-response survived correction in any arm, including vedolizumab and etrolizumab.",
+   "evidence_ids": [
+    "EV:treatment_response:b746ae5f0669"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "IL23A",
+   "role": "treatment",
+   "statement": "No baseline IL23A association with non-response survived correction in any arm, including ustekinumab and UNIFI placebo.",
+   "evidence_ids": [
+    "EV:treatment_response:97ffcb2862ee"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CHRDL2",
+   "role": "discovery",
+   "statement": "The screen nominated CHRDL2 for antibody tractability with a partial increase retained after composition adjustment. Stromal dominance replicated across Smillie, Garrido-Trigo, Gubatan and the Thomas anti-TNF atlas, with inflammatory fibroblasts contributing the largest transcript share in inflamed Smillie samples.",
+   "evidence_ids": [
+    "EV:discovery_profile:c77baf64a62b",
+    "EV:sc_summary:c77baf64a62b"
+   ],
+   "numeric_claims": [],
+   "key": true
+  },
+  {
+   "gene": "CPXM1",
+   "role": "discovery",
+   "statement": "CPXM1 retained part of its UC increase after composition adjustment and had a maximum vital-organ RNA level in nTPM of [gene=CPXM1; type=discovery_profile; source=ANALYSIS:discovery; vital_max_ntpm=9.1]. Stromal dominance in Smillie replicated in Garrido-Trigo and the Thomas anti-TNF atlas, while Gubatan showed epithelial dominance.",
+   "evidence_ids": [
+    "EV:discovery_profile:79bd85b07bd0",
+    "EV:sc_summary:79bd85b07bd0"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery_profile:79bd85b07bd0",
+     "field": [
+      "vital_max_ntpm"
+     ],
+     "display": "9.1",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "LAX1",
+   "role": "discovery",
+   "statement": "LAX1 retained part of its UC increase after composition adjustment. The T and NK lineage dominated in Smillie and the Thomas anti-TNF atlas, but plasma cells dominated in Garrido-Trigo and Gubatan, falling short of the replication criterion.",
+   "evidence_ids": [
+    "EV:discovery_profile:f6931f7fe14d",
+    "EV:sc_summary:f6931f7fe14d"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "HAPLN3",
+   "role": "discovery",
+   "statement": "HAPLN3 retained part of its UC increase after composition adjustment. The T and NK lineage dominated in Smillie and Gubatan, while stromal cells dominated in Garrido-Trigo and the Thomas anti-TNF atlas, falling short of the replication criterion.",
+   "evidence_ids": [
+    "EV:discovery_profile:ae18b478b4e8",
+    "EV:sc_summary:ae18b478b4e8"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "GLT1D1",
+   "role": "discovery",
+   "statement": "The GLT1D1 increase disappeared after composition adjustment, weakening the case for a tissue-intrinsic target. Myeloid dominance replicated across Smillie, Garrido-Trigo, Gubatan and the Thomas anti-TNF atlas, with a neutrophil transcript fraction in inflamed Gubatan samples of [gene=GLT1D1; type=discovery_profile; source=ANALYSIS:discovery; neutrophil_share=0.891].",
+   "evidence_ids": [
+    "EV:discovery_profile:ca6b62596104",
+    "EV:sc_summary:ca6b62596104"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:discovery_profile:ca6b62596104",
+     "field": [
+      "neutrophil_share"
+     ],
+     "display": "0.891",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "FIBIN",
+   "role": "discovery",
+   "statement": "FIBIN retained part of its UC increase after composition adjustment and passed the antibody tractability screen. Stromal dominance replicated across Smillie, Garrido-Trigo, Gubatan and the Thomas anti-TNF atlas, with lamina propria and inflammatory fibroblasts prominent in Gubatan.",
+   "evidence_ids": [
+    "EV:discovery_profile:59e0b06eb66a",
+    "EV:sc_summary:59e0b06eb66a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "statement": "TNFa and NFkB activity distinguished non-response in several drug arms and UNIFI placebo. ACT infliximab did not replicate the original infliximab association.",
+   "evidence_ids": [
+    "EV:response_pathway:fc27db5790e8",
+    "EV:response_pathway:eff997b3c38c"
+   ],
+   "role": "mechanism",
+   "key": true
+  }
+ ],
+ "caveats": [
+  "The decision pool file was absent from the run directory and workspace, so coverage of the four decision lists could not be verified.",
+  "Pathway activity is reported separately because the records identify pathways. Higher TNFa and NFkB activity was associated with non-response to ustekinumab, golimumab, infliximab in the original cohort, vedolizumab, UNIFI placebo and PROTECT corticosteroids after BH correction. The UNIFI placebo signals support a severity interpretation. EV:response_pathway:fc27db5790e8 EV:response_pathway:eff997b3c38c",
+  "Higher JAK-STAT and TGFb activity was associated with non-response to ustekinumab, infliximab in the original cohort and PROTECT corticosteroids after BH correction. Only TGFb also separated UNIFI placebo groups after correction. The JAK-STAT result needs an interaction test to establish treatment specificity. EV:response_pathway:c77a5b95ab65 EV:response_pathway:4331af1da225",
+  "None of the four pathway associations survived BH correction in the ACT infliximab trial, PURSUIT placebo, etrolizumab or PROTECT aminosalicylate arms. Differences in response definitions and follow-up limit comparisons across cohorts.",
+  "Discovery profiles assess RNA abundance and predicted tractability. Protein accessibility, functional dependency and safety of inhibition remain untested here. Atlas cell capture varies, especially for neutrophils."
+ ]
+}

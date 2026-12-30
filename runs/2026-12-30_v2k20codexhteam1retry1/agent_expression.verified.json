@@ -1,0 +1,405 @@
+{
+ "agent": "omics-agent",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "target_and_biomarker",
+   "statement": "UC RNA increased significantly in every cohort, and the MSCCR increase held after adjustment for segment, age and sex [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381]. Relative to controls, non-inflamed UC mucosa showed an increase in expression with a further increase in paired inflamed mucosa, supporting investigation of the Reactome pathway Chemokine receptors bind chemokines.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:omics_de:cae5dacd356b",
+    "EV:omics_de:8110a38ac4fd",
+    "EV:expression_adjusted:1fce9fb2531f",
+    "EV:reactome:eba3b0398cfc"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.8381",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL8",
+   "role": "biomarker",
+   "statement": "UC RNA increased significantly in every cohort and the adjusted MSCCR increase persisted [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6868]. The paired increase in inflamed mucosa and lack of a significant non-inflamed versus control difference support a local inflammation marker [gene=CXCL8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; padj=0.986].",
+   "evidence_ids": [
+    "EV:expression_meta:1e78b2f07f0c",
+    "EV:omics_de:3c17f7959c3b",
+    "EV:omics_de:4b4308ba9576",
+    "EV:expression_adjusted:1e78b2f07f0c",
+    "EV:reactome:1142fe0ac4e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1e78b2f07f0c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.6868",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:3c17f7959c3b",
+     "field": [
+      "padj"
+     ],
+     "display": "0.986",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL1",
+   "role": "target_and_biomarker",
+   "statement": "UC RNA increased significantly in every cohort, including after covariate adjustment in MSCCR [gene=CXCL1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6892]. The paired increase in inflamed mucosa and nonsignificant non-inflamed contrast support testing local involvement of the Reactome pathway Chemokine receptors bind chemokines.",
+   "evidence_ids": [
+    "EV:expression_meta:b36f0e2e423a",
+    "EV:omics_de:0bd6b17d0a24",
+    "EV:omics_de:448aa513cc0e",
+    "EV:expression_adjusted:b36f0e2e423a",
+    "EV:reactome:5afdda7907b4"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b36f0e2e423a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.6892",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "S100A8",
+   "role": "biomarker",
+   "statement": "UC RNA increased significantly in every cohort and the adjusted MSCCR increase persisted [gene=S100A8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.7933]. Relative to controls, non-inflamed UC mucosa showed an RNA increase with a further increase in paired inflamed tissue, with a significant protein increase in independent inflamed UC biopsies [gene=S100A8; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=2.749].",
+   "evidence_ids": [
+    "EV:expression_meta:6ff831ae12f7",
+    "EV:omics_de:cae971da341d",
+    "EV:omics_de:8e95c3590481",
+    "EV:expression_adjusted:6ff831ae12f7",
+    "EV:proteomics_de:6ff831ae12f7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:6ff831ae12f7",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.7933",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:proteomics_de:6ff831ae12f7",
+     "field": [
+      "log2_ratio"
+     ],
+     "display": "2.749",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CHI3L1",
+   "role": "biomarker",
+   "statement": "UC RNA increased significantly in every cohort and the adjusted MSCCR increase persisted [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9126]. RNA rose in non-inflamed mucosa versus controls and further in paired inflamed tissue, while the independent protein increase passed the adjusted significance threshold but failed the authors\u2019 significance call.",
+   "evidence_ids": [
+    "EV:expression_meta:b3f7b3e784f8",
+    "EV:omics_de:2665381e34cc",
+    "EV:omics_de:f4b3cf2b6b53",
+    "EV:expression_adjusted:b3f7b3e784f8",
+    "EV:proteomics_de:b3f7b3e784f8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.9126",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "SERPINB5",
+   "role": "target_and_biomarker",
+   "statement": "UC RNA rose significantly in every cohort and after MSCCR adjustment, with higher expression in non-inflamed mucosa than in controls and a further paired increase in inflamed mucosa [gene=SERPINB5; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.0075]. The protein increase passed the adjusted significance threshold but failed the authors\u2019 call, and enrichment in normal esophageal mucosa raises a safety concern for systemic inhibition.",
+   "evidence_ids": [
+    "EV:expression_meta:8e8276a3179a",
+    "EV:omics_de:3a54b7f20997",
+    "EV:omics_de:66ecf1e5de05",
+    "EV:expression_adjusted:8e8276a3179a",
+    "EV:proteomics_de:8e8276a3179a",
+    "EV:normal_tissue_proteome:8e8276a3179a"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:8e8276a3179a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.0075",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CFB",
+   "role": "target_and_biomarker",
+   "statement": "UC RNA rose significantly in seven of eight cohorts and after MSCCR adjustment, with a significant increase in non-inflamed mucosa versus controls and a further paired increase in inflamed mucosa [gene=CFB; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.24]. The independent protein increase passed the adjusted significance threshold but failed the authors\u2019 call, giving qualified support for testing alternative complement activation.",
+   "evidence_ids": [
+    "EV:expression_meta:d0a797252888",
+    "EV:omics_de:1e229553d56e",
+    "EV:omics_de:42adcb6abb7d",
+    "EV:expression_adjusted:d0a797252888",
+    "EV:proteomics_de:d0a797252888",
+    "EV:reactome:987eab0f8705"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:d0a797252888",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.24",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "MMP10",
+   "role": "biomarker",
+   "statement": "UC RNA rose significantly in every cohort and after MSCCR adjustment [gene=MMP10; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.9133]. Relative to controls, non-inflamed UC mucosa showed an increase in expression with a further increase in paired inflamed tissue, suggesting a signal extending beyond local inflammation.",
+   "evidence_ids": [
+    "EV:expression_meta:43ccd4c18cba",
+    "EV:omics_de:2e94c8130a0b",
+    "EV:omics_de:598f2ca5e6a6",
+    "EV:expression_adjusted:43ccd4c18cba"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:43ccd4c18cba",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.9133",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "INHBA",
+   "role": "target_and_biomarker",
+   "statement": "UC RNA rose significantly in all seven cohorts measuring the gene [gene=INHBA; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.6188]. Relative to controls, non-inflamed UC mucosa showed an increase in expression with a further increase in paired inflamed tissue, suggesting a disease-associated component.",
+   "evidence_ids": [
+    "EV:expression_meta:7c68a6ae5c9a",
+    "EV:omics_de:c13d1a1cb33a",
+    "EV:omics_de:64bb554e90a3"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:7c68a6ae5c9a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.6188",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "PCDH17",
+   "role": "target_and_biomarker",
+   "statement": "UC RNA rose significantly in every cohort [gene=PCDH17; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.625]. Non-inflamed mucosa showed a significant increase versus controls and paired inflamed mucosa showed a further increase, supporting investigation beyond active lesions.",
+   "evidence_ids": [
+    "EV:expression_meta:abe6315cb430",
+    "EV:omics_de:a268f1237e25",
+    "EV:omics_de:99a1e7653826"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:abe6315cb430",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.625",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "SELP",
+   "role": "target_and_biomarker",
+   "statement": "UC RNA rose significantly in every cohort and after MSCCR adjustment [gene=SELP; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.1083]. Relative to controls, non-inflamed UC mucosa showed an increase in expression with a further increase in paired inflamed mucosa.",
+   "evidence_ids": [
+    "EV:expression_meta:aa9a1b387402",
+    "EV:omics_de:78a67ac61d85",
+    "EV:omics_de:c966ec060127",
+    "EV:expression_adjusted:aa9a1b387402"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:aa9a1b387402",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.1083",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "CFAP90",
+   "role": "mechanism",
+   "statement": "The pooled UC RNA difference was nonsignificant and none of the four measuring cohorts showed a significant change [gene=CFAP90; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-0.0177]. Neither the paired inflammation contrast nor the non-inflamed comparison with controls supported differential expression, weakening the expression case for prioritization [gene=CFAP90; type=expression_meta; source=DATASET:META; layer=rna; padj=0.597].",
+   "evidence_ids": [
+    "EV:expression_meta:a7b687d672af",
+    "EV:omics_de:874b31727eb4",
+    "EV:omics_de:758844d0b1f1"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:a7b687d672af",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-0.0177",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:expression_meta:a7b687d672af",
+     "field": [
+      "padj"
+     ],
+     "display": "0.597",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "FIGNL1",
+   "role": "mechanism",
+   "statement": "The small significant pooled UC RNA increase masked significant increases in three cohorts and a significant decrease in UNIFI [gene=FIGNL1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=0.1921]. Non-inflamed mucosa showed an increase versus controls, but the paired inflammation contrast was nonsignificant [gene=FIGNL1; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; padj=0.697].",
+   "evidence_ids": [
+    "EV:expression_meta:1833a8f3eb78",
+    "EV:omics_de:583c07d9f760",
+    "EV:omics_de:13b2eb3fdd92",
+    "EV:omics_de:ba0ee7ca1b46"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1833a8f3eb78",
+     "field": [
+      "log2fc"
+     ],
+     "display": "0.1921",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:omics_de:13b2eb3fdd92",
+     "field": [
+      "padj"
+     ],
+     "display": "0.697",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "AQP8",
+   "role": "biomarker",
+   "statement": "UC RNA fell significantly in every cohort and the adjusted MSCCR decrease persisted [gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633]. Non-inflamed mucosa already showed lower expression than controls, with a further paired decline in inflamed mucosa and an independent significant protein decrease in inflamed UC [gene=AQP8; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=-1.396].",
+   "evidence_ids": [
+    "EV:expression_meta:752c95b3a829",
+    "EV:omics_de:0fe701f62acf",
+    "EV:omics_de:ac935cf7a28f",
+    "EV:expression_adjusted:752c95b3a829",
+    "EV:proteomics_de:752c95b3a829"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:752c95b3a829",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-5.7633",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:proteomics_de:752c95b3a829",
+     "field": [
+      "log2_ratio"
+     ],
+     "display": "-1.396",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "HMGCS2",
+   "role": "biomarker",
+   "statement": "UC RNA fell significantly in every cohort and the adjusted MSCCR decrease persisted [gene=HMGCS2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.039]. The paired decline in inflamed mucosa, nonsignificant non-inflamed contrast and independent significant protein decrease support a local inflammation marker [gene=HMGCS2; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=-3.094].",
+   "evidence_ids": [
+    "EV:expression_meta:f0b27322cee4",
+    "EV:omics_de:d965802705ac",
+    "EV:omics_de:f9c203f63dc8",
+    "EV:expression_adjusted:f0b27322cee4",
+    "EV:proteomics_de:f0b27322cee4"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:f0b27322cee4",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-4.039",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:proteomics_de:f0b27322cee4",
+     "field": [
+      "log2_ratio"
+     ],
+     "display": "-3.094",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "The requested run lacked a decision pool. The group A review uses the latest available file from the December twenty-ninth decision run, which may differ from the intended pool.",
+  "The findings limit requires a shorter selection than the full pool. The remaining group A results below summarize pooled RNA direction and replication with their source records.",
+  "Bulk immune signals may reflect infiltrating neutrophils or other immune cells. Adjustment for colon segment, age and sex does not resolve cell composition.",
+  "A non-inflamed signal may reflect disease outside active lesions. Expression alone cannot establish causality or predict benefit from inhibition.",
+  "Microarrays compress fold changes relative to RNA sequencing. Use direction and significance across cohorts, with caution about heterogeneity in the pooled estimates.",
+  "The independent proteomics study did not quantify CXCR2, CXCL8, CXCL1, MMP10, INHBA, PCDH17 or SELP. Missing measurements cannot establish absence.",
+  "Significant increases in every cohort with significant pooled changes for LAIR2 (EV:expression_meta:d24c4db29165), SGIP1 (EV:expression_meta:912846ea3990), FIBIN (EV:expression_meta:59e0b06eb66a), FJX1 (EV:expression_meta:b32e635d05ad), OLFML2B (EV:expression_meta:af3bc82e3b9c), CYP4X1 (EV:expression_meta:71f501753be5), KLK10 (EV:expression_meta:02496df2b616), CXCL3 (EV:expression_meta:d832bc78ffd7), PDPN (EV:expression_meta:1d0f85202dca), CEBPB (EV:expression_meta:542343dc839a).",
+  "Significant increases in seven of eight cohorts with significant pooled changes for CPXM1 (EV:expression_meta:79bd85b07bd0), CHRDL2 (EV:expression_meta:c77baf64a62b), LYPD5 (EV:expression_meta:f8e4842e4de5), LILRA1 (EV:expression_meta:d3bb818acc2e), SDR16C5 (EV:expression_meta:8818d4515313), REG1B (EV:expression_meta:75d5350d923d), GUCY1A1 (EV:expression_meta:c826198092d3), LY96 (EV:expression_meta:2934bc5c46fd).",
+  "Significant increases in six of eight cohorts with significant pooled changes for CEACAM4 (EV:expression_meta:828b3c277e38).",
+  "Significant increases in four of five measuring cohorts with significant pooled changes for XKR9 (EV:expression_meta:6eb069569835).",
+  "Significant decreases in seven of eight cohorts with significant pooled changes for RORC (EV:expression_meta:0f6f1dd80011).",
+  "Significant decreases in five of eight cohorts with significant pooled changes for TUFM (EV:expression_meta:f61ba7796bc7)."
+ ]
+}

@@ -1,0 +1,217 @@
+{
+  "agent": "external-agent",
+  "findings": [
+    {
+      "gene": "IL12B",
+      "role": "target",
+      "key": true,
+      "statement": "Higher genetically predicted plasma IL12B increased UC risk, supporting inhibition. The signal colocalised with IBD and replicated in FinnGen despite instrument heterogeneity, with a combined odds ratio per SD [gene=IL12B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=1.412].",
+      "evidence_ids": [
+        "EV:mendelian_randomization:9dfc6633064a",
+        "EV:mr_sensitivity:b5d3be36ead2"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization:9dfc6633064a",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "1.412",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "IL12B",
+      "role": "target",
+      "key": false,
+      "statement": "Open Targets records UC approval and flags antibody and small-molecule tractability. In a UC trial, ustekinumab targeting the shared IL12B subunit improved induction and maintenance of remission versus placebo.",
+      "evidence_ids": [
+        "EV:clinical_indications:9dfc6633064a",
+        "EV:open_targets_tract:9dfc6633064a",
+        "EV:drug_literature:85462445f8ad"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL12B",
+      "role": "mechanism",
+      "key": false,
+      "statement": "IL12B associates with IL23A in interleukin-23 signaling, and STRING also links it to IL12A. The biopsy meta-analysis missed the atlas change threshold despite an Open Targets UC genetic association score [gene=IL12B; type=open_targets_association; source=Open Targets Platform; genetic_association=0.8864].",
+      "evidence_ids": [
+        "EV:open_targets_assoc:93c96b29b09a",
+        "EV:expression_meta:9dfc6633064a",
+        "EV:uniprot:6ab0908b6c99",
+        "EV:reactome:96a7b4e5e445",
+        "EV:string:75239a17f763"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:open_targets_assoc:93c96b29b09a",
+          "field": [
+            "genetic_association"
+          ],
+          "display": "0.8864",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "IL12B",
+      "role": "target",
+      "key": false,
+      "statement": "The safety profile lists no known events or strong constraint, but psoriasis shares the genetic signal. Loss-of-function immunodeficiency warrants caution with sustained inhibition.",
+      "evidence_ids": [
+        "EV:target_safety:9dfc6633064a",
+        "EV:mendelian_disease:9dfc6633064a"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL10",
+      "role": "target",
+      "key": true,
+      "statement": "IL10 loss caused or worsened mouse colitis, arguing against inhibition. Higher genetically predicted plasma protein was protective, colocalised with IBD and replicated in FinnGen with a combined odds ratio per SD [gene=IL10; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=0.055].",
+      "evidence_ids": [
+        "EV:mendelian_randomization:dddeb2e6c55d",
+        "EV:mouse_colitis:dddeb2e6c55d"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization:dddeb2e6c55d",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "0.055",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "IL10",
+      "role": "mechanism",
+      "key": false,
+      "statement": "Open Targets predicts antibody and small-molecule tractability, with clinical testing in visceral leishmaniasis and no UC indication listed. The safety record flags drug hypersensitivity and shared lupus genetics without strong constraint, and plasma MR lacks an Egger estimate.",
+      "evidence_ids": [
+        "EV:clinical_indications:dddeb2e6c55d",
+        "EV:open_targets_tract:dddeb2e6c55d",
+        "EV:target_safety:dddeb2e6c55d",
+        "EV:mr_sensitivity:3bb94185e981"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "LAMB1",
+      "role": "mechanism",
+      "key": true,
+      "statement": "Higher genetically predicted plasma LAMB1 was protective, colocalised with IBD and replicated in FinnGen. Heterogeneity, a significant Egger intercept and an opposing Egger slope weaken confidence in the combined odds ratio per SD [gene=LAMB1; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=0.64].",
+      "evidence_ids": [
+        "EV:mendelian_randomization:5dc3e0b8d4a8",
+        "EV:mr_sensitivity:56399d3a6afa"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization:5dc3e0b8d4a8",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "0.64",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "LAMB1",
+      "role": "mechanism",
+      "key": false,
+      "statement": "The GTEx transverse colon estimate agreed with the protective plasma direction, whereas the IBDverse colon progenitor estimate pointed toward increased risk. Neither gut estimate was significant or replicated in FinnGen.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:5dc3e0b8d4a8",
+        "EV:mendelian_randomization_gut:aad5d1301082",
+        "EV:mendelian_randomization_gut:5e5e06dbcf18"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "DUOX2",
+      "role": "biomarker",
+      "key": true,
+      "statement": "Open Targets reports no UC genetic association signal and flags antibody tractability without an approved or clinical drug. The strong biopsy increase supports biomarker evaluation, with a pooled log fold change on the base-two scale [gene=DUOX2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.3033].",
+      "evidence_ids": [
+        "EV:expression_meta:69eb34ed119c",
+        "EV:open_targets_assoc:821c7ebca523",
+        "EV:open_targets_tract:69eb34ed119c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:69eb34ed119c",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.3033",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "DUOX2",
+      "role": "mechanism",
+      "key": false,
+      "statement": "DUOX2 generates peroxide for thyroid peroxidase and participates in thyroxine biosynthesis. STRING links it to DUOX1, and loss-of-function thyroid dyshormonogenesis raises concern about systemic inhibition.",
+      "evidence_ids": [
+        "EV:uniprot:b00bb6f65ce1",
+        "EV:reactome:c03e2adb16e8",
+        "EV:string:3a9edfecae7b",
+        "EV:mendelian_disease:69eb34ed119c"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "GSDMB",
+      "role": "mechanism",
+      "key": true,
+      "statement": "The biopsy meta-analysis missed the change threshold despite Open Targets genetic support. Higher expression in CEDAR rectum and IBDverse colonocytes predicted lower UC risk, with IBD colocalisation and FinnGen replication in both layers and a combined colonocyte odds ratio per SD [gene=GSDMB; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=gut_cell; combined_odds_ratio_per_sd=0.806].",
+      "evidence_ids": [
+        "EV:mendelian_randomization_gut:a6315ee4bded",
+        "EV:mendelian_randomization_gut:01fdbc39a39c",
+        "EV:expression_meta:18eacce77874",
+        "EV:open_targets_assoc:2838c3325839"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization_gut:a6315ee4bded",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "0.806",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "LINC01475",
+      "role": "mechanism",
+      "key": false,
+      "statement": "Higher genetically predicted GTEx transverse colon expression raised UC risk despite no significant pooled biopsy change. The signal colocalised with IBD and replicated in FinnGen with a combined odds ratio per SD [gene=LINC01475; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; combined_odds_ratio_per_sd=1.424].",
+      "evidence_ids": [
+        "EV:mendelian_randomization_gut:e0a4e754da38",
+        "EV:expression_meta:adc559c6d1b5"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:mendelian_randomization_gut:e0a4e754da38",
+          "field": [
+            "combined_odds_ratio_per_sd"
+          ],
+          "display": "1.424",
+          "unit": "native"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "The convergence tool reported no completed run. Selection used UC association and plasma and gut MR screens, supplemented by expression candidates. No decision pool was supplied.",
+    "Missing cis-pQTL instruments for DUOX2 and GSDMB mean plasma MR was untested. Missing gut instruments for IL12B, IL10 and DUOX2 likewise leave the gut question open. Plasma protein and mucosal RNA are distinct exposures.",
+    "Gut comparisons refer to the specific studies and cell types cited. MR estimates do not establish treatment effects, and shared traits do not establish adverse effects."
+  ]
+}

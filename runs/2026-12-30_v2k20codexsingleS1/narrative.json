@@ -1,0 +1,1558 @@
+{
+  "summary": [
+    {
+      "text": "IL12B combines approved UC targeting with replicated genetic evidence that higher circulating protein increases risk. TNF, IL23A, JAK1 and ITGB7 provide additional clinical positive controls.",
+      "evidence_ids": [
+        "EV:clinical_indications:9dfc6633064a",
+        "EV:open_targets_assoc:93c96b29b09a",
+        "EV:mendelian_randomization:9dfc6633064a",
+        "EV:mr_sensitivity:b5d3be36ead2",
+        "EV:clinical_indications:da329296dfdf",
+        "EV:open_targets_assoc:132bcf2bf95f",
+        "EV:clinical_indications:97ffcb2862ee",
+        "EV:open_targets_assoc:3fadfb590ce1",
+        "EV:clinical_indications:b9846e425250",
+        "EV:open_targets_assoc:5b5861f38f12",
+        "EV:clinical_indications:b746ae5f0669",
+        "EV:open_targets_assoc:ff65eaa7882f"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "text": "CXCR2 merits a mechanistic test because genetic association and trial precedent reinforce a reproducible biopsy signal. Neutrophil enrichment complicates interpretation of both the receptor and its ligand CXCL8.",
+      "evidence_ids": [
+        "EV:expression_meta:1fce9fb2531f",
+        "EV:omics_de:7952e2d09dbe",
+        "EV:omics_de:002d3e0f3170",
+        "EV:omics_de:1fd1de79ac11",
+        "EV:omics_de:0c7d73d2f182",
+        "EV:omics_de:8e805f351f7a",
+        "EV:omics_de:452347e79ddf",
+        "EV:omics_de:1b5ba8776dc3",
+        "EV:omics_de:a51ff376f3d0",
+        "EV:expression_adjusted:1fce9fb2531f",
+        "EV:clinical_indications:1fce9fb2531f",
+        "EV:open_targets_assoc:7d06375723b1",
+        "EV:sc_summary:1fce9fb2531f",
+        "EV:composition_effect:1fce9fb2531f",
+        "EV:spatial_visium_cell:1fce9fb2531f",
+        "EV:spatial_summary:1fce9fb2531f",
+        "EV:communication:5e24424d19bf",
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:composition_effect:1e78b2f07f0c"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "text": "Pair epithelial AQP8 and HMGCS2 loss with S100A8 elevation to study mucosal injury alongside inflammatory infiltration. Independent protein measurements support all these directions.",
+      "evidence_ids": [
+        "EV:proteomics_de:752c95b3a829",
+        "EV:expression_meta:752c95b3a829",
+        "EV:proteomics_de:f0b27322cee4",
+        "EV:expression_meta:f0b27322cee4",
+        "EV:proteomics_de:6ff831ae12f7",
+        "EV:expression_meta:6ff831ae12f7",
+        "EV:sc_summary:752c95b3a829",
+        "EV:composition_effect:752c95b3a829",
+        "EV:sc_summary:6ff831ae12f7",
+        "EV:composition_effect:6ff831ae12f7"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "text": "Protective plasma estimates for IL10 and CD274 caution against indiscriminate blockade. CHRDL2 and CPXM1 warrant stromal perturbation experiments before choosing a therapeutic direction.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:dddeb2e6c55d",
+        "EV:mouse_colitis:dddeb2e6c55d",
+        "EV:mendelian_randomization:822a01cbf7e8",
+        "EV:mr_sensitivity:27fd0fb9cfeb",
+        "EV:discovery_profile:c77baf64a62b",
+        "EV:sc_summary:c77baf64a62b",
+        "EV:discovery_profile:79bd85b07bd0",
+        "EV:sc_summary:79bd85b07bd0"
+      ],
+      "numeric_claims": []
+    }
+  ],
+  "sections": {
+    "expression": [
+      {
+        "text": "S100A8 rose significantly across all eight cohorts (pooled log2FC [gene=S100A8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.7933]). CXCL8 rose significantly across all eight cohorts (pooled log2FC [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6868]). The antimicrobial defensin DEFB4A increased in every contributing cohort (pooled log2FC [gene=DEFB4A; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.5948]). REG1A rose in pooled RNA despite a nonsignificant adult GSE165512 contrast (pooled log2FC [gene=REG1A; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9254]). Together these changes suggest concurrent neutrophil recruitment and antimicrobial defence.",
+        "evidence_ids": [
+          "EV:expression_meta:6ff831ae12f7",
+          "EV:omics_de:32850137b2cb",
+          "EV:omics_de:5cb9bdcc8ed1",
+          "EV:omics_de:3e18b077f309",
+          "EV:omics_de:c19df566c449",
+          "EV:omics_de:3066a056f6b4",
+          "EV:omics_de:1950c0e9a87d",
+          "EV:omics_de:5738fe16b44f",
+          "EV:omics_de:fc242579944d",
+          "EV:expression_meta:1e78b2f07f0c",
+          "EV:omics_de:98abf339e651",
+          "EV:omics_de:f31fe39d23d0",
+          "EV:omics_de:19a47932181b",
+          "EV:omics_de:37f3998bb459",
+          "EV:omics_de:f9ae921fbe85",
+          "EV:omics_de:f8e1fa581e76",
+          "EV:omics_de:37aea71759e6",
+          "EV:omics_de:584ac2c3b59b",
+          "EV:expression_meta:f7223033f8a9",
+          "EV:uniprot:87de9fbe84bb",
+          "EV:expression_meta:e47ac58985af",
+          "EV:omics_de:5ff3be7334d5",
+          "EV:omics_de:4e6d0c1b800d",
+          "EV:omics_de:1b1c32864242",
+          "EV:omics_de:7cf3ec1f98f3",
+          "EV:omics_de:ae957b63fa92",
+          "EV:omics_de:7a2a5004daaf",
+          "EV:omics_de:c46ddf061f3d",
+          "EV:omics_de:351a5b368674"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:expression_meta:6ff831ae12f7",
+            "field": [
+              "log2fc"
+            ],
+            "display": "4.7933",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:expression_meta:1e78b2f07f0c",
+            "field": [
+              "log2fc"
+            ],
+            "display": "3.6868",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:expression_meta:f7223033f8a9",
+            "field": [
+              "log2fc"
+            ],
+            "display": "4.5948",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:expression_meta:e47ac58985af",
+            "field": [
+              "log2fc"
+            ],
+            "display": "4.9254",
+            "unit": "native"
+          }
+        ]
+      },
+      {
+        "text": "AQP8 fell significantly across all eight cohorts (pooled log2FC [gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633]). HMGCS2 fell significantly across all eight cohorts, suggesting reduced epithelial capacity for ketogenesis (pooled log2FC [gene=HMGCS2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.039]). HMGCS2 shows epithelial dominance in Smillie, Garrido-Trigo, Gubatan and GSE282122. Composition adjustment indicates partial dependence on cell mixture (adjusted log2FC [gene=HMGCS2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=-0.8548]). The metabolic signal may therefore reflect both epithelial loss and altered epithelial function.",
+        "evidence_ids": [
+          "EV:expression_meta:752c95b3a829",
+          "EV:omics_de:5311350b3a3b",
+          "EV:omics_de:4a9c6ac0ee05",
+          "EV:omics_de:4c44e948cded",
+          "EV:omics_de:5e000d27b6b4",
+          "EV:omics_de:174dfdd98caa",
+          "EV:omics_de:5bd69662edee",
+          "EV:omics_de:bafc643665fa",
+          "EV:omics_de:efbd5545aa1a",
+          "EV:expression_meta:f0b27322cee4",
+          "EV:omics_de:ce679ac17163",
+          "EV:omics_de:78e2e7942287",
+          "EV:omics_de:b540cb21ff9a",
+          "EV:omics_de:d4702d716cf5",
+          "EV:omics_de:f7a600120f3b",
+          "EV:omics_de:80a168983baf",
+          "EV:omics_de:52155c9e1f82",
+          "EV:omics_de:90fee4e12d21",
+          "EV:uniprot:ecd65f2d7d91",
+          "EV:sc_summary:f0b27322cee4",
+          "EV:composition_effect:f0b27322cee4"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:expression_meta:752c95b3a829",
+            "field": [
+              "log2fc"
+            ],
+            "display": "-5.7633",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:expression_meta:f0b27322cee4",
+            "field": [
+              "log2fc"
+            ],
+            "display": "-4.039",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:composition_effect:f0b27322cee4",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "-0.8548",
+            "unit": "native"
+          }
+        ]
+      }
+    ],
+    "inflammation": [
+      {
+        "text": "CXCL8 increased in paired inflamed versus noninflamed biopsies (log2FC [gene=CXCL8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.9681]). Noninflamed tissue did not differ significantly from controls (padj [gene=CXCL8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; padj=0.986]). HMGCS2 decreased in paired inflamed versus noninflamed biopsies (log2FC [gene=HMGCS2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=-1.9508]). Noninflamed tissue did not differ significantly from controls (padj [gene=HMGCS2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; padj=0.675]). These contrasts favour local inflammation as the main explanation.",
+        "evidence_ids": [
+          "EV:omics_de:4b4308ba9576",
+          "EV:omics_de:3c17f7959c3b",
+          "EV:omics_de:f9c203f63dc8",
+          "EV:omics_de:d965802705ac"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:omics_de:4b4308ba9576",
+            "field": [
+              "log2fc"
+            ],
+            "display": "1.9681",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:omics_de:3c17f7959c3b",
+            "field": [
+              "padj"
+            ],
+            "display": "0.986",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:omics_de:f9c203f63dc8",
+            "field": [
+              "log2fc"
+            ],
+            "display": "-1.9508",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:omics_de:d965802705ac",
+            "field": [
+              "padj"
+            ],
+            "display": "0.675",
+            "unit": "native"
+          }
+        ]
+      },
+      {
+        "text": "CXCR2 increased in paired inflamed versus noninflamed biopsies (log2FC [gene=CXCR2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=1.6972]). Noninflamed tissue already showed an increase (padj [gene=CXCR2; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; padj=6.23e-8]). AQP8 decreased in paired inflamed versus noninflamed biopsies (log2FC [gene=AQP8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=-2.8835]). Noninflamed tissue already showed a deficit (padj [gene=AQP8; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; padj=0.0184]). The paired changes amplify abnormalities already detectable outside visibly inflamed mucosa.",
+        "evidence_ids": [
+          "EV:omics_de:8110a38ac4fd",
+          "EV:omics_de:cae5dacd356b",
+          "EV:omics_de:ac935cf7a28f",
+          "EV:omics_de:0fe701f62acf"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:omics_de:8110a38ac4fd",
+            "field": [
+              "log2fc"
+            ],
+            "display": "1.6972",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:omics_de:cae5dacd356b",
+            "field": [
+              "padj"
+            ],
+            "display": "6.23e-8",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:omics_de:ac935cf7a28f",
+            "field": [
+              "log2fc"
+            ],
+            "display": "-2.8835",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:omics_de:0fe701f62acf",
+            "field": [
+              "padj"
+            ],
+            "display": "0.0184",
+            "unit": "native"
+          }
+        ]
+      }
+    ],
+    "replication": [
+      {
+        "text": "Independent mucosal proteomics confirmed the increase in S100A8 (protein padj [gene=S100A8; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; padj=3.61e-8]). Independent mucosal proteomics confirmed the decrease in AQP8 (protein padj [gene=AQP8; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; padj=1.08e-7]). Independent mucosal proteomics confirmed the decrease in HMGCS2 (protein padj [gene=HMGCS2; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; padj=1.99e-13]). Independent mucosal proteomics did not confirm the RNA increase for REG1A (protein padj [gene=REG1A; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; padj=0.651]). AQP8 fell significantly across all eight cohorts (pooled log2FC [gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633]). S100A8 rose significantly across all eight cohorts (pooled log2FC [gene=S100A8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.7933]). HMGCS2 fell significantly across all eight cohorts, suggesting reduced epithelial capacity for ketogenesis (pooled log2FC [gene=HMGCS2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.039]). REG1A rose in pooled RNA despite a nonsignificant adult GSE165512 contrast (pooled log2FC [gene=REG1A; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9254]). The Mount Sinai directions for S100A8, AQP8 and HMGCS2 reproduced significantly in the four microarray and three RNA sequencing cohorts. Platform differences make directions easier to compare than magnitudes.",
+        "evidence_ids": [
+          "EV:proteomics_de:6ff831ae12f7",
+          "EV:expression_meta:6ff831ae12f7",
+          "EV:proteomics_de:752c95b3a829",
+          "EV:expression_meta:752c95b3a829",
+          "EV:proteomics_de:f0b27322cee4",
+          "EV:expression_meta:f0b27322cee4",
+          "EV:proteomics_de:e47ac58985af",
+          "EV:expression_meta:e47ac58985af",
+          "EV:omics_de:5311350b3a3b",
+          "EV:omics_de:4a9c6ac0ee05",
+          "EV:omics_de:4c44e948cded",
+          "EV:omics_de:5e000d27b6b4",
+          "EV:omics_de:174dfdd98caa",
+          "EV:omics_de:5bd69662edee",
+          "EV:omics_de:bafc643665fa",
+          "EV:omics_de:efbd5545aa1a",
+          "EV:omics_de:32850137b2cb",
+          "EV:omics_de:5cb9bdcc8ed1",
+          "EV:omics_de:3e18b077f309",
+          "EV:omics_de:c19df566c449",
+          "EV:omics_de:3066a056f6b4",
+          "EV:omics_de:1950c0e9a87d",
+          "EV:omics_de:5738fe16b44f",
+          "EV:omics_de:fc242579944d",
+          "EV:omics_de:ce679ac17163",
+          "EV:omics_de:78e2e7942287",
+          "EV:omics_de:b540cb21ff9a",
+          "EV:omics_de:d4702d716cf5",
+          "EV:omics_de:f7a600120f3b",
+          "EV:omics_de:80a168983baf",
+          "EV:omics_de:52155c9e1f82",
+          "EV:omics_de:90fee4e12d21",
+          "EV:uniprot:ecd65f2d7d91",
+          "EV:omics_de:5ff3be7334d5",
+          "EV:omics_de:4e6d0c1b800d",
+          "EV:omics_de:1b1c32864242",
+          "EV:omics_de:7cf3ec1f98f3",
+          "EV:omics_de:ae957b63fa92",
+          "EV:omics_de:7a2a5004daaf",
+          "EV:omics_de:c46ddf061f3d",
+          "EV:omics_de:351a5b368674"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:proteomics_de:6ff831ae12f7",
+            "field": [
+              "padj"
+            ],
+            "display": "3.61e-8",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:proteomics_de:752c95b3a829",
+            "field": [
+              "padj"
+            ],
+            "display": "1.08e-7",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:proteomics_de:f0b27322cee4",
+            "field": [
+              "padj"
+            ],
+            "display": "1.99e-13",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:proteomics_de:e47ac58985af",
+            "field": [
+              "padj"
+            ],
+            "display": "0.651",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:expression_meta:752c95b3a829",
+            "field": [
+              "log2fc"
+            ],
+            "display": "-5.7633",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:expression_meta:6ff831ae12f7",
+            "field": [
+              "log2fc"
+            ],
+            "display": "4.7933",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:expression_meta:f0b27322cee4",
+            "field": [
+              "log2fc"
+            ],
+            "display": "-4.039",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:expression_meta:e47ac58985af",
+            "field": [
+              "log2fc"
+            ],
+            "display": "4.9254",
+            "unit": "native"
+          }
+        ]
+      }
+    ],
+    "literature": [
+      {
+        "text": "A UC paper links CXCL8 with CXCR1 and CXCR2 through MAPK and NF-kappaB signalling. A circulating protein study associated IL12B with UC occurrence. A paper links CHI3L1 to macrophage pyroptosis via BCAT1 and NF-kappaB. A study proposed IL1B as part of a candidate UC biomarker signature. These observations motivate distinct tests of signalling and biomarker performance.",
+        "evidence_ids": [
+          "EV:literature:c7d52659876e",
+          "EV:literature:c73e5613ede3",
+          "EV:literature:b362caea066b",
+          "EV:literature:1fd9be308744"
+        ],
+        "numeric_claims": []
+      },
+      {
+        "text": "An abstract reports decreased AQP8 expression. The same study reports decreased HMGCS2 expression. A pancolitis report found S100A8 overexpression in both sampled regions. The regional pancolitis signature also included increased MMP3. An abstract reports increased LCN2 in both IBD and colorectal cancer, limiting specificity. A paper links suppression of DUOX2 overexpression with less inflammation and ferroptosis. The shared cancer signal argues for disease controls in diagnostic studies.",
+        "evidence_ids": [
+          "EV:literature:e0d3ee0b1199",
+          "EV:literature:efeabd6a5a0a",
+          "EV:literature:347e445b0c25",
+          "EV:literature:de9d334b7b1c",
+          "EV:literature:633271217ccd",
+          "EV:literature:8e1cd17f4bc3"
+        ],
+        "numeric_claims": []
+      }
+    ],
+    "external": [
+      {
+        "text": "IL12B is an approved UC target and serves as a positive control. TNF is an approved UC target and serves as a positive control. IL23A is an approved UC target and serves as a positive control. JAK1 is an approved UC target and serves as a positive control. ITGB7 is an approved UC target and serves as a positive control. CXCR2 has UC clinical trial precedent and Open Targets genetic association support (genetic score [gene=CXCR2; type=open_targets_association; source=Open Targets Platform; genetic_association=0.8171]). IL12B MR links higher plasma protein to higher UC risk (odds ratio per SD [gene=IL12B; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=1.539]), with IBD GWAS colocalisation and FinnGen replication. Instrument heterogeneity warrants caution despite a positive weighted median estimate. The genetic direction supports IL12B inhibition.",
+        "evidence_ids": [
+          "EV:clinical_indications:9dfc6633064a",
+          "EV:open_targets_assoc:93c96b29b09a",
+          "EV:clinical_indications:da329296dfdf",
+          "EV:open_targets_assoc:132bcf2bf95f",
+          "EV:clinical_indications:97ffcb2862ee",
+          "EV:open_targets_assoc:3fadfb590ce1",
+          "EV:clinical_indications:b9846e425250",
+          "EV:open_targets_assoc:5b5861f38f12",
+          "EV:clinical_indications:b746ae5f0669",
+          "EV:open_targets_assoc:ff65eaa7882f",
+          "EV:clinical_indications:1fce9fb2531f",
+          "EV:open_targets_assoc:7d06375723b1",
+          "EV:mendelian_randomization:9dfc6633064a",
+          "EV:mr_sensitivity:b5d3be36ead2"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:open_targets_assoc:7d06375723b1",
+            "field": [
+              "genetic_association"
+            ],
+            "display": "0.8171",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:mendelian_randomization:9dfc6633064a",
+            "field": [
+              "odds_ratio_per_sd"
+            ],
+            "display": "1.539",
+            "unit": "native"
+          }
+        ]
+      },
+      {
+        "text": "CD274 MR links higher plasma protein to lower UC risk (odds ratio per SD [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.595]), with IBD GWAS colocalisation and FinnGen replication. Instrument heterogeneity tempers the inference despite a negative weighted median estimate. IL10 MR links higher plasma protein to lower UC risk (odds ratio per SD [gene=IL10; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; odds_ratio_per_sd=0.071]), with IBD GWAS colocalisation and FinnGen replication. MGI reports spontaneous or aggravated colitis after loss, consistent with protection. GSDMB MR links higher CEDAR rectal expression to lower UC risk (odds ratio per SD [gene=GSDMB; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; odds_ratio_per_sd=0.885]), with IBD GWAS colocalisation and FinnGen replication. The IBDverse colonocyte estimate also suggests protection, colocalises and replicates in FinnGen. LINC01475 MR links higher GTEx transverse colon expression to higher UC risk (odds ratio per SD [gene=LINC01475; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=colon_tissue; odds_ratio_per_sd=1.426]), with IBD GWAS colocalisation and FinnGen replication. FCGR2A plasma and memory B cell estimates both point toward protection but neither survives correction (plasma q [gene=FCGR2A; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; q=0.916], gut q [gene=FCGR2A; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=gut_cell; q=1]). Only the plasma result carries a FinnGen replication flag. For the protective plasma signals, concordance in gut tissue remains unresolved.",
+        "evidence_ids": [
+          "EV:mendelian_randomization:822a01cbf7e8",
+          "EV:mr_sensitivity:27fd0fb9cfeb",
+          "EV:mendelian_randomization:dddeb2e6c55d",
+          "EV:mouse_colitis:dddeb2e6c55d",
+          "EV:mendelian_randomization_gut:01fdbc39a39c",
+          "EV:mendelian_randomization_gut:a6315ee4bded",
+          "EV:mendelian_randomization_gut:e0a4e754da38",
+          "EV:mendelian_randomization:532320c14455",
+          "EV:mendelian_randomization_gut:6eaf776adbcb"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+            "field": [
+              "odds_ratio_per_sd"
+            ],
+            "display": "0.595",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:mendelian_randomization:dddeb2e6c55d",
+            "field": [
+              "odds_ratio_per_sd"
+            ],
+            "display": "0.071",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:mendelian_randomization_gut:01fdbc39a39c",
+            "field": [
+              "odds_ratio_per_sd"
+            ],
+            "display": "0.885",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:mendelian_randomization_gut:e0a4e754da38",
+            "field": [
+              "odds_ratio_per_sd"
+            ],
+            "display": "1.426",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:mendelian_randomization:532320c14455",
+            "field": [
+              "q"
+            ],
+            "display": "0.916",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:mendelian_randomization_gut:6eaf776adbcb",
+            "field": [
+              "q"
+            ],
+            "display": "1",
+            "unit": "native"
+          }
+        ]
+      }
+    ],
+    "cells": [
+      {
+        "text": "CXCR2 maps to T and NK cells in Smillie and GSE282122 but to myeloid cells in Garrido-Trigo and Gubatan. Composition adjustment indicates partial dependence on cell mixture (adjusted log2FC [gene=CXCR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4409]). CXCR1 maps to T and NK cells in Smillie and GSE282122 but to myeloid cells in Garrido-Trigo and Gubatan. Composition adjustment indicates partial dependence on cell mixture (adjusted log2FC [gene=CXCR1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.5702]). Deconvolved Visium assigns CXCR2 mainly to neutrophils with neutrophil enrichment around high spots. Inflamed Xenium cells support neutrophil attribution. Deconvolved Visium assigns CXCR1 mainly to neutrophils with neutrophil enrichment around high spots. Inflamed Xenium cells support neutrophil attribution. Neutrophil capture matters when interpreting the apparent lymphocyte signature.",
+        "evidence_ids": [
+          "EV:sc_summary:1fce9fb2531f",
+          "EV:composition_effect:1fce9fb2531f",
+          "EV:sc_summary:450a602fd6f8",
+          "EV:composition_effect:450a602fd6f8",
+          "EV:spatial_visium_cell:1fce9fb2531f",
+          "EV:spatial_summary:1fce9fb2531f",
+          "EV:spatial_visium_cell:450a602fd6f8",
+          "EV:spatial_summary:450a602fd6f8"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:composition_effect:1fce9fb2531f",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "0.4409",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:composition_effect:450a602fd6f8",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "0.5702",
+            "unit": "native"
+          }
+        ]
+      },
+      {
+        "text": "CXCL8 shows myeloid dominance in Smillie, Garrido-Trigo, Gubatan and GSE282122. Composition adjustment suggests a predominantly compositional signal (adjusted log2FC [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.3169]). S100A8 shows myeloid dominance in Smillie, Garrido-Trigo, Gubatan and GSE282122. Composition adjustment indicates partial dependence on cell mixture (adjusted log2FC [gene=S100A8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.9231]). IL1B shows myeloid dominance in Smillie, Garrido-Trigo, Gubatan and GSE282122. Composition adjustment suggests a predominantly compositional signal (adjusted log2FC [gene=IL1B; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.2069]). TNF maps to T and NK cells in Smillie without a replication call. Composition adjustment suggests a predominantly compositional signal (adjusted log2FC [gene=TNF; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=-0.1532]). Activation can increase lineage scores and cause overcorrection. Attenuation alone cannot establish pure influx.",
+        "evidence_ids": [
+          "EV:sc_summary:1e78b2f07f0c",
+          "EV:composition_effect:1e78b2f07f0c",
+          "EV:sc_summary:6ff831ae12f7",
+          "EV:composition_effect:6ff831ae12f7",
+          "EV:sc_summary:8fc39aea69af",
+          "EV:composition_effect:8fc39aea69af",
+          "EV:sc_summary:da329296dfdf",
+          "EV:composition_effect:da329296dfdf"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:composition_effect:1e78b2f07f0c",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "0.3169",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:composition_effect:6ff831ae12f7",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "0.9231",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:composition_effect:8fc39aea69af",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "0.2069",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:composition_effect:da329296dfdf",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "-0.1532",
+            "unit": "native"
+          }
+        ]
+      },
+      {
+        "text": "OSM maps to T and NK cells in Smillie and GSE282122 but to myeloid cells in Garrido-Trigo and Gubatan. Composition adjustment indicates partial dependence on cell mixture (adjusted log2FC [gene=OSM; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4087]). OSMR shows stromal dominance in Smillie, Garrido-Trigo, Gubatan and GSE282122. Composition adjustment indicates partial dependence on cell mixture (adjusted log2FC [gene=OSMR; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.2528]). AQP8 shows epithelial dominance in Smillie, Garrido-Trigo, Gubatan and GSE282122. Composition adjustment supports an intrinsic decrease (adjusted log2FC [gene=AQP8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=-2.1343]). Deconvolved Visium assigns AQP8 mainly to epithelium with epithelial enrichment around high spots. Xenium confirms epithelial attribution. The stable stromal receptor assignment makes fibroblasts a plausible compartment for perturbation. Epithelial AQP8 provides a separate readout of tissue injury.",
+        "evidence_ids": [
+          "EV:sc_summary:59a56a600884",
+          "EV:composition_effect:59a56a600884",
+          "EV:sc_summary:9dbbfc64540a",
+          "EV:composition_effect:9dbbfc64540a",
+          "EV:sc_summary:752c95b3a829",
+          "EV:composition_effect:752c95b3a829",
+          "EV:spatial_visium_cell:752c95b3a829",
+          "EV:spatial_summary:752c95b3a829"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:composition_effect:59a56a600884",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "0.4087",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:composition_effect:9dbbfc64540a",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "0.2528",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:composition_effect:752c95b3a829",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "-2.1343",
+            "unit": "native"
+          }
+        ]
+      }
+    ],
+    "spatial": [
+      {
+        "text": "Deconvolved Visium assigns CXCL8 mainly to neutrophils with neutrophil enrichment around high spots. Deconvolved Visium assigns S100A8 mainly to neutrophils with neutrophil enrichment around high spots. Deconvolved Visium assigns OSM mainly to neutrophils with neutrophil enrichment around high spots. Xenium gives myeloid cells a slight edge over neutrophils. Deconvolved Visium assigns IL1B mainly to neutrophils with neutrophil enrichment around high spots. Xenium favours myeloid cells. Deconvolved Visium assigns TNF mainly to B cells with neutrophil enrichment around high spots. Xenium instead favours T and NK cells followed by myeloid cells. For TNF the spot mixture and single-cell assignments disagree, so the source remains uncertain.",
+        "evidence_ids": [
+          "EV:spatial_visium_cell:1e78b2f07f0c",
+          "EV:spatial_visium_cell:6ff831ae12f7",
+          "EV:spatial_visium_cell:59a56a600884",
+          "EV:spatial_summary:59a56a600884",
+          "EV:spatial_visium_cell:8fc39aea69af",
+          "EV:spatial_summary:8fc39aea69af",
+          "EV:spatial_visium_cell:da329296dfdf",
+          "EV:spatial_summary:da329296dfdf"
+        ],
+        "numeric_claims": []
+      },
+      {
+        "text": "Deconvolved Visium assigns AQP8 mainly to epithelium with epithelial enrichment around high spots. Xenium confirms epithelial attribution. Deconvolved Visium assigns HMGCS2 mainly to epithelium with epithelial, eosinophil, plasma enrichment around high spots. Deconvolved Visium assigns OSMR mainly to smooth muscle with smooth muscle enrichment around high spots. OSMR shows stromal dominance in Smillie, Garrido-Trigo, Gubatan and GSE282122. Composition adjustment indicates partial dependence on cell mixture (adjusted log2FC [gene=OSMR; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.2528]). The smooth muscle assignment narrows the broad stromal signal but cannot establish which stromal cells respond.",
+        "evidence_ids": [
+          "EV:spatial_visium_cell:752c95b3a829",
+          "EV:spatial_summary:752c95b3a829",
+          "EV:spatial_visium_cell:f0b27322cee4",
+          "EV:spatial_visium_cell:9dbbfc64540a",
+          "EV:sc_summary:9dbbfc64540a",
+          "EV:composition_effect:9dbbfc64540a"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:composition_effect:9dbbfc64540a",
+            "field": [
+              "adjusted_log2fc"
+            ],
+            "display": "0.2528",
+            "unit": "native"
+          }
+        ]
+      }
+    ],
+    "pathways": [
+      {
+        "text": "PROGENy inferred increased TNFa, NFkB, JAK-STAT, TGFb and MAPK activity in every cohort. CollecTRI also inferred consistent AP1 and ATF3 activation. Broad coactivation gives limited guidance about which signal initiates disease.",
+        "evidence_ids": [
+          "EV:pathway_activity:354d06d55f30",
+          "EV:pathway_activity:83609ee9d45c",
+          "EV:pathway_activity:857e4a238866",
+          "EV:pathway_activity:c1edd8eab753",
+          "EV:pathway_activity:760b4b053494",
+          "EV:tf_activity:a75555334464",
+          "EV:tf_activity:120b80784c88"
+        ],
+        "numeric_claims": []
+      },
+      {
+        "text": "Gubatan co-expression pairs Monocyte-derived macrophage cells expressing TNF with Neutrophil CXCR4 cells expressing TNFRSF1B. The score rose in inflamed mucosa. Gubatan co-expression pairs MDC cells expressing IL23A with CD4 IL17 T Cell cells expressing IL12RB1. The score rose in inflamed mucosa. TNF is an approved UC target and serves as a positive control. IL23A is an approved UC target and serves as a positive control. These pairs place established therapeutic axes in specific cellular contexts.",
+        "evidence_ids": [
+          "EV:communication:d026d6f8640a",
+          "EV:communication:e72468ffc890",
+          "EV:clinical_indications:da329296dfdf",
+          "EV:open_targets_assoc:132bcf2bf95f",
+          "EV:clinical_indications:97ffcb2862ee",
+          "EV:open_targets_assoc:3fadfb590ce1"
+        ],
+        "numeric_claims": []
+      },
+      {
+        "text": "Gubatan co-expression pairs Neutrophil CXCR4 cells expressing CXCL8 with Neutrophil PADI4 cells expressing CXCR2. The score rose in inflamed mucosa. Gubatan co-expression pairs Neutrophil CXCR4 cells expressing CXCL8 with Neutrophil PADI4 cells expressing CXCR1. The score rose in inflamed mucosa. Gubatan co-expression pairs Neutrophil CXCR4 cells expressing CXCL8 with ACKR1 endothelial cells expressing ACKR1. The score rose in inflamed mucosa. Gubatan co-expression pairs Inflammatory fibroblast cells expressing CXCL1 with ACKR1 endothelial cells expressing ACKR1. The score rose in inflamed mucosa. Gubatan co-expression pairs Neutrophil OSM cells expressing OSM with Inflammatory fibroblast cells expressing OSMR. The score declined slightly in inflamed mucosa. CXCR2 has UC clinical trial precedent and Open Targets genetic association support (genetic score [gene=CXCR2; type=open_targets_association; source=Open Targets Platform; genetic_association=0.8171]). The neutrophil and endothelial circuits merit functional testing. The OSM to OSMR pair offers little evidence for increased coupling. Co-expression cannot establish signalling.",
+        "evidence_ids": [
+          "EV:communication:5e24424d19bf",
+          "EV:communication:38f142b0e549",
+          "EV:communication:c62b6bd3666d",
+          "EV:communication:80c65b5ce89d",
+          "EV:communication:c102cf9896b1",
+          "EV:clinical_indications:1fce9fb2531f",
+          "EV:open_targets_assoc:7d06375723b1"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:open_targets_assoc:7d06375723b1",
+            "field": [
+              "genetic_association"
+            ],
+            "display": "0.8171",
+            "unit": "native"
+          }
+        ]
+      }
+    ],
+    "treatment": [
+      {
+        "text": "OSM at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000264]), no significant difference for placebo (UNIFI) (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.116]), an increase for corticosteroids (PROTECT) (BH padj [gene=OSM; type=treatment_response; source=ANALYSIS:treatment; arms.corticosteroids (PROTECT).padj=0.0382]). OSMR at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [gene=OSMR; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.000648]), no significant difference for placebo (UNIFI) (BH padj [gene=OSMR; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.065]). TREM1 at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [gene=TREM1; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000474]), an increase for placebo (UNIFI) (BH padj [gene=TREM1; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0234]). IL11 at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [gene=IL11; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=3.68e-8]), an increase for placebo (UNIFI) (BH padj [gene=IL11; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0133]). CXCR2 at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.00000969]), an increase for placebo (UNIFI) (BH padj [gene=CXCR2; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0126]). S100A8 at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [gene=S100A8; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.000221]), an increase for placebo (UNIFI) (BH padj [gene=S100A8; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00722]). IL23A at baseline in nonresponders versus responders showed no significant difference for ustekinumab (BH padj [gene=IL23A; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.977]). ITGB7 at baseline in nonresponders versus responders showed no significant difference for vedolizumab (BH padj [gene=ITGB7; type=treatment_response; source=ANALYSIS:treatment; arms.vedolizumab.padj=0.995]). NFkB activity at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000484]), an increase for placebo (UNIFI) (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00608]). Shared UNIFI placebo associations favour general severity for NFkB, IL11, TREM1, CXCR2 and S100A8. OSM and OSMR warrant interaction tests before any claim of drug specificity.",
+        "evidence_ids": [
+          "EV:treatment_response:59a56a600884",
+          "EV:treatment_response:9dbbfc64540a",
+          "EV:treatment_response:cf67e67b4e3b",
+          "EV:treatment_response:618a7a503c7f",
+          "EV:treatment_response:1fce9fb2531f",
+          "EV:treatment_response:6ff831ae12f7",
+          "EV:treatment_response:97ffcb2862ee",
+          "EV:treatment_response:b746ae5f0669",
+          "EV:response_pathway:eff997b3c38c"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:treatment_response:59a56a600884",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.0000264",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:59a56a600884",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.116",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:59a56a600884",
+            "field": [
+              "arms",
+              "corticosteroids (PROTECT)",
+              "padj"
+            ],
+            "display": "0.0382",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:9dbbfc64540a",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.000648",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:9dbbfc64540a",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.065",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:cf67e67b4e3b",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.0000474",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:cf67e67b4e3b",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.0234",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:618a7a503c7f",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "3.68e-8",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:618a7a503c7f",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.0133",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:1fce9fb2531f",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.00000969",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:1fce9fb2531f",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.0126",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:6ff831ae12f7",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.000221",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:6ff831ae12f7",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.00722",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:97ffcb2862ee",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.977",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:b746ae5f0669",
+            "field": [
+              "arms",
+              "vedolizumab",
+              "padj"
+            ],
+            "display": "0.995",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:eff997b3c38c",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.0000484",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:eff997b3c38c",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.00608",
+            "unit": "native"
+          }
+        ]
+      },
+      {
+        "text": "TNFa activity at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000484]), an increase for golimumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.golimumab.padj=0.0272]), an increase for infliximab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.infliximab.padj=0.000294]), an increase for vedolizumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.vedolizumab.padj=0.0157]), an increase for placebo (UNIFI) (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00608]), no significant difference for placebo (PURSUIT) (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (PURSUIT).padj=0.932]), no significant difference for etrolizumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.etrolizumab.padj=0.784]), no significant difference for infliximab (ACT1) (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.infliximab (ACT1).padj=0.203]), no significant difference for placebo (ACT1) (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (ACT1).padj=0.78]), an increase for corticosteroids (PROTECT) (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.corticosteroids (PROTECT).padj=0.00174]), no significant difference for aminosalicylate (PROTECT) (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.5-ASA (PROTECT).padj=0.414]). JAK-STAT activity at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0124]), an increase for infliximab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.infliximab.padj=0.0284]), no significant difference for placebo (UNIFI) (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0543]). TGFb activity at baseline in nonresponders versus responders showed an increase for ustekinumab (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.000493]), an increase for placebo (UNIFI) (BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00984]). CXCL8 at baseline in nonresponders versus responders showed no significant difference for golimumab (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.golimumab.padj=0.994]), no significant difference for infliximab (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.infliximab.padj=0.15]), no significant difference for vedolizumab (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.vedolizumab.padj=0.337]), no significant difference for etrolizumab (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.etrolizumab.padj=0.935]), no significant difference for infliximab (ACT1) (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.infliximab (ACT1).padj=0.379]), no significant difference for aminosalicylate (PROTECT) (BH padj [gene=CXCL8; type=treatment_response; source=ANALYSIS:treatment; arms.5-ASA (PROTECT).padj=0.874]). Shared placebo effects and inconsistent infliximab results limit drug-specific interpretation. These are associations with nonresponse.",
+        "evidence_ids": [
+          "EV:response_pathway:fc27db5790e8",
+          "EV:response_pathway:c77a5b95ab65",
+          "EV:response_pathway:4331af1da225",
+          "EV:treatment_response:1e78b2f07f0c"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.0000484",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "golimumab",
+              "padj"
+            ],
+            "display": "0.0272",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "infliximab",
+              "padj"
+            ],
+            "display": "0.000294",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "vedolizumab",
+              "padj"
+            ],
+            "display": "0.0157",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.00608",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "placebo (PURSUIT)",
+              "padj"
+            ],
+            "display": "0.932",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "etrolizumab",
+              "padj"
+            ],
+            "display": "0.784",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "infliximab (ACT1)",
+              "padj"
+            ],
+            "display": "0.203",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "placebo (ACT1)",
+              "padj"
+            ],
+            "display": "0.78",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "corticosteroids (PROTECT)",
+              "padj"
+            ],
+            "display": "0.00174",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:fc27db5790e8",
+            "field": [
+              "arms",
+              "5-ASA (PROTECT)",
+              "padj"
+            ],
+            "display": "0.414",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:c77a5b95ab65",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.0124",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:c77a5b95ab65",
+            "field": [
+              "arms",
+              "infliximab",
+              "padj"
+            ],
+            "display": "0.0284",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:c77a5b95ab65",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.0543",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:4331af1da225",
+            "field": [
+              "arms",
+              "ustekinumab",
+              "padj"
+            ],
+            "display": "0.000493",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:response_pathway:4331af1da225",
+            "field": [
+              "arms",
+              "placebo (UNIFI)",
+              "padj"
+            ],
+            "display": "0.00984",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+            "field": [
+              "arms",
+              "golimumab",
+              "padj"
+            ],
+            "display": "0.994",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+            "field": [
+              "arms",
+              "infliximab",
+              "padj"
+            ],
+            "display": "0.15",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+            "field": [
+              "arms",
+              "vedolizumab",
+              "padj"
+            ],
+            "display": "0.337",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+            "field": [
+              "arms",
+              "etrolizumab",
+              "padj"
+            ],
+            "display": "0.935",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+            "field": [
+              "arms",
+              "infliximab (ACT1)",
+              "padj"
+            ],
+            "display": "0.379",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:treatment_response:1e78b2f07f0c",
+            "field": [
+              "arms",
+              "5-ASA (PROTECT)",
+              "padj"
+            ],
+            "display": "0.874",
+            "unit": "native"
+          }
+        ]
+      }
+    ],
+    "discovery": [
+      {
+        "gene": "CHRDL2",
+        "text": "CHRDL2 has predicted antibody tractability, no clinical drug in the screen and a partly composition-dependent increase (cohorts up [gene=CHRDL2; type=discovery_profile; source=ANALYSIS:discovery; cohorts_up=7]). Smillie, Garrido-Trigo, Gubatan and GSE282122 agree on stroma. CHRDL2 lacks a strong constraint flag but normal proteomics detects it in vital organs (organs detected [gene=CHRDL2; type=normal_tissue_proteome; source=DATASET:GTEX_PROTEOME; vital_organs_where_detected=6]). AlphaFold monomer cavities establish shape alone, leaving binding and safety unresolved. Test whether perturbing stromal CHRDL2 changes epithelial repair in coculture and assess systemic exposure before considering blockade.",
+        "evidence_ids": [
+          "EV:discovery_profile:c77baf64a62b",
+          "EV:sc_summary:c77baf64a62b",
+          "EV:normal_tissue_proteome:c77baf64a62b",
+          "EV:target_safety:c77baf64a62b",
+          "EV:protein_structure:c77baf64a62b"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:discovery_profile:c77baf64a62b",
+            "field": [
+              "cohorts_up"
+            ],
+            "display": "7",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:normal_tissue_proteome:c77baf64a62b",
+            "field": [
+              "vital_organs_where_detected"
+            ],
+            "display": "6",
+            "unit": "native"
+          }
+        ]
+      },
+      {
+        "gene": "CPXM1",
+        "text": "CPXM1 has predicted antibody tractability, no clinical drug in the screen and a partly composition-dependent increase (cohorts up [gene=CPXM1; type=discovery_profile; source=ANALYSIS:discovery; cohorts_up=7]). Smillie, Garrido-Trigo and GSE282122 favour stroma but Gubatan favours epithelium. CPXM1 lacks a strong constraint flag but normal proteomics detects it in vital organs (organs detected [gene=CPXM1; type=normal_tissue_proteome; source=DATASET:GTEX_PROTEOME; vital_organs_where_detected=10]). AlphaFold monomer cavities establish shape alone, leaving binding and safety unresolved. Localise CPXM1 in paired biopsies before comparing stromal and epithelial perturbations. A beneficial intervention direction remains unknown.",
+        "evidence_ids": [
+          "EV:discovery_profile:79bd85b07bd0",
+          "EV:sc_summary:79bd85b07bd0",
+          "EV:normal_tissue_proteome:79bd85b07bd0",
+          "EV:target_safety:79bd85b07bd0",
+          "EV:protein_structure:79bd85b07bd0"
+        ],
+        "numeric_claims": [
+          {
+            "evidence_id": "EV:discovery_profile:79bd85b07bd0",
+            "field": [
+              "cohorts_up"
+            ],
+            "display": "7",
+            "unit": "native"
+          },
+          {
+            "evidence_id": "EV:normal_tissue_proteome:79bd85b07bd0",
+            "field": [
+              "vital_organs_where_detected"
+            ],
+            "display": "10",
+            "unit": "native"
+          }
+        ]
+      }
+    ],
+    "integration": [
+      {
+        "text": "CXCR2 combines reproducible induction, genetic association and a plausible neutrophil circuit. Cell influx could still explain much of the ligand signal. IL12B has a clearer intervention direction because plasma genetics agrees with clinical targeting.",
+        "evidence_ids": [
+          "EV:expression_meta:1fce9fb2531f",
+          "EV:omics_de:7952e2d09dbe",
+          "EV:omics_de:002d3e0f3170",
+          "EV:omics_de:1fd1de79ac11",
+          "EV:omics_de:0c7d73d2f182",
+          "EV:omics_de:8e805f351f7a",
+          "EV:omics_de:452347e79ddf",
+          "EV:omics_de:1b5ba8776dc3",
+          "EV:omics_de:a51ff376f3d0",
+          "EV:expression_adjusted:1fce9fb2531f",
+          "EV:clinical_indications:1fce9fb2531f",
+          "EV:open_targets_assoc:7d06375723b1",
+          "EV:sc_summary:1e78b2f07f0c",
+          "EV:composition_effect:1e78b2f07f0c",
+          "EV:spatial_visium_cell:1fce9fb2531f",
+          "EV:spatial_summary:1fce9fb2531f",
+          "EV:communication:5e24424d19bf",
+          "EV:mendelian_randomization:9dfc6633064a",
+          "EV:mr_sensitivity:b5d3be36ead2",
+          "EV:clinical_indications:9dfc6633064a",
+          "EV:open_targets_assoc:93c96b29b09a"
+        ],
+        "numeric_claims": []
+      },
+      {
+        "text": "Protein confirmation favours S100A8 and AQP8 over REG1A for monitoring. Protective CD274 genetics warns against inferring benefit from inhibition. Discordant lineage calls for LAX1 and HAPLN3 reduce confidence in cell-specific intervention.",
+        "evidence_ids": [
+          "EV:proteomics_de:e47ac58985af",
+          "EV:expression_meta:e47ac58985af",
+          "EV:proteomics_de:6ff831ae12f7",
+          "EV:expression_meta:6ff831ae12f7",
+          "EV:proteomics_de:752c95b3a829",
+          "EV:expression_meta:752c95b3a829",
+          "EV:sc_summary:752c95b3a829",
+          "EV:composition_effect:752c95b3a829",
+          "EV:mendelian_randomization:822a01cbf7e8",
+          "EV:mr_sensitivity:27fd0fb9cfeb",
+          "EV:discovery_profile:f6931f7fe14d",
+          "EV:sc_summary:f6931f7fe14d",
+          "EV:discovery_profile:ae18b478b4e8",
+          "EV:sc_summary:ae18b478b4e8"
+        ],
+        "numeric_claims": []
+      }
+    ]
+  },
+  "targets": [
+    {
+      "gene": "IL12B",
+      "category": "target",
+      "rationale": "Approved UC positive control. Replicated risk direction and circulating protein evidence outweigh modest biopsy prioritisation.",
+      "evidence_ids": [
+        "EV:clinical_indications:9dfc6633064a",
+        "EV:open_targets_assoc:93c96b29b09a",
+        "EV:mendelian_randomization:9dfc6633064a",
+        "EV:mr_sensitivity:b5d3be36ead2",
+        "EV:literature:c73e5613ede3"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "TNF",
+      "category": "target",
+      "rationale": "Approved UC positive control with a macrophage circuit despite uncertain spatial attribution.",
+      "evidence_ids": [
+        "EV:clinical_indications:da329296dfdf",
+        "EV:open_targets_assoc:132bcf2bf95f",
+        "EV:communication:d026d6f8640a",
+        "EV:spatial_visium_cell:da329296dfdf",
+        "EV:spatial_summary:da329296dfdf"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL23A",
+      "category": "target",
+      "rationale": "Approved UC positive control supported by a dendritic cell to T cell hypothesis.",
+      "evidence_ids": [
+        "EV:clinical_indications:97ffcb2862ee",
+        "EV:open_targets_assoc:3fadfb590ce1",
+        "EV:communication:e72468ffc890"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "JAK1",
+      "category": "target",
+      "rationale": "Approved UC positive control retained for clinical precedent.",
+      "evidence_ids": [
+        "EV:clinical_indications:b9846e425250",
+        "EV:open_targets_assoc:5b5861f38f12"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "ITGB7",
+      "category": "target",
+      "rationale": "Approved UC positive control prioritised on clinical evidence.",
+      "evidence_ids": [
+        "EV:clinical_indications:b746ae5f0669",
+        "EV:open_targets_assoc:ff65eaa7882f"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CXCR2",
+      "category": "target_and_biomarker",
+      "rationale": "Clinical investigation and genetics justify perturbation, while neutrophil enrichment limits interpretation of bulk induction.",
+      "evidence_ids": [
+        "EV:clinical_indications:1fce9fb2531f",
+        "EV:open_targets_assoc:7d06375723b1",
+        "EV:expression_meta:1fce9fb2531f",
+        "EV:omics_de:7952e2d09dbe",
+        "EV:omics_de:002d3e0f3170",
+        "EV:omics_de:1fd1de79ac11",
+        "EV:omics_de:0c7d73d2f182",
+        "EV:omics_de:8e805f351f7a",
+        "EV:omics_de:452347e79ddf",
+        "EV:omics_de:1b5ba8776dc3",
+        "EV:omics_de:a51ff376f3d0",
+        "EV:expression_adjusted:1fce9fb2531f",
+        "EV:sc_summary:1fce9fb2531f",
+        "EV:composition_effect:1fce9fb2531f",
+        "EV:spatial_visium_cell:1fce9fb2531f",
+        "EV:spatial_summary:1fce9fb2531f"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL10",
+      "category": "target",
+      "rationale": "Replicated protective plasma direction and mouse loss phenotypes favour preserving activity.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:dddeb2e6c55d",
+        "EV:mouse_colitis:dddeb2e6c55d"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "GSDMB",
+      "category": "target",
+      "rationale": "Concordant protective gut tissue and colonocyte signals warrant testing enhancement.",
+      "evidence_ids": [
+        "EV:mendelian_randomization_gut:01fdbc39a39c",
+        "EV:mendelian_randomization_gut:a6315ee4bded"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CD274",
+      "category": "target",
+      "rationale": "Investigate preservation of activity given protective plasma genetics and instrument heterogeneity.",
+      "evidence_ids": [
+        "EV:mendelian_randomization:822a01cbf7e8",
+        "EV:mr_sensitivity:27fd0fb9cfeb"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "S100A8",
+      "category": "biomarker",
+      "rationale": "Protein replication supports monitoring inflammatory influx despite composition dependence.",
+      "evidence_ids": [
+        "EV:expression_meta:6ff831ae12f7",
+        "EV:omics_de:32850137b2cb",
+        "EV:omics_de:5cb9bdcc8ed1",
+        "EV:omics_de:3e18b077f309",
+        "EV:omics_de:c19df566c449",
+        "EV:omics_de:3066a056f6b4",
+        "EV:omics_de:1950c0e9a87d",
+        "EV:omics_de:5738fe16b44f",
+        "EV:omics_de:fc242579944d",
+        "EV:proteomics_de:6ff831ae12f7",
+        "EV:sc_summary:6ff831ae12f7",
+        "EV:composition_effect:6ff831ae12f7"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "AQP8",
+      "category": "biomarker",
+      "rationale": "Protein confirmation and intrinsic epithelial loss support injury monitoring.",
+      "evidence_ids": [
+        "EV:expression_meta:752c95b3a829",
+        "EV:omics_de:5311350b3a3b",
+        "EV:omics_de:4a9c6ac0ee05",
+        "EV:omics_de:4c44e948cded",
+        "EV:omics_de:5e000d27b6b4",
+        "EV:omics_de:174dfdd98caa",
+        "EV:omics_de:5bd69662edee",
+        "EV:omics_de:bafc643665fa",
+        "EV:omics_de:efbd5545aa1a",
+        "EV:proteomics_de:752c95b3a829",
+        "EV:sc_summary:752c95b3a829",
+        "EV:composition_effect:752c95b3a829"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "HMGCS2",
+      "category": "biomarker",
+      "rationale": "Protein loss and paired local suppression favour a metabolic injury marker.",
+      "evidence_ids": [
+        "EV:expression_meta:f0b27322cee4",
+        "EV:omics_de:ce679ac17163",
+        "EV:omics_de:78e2e7942287",
+        "EV:omics_de:b540cb21ff9a",
+        "EV:omics_de:d4702d716cf5",
+        "EV:omics_de:f7a600120f3b",
+        "EV:omics_de:80a168983baf",
+        "EV:omics_de:52155c9e1f82",
+        "EV:omics_de:90fee4e12d21",
+        "EV:uniprot:ecd65f2d7d91",
+        "EV:proteomics_de:f0b27322cee4",
+        "EV:omics_de:f9c203f63dc8",
+        "EV:omics_de:d965802705ac"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CXCL8",
+      "category": "biomarker",
+      "rationale": "The composition-sensitive chemokine signal favours an inflammation readout.",
+      "evidence_ids": [
+        "EV:expression_meta:1e78b2f07f0c",
+        "EV:omics_de:98abf339e651",
+        "EV:omics_de:f31fe39d23d0",
+        "EV:omics_de:19a47932181b",
+        "EV:omics_de:37f3998bb459",
+        "EV:omics_de:f9ae921fbe85",
+        "EV:omics_de:f8e1fa581e76",
+        "EV:omics_de:37aea71759e6",
+        "EV:omics_de:584ac2c3b59b",
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:composition_effect:1e78b2f07f0c",
+        "EV:literature:c7d52659876e"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CXCR1",
+      "category": "target_and_biomarker",
+      "rationale": "Test the neutrophil receptor circuit while treating tissue abundance as mixture sensitive.",
+      "evidence_ids": [
+        "EV:communication:38f142b0e549",
+        "EV:sc_summary:450a602fd6f8",
+        "EV:composition_effect:450a602fd6f8",
+        "EV:spatial_visium_cell:450a602fd6f8",
+        "EV:spatial_summary:450a602fd6f8"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "category": "biomarker",
+      "rationale": "Mixed cellular attribution favours measuring inflammatory burden over inferring causality.",
+      "evidence_ids": [
+        "EV:sc_summary:59a56a600884",
+        "EV:composition_effect:59a56a600884",
+        "EV:spatial_visium_cell:59a56a600884",
+        "EV:spatial_summary:59a56a600884",
+        "EV:communication:c102cf9896b1"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "OSMR",
+      "category": "target",
+      "rationale": "Replicated stromal localisation warrants a receptor perturbation test despite little change in coupling.",
+      "evidence_ids": [
+        "EV:sc_summary:9dbbfc64540a",
+        "EV:composition_effect:9dbbfc64540a",
+        "EV:communication:c102cf9896b1"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CHI3L1",
+      "category": "target",
+      "rationale": "The reported pyroptosis mechanism motivates testing macrophage dependence.",
+      "evidence_ids": [
+        "EV:literature:b362caea066b"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "IL1B",
+      "category": "biomarker",
+      "rationale": "A proposed signature and myeloid localisation support monitoring with cell composition controls.",
+      "evidence_ids": [
+        "EV:sc_summary:8fc39aea69af",
+        "EV:composition_effect:8fc39aea69af",
+        "EV:literature:1fd9be308744",
+        "EV:spatial_visium_cell:8fc39aea69af",
+        "EV:spatial_summary:8fc39aea69af"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CHRDL2",
+      "category": "target",
+      "rationale": "Exploratory: consistent stromal attribution supports perturbation, with vital-organ exposure requiring review.",
+      "evidence_ids": [
+        "EV:discovery_profile:c77baf64a62b",
+        "EV:sc_summary:c77baf64a62b",
+        "EV:normal_tissue_proteome:c77baf64a62b",
+        "EV:target_safety:c77baf64a62b",
+        "EV:protein_structure:c77baf64a62b"
+      ],
+      "numeric_claims": []
+    },
+    {
+      "gene": "CPXM1",
+      "category": "target",
+      "rationale": "Exploratory: predicted antibody tractability warrants testing after resolving discordant epithelial attribution.",
+      "evidence_ids": [
+        "EV:discovery_profile:79bd85b07bd0",
+        "EV:sc_summary:79bd85b07bd0",
+        "EV:normal_tissue_proteome:79bd85b07bd0",
+        "EV:target_safety:79bd85b07bd0",
+        "EV:protein_structure:79bd85b07bd0"
+      ],
+      "numeric_claims": []
+    }
+  ],
+  "limitations": [
+    {
+      "text": "Clinical precedent and replicated genetic direction receive more weight for interventions than bulk expression. Independent protein support receives extra weight for biomarkers."
+    },
+    {
+      "text": "CXCR2 lacked suitable plasma and gut instruments. Untested exposures do not establish absence of effect. Plasma and mucosal exposures are distinct."
+    },
+    {
+      "text": "The direct literature subset was sparse for CXCR2 and OSM. A retrieved OSM biomarker sentence lacked verified gene linkage."
+    },
+    {
+      "text": "The adalimumab atlas returned no significant OSM cell-state contrast. Neither cell mixtures nor placebo comparisons establish treatment interactions."
+    },
+    {
+      "text": "The expression-led CHRDL2 and CPXM1 hypotheses lack clinical drugs in the screen. Predicted tractability does not establish safety or efficacy."
+    }
+  ]
+}

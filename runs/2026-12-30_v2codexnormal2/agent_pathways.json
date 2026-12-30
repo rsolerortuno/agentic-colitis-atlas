@@ -1,0 +1,190 @@
+{
+  "agent": "pathway-agent",
+  "findings": [
+    {
+      "role": "pathway",
+      "statement": "Inferred JAK-STAT pathway activity increased significantly in every biopsy cohort. The number of cohorts with an increase was [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:857e4a238866"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:857e4a238866",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred NFkB pathway activity increased significantly in every biopsy cohort. The number of cohorts with an increase was [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:83609ee9d45c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:83609ee9d45c",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred TNFa pathway activity increased significantly in every biopsy cohort. The number of cohorts with an increase was [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:354d06d55f30"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:354d06d55f30",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "CEBPB",
+      "role": "pathway",
+      "statement": "Inferred CEBPB transcription factor activity increased significantly in every biopsy cohort. The number of cohorts with an increase was [type=tf_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:tf_activity:542343dc839a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tf_activity:542343dc839a",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Hypoxia, EGFR, MAPK, PI3K and TGFb activity also increased significantly in every cohort, suggesting that replication alone cannot isolate a specific inflammatory driver.",
+      "evidence_ids": [
+        "EV:pathway_activity:6bce27c2d6df",
+        "EV:pathway_activity:2dff0fb8bf66",
+        "EV:pathway_activity:760b4b053494",
+        "EV:pathway_activity:3eaa6c455429",
+        "EV:pathway_activity:c1edd8eab753"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "OSM",
+      "role": "mechanism",
+      "statement": "OSM–IL6ST co-expression with LP fibroblasts was lower in inflamed than uninflamed mucosa for Neutrophil OSM senders but higher for Neutrophil PADI4 senders. In Gubatan, the neutrophil share of inflamed OSM transcripts was [gene=OSM; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92].",
+      "evidence_ids": [
+        "EV:communication:df2dc588b586",
+        "EV:communication:4d0d45341a1c",
+        "EV:sc_summary:59a56a600884"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:59a56a600884",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.92",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCL8",
+      "role": "mechanism",
+      "statement": "Gubatan identified Neutrophil CXCR4 cells expressing CXCL8, with higher CXCL8–ACKR1 co-expression toward ACKR1 endothelial cells in inflamed mucosa than in uninflamed mucosa. The clinical record lists development outside UC and no UC indication.",
+      "evidence_ids": [
+        "EV:communication:c62b6bd3666d",
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:clinical_indications:1e78b2f07f0c"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "IL1B",
+      "role": "mechanism",
+      "statement": "Monocyte-derived macrophages expressed IL1B and showed higher IL1B–IL1R2 co-expression with Neutrophil PADI4 cells in inflamed mucosa than in uninflamed mucosa. The clinical record lists UC trials without UC approval.",
+      "evidence_ids": [
+        "EV:communication:6e1b2d237823",
+        "EV:sc_summary:8fc39aea69af",
+        "EV:clinical_indications:8fc39aea69af"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "TNF",
+      "role": "mechanism",
+      "statement": "Monocyte-derived macrophages expressed TNF and showed higher TNF–TNFRSF1B co-expression with Neutrophil CXCR4 cells in inflamed mucosa than in uninflamed mucosa. TNF already has approved UC therapy.",
+      "evidence_ids": [
+        "EV:communication:d026d6f8640a",
+        "EV:sc_summary:da329296dfdf",
+        "EV:clinical_indications:da329296dfdf"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "IL23A",
+      "role": "mechanism",
+      "statement": "The MDC to CD4 IL17 T Cell pair showed IL23A–IL12RB1 co-expression in inflamed mucosa with no detectable uninflamed score, making the fold change sensitive to the baseline. Monocyte-derived macrophages also expressed IL23A, an approved UC target of mirikizumab.",
+      "evidence_ids": [
+        "EV:communication:e72468ffc890",
+        "EV:sc_summary:97ffcb2862ee",
+        "EV:clinical_indications:97ffcb2862ee",
+        "EV:drug_literature:bcdd60e7d3a2"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "ITGA4",
+      "role": "mechanism",
+      "statement": "Crypt-bottom fibroblast THBS1 and CD4 FOS T Cell ITGA4 showed co-expression in inflamed mucosa with no detectable uninflamed score. ITGA4 expression also occurred in follicular B cells, and the integrin target has approved UC therapy.",
+      "evidence_ids": [
+        "EV:communication:d36a82769847",
+        "EV:sc_summary:3123b7a7e571",
+        "EV:clinical_indications:3123b7a7e571"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "JAK1",
+      "role": "target",
+      "statement": "JAK1 is an established UC treatment target with approved therapy. Upadacitinib was studied for induction and maintenance in moderately to severely active UC.",
+      "evidence_ids": [
+        "EV:clinical_indications:b9846e425250",
+        "EV:drug_literature:9978dd51fa3a"
+      ],
+      "numeric_claims": [],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "The convergence ranking was unavailable. Candidate selection followed the requested examples and related signals, without a convergence-based priority order.",
+    "Bulk activity can reflect changes in cell abundance or within-cell regulation. It does not establish a specific upstream driver.",
+    "Sender and receiver labels describe transcript co-expression in a single atlas. They do not prove signalling, physical contact or a complete receptor complex. Cell recovery can affect transcript shares.",
+    "No OSM clinical indication or drug record was returned, leaving its treatment status unresolved."
+  ]
+}

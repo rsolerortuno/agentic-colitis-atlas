@@ -1,0 +1,59 @@
+{
+ "run": "2026-12-30_v2codexnormal1",
+ "condition": "normal",
+ "package": "ucatlas",
+ "model": "gpt-6.3-astra",
+ "map": null,
+ "started_utc": "2026-12-29T23:38:17+00:00",
+ "calls": [
+  {
+   "name": "omics-agent",
+   "output": "agent_expression.json",
+   "exit_code": 0,
+   "output_exists": true,
+   "wall_minutes": 1.0,
+   "role": "omics-agent",
+   "model": "gpt-6.3-astra",
+   "effort": "low",
+   "minutes": 1.032,
+   "tokens": {
+    "input_tokens": 143203,
+    "cached_input_tokens": 132108,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1871,
+    "reasoning_output_tokens": 21
+   },
+   "tool_replies": 46,
+   "turns": null,
+   "cost_usd": null,
+   "is_error": false,
+   "models": {
+    "gpt-6.3-astra": null
+   }
+  },
+  {
+   "name": "cell-agent",
+   "output": "agent_cells.json",
+   "exit_code": 1,
+   "output_exists": false,
+   "wall_minutes": 1.4,
+   "role": "cell-agent",
+   "model": "gpt-6.3-astra",
+   "effort": "low",
+   "minutes": 1.406,
+   "tokens": null,
+   "tool_replies": 43,
+   "turns": null,
+   "cost_usd": null,
+   "is_error": true,
+   "models": {
+    "gpt-6.3-astra": null
+   }
+  }
+ ],
+ "finished_utc": "2026-12-29T23:40:44+00:00",
+ "distinct_targets": null,
+ "complete": false,
+ "total_cost_usd": null,
+ "graph_unchanged": false
+}

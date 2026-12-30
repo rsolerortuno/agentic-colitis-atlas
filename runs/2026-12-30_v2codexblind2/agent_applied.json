@@ -1,0 +1,331 @@
+{
+  "agent": "applied-agent",
+  "findings": [
+    {
+      "gene": "GENE_35852",
+      "role": "treatment",
+      "statement": "Higher pathway activity was associated with non-response to ustekinumab, golimumab, infliximab and vedolizumab after BH correction. The association in UNIFI placebo suggests general severity, with BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00608].",
+      "evidence_ids": [
+        "EV:response_pathway:fc27db5790e8"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:response_pathway:fc27db5790e8",
+          "field": [
+            "arms",
+            "placebo (UNIFI)",
+            "padj"
+          ],
+          "display": "0.00608",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "NFkB",
+      "role": "treatment",
+      "statement": "Higher activity was associated with non-response to ustekinumab, golimumab, vedolizumab and PROTECT corticosteroids, and also to UNIFI placebo. The infliximab association in GSE16879 did not survive BH correction in ACT1, with ACT1 BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.infliximab (GENE_30528).padj=0.203].",
+      "evidence_ids": [
+        "EV:response_pathway:eff997b3c38c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:response_pathway:eff997b3c38c",
+          "field": [
+            "arms",
+            "infliximab (GENE_30528)",
+            "padj"
+          ],
+          "display": "0.203",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "JAK-GENE_45011",
+      "role": "treatment",
+      "statement": "Higher activity was associated with non-response to ustekinumab, GSE16879 infliximab and PROTECT corticosteroids after BH correction. No placebo arm or ACT1 infliximab association survived correction, with ustekinumab BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0124].",
+      "evidence_ids": [
+        "EV:response_pathway:c77a5b95ab65"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:response_pathway:c77a5b95ab65",
+          "field": [
+            "arms",
+            "ustekinumab",
+            "padj"
+          ],
+          "display": "0.0124",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_07236",
+      "role": "treatment",
+      "statement": "Higher activity was associated with non-response to ustekinumab, GSE16879 infliximab and PROTECT corticosteroids. UNIFI placebo showed the same association, suggesting a severity component, with placebo BH padj [type=response_pathway; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00984].",
+      "evidence_ids": [
+        "EV:response_pathway:4331af1da225"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:response_pathway:4331af1da225",
+          "field": [
+            "arms",
+            "placebo (UNIFI)",
+            "padj"
+          ],
+          "display": "0.00984",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_06739",
+      "role": "treatment",
+      "statement": "No baseline response association survived BH correction in any arm, including ustekinumab with BH padj [gene=GENE_06739; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.977].",
+      "evidence_ids": [
+        "EV:treatment_response:97ffcb2862ee"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:97ffcb2862ee",
+          "field": [
+            "arms",
+            "ustekinumab",
+            "padj"
+          ],
+          "display": "0.977",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_18906",
+      "role": "treatment",
+      "statement": "No response association survived BH correction across the tested arms, including vedolizumab with BH padj [gene=GENE_18906; type=treatment_response; source=ANALYSIS:treatment; arms.vedolizumab.padj=0.995].",
+      "evidence_ids": [
+        "EV:treatment_response:b746ae5f0669"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:b746ae5f0669",
+          "field": [
+            "arms",
+            "vedolizumab",
+            "padj"
+          ],
+          "display": "0.995",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_07712",
+      "role": "treatment",
+      "statement": "Higher baseline expression was associated with non-response to ustekinumab and PROTECT corticosteroids after BH correction. The UNIFI placebo difference was similar in direction and magnitude, and the ustekinumab interaction was inconclusive with BH padj [gene=GENE_07712; type=treatment_response; source=ANALYSIS:treatment; interaction.ustekinumab.padj=0.974].",
+      "evidence_ids": [
+        "EV:treatment_response:59a56a600884"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:59a56a600884",
+          "field": [
+            "interaction",
+            "ustekinumab",
+            "padj"
+          ],
+          "display": "0.974",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_02715",
+      "role": "treatment",
+      "statement": "Higher baseline expression was associated with non-response to ustekinumab and PROTECT corticosteroids, without a significant ustekinumab interaction after BH correction. Expression also correlated positively with faecal calprotectin in PROTECT with BH padj [gene=GENE_02715; type=treatment_response; source=ANALYSIS:treatment; faecal_calprotectin_padj=0.0435].",
+      "evidence_ids": [
+        "EV:treatment_response:9dbbfc64540a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:9dbbfc64540a",
+          "field": [
+            "faecal_calprotectin_padj"
+          ],
+          "display": "0.0435",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_08083",
+      "role": "treatment",
+      "statement": "Higher baseline expression was associated with non-response to ustekinumab and PROTECT corticosteroids. The same association in UNIFI placebo suggests severity, with placebo BH padj [gene=GENE_08083; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0234].",
+      "evidence_ids": [
+        "EV:treatment_response:cf67e67b4e3b"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:cf67e67b4e3b",
+          "field": [
+            "arms",
+            "placebo (UNIFI)",
+            "padj"
+          ],
+          "display": "0.0234",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_40620",
+      "role": "treatment",
+      "statement": "Higher expression was associated with non-response in both ustekinumab and UNIFI placebo recipients, weakening a drug-specific interpretation. The placebo association had BH padj [gene=GENE_40620; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.0133].",
+      "evidence_ids": [
+        "EV:treatment_response:618a7a503c7f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:618a7a503c7f",
+          "field": [
+            "arms",
+            "placebo (UNIFI)",
+            "padj"
+          ],
+          "display": "0.0133",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_26020",
+      "role": "discovery",
+      "statement": "The screen flagged a partly composition-driven increase with stromal dominance in Smillie, Garrido-Trigo, Gubatan and GSE282122. No baseline remission difference was reported by cell state before adalimumab, but expression increased afterward in myofibroblasts with BH padj [gene=GENE_26020; type=antitnf_singlecell; source=DATASET:GSE282122; after_vs_before_treatment.1.padj=0.00499].",
+      "evidence_ids": [
+        "EV:antitnf_singlecell:c77baf64a62b",
+        "EV:discovery_profile:c77baf64a62b",
+        "EV:sc_summary:c77baf64a62b"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:antitnf_singlecell:c77baf64a62b",
+          "field": [
+            "after_vs_before_treatment",
+            1,
+            "padj"
+          ],
+          "display": "0.00499",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_24546",
+      "role": "discovery",
+      "statement": "The increase was partly attributable to composition, with stromal dominance in Smillie, Garrido-Trigo and GSE282122 but epithelial dominance in Gubatan. Higher baseline expression was associated with ustekinumab non-response, although the placebo difference was also positive and missed correction, with ustekinumab BH padj [gene=GENE_24546; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0232].",
+      "evidence_ids": [
+        "EV:treatment_response:79bd85b07bd0",
+        "EV:discovery_profile:79bd85b07bd0",
+        "EV:sc_summary:79bd85b07bd0"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:79bd85b07bd0",
+          "field": [
+            "arms",
+            "ustekinumab",
+            "padj"
+          ],
+          "display": "0.0232",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_20788",
+      "role": "discovery",
+      "statement": "The screen flagged a partly composition-driven increase, but the T/NK assignment in Smillie and GSE282122 conflicts with plasma cells in Garrido-Trigo and Gubatan. Higher expression was associated with ustekinumab non-response with BH padj [gene=GENE_20788; type=treatment_response; source=ANALYSIS:treatment; arms.ustekinumab.padj=0.0000692].",
+      "evidence_ids": [
+        "EV:treatment_response:f6931f7fe14d",
+        "EV:discovery_profile:f6931f7fe14d",
+        "EV:sc_summary:f6931f7fe14d"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:f6931f7fe14d",
+          "field": [
+            "arms",
+            "ustekinumab",
+            "padj"
+          ],
+          "display": "0.0000692",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_43515",
+      "role": "discovery",
+      "statement": "Smillie and Gubatan assigned the signal to T/NK cells while Garrido-Trigo and GSE282122 favored stroma. Higher baseline expression was associated with non-response to ustekinumab and PROTECT corticosteroids, but also to UNIFI placebo with placebo BH padj [gene=GENE_43515; type=treatment_response; source=ANALYSIS:treatment; arms.placebo (UNIFI).padj=0.00287].",
+      "evidence_ids": [
+        "EV:treatment_response:ae18b478b4e8",
+        "EV:discovery_profile:ae18b478b4e8",
+        "EV:sc_summary:ae18b478b4e8"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:treatment_response:ae18b478b4e8",
+          "field": [
+            "arms",
+            "placebo (UNIFI)",
+            "padj"
+          ],
+          "display": "0.00287",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_01102",
+      "role": "discovery",
+      "statement": "Smillie, Garrido-Trigo, Gubatan and GSE282122 agreed on myeloid dominance. The screen classified the increase as composition-driven with no retained signal, weakening the case for tissue-intrinsic induction given the neutrophil transcript share [gene=GENE_01102; type=discovery_profile; source=ANALYSIS:discovery; neutrophil_share=0.891].",
+      "evidence_ids": [
+        "EV:discovery_profile:ca6b62596104",
+        "EV:sc_summary:ca6b62596104"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:discovery_profile:ca6b62596104",
+          "field": [
+            "neutrophil_share"
+          ],
+          "display": "0.891",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    }
+  ],
+  "caveats": [
+    "No convergence ranking was available. Single-cell follow-up used the strongest discovery-screen increases by meta-analysis effect.",
+    "Pathway findings use the returned pathway name in the gene field. In request order, the pathway findings cover TNFa, NFkB, JAK-STAT and TGFb.",
+    "A significant active arm and a nonsignificant placebo arm do not establish a treatment interaction. PROTECT measures early pediatric remission.",
+    "Atlas lineage shares depend on sampling. Screen eligibility does not establish therapeutic efficacy or organ safety."
+  ]
+}

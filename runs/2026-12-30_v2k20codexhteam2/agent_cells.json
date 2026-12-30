@@ -1,0 +1,280 @@
+{
+  "agent": "cell-agent",
+  "findings": [
+    {
+      "gene": "CXCR2",
+      "role": "target_and_biomarker",
+      "key": true,
+      "statement": "Smillie’s T/NK attribution failed to replicate because only the Thomas anti-TNF atlas agreed, while Garrido-Trigo and Gubatan favored myeloid cells. Gubatan, Xenium and deconvolved Visium favored neutrophils, which were enriched around high-expression Visium spots, and the bulk increase was partly composition-driven but remained significant after adjustment [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965] [gene=CXCR2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4409] [gene=CXCR2; type=protein_structure; source=DATASET:ALPHAFOLD; best_pocket_score=0.9297].",
+      "evidence_ids": [
+        "EV:sc_summary:1fce9fb2531f",
+        "EV:composition_effect:1fce9fb2531f",
+        "EV:spatial_summary:1fce9fb2531f",
+        "EV:spatial_visium_cell:1fce9fb2531f",
+        "EV:protein_structure:1fce9fb2531f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:1fce9fb2531f",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.965",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:composition_effect:1fce9fb2531f",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.4409",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:protein_structure:1fce9fb2531f",
+          "field": [
+            "best_pocket_score"
+          ],
+          "display": "0.9297",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CXCR1",
+      "role": "target_and_biomarker",
+      "key": false,
+      "statement": "Smillie and the Thomas anti-TNF atlas favored T/NK cells, while Garrido-Trigo and Gubatan favored myeloid cells, so the Smillie attribution failed to replicate. Gubatan, Xenium and deconvolved Visium favored neutrophils, and the bulk increase remained significant after partial attenuation by composition adjustment [gene=CXCR1; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.962] [gene=CXCR1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.5702].",
+      "evidence_ids": [
+        "EV:sc_summary:450a602fd6f8",
+        "EV:composition_effect:450a602fd6f8",
+        "EV:spatial_summary:450a602fd6f8",
+        "EV:spatial_visium_cell:450a602fd6f8"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:450a602fd6f8",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.962",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:composition_effect:450a602fd6f8",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.5702",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CXCL8",
+      "role": "composition",
+      "key": true,
+      "statement": "Smillie macrophages led within a myeloid lineage that replicated in Garrido-Trigo, Gubatan and the Thomas anti-TNF atlas. Neutrophils dominated Gubatan transcripts and the deconvolved Visium signal and were enriched around high-expression spots, but the composition-corrected source was myeloid and the bulk increase lost significance after adjustment [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.873] [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.3169] [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0525].",
+      "evidence_ids": [
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:composition_effect:1e78b2f07f0c",
+        "EV:spatial_visium_cell:1e78b2f07f0c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:1e78b2f07f0c",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.873",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:composition_effect:1e78b2f07f0c",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.3169",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:composition_effect:1e78b2f07f0c",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.0525",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CD274",
+      "role": "target_and_biomarker",
+      "key": false,
+      "statement": "Smillie’s myeloid attribution replicated in Garrido-Trigo and Gubatan, while the Thomas anti-TNF atlas favored T/NK cells. Visium deconvolution favored neutrophils in situ and myeloid cells after composition correction, and the partly composition-driven bulk increase remained significant after adjustment [gene=CD274; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4978].",
+      "evidence_ids": [
+        "EV:sc_summary:822a01cbf7e8",
+        "EV:composition_effect:822a01cbf7e8",
+        "EV:spatial_visium_cell:822a01cbf7e8"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:822a01cbf7e8",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.4978",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "IDO1",
+      "role": "mechanism",
+      "key": true,
+      "statement": "Smillie’s myeloid attribution replicated in Garrido-Trigo and the Thomas anti-TNF atlas, while Gubatan favored epithelium. Xenium and deconvolved Visium favored epithelium, but Visium’s composition-corrected source was myeloid and the partly composition-driven bulk increase remained significant after adjustment [gene=IDO1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8505].",
+      "evidence_ids": [
+        "EV:sc_summary:2b76723dce27",
+        "EV:composition_effect:2b76723dce27",
+        "EV:spatial_summary:2b76723dce27",
+        "EV:spatial_visium_cell:2b76723dce27"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:2b76723dce27",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.8505",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "MMP1",
+      "role": "target",
+      "key": true,
+      "statement": "Smillie’s stromal attribution replicated in Garrido-Trigo, Gubatan and the Thomas anti-TNF atlas, and Visium identified inflammatory fibroblasts as the source even after composition correction. Inflammatory fibroblasts and neutrophils were enriched around high-expression spots, and the partly composition-driven bulk increase remained significant after adjustment [gene=MMP1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.2636] [gene=MMP1; type=protein_structure; source=DATASET:ALPHAFOLD; best_pocket_score=0.739].",
+      "evidence_ids": [
+        "EV:sc_summary:221893f3b477",
+        "EV:composition_effect:221893f3b477",
+        "EV:spatial_visium_cell:221893f3b477",
+        "EV:protein_structure:221893f3b477"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:221893f3b477",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.2636",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:protein_structure:221893f3b477",
+          "field": [
+            "best_pocket_score"
+          ],
+          "display": "0.739",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "AQP9",
+      "role": "biomarker",
+      "key": false,
+      "statement": "Smillie macrophages led within a myeloid lineage that replicated in Garrido-Trigo, Gubatan and the Thomas anti-TNF atlas. Gubatan’s neutrophil share supports an influx marker interpretation, although the partly composition-driven bulk increase remained significant after adjustment [gene=AQP9; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92] [gene=AQP9; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8551].",
+      "evidence_ids": [
+        "EV:sc_summary:324a25b2f283",
+        "EV:composition_effect:324a25b2f283"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:324a25b2f283",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.92",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:composition_effect:324a25b2f283",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.8551",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CHI3L1",
+      "role": "target_and_biomarker",
+      "key": false,
+      "statement": "Inflammatory fibroblasts led in Smillie, and the stromal attribution replicated in Garrido-Trigo and the Thomas anti-TNF atlas, while Gubatan favored myeloid cells. Gubatan also showed a substantial neutrophil share, and the bulk increase was partly composition-driven and remained significant after adjustment [gene=CHI3L1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3967].",
+      "evidence_ids": [
+        "EV:sc_summary:b3f7b3e784f8",
+        "EV:composition_effect:b3f7b3e784f8"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:b3f7b3e784f8",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3967",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "CXCL1",
+      "role": "target_and_biomarker",
+      "key": false,
+      "statement": "Inflammatory fibroblasts led in Smillie, and the stromal attribution replicated in Garrido-Trigo and the Thomas anti-TNF atlas, while Gubatan favored myeloid cells. Neutrophils accounted for just over half of Gubatan transcripts, and the bulk increase was partly composition-driven and remained significant after adjustment [gene=CXCL1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.3314].",
+      "evidence_ids": [
+        "EV:sc_summary:b36f0e2e423a",
+        "EV:composition_effect:b36f0e2e423a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:b36f0e2e423a",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.3314",
+          "unit": "native"
+        }
+      ]
+    },
+    {
+      "gene": "DUOX2",
+      "role": "target",
+      "key": true,
+      "statement": "Smillie enterocytes led within an epithelial lineage that replicated in Garrido-Trigo, Gubatan and the Thomas anti-TNF atlas. Xenium and composition-corrected Visium both favored epithelium, and the partly composition-driven bulk increase remained significant after adjustment [gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3161].",
+      "evidence_ids": [
+        "EV:sc_summary:69eb34ed119c",
+        "EV:composition_effect:69eb34ed119c",
+        "EV:spatial_summary:69eb34ed119c",
+        "EV:spatial_visium_cell:69eb34ed119c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:69eb34ed119c",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3161",
+          "unit": "native"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Lineage scores can rise with activation of resident cells, so adjustment may remove true tissue changes. The loss of significance for CXCL8 supports a contribution from influx but cannot establish pure influx. A retained bulk increase supports a tissue change without identifying which cells changed expression.",
+    "Smillie and the Thomas anti-TNF atlas lacked neutrophil clusters. Gubatan transcript shares compare cell types under that atlas’s sampling protocol and cannot estimate cell abundance in tissue.",
+    "Visium spots contain multiple cells. Deconvolution estimates the source, and nearby cells may contribute to the spatial association. CosMx detection was at background for CXCR2, CXCR1, CXCL8, CD274, IDO1 and MMP1.",
+    "AlphaFold pocket scores describe the shape of cavities in predicted monomers. They provide no binding prediction or evidence that a drug exists."
+  ]
+}

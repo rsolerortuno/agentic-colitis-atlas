@@ -1,0 +1,201 @@
+{
+  "agent": "cell-agent",
+  "findings": [
+    {
+      "gene": "GENE_29461",
+      "role": "target_and_biomarker",
+      "statement": "Smillie's myeloid attribution replicates in Garrido-Trigo, Gubatan and Thomas, with neutrophils prominent in inflamed Xenium sections and enriched around high-expression Visium spots, consistent with the Gubatan neutrophil transcript share [gene=GENE_29461; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92]. The increase is partly compositional but remains significant after adjustment (adjusted log fold change) [gene=GENE_29461; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8551].",
+      "evidence_ids": [
+        "EV:sc_summary:324a25b2f283",
+        "EV:composition_effect:324a25b2f283",
+        "EV:spatial_visium_cell:324a25b2f283",
+        "EV:spatial_summary:324a25b2f283"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:324a25b2f283",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.92",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:composition_effect:324a25b2f283",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.8551",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_02995",
+      "role": "target_and_biomarker",
+      "statement": "Smillie's epithelial attribution replicates in Garrido-Trigo, Gubatan and Thomas, and Visium deconvolution also favors epithelium with epithelial and plasma cells enriched nearby. The increase is partly compositional but remains significant after adjustment (adjusted log fold change) [gene=GENE_02995; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3578].",
+      "evidence_ids": [
+        "EV:sc_summary:132a55327d8f",
+        "EV:composition_effect:132a55327d8f",
+        "EV:spatial_visium_cell:132a55327d8f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:132a55327d8f",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3578",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_15322",
+      "role": "target",
+      "statement": "Smillie's epithelial attribution replicates in Garrido-Trigo, Gubatan and Thomas. The significant adjusted increase supports an intrinsic tissue change (adjusted log fold change) [gene=GENE_15322; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.565].",
+      "evidence_ids": [
+        "EV:sc_summary:e385eae1a67c",
+        "EV:composition_effect:e385eae1a67c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:e385eae1a67c",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.565",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_25943",
+      "role": "mechanism",
+      "statement": "Regulatory T cells lead in Smillie, and the T/NK attribution replicates in Garrido-Trigo and Thomas despite epithelial dominance in Gubatan. The adjusted increase supports an intrinsic tissue change (adjusted log fold change) [gene=GENE_25943; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3092].",
+      "evidence_ids": [
+        "EV:sc_summary:4d231fd25d82",
+        "EV:composition_effect:4d231fd25d82"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:4d231fd25d82",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3092",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_33837",
+      "role": "target",
+      "statement": "Enterocytes lead in Smillie, and the epithelial attribution replicates in Garrido-Trigo, Gubatan and Thomas. The adjusted increase supports an intrinsic tissue change (adjusted log fold change) [gene=GENE_33837; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3208].",
+      "evidence_ids": [
+        "EV:sc_summary:ac7aebfdeaae",
+        "EV:composition_effect:ac7aebfdeaae"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:ac7aebfdeaae",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3208",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_21459",
+      "role": "mechanism",
+      "statement": "Immature enterocytes lead in Smillie, but lineage calls for Garrido-Trigo, Gubatan and Thomas are unavailable to assess replication. The adjusted increase supports an intrinsic tissue change despite uncertain attribution (adjusted log fold change) [gene=GENE_21459; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.5474].",
+      "evidence_ids": [
+        "EV:sc_summary:9a9e37209b4e",
+        "EV:composition_effect:9a9e37209b4e"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:9a9e37209b4e",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.5474",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_24793",
+      "role": "biomarker",
+      "statement": "Post-capillary venules lead in Smillie, and the stromal attribution replicates in Garrido-Trigo, Gubatan and Thomas. Adjustment substantially attenuates the increase but leaves a significant residual, suggesting a partly compositional marker (adjusted log fold change) [gene=GENE_24793; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.3239].",
+      "evidence_ids": [
+        "EV:sc_summary:92b8bb959c6a",
+        "EV:composition_effect:92b8bb959c6a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:92b8bb959c6a",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.3239",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_29217",
+      "role": "target",
+      "statement": "Smillie's epithelial attribution replicates in Garrido-Trigo, Gubatan and Thomas, with enterocytes leading in Smillie. The adjusted increase supports an intrinsic tissue change (adjusted log fold change) [gene=GENE_29217; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.7986].",
+      "evidence_ids": [
+        "EV:sc_summary:b6c2d33ec757",
+        "EV:composition_effect:b6c2d33ec757"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:b6c2d33ec757",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.7986",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_29461",
+      "role": "mechanism",
+      "statement": "The best cavity score describes the shape of the predicted AlphaFold monomer and establishes neither binding nor drug availability [gene=GENE_29461; type=protein_structure; source=DATASET:ALPHAFOLD; best_pocket_score=0.928].",
+      "evidence_ids": [
+        "EV:protein_structure:324a25b2f283"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:protein_structure:324a25b2f283",
+          "field": [
+            "best_pocket_score"
+          ],
+          "display": "0.928",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "All convergence profiles were unavailable. Selection used significant inflamed versus control increases sorted by bulk log fold change within the limited UC omics_de records returned. This subset may miss convergence leaders.",
+    "Thomas refers to the project-typed anti-TNF atlas. Smillie and Thomas lack neutrophil clusters. Broad lineage agreement cannot establish subtype agreement. Transcript shares compare sampled cell types and do not estimate tissue abundance.",
+    "Activation of resident cells can raise lineage scores and cause overadjustment. Attenuation alone cannot establish pure influx. A retained change supports a tissue effect without proving cell-specific regulation or therapeutic benefit.",
+    "Visium deconvolution estimates cell contributions in mixed spots. Target roles are hypotheses for testing."
+  ]
+}

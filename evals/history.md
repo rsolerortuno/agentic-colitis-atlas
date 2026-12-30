@@ -1087,3 +1087,175 @@ The complete colitis run `runs/2026-12-28_v2decision2` of amendment 11 was launc
 | Cost | 11.29 USD | 15.69 USD (cut before the end of step 6) |
 
 Reading: the repair removed every dropped finding at the end (15 at the first pass, 0 at the end, against 21 left in X6c), which is what steps 3b (twice) and 3c were built for; the duplicate-number rule did not act in this run (the specialists did not write plain copies). The claims flagged by the final reading check, the other target of the amendment, cannot be compared for colitis. One run each does not say how much is the repair and how much the run. The PubMed quotes registered by the run changed seven entries of the registry that earlier runs read; the registry keeps them as the earlier runs saw them and `runs/2026-12-29_v2decision2b/pubmed_quotes_at_run.json` is the registry as this run saw it (`provenance.run_store` reads the snapshot). The published report is still the one of X6c.
+
+
+## 2026-12-29 | Block 18 v2 Codex pre-registration (UC, A and B only)
+
+Base 3371b6a. Graph BA4C4AEE09F720E4D404FA5215345F7803B5A622640329F8497D85AB6742EF19.
+After offline tests and one excluded smoke per launcher, run sequentially in fresh dated directories.
+X1 follows B15 front_page at k=20. Run report_k20 v2k20codexhteam1, v2k20codexhteam2,
+v2k20codexhteam3 then report_single_k20 v2k20codexsingle. Orchestrator and single
+use gpt-6.3-astra (low, light), each specialist a separate codex exec gpt-6.2-sol (medium).
+Wall caps 10800 s per team, 3600 s single, 2400 s per specialist. Subscription quota,
+no monetary cap or inferred prices. Workspace-write for reports, read-only where possible,
+no external network tools, only assigned MCP tools for specialists. No privilege escalation.
+Use arms_k20_agents.py on actual k including short lists. Record clinical hits, recall,
+enrichment, composition-confounded and top-500 shares, deterministic and between-run
+Jaccard, unsupported claims, per-role tokens, turns, minutes and cost where available.
+Report individual runs and unpooled means. Only nonoverlap of 95% Wilson intervals
+counts as a detectable difference. Overlap does not establish equivalence.
+
+X5 follows run_b18v2_blinding.py unchanged prompts, seed 42, v2codexnormal1 through
+v2codexnormal3 then v2codexblind1 through v2codexblind3. All sessions in both conditions
+use gpt-6.3-astra (low), 2400 s per call. Compare driver scores and overlap after
+unblinding, audit tool replies for leakage, exclude transcripts from version control.
+Record failures and missing measures. One retry only for death before output in a fresh
+directory with suffix retry1. Stop on safeguards or graph drift. Verify graph after each run.
+
+## 2026-12-30 | UC Codex A/B checkpoint, blocked before integration
+
+Pre-registration cb62ade. Baseline python -X utf8 -m pytest -q -rs --tb=short exited 0
+(683 passed, two cross-atlas skips, 8 subtests, 24 warnings). Excluded no-tool smoke calls
+for team, single and omics returned OK. These do not test execution or data access.
+See runs/2026-12-30_v2k20codexhteam1/session.json. The orchestrator exited 0 but the
+launcher exited 1. Windows rejected shell creation before integration. No specialist,
+scientific file or estimate. codex doctor --json reported incomplete or outdated elevated
+Windows sandbox provisioning. codex sandbox windows --help reproduced the provisioning
+failure. Graph SHA-256 verified against the pre-registration with Get-FileHash.
+Transcripts remain local. No retry used.
+
+Resume only after sandbox provisioning works. Check MCP responses and the external
+held-out validation, then use a fresh dated v2k20codexhteam1retry1, teams 2 and 3,
+single and arms_k20_agents.py. Complete the X5 driver adapter and seed-42 map checks,
+then three normal and three blinded runs, reply audits and scoring. No Codex aggregate
+files exist. Repeat checks and complete UC before entering ccRCC. No merge.
+
+2026-12-30 operational amendment before retry: use the official standalone Codex CLI 0.180.0 with elevated Windows sandbox and workspace-write. The app CLI failed provisioning. A shell and one read-only kg-mcp diagnostic succeeded. Model IDs, prompts, measures and caps unchanged.
+
+2026-12-30 operational amendment before team 2. The retry wrote convergence.json but SQLite was read only under the sandbox. Never repeat it. For subsequent runs the launcher executes step 1 once via the frozen interpreter and passes its output to the model. Restore the processed convergence table as well as the graph. Use a copy-mode frozen environment for sandbox commands. Scores and model settings unchanged.
+
+Retry follow-up: the orchestrator recovered basis.json from the unchanged graph. Independent read-only replay of ranking_evidence.load with no-op writes and provenance.fingerprints against basis.json matched 300/300 entries. Literature returned without its file. For subsequent specialists map Read and Write explicitly to run-scoped shell and patch equivalents. No second retry.
+
+## 2026-12-30 | UC Codex X1 results and X5 interruption
+
+Source: evals/block13/b18v2_agent_arms_k20_uc_all_codex.json from scripts/arms_k20_agents.py
+with all 2026-12-30_v2k20codex team attempts and the single. The post hoc subset
+b18v2_agent_arms_k20_uc_codex.json excludes team 1 and its retry. No USD price observed.
+
+- hteam1 failed before integration. hteam1retry1 yielded 4/20 clinical hits, 0 unsupported.
+  The orchestrator supplied the two missing specialist files. This deviates from the design.
+- hteam2 and hteam3 each yielded 7/20 hits, Wilson interval [0.1812, 0.5671], 0 unsupported.
+  Composition flags affect 20/20 and 19/20 respectively. Intervals overlap the deterministic
+  target profile (6/20). No detectable advantage. Team 3 had an early empty verification
+  from a duplicated runs path, preserved locally. Scoring uses the final verification.
+- single stopped after integration and preliminary calls when Read access to specialist
+  instructions was unclear. No target list. No team versus single estimate or repeat.
+- session.json records graph restoration after each X1 attempt. Model usage is subscription.
+- 2026-12-30_v2codexnormal1 stopped at cell-agent on quota after agent_expression.json.
+  No retry. Driver detected graph drift before wrapper restoration. The wrapper verified the
+  registered digest before writing session.json. A later check during concurrent Gemini
+  activity found a different hash. Wait for the registered graph before normal2, normal3
+  and blind1 through blind3. Never restore over another live experiment. ccRCC untouched.
+
+## 2026-12-30 | UC Codex A and B attempt ledger closed, incomplete design
+
+See evals/block13/b18v2_agent_arms_k20_uc_all_codex.json and the post hoc subset
+b18v2_agent_arms_k20_uc_codex.json. The two compliant teams have Jaccard 0.6.
+No single list, so no architecture effect can be measured. The first team retry is
+descriptive only. No further retries are eligible.
+
+Source for X5: evals/block13/b18v2_blinding_uc_codex.json from scripts/b18v2_blinding_score.py.
+All folders below are under runs/2026-12-30_v2codex with the suffix shown.
+normal1 failed on quota after output. normal2 and normal3 each hit 5/20, with 9/79
+and 7/79 unsupported statements. blind1 and blind2 each hit 2/20, with 14/85 and
+19/76 unsupported. blind3 stopped at cell-agent after omics output because no ranking
+was available. Neither failure was rerun. Raw model assertions are not validated claims.
+Intervals overlap. Mean Jaccard across conditions 0.3579, within normal 0.7391,
+within blinded 0.6667. The completed lists are unbalanced by replicate index.
+All transcripts including partial runs were audited locally. Blinded atlas replies
+flagged 0/1223, file and shell replies 12/25. Normal controls 1329/1379 and 21/24.
+This tests the scrubber, not model knowledge. Avoid causal claims.
+
+Final graph digest matched BA4C4AEE09F720E4D404FA5215345F7803B5A622640329F8497D85AB6742EF19
+using Python hashlib.file_digest. A concurrent external run was observed during the
+normal-control window. Keep this caveat with the interrupted normal1 graph warning.
+Full python -X utf8 -m pytest -q -rs --tb=short returned 0 with 686 passed, two
+cross-atlas skips, 8 subtests and 24 warnings. Archive tests passed. The separate
+12-check held-out program was not available in the worktree. No external pass claimed.
+Do not merge. No model prices or internal turn counts were provided.
+
+### 2026-12-30 cross-atlas checks
+After the kidney worktree was available, the parity test passed with ATLAS_PEER_REPO.
+The portability and isolation test also passed separately in an untracked copy changing
+only CCRCC_KG from the hard-coded sibling name to ../ccrcc/data/graph/kg.sqlite.
+The original suite still has its original path condition. Deterministic-only scoring
+retains a zero price. Subscription run prices remain unknown.
+
+## 2026-12-30 | Prospective supplemental cohort after original results were known
+
+The author requested additional independent runs to address missing technical outcomes.
+This amendment does not revise the closed original design or reclassify failures. The
+original JSONs, attempts, deviations and raw outputs remain as recorded. Supplemental
+runs use the original caps, exact models (gpt-6.3-astra low lead, single and all X5 calls,
+gpt-6.2-sol medium team specialists), k=20, evidence and clinical scoring, seed 42,
+Wilson non-overlap rule and no new data. No selection by score. Report every attempt.
+One run at a time in a fresh dated folder. After a quota interruption, stop and log.
+Do not start a new run for a completed low score or an unsupported statement.
+An incomplete new slot may receive a new independently labelled supplemental cohort
+only after a further written amendment. No pooling as original confirmatory data.
+
+External validation is the joint 12 checks of verify_heldout_v4.repos(). Record both
+the original external result and its unchanged equality test with paths redirected
+to the study worktrees. A worktree-specific secondary run uses the pre-run clean
+inventory (empty in both worktrees), leaving all scientific hashes, snapshots,
+commit ancestry and scoring tests unchanged. Preserve both outcomes. No edits to
+the external verifier or its manifests. Check original 12 after each new attempt.
+
+UC order: v2k20codexsingleS1 then v2k20codexhteam4, then v2codexnormal4
+and v2codexblind4 as a new matched pair. Single receives the original six definitions
+inline, as in kidney, to avoid the conflicting shell instructions. The team uses
+the existing six-specialist dispatch. X5 driver, model, instructions and masking
+stay identical in both conditions. Show supplemental-only and exploratory combined
+results separately. The latter uses compliant teams 2, 3 and 4 and the new single,
+and X5 normal 2, 3, 4 and blind 1, 2, 4. Compare the original index-matched pair
+(normal2, blind2) and the additional pair explicitly. Report the other complete
+lists without implying paired random seeds. No new runs for the other X5 cells.
+
+## 2026-12-30 | Supplemental amendment S2 before additional team
+The singleS1 session completed with 20 targets and 137 verified statements (zero
+unsupported). hteam4 stopped on quota after two files, without a list. Both graph
+restorations passed, as did the external original 12 checks. See session.json in
+the corresponding runs and the single verification_final.json. No reuse or restart.
+Pre-register v2k20codexhteam5, a fresh supplemental team under the same S1 protocol
+and time limits. No change to model IDs, instructions, verifier or score. Retain
+hteam4 as missing in the supplement and use hteam5 in the exploratory comparison
+with teams 2, 3 and singleS1 if complete, regardless of score. Then proceed to the
+registered normal4 and blind4. Original results remain closed.
+
+## 2026-12-30 | Supplemental UC closure and correction
+
+Pre-registrations 3ae5021 and 40c683c. See evals/block13/b18v2_agent_arms_k20_uc_*
+and b18v2_blinding_uc_* with supplement_codex and exploratory_codex suffixes.
+Correction to S2 entry: singleS1 had 20 rows but one biomarker row lacks a gene in
+both narrative and findings. The original scorer counts 19 evaluable genes (6 hits).
+No imputation or repeat. hteam5 returned all six files, 7/20 hits, 124 statements,
+zero unsupported. hteam4 stopped on quota. Exploratory teams 2, 3 and 5 each hit
+7/20, mean team Jaccard 0.6069. Wilson intervals overlap. No detectable advantage.
+
+X5 normal4 and blind4 each yielded 20 genes, with 5 and 2 hits and 9/76 and 8/79
+unsupported statements respectively. Across the completed normal 2,3,4 and blind
+1,2,4 lists each normal scored 5/20, each blinded 2/20. Wilson intervals overlap.
+Jaccard across conditions 0.3305, within normal 0.7413 and within blind 0.5622.
+By set intersection over union of genes in the exploratory JSON, pair 2 is 10/30
+and pair 4 is 9/31. Among completed blinded runs, 0/1633 atlas replies and 18/34
+shell or file replies were flagged. Do not claim perfect blinding or causal effects.
+The original incomplete attempts and their audits remain separate.
+
+The full pytest suite passed 688 tests and 8 subtests, 24 warnings, no skips with
+ATLAS_PEER_REPO. The portability fixture now uses the same optional peer path as
+the parity test with unchanged assertions. The external verifier has been located.
+See b18v2_external_uc_codex.json for the joint 12/12 original checks after each
+supplemental attempt and checks on worktrees before S1. Literal path redirection
+gives 11/12 because two original untracked UC directories are absent. Separately
+pre-registered clean inventory gives 12/12. No changes to the external manifests.
+This covers repos(), not the full historical 32-check analysis. No merge.

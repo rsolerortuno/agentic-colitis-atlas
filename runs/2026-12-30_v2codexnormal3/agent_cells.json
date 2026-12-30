@@ -1,0 +1,202 @@
+{
+  "agent": "cell-agent",
+  "findings": [
+    {
+      "gene": "OSM",
+      "role": "target_and_biomarker",
+      "statement": "Smillie's T/NK attribution matched Thomas (GSE282122) but failed replication because Garrido-Trigo and Gubatan favored myeloid cells. Inflamed Xenium showed myeloid and neutrophil signal, and deconvolved Visium favored neutrophils with neutrophil enrichment around high spots, yet the increase remained significant after adjustment (partly_composition) [gene=OSM; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.4087].",
+      "evidence_ids": [
+        "EV:sc_summary:59a56a600884",
+        "EV:composition_effect:59a56a600884",
+        "EV:spatial_visium_cell:59a56a600884",
+        "EV:spatial_summary:59a56a600884"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:59a56a600884",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.4087",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "OSMR",
+      "role": "mechanism",
+      "statement": "Smillie's stromal attribution replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122), although Smillie favored inflammatory fibroblasts and deconvolved Visium favored smooth muscle. Smooth muscle was enriched around high Visium spots, and the increase remained significant after adjustment (partly_composition) [gene=OSMR; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.2528].",
+      "evidence_ids": [
+        "EV:sc_summary:9dbbfc64540a",
+        "EV:composition_effect:9dbbfc64540a",
+        "EV:spatial_visium_cell:9dbbfc64540a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:9dbbfc64540a",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.2528",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "TREM1",
+      "role": "target_and_biomarker",
+      "statement": "Smillie's myeloid attribution replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122), with neutrophils implicated by Gubatan, inflamed Xenium and deconvolved Visium (the AlphaFold monomer also shows a shallow top-ranked cavity). Despite the strong neutrophil contribution, the increase remained significant after adjustment (partly_composition) [gene=TREM1; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.6621].",
+      "evidence_ids": [
+        "EV:sc_summary:cf67e67b4e3b",
+        "EV:composition_effect:cf67e67b4e3b",
+        "EV:spatial_visium_cell:cf67e67b4e3b",
+        "EV:spatial_summary:cf67e67b4e3b",
+        "EV:protein_structure:cf67e67b4e3b"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:cf67e67b4e3b",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.6621",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "MMP3",
+      "role": "target_and_biomarker",
+      "statement": "Smillie's stromal attribution replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122), with inflammatory fibroblasts implicated by both Smillie and deconvolved Visium (the AlphaFold monomer also shows a distinct cavity). Inflammatory fibroblasts and neutrophils were enriched around high Visium spots, and the increase remained significant after adjustment (partly_composition) [gene=MMP3; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8727].",
+      "evidence_ids": [
+        "EV:sc_summary:de1e9e07b063",
+        "EV:composition_effect:de1e9e07b063",
+        "EV:spatial_visium_cell:de1e9e07b063",
+        "EV:protein_structure:de1e9e07b063"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:de1e9e07b063",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.8727",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "DUOX2",
+      "role": "target_and_biomarker",
+      "statement": "Smillie's epithelial attribution replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122), consistent with inflamed Xenium and deconvolved Visium (the AlphaFold monomer also shows a distinct cavity). Smillie favored enterocytes, and the increase remained significant after adjustment (partly_composition) [gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3161].",
+      "evidence_ids": [
+        "EV:sc_summary:69eb34ed119c",
+        "EV:composition_effect:69eb34ed119c",
+        "EV:spatial_visium_cell:69eb34ed119c",
+        "EV:spatial_summary:69eb34ed119c",
+        "EV:protein_structure:69eb34ed119c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:69eb34ed119c",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3161",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "IL1B",
+      "role": "composition",
+      "statement": "Smillie's myeloid attribution replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122), with most Gubatan transcripts in neutrophils. After adjustment, the increase lost significance (composition), which could also reflect overadjustment for activation [gene=IL1B; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0732].",
+      "evidence_ids": [
+        "EV:sc_summary:8fc39aea69af",
+        "EV:composition_effect:8fc39aea69af"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:8fc39aea69af",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.0732",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "CXCL8",
+      "role": "biomarker",
+      "statement": "Smillie's myeloid attribution replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122), with most Gubatan transcripts in neutrophils. After adjustment, the increase lost significance (composition), which could also reflect overadjustment for activation [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0525].",
+      "evidence_ids": [
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:composition_effect:1e78b2f07f0c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:1e78b2f07f0c",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.0525",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "S100A8",
+      "role": "biomarker",
+      "statement": "Smillie's myeloid attribution replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122), with most Gubatan transcripts in neutrophils. After adjustment, the increase remained significant despite attenuation (partly_composition) [gene=S100A8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.9231].",
+      "evidence_ids": [
+        "EV:sc_summary:6ff831ae12f7",
+        "EV:composition_effect:6ff831ae12f7"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:6ff831ae12f7",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.9231",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "LCN2",
+      "role": "composition",
+      "statement": "Smillie's epithelial attribution replicated in Garrido-Trigo, Gubatan and Thomas (GSE282122). After adjustment, the increase lost significance (composition), which could also reflect overadjustment for activation [gene=LCN2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.207].",
+      "evidence_ids": [
+        "EV:sc_summary:ffec80190172",
+        "EV:composition_effect:ffec80190172"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:ffec80190172",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.207",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    }
+  ],
+  "caveats": [
+    "No convergence run was available. A provisional panel spanning mucosal lineages was screened for neutrophil expression, with selected genes profiled in detail. No decision pool was supplied.",
+    "Smillie did not capture neutrophils and Thomas lacks a neutrophil cluster. Transcript shares compare sampled cell types, not tissue abundance. Visium sources are estimates from mixed spots.",
+    "Activated resident cells can raise lineage scores. Loss of significance may reflect overadjustment and cannot establish pure influx. Residual changes support a tissue component without proving cell-specific induction or therapeutic benefit.",
+    "AlphaFold cavities describe predicted monomer geometry only. They neither predict binding nor establish that a drug exists."
+  ]
+}

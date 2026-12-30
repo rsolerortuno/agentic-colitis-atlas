@@ -1,0 +1,531 @@
+{
+  "baseline": {
+    "time": "2026-12-30T09:46:10.696906+00:00",
+    "verifier": "2fd1e4a6aba7ef5ed798931f6604f5fe3382514ebb37ff74cc5995d4fe2611cc",
+    "audit": "78ac831b82c4562a12488870753d4adf30da841a254a449a298fc40e96345204",
+    "snapshot": "bdb906dec6e012a97f9c5e937cdc8f1f32bbb4c1de35865114366a62b6e4f645",
+    "commits": {
+      "uc": "3ae5021ea708791fe088f4182b9be37ff057a078",
+      "ccrcc": "95e4f472366015bb02ca125bbcf3cc25701a2c77"
+    },
+    "external_original": [
+      {
+        "check": "uc: the SHA of the objective is an ancestor of main and of HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "uc: main is the SHA recorded at the audit or a descendant of it",
+        "ok": true,
+        "detail": "3371b6ae45e02a9ed0d9f15da2dd66aa89a21634 vs ccf24b9b42ab05f91ff407c3fd18347a726cff1b"
+      },
+      {
+        "check": "uc: no tracked file is modified",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "uc: no new untracked entry since the audit",
+        "ok": true,
+        "detail": "['?? data/blinding/', '?? data/fault_injection/'] vs ['?? data/blinding/', '?? data/fault_injection/']"
+      },
+      {
+        "check": "uc: scoring code identical between the audited main, the current main and HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ccrcc: the SHA of the objective is an ancestor of main and of HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ccrcc: main is the SHA recorded at the audit or a descendant of it",
+        "ok": true,
+        "detail": "c2c39bf0983af11bb786894b30a6b38125ba5790 vs aef99009629a6b028e5c3c66b1b2b060c449ca4f"
+      },
+      {
+        "check": "ccrcc: no tracked file is modified",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ccrcc: no new untracked entry since the audit",
+        "ok": true,
+        "detail": "[] vs []"
+      },
+      {
+        "check": "ccrcc: scoring code identical between the audited main, the current main and HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "audited input files (scores, graphs, archives) keep their SHA-256",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "exported V4 input snapshots keep their SHA-256",
+        "ok": true,
+        "detail": "[]"
+      }
+    ],
+    "worktrees_literal": [
+      {
+        "check": "uc: the SHA of the objective is an ancestor of main and of HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "uc: main is the SHA recorded at the audit or a descendant of it",
+        "ok": true,
+        "detail": "3371b6ae45e02a9ed0d9f15da2dd66aa89a21634 vs ccf24b9b42ab05f91ff407c3fd18347a726cff1b"
+      },
+      {
+        "check": "uc: no tracked file is modified",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "uc: no new untracked entry since the audit",
+        "ok": false,
+        "detail": "[] vs ['?? data/blinding/', '?? data/fault_injection/']"
+      },
+      {
+        "check": "uc: scoring code identical between the audited main, the current main and HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ccrcc: the SHA of the objective is an ancestor of main and of HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ccrcc: main is the SHA recorded at the audit or a descendant of it",
+        "ok": true,
+        "detail": "c2c39bf0983af11bb786894b30a6b38125ba5790 vs aef99009629a6b028e5c3c66b1b2b060c449ca4f"
+      },
+      {
+        "check": "ccrcc: no tracked file is modified",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ccrcc: no new untracked entry since the audit",
+        "ok": true,
+        "detail": "[] vs []"
+      },
+      {
+        "check": "ccrcc: scoring code identical between the audited main, the current main and HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "audited input files (scores, graphs, archives) keep their SHA-256",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "exported V4 input snapshots keep their SHA-256",
+        "ok": true,
+        "detail": "[]"
+      }
+    ],
+    "worktrees_clean_inventory": [
+      {
+        "check": "uc: the SHA of the objective is an ancestor of main and of HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "uc: main is the SHA recorded at the audit or a descendant of it",
+        "ok": true,
+        "detail": "3371b6ae45e02a9ed0d9f15da2dd66aa89a21634 vs ccf24b9b42ab05f91ff407c3fd18347a726cff1b"
+      },
+      {
+        "check": "uc: no tracked file is modified",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "uc: no new untracked entry since the audit",
+        "ok": true,
+        "detail": "[] vs []"
+      },
+      {
+        "check": "uc: scoring code identical between the audited main, the current main and HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ccrcc: the SHA of the objective is an ancestor of main and of HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ccrcc: main is the SHA recorded at the audit or a descendant of it",
+        "ok": true,
+        "detail": "c2c39bf0983af11bb786894b30a6b38125ba5790 vs aef99009629a6b028e5c3c66b1b2b060c449ca4f"
+      },
+      {
+        "check": "ccrcc: no tracked file is modified",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "ccrcc: no new untracked entry since the audit",
+        "ok": true,
+        "detail": "[] vs []"
+      },
+      {
+        "check": "ccrcc: scoring code identical between the audited main, the current main and HEAD",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "check": "audited input files (scores, graphs, archives) keep their SHA-256",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "check": "exported V4 input snapshots keep their SHA-256",
+        "ok": true,
+        "detail": "[]"
+      }
+    ],
+    "counts": {
+      "original": 12,
+      "literal": 11,
+      "clean_inventory": 12
+    }
+  },
+  "scope": "Original external repos() only. The 12 checks are joint, not 12 per atlas.",
+  "after_runs": {
+    "2026-12-30_v2k20codexsingleS1": {
+      "session_sha256": "038b18a84a77f10c6e63322f2912a61e8eec5f08cd283f058ccedc8e0b0efe76",
+      "external": [
+        {
+          "check": "uc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "3371b6ae45e02a9ed0d9f15da2dd66aa89a21634 vs ccf24b9b42ab05f91ff407c3fd18347a726cff1b"
+        },
+        {
+          "check": "uc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "['?? data/blinding/', '?? data/fault_injection/'] vs ['?? data/blinding/', '?? data/fault_injection/']"
+        },
+        {
+          "check": "uc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "c2c39bf0983af11bb786894b30a6b38125ba5790 vs aef99009629a6b028e5c3c66b1b2b060c449ca4f"
+        },
+        {
+          "check": "ccrcc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "[] vs []"
+        },
+        {
+          "check": "ccrcc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "audited input files (scores, graphs, archives) keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "exported V4 input snapshots keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    "2026-12-30_v2k20codexhteam4": {
+      "session_sha256": "ee3b76ee7f38dfa431c336b83d84b5bcb132169fe075669029dd4d51e5866122",
+      "external": [
+        {
+          "check": "uc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "3371b6ae45e02a9ed0d9f15da2dd66aa89a21634 vs ccf24b9b42ab05f91ff407c3fd18347a726cff1b"
+        },
+        {
+          "check": "uc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "['?? data/blinding/', '?? data/fault_injection/'] vs ['?? data/blinding/', '?? data/fault_injection/']"
+        },
+        {
+          "check": "uc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "c2c39bf0983af11bb786894b30a6b38125ba5790 vs aef99009629a6b028e5c3c66b1b2b060c449ca4f"
+        },
+        {
+          "check": "ccrcc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "[] vs []"
+        },
+        {
+          "check": "ccrcc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "audited input files (scores, graphs, archives) keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "exported V4 input snapshots keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    "2026-12-30_v2k20codexhteam5": {
+      "session_sha256": "e7c91676361bbc149c24ad84fdd9af1766f0750e6959a45777f1605e8f6489eb",
+      "external": [
+        {
+          "check": "uc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "3371b6ae45e02a9ed0d9f15da2dd66aa89a21634 vs ccf24b9b42ab05f91ff407c3fd18347a726cff1b"
+        },
+        {
+          "check": "uc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "['?? data/blinding/', '?? data/fault_injection/'] vs ['?? data/blinding/', '?? data/fault_injection/']"
+        },
+        {
+          "check": "uc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "c2c39bf0983af11bb786894b30a6b38125ba5790 vs aef99009629a6b028e5c3c66b1b2b060c449ca4f"
+        },
+        {
+          "check": "ccrcc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "[] vs []"
+        },
+        {
+          "check": "ccrcc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "audited input files (scores, graphs, archives) keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "exported V4 input snapshots keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    "2026-12-30_v2codexnormal4": {
+      "session_sha256": "0ba7032e9d2ff2232411888e826b2d6644ec626698b6e21cbe644004228f964e",
+      "external": [
+        {
+          "check": "uc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "3371b6ae45e02a9ed0d9f15da2dd66aa89a21634 vs ccf24b9b42ab05f91ff407c3fd18347a726cff1b"
+        },
+        {
+          "check": "uc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "['?? data/blinding/', '?? data/fault_injection/'] vs ['?? data/blinding/', '?? data/fault_injection/']"
+        },
+        {
+          "check": "uc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "c2c39bf0983af11bb786894b30a6b38125ba5790 vs aef99009629a6b028e5c3c66b1b2b060c449ca4f"
+        },
+        {
+          "check": "ccrcc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "[] vs []"
+        },
+        {
+          "check": "ccrcc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "audited input files (scores, graphs, archives) keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "exported V4 input snapshots keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    "2026-12-30_v2codexblind4": {
+      "session_sha256": "854e06158e24c6b9f53b05f9c621403fbbbf6028165d3d5b44f660ad92c15daa",
+      "external": [
+        {
+          "check": "uc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "3371b6ae45e02a9ed0d9f15da2dd66aa89a21634 vs ccf24b9b42ab05f91ff407c3fd18347a726cff1b"
+        },
+        {
+          "check": "uc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "uc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "['?? data/blinding/', '?? data/fault_injection/'] vs ['?? data/blinding/', '?? data/fault_injection/']"
+        },
+        {
+          "check": "uc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: the SHA of the objective is an ancestor of main and of HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: main is the SHA recorded at the audit or a descendant of it",
+          "ok": true,
+          "detail": "c2c39bf0983af11bb786894b30a6b38125ba5790 vs aef99009629a6b028e5c3c66b1b2b060c449ca4f"
+        },
+        {
+          "check": "ccrcc: no tracked file is modified",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "ccrcc: no new untracked entry since the audit",
+          "ok": true,
+          "detail": "[] vs []"
+        },
+        {
+          "check": "ccrcc: scoring code identical between the audited main, the current main and HEAD",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "audited input files (scores, graphs, archives) keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "exported V4 input snapshots keep their SHA-256",
+          "ok": true,
+          "detail": "[]"
+        }
+      ]
+    }
+  }
+}

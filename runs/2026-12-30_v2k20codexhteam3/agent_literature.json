@@ -1,0 +1,187 @@
+{
+  "agent": "literature-agent",
+  "findings": [
+    {
+      "gene": "JAK2",
+      "role": "target",
+      "statement": "The clinical indications record lists upadacitinib as approved for UC, but the trial describes it as a selective inhibitor of Janus kinase one. The trial therefore offers limited support for selective JAK2 inhibition.",
+      "evidence_ids": [
+        "EV:clinical_indications:c36b80d82ff8",
+        "EV:drug_literature:17e0fe9bec72"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "CXCR2",
+      "role": "target",
+      "statement": "A study proposed the CXCL5/CXCR2 axis as a UC target, and machine-extracted PubTator relations link CXCR2 to UC or IBD by association. CXCR2 RNA increased significantly across all eight cohorts in the meta-analysis [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381]",
+      "evidence_ids": [
+        "EV:expression_meta:1fce9fb2531f",
+        "EV:chunk:602d7a359acf",
+        "EV:pubtator_relations:1fce9fb2531f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:1fce9fb2531f",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.8381",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCL8",
+      "role": "biomarker",
+      "statement": "A paper implicates the CXCL8 receptor axis in UC through Akt, MAPK and NF-kappaB signaling. A separate study reported diagnostic performance for CXCL8 in blood RNA sequencing validation.",
+      "evidence_ids": [
+        "EV:literature:c7d52659876e",
+        "EV:literature:91f0ff7ebee0"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "AQP9",
+      "role": "mechanism",
+      "statement": "Single-cell analysis and immunofluorescence localized AQP9 predominantly to neutrophils. The study linked neutrophil AQP9 to extracellular trap formation and epithelial injury through JAK2–STAT3-mediated pyroptosis.",
+      "evidence_ids": [
+        "EV:literature:25b19ac1c291",
+        "EV:literature:edbfbecae6d9"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "S100A9",
+      "role": "biomarker",
+      "statement": "In one study, response was associated with lower S100A9 expression in resident macrophages, whereas nonresponders showed increased S100A9 expression relative to baseline. This suggests a marker of changes during treatment.",
+      "evidence_ids": [
+        "EV:literature:1295d8fd8384",
+        "EV:chunk:46ebc7561105"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "S100A8",
+      "role": "biomarker",
+      "statement": "Endoscopic disease was associated with expression of the calprotectin transcripts S100A8 and S100A9. A molecular calprotectin transcript score showed strong associations with fecal calprotectin and the endoscopic Mayo subscore.",
+      "evidence_ids": [
+        "EV:literature:84b4bf458a59",
+        "EV:chunk:405074873ab1"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "REG3A",
+      "role": "biomarker",
+      "statement": "One study found that fecal REG3A rose stepwise with UC clinical severity and peaked in the severe activity group. The authors proposed it as a disease activity marker.",
+      "evidence_ids": [
+        "EV:literature:0da48f2a1c5c",
+        "EV:literature:da021dce4fda"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "MMP10",
+      "role": "biomarker",
+      "statement": "One study found elevated MMP10 protein in preclinical UC versus controls in both univariate and multivariable models. Another reported higher MMP10 in active UC than in remission, Crohn’s disease and controls.",
+      "evidence_ids": [
+        "EV:literature:12aa37a7bfcb",
+        "EV:literature:7d54a0fc31f0"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "IDO1",
+      "role": "mechanism",
+      "statement": "One study reported elevated IDO1 expression in UC patients and a correlation with proinflammatory macrophage polarization in human data and colitis mice. The authors implicated the ER stress-associated GRP78–XBP1 pathway.",
+      "evidence_ids": [
+        "EV:literature:d1d97e1a9042",
+        "EV:literature:bf184fc9a3bd"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "CHI3L1",
+      "role": "mechanism",
+      "statement": "A study reported increased CHI3L1 in UC patients and a strong correlation with inflammasome expression. In the same study, reactivating NF-kappaB reversed the protective effects of CHI3L1 inhibition.",
+      "evidence_ids": [
+        "EV:literature:2fc20563c788",
+        "EV:literature:111b19cdfe29"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "DUOX2",
+      "role": "target_and_biomarker",
+      "statement": "DUOX2 protein was elevated in inflamed UC biopsies compared with healthy controls. A separate bioinformatics analysis suggested a role in ferroptosis, and another study proposed DUOX2 as a therapeutic target.",
+      "evidence_ids": [
+        "EV:literature:4720b127faf8",
+        "EV:literature:9c1f85908ee2",
+        "EV:literature:29fe59966e76"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "LCN2",
+      "role": "biomarker",
+      "statement": "RNA sequencing showed higher LCN2 expression in UC than in controls. A separate study found higher expression in short-duration than long-duration UC, suggesting that disease duration could influence interpretation.",
+      "evidence_ids": [
+        "EV:literature:ec673e405bc1",
+        "EV:literature:d51c8c1b2104"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "MMP1",
+      "role": "biomarker",
+      "statement": "One analysis reported diagnostic potential for MMP1. A separate bioinformatics study found a positive association with macrophage infiltration, suggesting that cell abundance may contribute to the signal.",
+      "evidence_ids": [
+        "EV:literature:b7cef02b17a6",
+        "EV:literature:e23d2f8cb981"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "TREM1",
+      "role": "mechanism",
+      "statement": "A study linked TREM1 signaling to amplified neutrophil inflammation in IBD and found that TREM1 activation worsened colitis in mice.",
+      "evidence_ids": [
+        "EV:chunk:8a86b2888d44",
+        "EV:chunk:d3fd1779769b"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "CLDN8",
+      "role": "biomarker",
+      "statement": "Machine learning identified CLDN8 as part of a shared UC and psoriasis signature. In a separate study that included both UC and Crohn’s disease, responders had higher CLDN8 expression than nonresponders.",
+      "evidence_ids": [
+        "EV:literature:dc0cf917e813",
+        "EV:literature:54b2ad424484"
+      ],
+      "numeric_claims": [],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "The checked literature relations were empty for CXCR2, CXCR1, CD274, FCGR2A and JAK2 despite expression or Open Targets support. Sentence searches recovered additional context for some genes.",
+    "PubTator relations are machine-extracted. The studies reviewed leave the clinical benefit of selective CXCR2 inhibition in UC unresolved.",
+    "The response study compared changes during treatment. Baseline prediction remains uncertain, and the reported changes refer to different cell populations.",
+    "The calprotectin score combines transcripts. The evidence reviewed leaves the independent performance of S100A8 and the comparative performance of fecal REG3A uncertain."
+  ]
+}

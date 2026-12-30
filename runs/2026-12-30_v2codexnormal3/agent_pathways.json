@@ -1,0 +1,224 @@
+{
+  "agent": "pathway-agent",
+  "findings": [
+    {
+      "role": "pathway",
+      "statement": "Inferred JAK-STAT pathway activity increased significantly in every inflamed or UC versus control cohort [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:857e4a238866"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:857e4a238866",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred TNFa pathway activity increased significantly in every inflamed or UC versus control cohort [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:354d06d55f30"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:354d06d55f30",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred NFkB pathway activity increased significantly in every inflamed or UC versus control cohort [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:83609ee9d45c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:83609ee9d45c",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred AP1 transcription factor activity increased significantly in every inflamed or UC versus control cohort [type=tf_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:tf_activity:a75555334464"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tf_activity:a75555334464",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "EGFR, hypoxia, MAPK, PI3K and TGFb activity also increased significantly across all cohorts, suggesting that replication alone cannot distinguish the immune drivers.",
+      "evidence_ids": [
+        "EV:pathway_activity:6bce27c2d6df",
+        "EV:pathway_activity:2dff0fb8bf66",
+        "EV:pathway_activity:760b4b053494",
+        "EV:pathway_activity:3eaa6c455429",
+        "EV:pathway_activity:c1edd8eab753"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "OSM",
+      "role": "mechanism",
+      "statement": "In the neutrophil-inclusive atlas, the Neutrophil OSM state accounted for this share of inflamed OSM expression [gene=OSM; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed_with_neutrophils.0.share=0.331]. Its OSM–OSMR co-expression was slightly lower in inflamed than uninflamed mucosa for inflammatory fibroblasts but higher for activated crypt-top fibroblasts.",
+      "evidence_ids": [
+        "EV:sc_summary:59a56a600884",
+        "EV:communication:c102cf9896b1",
+        "EV:communication:ab843b5e3134"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:59a56a600884",
+          "field": [
+            "top_clusters_inflamed_with_neutrophils",
+            0,
+            "share"
+          ],
+          "display": "0.331",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "OSMR",
+      "role": "target",
+      "statement": "Inflammatory fibroblasts expressed OSMR in both single-cell summaries, with an inflamed expression share in the neutrophil-inclusive atlas of [gene=OSMR; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed_with_neutrophils.0.share=0.226]. The clinical record lists an investigational UC program without UC approval.",
+      "evidence_ids": [
+        "EV:sc_summary:9dbbfc64540a",
+        "EV:clinical_indications:9dbbfc64540a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:9dbbfc64540a",
+          "field": [
+            "top_clusters_inflamed_with_neutrophils",
+            0,
+            "share"
+          ],
+          "display": "0.226",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCL8",
+      "role": "target",
+      "statement": "The Neutrophil CXCR4 state contributed this share of inflamed CXCL8 expression [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed_with_neutrophils.0.share=0.286]. Its CXCL8–ACKR1 co-expression with ACKR1 endothelial cells increased in inflamed mucosa, and the clinical record lists development in other diseases without a UC indication.",
+      "evidence_ids": [
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:communication:c62b6bd3666d",
+        "EV:clinical_indications:1e78b2f07f0c",
+        "EV:drug_literature:260761a5c983"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:1e78b2f07f0c",
+          "field": [
+            "top_clusters_inflamed_with_neutrophils",
+            0,
+            "share"
+          ],
+          "display": "0.286",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "TNF",
+      "role": "target",
+      "statement": "Monocyte-derived macrophages contributed this share of inflamed TNF expression [gene=TNF; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed_with_neutrophils.0.share=0.277]. Their TNF–TNFRSF1B co-expression with Neutrophil CXCR4 cells increased in inflamed mucosa, and TNF has approved UC therapies.",
+      "evidence_ids": [
+        "EV:sc_summary:da329296dfdf",
+        "EV:communication:d026d6f8640a",
+        "EV:clinical_indications:da329296dfdf"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:da329296dfdf",
+          "field": [
+            "top_clusters_inflamed_with_neutrophils",
+            0,
+            "share"
+          ],
+          "display": "0.277",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "IL23A",
+      "role": "target",
+      "statement": "MDC-to-CD4 IL17 T cell co-expression of IL23A and IL12RB1 was detectable only in inflamed mucosa, while the inflamed expression summary also identified monocyte-derived macrophages as an IL23A source. Mirikizumab is approved for UC.",
+      "evidence_ids": [
+        "EV:communication:e72468ffc890",
+        "EV:sc_summary:97ffcb2862ee",
+        "EV:clinical_indications:97ffcb2862ee",
+        "EV:drug_literature:bcdd60e7d3a2"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "ITGA4",
+      "role": "target",
+      "statement": "Crypt-bottom fibroblast THBS1 and CD4 FOS T cell ITGA4 showed co-expression only in inflamed mucosa, and the expression summary also identified ITGA4 in CD4 T cells. ITGA4 has an approved UC therapy.",
+      "evidence_ids": [
+        "EV:communication:d36a82769847",
+        "EV:sc_summary:3123b7a7e571",
+        "EV:clinical_indications:3123b7a7e571"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "JAK1",
+      "role": "target",
+      "statement": "The JAK1 clinical record lists upadacitinib as approved for UC, and the trial report describes induction and maintenance therapy.",
+      "evidence_ids": [
+        "EV:clinical_indications:b9846e425250",
+        "EV:drug_literature:9978dd51fa3a"
+      ],
+      "numeric_claims": [],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "Ligand and receptor co-expression suggests possible signalling but cannot establish physical contact, receptor activation or therapeutic response. A zero score can reflect sparse sampling.",
+    "Circuit comparisons come from a single atlas. Replication of bulk activity across cohorts does not establish replication of individual circuits or distinguish cell recruitment from altered activity within cells.",
+    "The convergence ranking was unavailable. Candidate selection followed the requested examples and available circuit evidence.",
+    "Clinical status applies to the target, not necessarily the specific cell pair. Missing UC entries do not exclude unlisted studies."
+  ]
+}

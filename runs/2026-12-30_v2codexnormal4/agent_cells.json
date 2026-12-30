@@ -1,0 +1,215 @@
+{
+  "agent": "cell-agent",
+  "findings": [
+    {
+      "gene": "OSM",
+      "role": "target_and_biomarker",
+      "statement": "Smillie’s T/NK attribution matched Thomas but failed replication because Garrido-Trigo and Gubatan favored myeloid cells. The increase remained significant after attenuation (partly_composition), and inflamed Xenium showed both myeloid and neutrophil expression while deconvolved Visium favored neutrophils with neutrophil-rich neighbors, consistent with Gubatan’s neutrophil share [gene=OSM; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92].",
+      "evidence_ids": [
+        "EV:sc_summary:59a56a600884",
+        "EV:composition_effect:59a56a600884",
+        "EV:spatial_visium_cell:59a56a600884",
+        "EV:spatial_summary:59a56a600884"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:59a56a600884",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.92",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "IL1B",
+      "role": "composition",
+      "statement": "Smillie’s myeloid attribution replicated in Garrido-Trigo, Gubatan and Thomas and Xenium showed mixed lineage expression, while Gubatan and deconvolved Visium implicated neutrophils and Visium favored myeloid cells after composition correction. The adjusted bulk increase lost significance (composition) [gene=IL1B; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0732], and the AlphaFold predicted monomer had a best cavity score of [gene=IL1B; type=protein_structure; source=DATASET:ALPHAFOLD; best_pocket_score=0.5536].",
+      "evidence_ids": [
+        "EV:sc_summary:8fc39aea69af",
+        "EV:composition_effect:8fc39aea69af",
+        "EV:spatial_visium_cell:8fc39aea69af",
+        "EV:protein_structure:8fc39aea69af",
+        "EV:spatial_summary:8fc39aea69af"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:8fc39aea69af",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.0732",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:protein_structure:8fc39aea69af",
+          "field": [
+            "best_pocket_score"
+          ],
+          "display": "0.5536",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCL8",
+      "role": "composition",
+      "statement": "Smillie’s myeloid attribution replicated in Garrido-Trigo, Gubatan and Thomas, while Gubatan and deconvolved Visium implicated neutrophils and Visium favored myeloid cells after composition correction. The adjusted bulk increase lost significance (composition) [gene=CXCL8; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0525], and the AlphaFold predicted monomer had a best cavity score of [gene=CXCL8; type=protein_structure; source=DATASET:ALPHAFOLD; best_pocket_score=0.57].",
+      "evidence_ids": [
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:composition_effect:1e78b2f07f0c",
+        "EV:spatial_visium_cell:1e78b2f07f0c",
+        "EV:protein_structure:1e78b2f07f0c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:1e78b2f07f0c",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.0525",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:protein_structure:1e78b2f07f0c",
+          "field": [
+            "best_pocket_score"
+          ],
+          "display": "0.57",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "S100A8",
+      "role": "biomarker",
+      "statement": "Smillie’s myeloid attribution replicated in Garrido-Trigo, Gubatan and Thomas, with most Gubatan transcripts in neutrophils [gene=S100A8; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.909]. Adjustment attenuated the bulk increase but left a significant residual (partly_composition), suggesting both influx and tissue activation.",
+      "evidence_ids": [
+        "EV:sc_summary:6ff831ae12f7",
+        "EV:composition_effect:6ff831ae12f7"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:6ff831ae12f7",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.909",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "MMP3",
+      "role": "target_and_biomarker",
+      "statement": "Inflammatory fibroblasts led in Smillie, and the stromal attribution replicated in Garrido-Trigo, Gubatan and Thomas. Adjustment attenuated the bulk increase but left a significant residual (partly_composition) [gene=MMP3; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.8727].",
+      "evidence_ids": [
+        "EV:sc_summary:de1e9e07b063",
+        "EV:composition_effect:de1e9e07b063"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:de1e9e07b063",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.8727",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "DUOX2",
+      "role": "target_and_biomarker",
+      "statement": "Enterocytes led in Smillie, and epithelial dominance replicated in Garrido-Trigo, Gubatan and Thomas. Adjustment attenuated the bulk increase but left a significant residual (partly_composition), supporting follow-up in epithelium [gene=DUOX2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=1.3161].",
+      "evidence_ids": [
+        "EV:sc_summary:69eb34ed119c",
+        "EV:composition_effect:69eb34ed119c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:69eb34ed119c",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "1.3161",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "IL13RA2",
+      "role": "composition",
+      "statement": "Inflammatory fibroblasts led in Smillie, and the stromal attribution replicated in Garrido-Trigo, Gubatan and Thomas. The increase lost significance after adjustment (composition), leaving fibroblast activation and influx unresolved [gene=IL13RA2; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_padj=0.0567].",
+      "evidence_ids": [
+        "EV:sc_summary:8dcf0c441bf6",
+        "EV:composition_effect:8dcf0c441bf6"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:8dcf0c441bf6",
+          "field": [
+            "adjusted_padj"
+          ],
+          "display": "0.0567",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "OSMR",
+      "role": "target_and_biomarker",
+      "statement": "Inflammatory fibroblasts led in Smillie, and the stromal attribution replicated in Garrido-Trigo, Gubatan and Thomas. Adjustment attenuated the bulk increase but left a significant residual (partly_composition), supporting fibroblast follow-up [gene=OSMR; type=composition_effect; source=ANALYSIS:composition; layer=rna; adjusted_log2fc=0.2528].",
+      "evidence_ids": [
+        "EV:sc_summary:9dbbfc64540a",
+        "EV:composition_effect:9dbbfc64540a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:composition_effect:9dbbfc64540a",
+          "field": [
+            "adjusted_log2fc"
+          ],
+          "display": "0.2528",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "CXCL1",
+      "role": "biomarker",
+      "statement": "Smillie’s stromal attribution led by inflammatory fibroblasts replicated in Garrido-Trigo and Thomas, while Gubatan favored myeloid cells with a substantial neutrophil share [gene=CXCL1; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.509]. Adjustment attenuated the bulk increase but left a significant residual (partly_composition).",
+      "evidence_ids": [
+        "EV:sc_summary:b36f0e2e423a",
+        "EV:composition_effect:b36f0e2e423a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:b36f0e2e423a",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.509",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "Convergence and target rankings were unavailable. This provisional UC panel was selected for cell diversity. No decision pool was supplied.",
+    "Thomas refers to the project-typed anti-TNF atlas. Thomas and Smillie lack neutrophil clusters. Replication requires Smillie lineage agreement in at least two other atlases. Transcript shares compare cell types and do not estimate tissue abundance.",
+    "Resident activation can raise lineage scores and cause overadjustment. Loss of significance cannot establish pure influx. A retained increase supports a tissue change without proving cell autonomy or therapeutic efficacy.",
+    "Visium estimates derive from mixed spots. Local contribution and composition-corrected source can differ.",
+    "Cavity scores describe predicted monomer geometry and establish neither ligand binding nor drug availability. OSM lacked a structural analysis."
+  ]
+}
