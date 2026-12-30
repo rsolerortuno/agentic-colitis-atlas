@@ -1,0 +1,99 @@
+{
+  "run": "2026-12-30_v2k20codexhteam4",
+  "strong": "gpt-6.3-astra",
+  "weak": "gpt-6.2-sol",
+  "calls": [
+    {
+      "role": "omics-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 0,
+      "minutes": 1.415,
+      "tokens": {
+        "input_tokens": 278843,
+        "cached_input_tokens": 260012,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2515,
+        "reasoning_output_tokens": 80
+      },
+      "tool_replies": 50,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "literature-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 1,
+      "minutes": 1.411,
+      "tokens": null,
+      "tool_replies": 42,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "external-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 1,
+      "minutes": 1.623,
+      "tokens": null,
+      "tool_replies": 52,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "cell-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 1,
+      "minutes": 1.814,
+      "tokens": null,
+      "tool_replies": 44,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "pathway-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 1,
+      "minutes": 1.618,
+      "tokens": null,
+      "tool_replies": 41,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "applied-agent",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "exit_code": 1,
+      "minutes": 1.37,
+      "tokens": null,
+      "tool_replies": 51,
+      "turns": null,
+      "cost_usd": null
+    },
+    {
+      "role": "orchestrator",
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "exit_code": 1,
+      "minutes": 2.255,
+      "tokens": null,
+      "tool_replies": 3,
+      "turns": null,
+      "cost_usd": null
+    }
+  ],
+  "billing": "subscription",
+  "graph_unchanged": true,
+  "missing_specialists": [
+    "agent_external.json",
+    "agent_cells.json",
+    "agent_pathways.json",
+    "agent_applied.json"
+  ],
+  "complete": false
+}

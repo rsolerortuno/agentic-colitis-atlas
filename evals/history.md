@@ -1220,3 +1220,14 @@ results separately. The latter uses compliant teams 2, 3 and 4 and the new singl
 and X5 normal 2, 3, 4 and blind 1, 2, 4. Compare the original index-matched pair
 (normal2, blind2) and the additional pair explicitly. Report the other complete
 lists without implying paired random seeds. No new runs for the other X5 cells.
+
+## 2026-12-30 | Supplemental amendment S2 before additional team
+The singleS1 session completed with 20 targets and 137 verified statements (zero
+unsupported). hteam4 stopped on quota after two files, without a list. Both graph
+restorations passed, as did the external original 12 checks. See session.json in
+the corresponding runs and the single verification_final.json. No reuse or restart.
+Pre-register v2k20codexhteam5, a fresh supplemental team under the same S1 protocol
+and time limits. No change to model IDs, instructions, verifier or score. Retain
+hteam4 as missing in the supplement and use hteam5 in the exploratory comparison
+with teams 2, 3 and singleS1 if complete, regardless of score. Then proceed to the
+registered normal4 and blind4. Original results remain closed.
