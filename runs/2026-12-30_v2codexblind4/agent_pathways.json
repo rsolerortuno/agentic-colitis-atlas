@@ -1,0 +1,204 @@
+{
+  "agent": "pathway-agent",
+  "findings": [
+    {
+      "role": "pathway",
+      "statement": "Inferred NFkB pathway activity increased significantly in every biopsy cohort comparing inflamed or UC mucosa with controls. The number of cohorts with an increase was [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:83609ee9d45c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:83609ee9d45c",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred JAK-GENE_45011 pathway activity increased significantly in every biopsy cohort comparing inflamed or UC mucosa with controls. The number of cohorts with an increase was [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:857e4a238866"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:857e4a238866",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred MAPK pathway activity increased significantly in every biopsy cohort comparing inflamed or UC mucosa with controls. The number of cohorts with an increase was [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:760b4b053494"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:760b4b053494",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred Hypoxia pathway activity increased significantly in every biopsy cohort comparing inflamed or UC mucosa with controls. The number of cohorts with an increase was [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:2dff0fb8bf66"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:2dff0fb8bf66",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred AP1 transcription factor activity increased significantly in every biopsy cohort comparing inflamed or UC mucosa with controls. The number of cohorts with an increase was [type=tf_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:tf_activity:a75555334464"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tf_activity:a75555334464",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_35852",
+      "role": "mechanism",
+      "statement": "Monocyte-derived macrophages contributed GENE_35852 transcripts and showed increased co-expression with GENE_34517 on GENE_33970 neutrophils in inflamed versus uninflamed UC mucosa. The neutrophil share of inflamed mucosal transcripts for this ligand was [gene=GENE_35852; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.329].",
+      "evidence_ids": [
+        "EV:sc_summary:da329296dfdf",
+        "EV:communication:d026d6f8640a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:da329296dfdf",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.329",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_35852",
+      "role": "target",
+      "statement": "Open Targets records approved UC therapies targeting GENE_35852.",
+      "evidence_ids": [
+        "EV:clinical_indications:da329296dfdf"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "GENE_37388",
+      "role": "mechanism",
+      "statement": "GENE_33970 neutrophils expressed GENE_37388. Compared with uninflamed mucosa, their ligand co-expression increased with GENE_03196 in the GENE_35227-2 state but decreased with GENE_23581 in GENE_03166 endothelial cells. The neutrophil share of inflamed mucosal transcripts for this ligand was [gene=GENE_37388; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.26].",
+      "evidence_ids": [
+        "EV:sc_summary:e49de1dd307d",
+        "EV:communication:0728470d770e",
+        "EV:communication:05cb71b1da99"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:e49de1dd307d",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.26",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_37388",
+      "role": "target",
+      "statement": "Open Targets lists approvals for GENE_37388 in other diseases and records no UC clinical stage.",
+      "evidence_ids": [
+        "EV:clinical_indications:e49de1dd307d"
+      ],
+      "numeric_claims": [],
+      "key": false
+    },
+    {
+      "gene": "GENE_36977",
+      "role": "mechanism",
+      "statement": "Mast cell GENE_36977 paired with GENE_03190 in GENE_31892 neutrophils had a zero uninflamed score, so the apparent increase depends on an undetected baseline. The neutrophil share of inflamed mucosal transcripts for this ligand was [gene=GENE_36977; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.232].",
+      "evidence_ids": [
+        "EV:sc_summary:358c62a1d4a0",
+        "EV:communication:cfda1f74f6e0"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:358c62a1d4a0",
+          "field": [
+            "neutrophil_share_inflamed"
+          ],
+          "display": "0.232",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_17132",
+      "role": "mechanism",
+      "statement": "Co-expression of GENE_22764 in GENE_18922 GENE_30288 T cells with GENE_17132 decreased in inflamed mucosa for both activated crypt-top and crypt-bottom fibroblast receivers. The single-cell summary also places GENE_17132 transcripts in enterocytes and goblet cells.",
+      "evidence_ids": [
+        "EV:sc_summary:6bce27c2d6df",
+        "EV:communication:771a9749292e",
+        "EV:communication:f20498c4b216"
+      ],
+      "numeric_claims": [],
+      "key": true
+    },
+    {
+      "gene": "GENE_07236",
+      "role": "mechanism",
+      "statement": "The IgM plasma cell GENE_07236 to follicular B cell GENE_33970 pair had a zero uninflamed score. Neutrophils and follicular B cells also contributed GENE_07236 transcripts, arguing against an exclusive plasma cell source.",
+      "evidence_ids": [
+        "EV:sc_summary:882f4a2591c1",
+        "EV:communication:87d4df373487"
+      ],
+      "numeric_claims": [],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "No convergence ranking was available. Circuit selection used blinded pathway labels and does not establish candidate rank.",
+    "Bulk activity can reflect cell composition. Co-expression in a single atlas does not demonstrate signalling or replication across cohorts.",
+    "Blinded labels limit assignment to named drug classes. Missing UC stage data cannot exclude clinical development."
+  ]
+}

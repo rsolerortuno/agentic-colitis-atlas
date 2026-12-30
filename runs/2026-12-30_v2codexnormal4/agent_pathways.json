@@ -1,0 +1,253 @@
+{
+  "agent": "pathway-agent",
+  "findings": [
+    {
+      "role": "pathway",
+      "statement": "Inferred JAK-STAT activity increased significantly across all biopsy cohorts [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:857e4a238866"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:857e4a238866",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred TNFa activity increased significantly across all biopsy cohorts [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:354d06d55f30"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:354d06d55f30",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "role": "pathway",
+      "statement": "Inferred NFkB activity increased significantly across all biopsy cohorts [type=pathway_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:pathway_activity:83609ee9d45c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:pathway_activity:83609ee9d45c",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "CEBPB",
+      "role": "pathway",
+      "statement": "Inferred CEBPB activity increased significantly across all biopsy cohorts [type=tf_activity; source=ANALYSIS:pathways; cohorts_up=8].",
+      "evidence_ids": [
+        "EV:tf_activity:542343dc839a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:tf_activity:542343dc839a",
+          "field": [
+            "cohorts_up"
+          ],
+          "display": "8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "OSMR",
+      "role": "target",
+      "statement": "The OSM–OSMR co-expression score from Neutrophil OSM to inflammatory fibroblasts was slightly lower in inflamed mucosa, and OSMR has investigational UC trial evidence. The separate atlas confirms OSMR expression in inflammatory fibroblasts, with percent expressing [gene=OSMR; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.pct_expressing=24.9].",
+      "evidence_ids": [
+        "EV:communication:c102cf9896b1",
+        "EV:sc_summary:9dbbfc64540a",
+        "EV:clinical_indications:9dbbfc64540a"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:9dbbfc64540a",
+          "field": [
+            "top_clusters_inflamed",
+            0,
+            "pct_expressing"
+          ],
+          "display": "24.9",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "OSM",
+      "role": "mechanism",
+      "statement": "Neutrophil OSM to LP fibroblast OSM–IL6ST co-expression decreased in inflamed mucosa. The separate atlas also identifies macrophages as an OSM source, with percent expressing [gene=OSM; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.pct_expressing=3.5].",
+      "evidence_ids": [
+        "EV:communication:df2dc588b586",
+        "EV:sc_summary:59a56a600884"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:59a56a600884",
+          "field": [
+            "top_clusters_inflamed",
+            0,
+            "pct_expressing"
+          ],
+          "display": "3.5",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "TNF",
+      "role": "target",
+      "statement": "Monocyte-derived macrophage TNF and TNFRSF1B in Neutrophil CXCR4 showed higher co-expression in inflamed mucosa, and TNF has UC approval evidence. The separate atlas also detected TNF in activated Fos-hi CD4+ cells, with percent expressing [gene=TNF; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.pct_expressing=11.8].",
+      "evidence_ids": [
+        "EV:communication:d026d6f8640a",
+        "EV:sc_summary:da329296dfdf",
+        "EV:clinical_indications:da329296dfdf"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:da329296dfdf",
+          "field": [
+            "top_clusters_inflamed",
+            0,
+            "pct_expressing"
+          ],
+          "display": "11.8",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "IL23A",
+      "role": "target",
+      "statement": "MDC to CD4 IL17 T Cell co-expression of IL23A and IL12RB1 was detected only in inflamed mucosa for this pair, and IL23A has UC approval evidence. The separate atlas detected IL23A in plasma cells, with percent expressing [gene=IL23A; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.pct_expressing=5.3].",
+      "evidence_ids": [
+        "EV:communication:e72468ffc890",
+        "EV:sc_summary:97ffcb2862ee",
+        "EV:clinical_indications:97ffcb2862ee"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:97ffcb2862ee",
+          "field": [
+            "top_clusters_inflamed",
+            0,
+            "pct_expressing"
+          ],
+          "display": "5.3",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "ITGA4",
+      "role": "target",
+      "statement": "Crypt-bottom fibroblast THBS1 and ITGA4 in CD4 FOS T cells scored above zero only in inflamed mucosa, and ITGA4 has UC approval evidence. The separate atlas also detected ITGA4 in plasma cells, with percent expressing [gene=ITGA4; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.pct_expressing=6.3].",
+      "evidence_ids": [
+        "EV:communication:d36a82769847",
+        "EV:sc_summary:3123b7a7e571",
+        "EV:clinical_indications:3123b7a7e571"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:3123b7a7e571",
+          "field": [
+            "top_clusters_inflamed",
+            0,
+            "pct_expressing"
+          ],
+          "display": "6.3",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "IL1B",
+      "role": "target",
+      "statement": "Monocyte-derived macrophage IL1B and IL1R2 in Neutrophil PADI4 showed increased co-expression in inflamed mucosa, and IL1B has investigational UC trial evidence. The separate atlas supports macrophage expression of IL1B, with percent expressing [gene=IL1B; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.pct_expressing=27.5].",
+      "evidence_ids": [
+        "EV:communication:6e1b2d237823",
+        "EV:sc_summary:8fc39aea69af",
+        "EV:clinical_indications:8fc39aea69af"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:8fc39aea69af",
+          "field": [
+            "top_clusters_inflamed",
+            0,
+            "pct_expressing"
+          ],
+          "display": "27.5",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCL8",
+      "role": "target",
+      "statement": "CXCL8–ACKR1 co-expression from Neutrophil CXCR4 to ACKR1 endothelial cells increased in inflamed mucosa, while clinical precedence was recorded for other diseases only. The separate atlas also identifies macrophages as a CXCL8 source, with percent expressing [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; top_clusters_inflamed.0.pct_expressing=29].",
+      "evidence_ids": [
+        "EV:communication:c62b6bd3666d",
+        "EV:sc_summary:1e78b2f07f0c",
+        "EV:clinical_indications:1e78b2f07f0c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:sc_summary:1e78b2f07f0c",
+          "field": [
+            "top_clusters_inflamed",
+            0,
+            "pct_expressing"
+          ],
+          "display": "29",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "JAK1",
+      "role": "target",
+      "statement": "Clinical indications list an approved UC treatment targeting JAK1.",
+      "evidence_ids": [
+        "EV:clinical_indications:b9846e425250"
+      ],
+      "numeric_claims": [],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "Ligand–receptor co-expression does not prove signaling, physical contact or a treatment effect. A zero score may reflect sparse detection.",
+    "Cell percentages describe the named inflamed cluster in a separate atlas. They cannot establish the dominant sender in the communication dataset.",
+    "Bulk activity can reflect changing cell composition. The convergence ranking was unavailable, so candidate selection followed the requested classes and observed circuits."
+  ]
+}

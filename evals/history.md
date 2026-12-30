@@ -1231,3 +1231,31 @@ and time limits. No change to model IDs, instructions, verifier or score. Retain
 hteam4 as missing in the supplement and use hteam5 in the exploratory comparison
 with teams 2, 3 and singleS1 if complete, regardless of score. Then proceed to the
 registered normal4 and blind4. Original results remain closed.
+
+## 2026-12-30 | Supplemental UC closure and correction
+
+Pre-registrations 3ae5021 and 40c683c. See evals/block13/b18v2_agent_arms_k20_uc_*
+and b18v2_blinding_uc_* with supplement_codex and exploratory_codex suffixes.
+Correction to S2 entry: singleS1 had 20 rows but one biomarker row lacks a gene in
+both narrative and findings. The original scorer counts 19 evaluable genes (6 hits).
+No imputation or repeat. hteam5 returned all six files, 7/20 hits, 124 statements,
+zero unsupported. hteam4 stopped on quota. Exploratory teams 2, 3 and 5 each hit
+7/20, mean team Jaccard 0.6069. Wilson intervals overlap. No detectable advantage.
+
+X5 normal4 and blind4 each yielded 20 genes, with 5 and 2 hits and 9/76 and 8/79
+unsupported statements respectively. Across the completed normal 2,3,4 and blind
+1,2,4 lists each normal scored 5/20, each blinded 2/20. Wilson intervals overlap.
+Jaccard across conditions 0.3305, within normal 0.7413 and within blind 0.5622.
+By set intersection over union of genes in the exploratory JSON, pair 2 is 10/30
+and pair 4 is 9/31. Among completed blinded runs, 0/1633 atlas replies and 18/34
+shell or file replies were flagged. Do not claim perfect blinding or causal effects.
+The original incomplete attempts and their audits remain separate.
+
+The full pytest suite passed 688 tests and 8 subtests, 24 warnings, no skips with
+ATLAS_PEER_REPO. The portability fixture now uses the same optional peer path as
+the parity test with unchanged assertions. The external verifier has been located.
+See b18v2_external_uc_codex.json for the joint 12/12 original checks after each
+supplemental attempt and checks on worktrees before S1. Literal path redirection
+gives 11/12 because two original untracked UC directories are absent. Separately
+pre-registered clean inventory gives 12/12. No changes to the external manifests.
+This covers repos(), not the full historical 32-check analysis. No merge.

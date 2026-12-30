@@ -1,0 +1,183 @@
+{
+ "agent": "external-agent",
+ "findings": [
+  {
+   "gene": "CXCR2",
+   "role": "target_and_biomarker",
+   "key": true,
+   "statement": "CXCR2 RNA rose in UC biopsies and Open Targets reports a UC genetic association [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.838]. The receptor activates neutrophils upon binding CXCL8 and has STRING interactions with CXCL1 and CXCL5.",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:open_targets_assoc:7d06375723b1",
+    "EV:uniprot:c6719b228ca6",
+    "EV:string:9bf5af659675",
+    "EV:string:89938ac4f309",
+    "EV:string:e94634c350b3"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.838",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "key": true,
+   "statement": "Open Targets lists clinical small molecules, predicted antibody tractability and UC trials for CXCR2. A COPD trial of a CXCR2 antagonist reported dose-dependent neutrophil loss and discontinuations for low neutrophil counts.",
+   "evidence_ids": [
+    "EV:open_targets_tract:1fce9fb2531f",
+    "EV:clinical_indications:1fce9fb2531f",
+    "EV:drug_literature:98efb743d8b2"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CXCR2",
+   "role": "mechanism",
+   "key": false,
+   "statement": "Reactome places CXCR2 in chemokine receptor binding and neutrophil degranulation. A mouse study reported that selective CXCR2 antagonism ameliorated acute experimental colitis.",
+   "evidence_ids": [
+    "EV:reactome:eba3b0398cfc",
+    "EV:reactome:22c973ff3166",
+    "EV:mouse_colitis_literature:1fce9fb2531f"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "IL12B",
+   "role": "target",
+   "key": false,
+   "statement": "Open Targets records UC approval and antibody tractability for IL12B, which pairs with IL23A and participates in JAK\u2013STAT signalling. Higher plasma protein increased UC risk in MR, colocalised with the IBD GWAS signal and replicated in FinnGen, supporting inhibition.",
+   "evidence_ids": [
+    "EV:clinical_indications:9dfc6633064a",
+    "EV:open_targets_tract:9dfc6633064a",
+    "EV:uniprot:6ab0908b6c99",
+    "EV:string:ddbcbafe6b96",
+    "EV:mendelian_randomization:9dfc6633064a"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "IL12B",
+   "role": "mechanism",
+   "key": false,
+   "statement": "The plasma MR instruments showed heterogeneity, although the weighted median also indicated higher UC risk. The genetic signal is shared with psoriasis, mouth ulcers and Takayasu arteritis.",
+   "evidence_ids": [
+    "EV:mr_sensitivity:b5d3be36ead2",
+    "EV:target_safety:9dfc6633064a"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "CD274",
+   "role": "biomarker",
+   "key": true,
+   "statement": "CD274 RNA rose in UC biopsies and the protein interacts with PDCD1, yet higher plasma protein predicted lower UC risk, colocalised with IBD and replicated in FinnGen [gene=CD274; type=mendelian_randomization; source=DATASET:MR_UKBPPP_UC; combined_odds_ratio_per_sd=0.657]. Instrument heterogeneity and the protective direction argue for caution with inhibition despite approved antibodies in other indications.",
+   "evidence_ids": [
+    "EV:expression_meta:822a01cbf7e8",
+    "EV:string:180c25e40aac",
+    "EV:mendelian_randomization:822a01cbf7e8",
+    "EV:mr_sensitivity:27fd0fb9cfeb",
+    "EV:open_targets_tract:822a01cbf7e8",
+    "EV:clinical_indications:822a01cbf7e8"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization:822a01cbf7e8",
+     "field": [
+      "combined_odds_ratio_per_sd"
+     ],
+     "display": "0.657",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "CXCL5",
+   "role": "biomarker",
+   "key": true,
+   "statement": "CXCL5 RNA rose in UC biopsies and the secreted neutrophil activator has predicted antibody tractability without a listed clinical drug. Higher plasma protein predicted lower UC risk in both the discovery study and FinnGen, but the analysis used a tag variant and lacked IBD colocalisation.",
+   "evidence_ids": [
+    "EV:expression_meta:f16933725bec",
+    "EV:uniprot:4dfc86e54049",
+    "EV:open_targets_tract:f16933725bec",
+    "EV:mendelian_randomization:f16933725bec"
+   ],
+   "numeric_claims": []
+  },
+  {
+   "gene": "GSDMB",
+   "role": "mechanism",
+   "key": true,
+   "statement": "Higher GSDMB expression predicted lower UC risk in both CEDAR rectum and IBDverse colonocytes, with IBD colocalisation and FinnGen replication in both layers [gene=GSDMB; type=mendelian_randomization_gut; source=DATASET:MR_GUT_EQTL_UC; layer=gut_cell; combined_odds_ratio_per_sd=0.806]. The biopsy meta-analysis found no significant change, and each gut estimate relied on a single instrument.",
+   "evidence_ids": [
+    "EV:mendelian_randomization_gut:01fdbc39a39c",
+    "EV:mendelian_randomization_gut:a6315ee4bded",
+    "EV:expression_meta:18eacce77874"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:mendelian_randomization_gut:a6315ee4bded",
+     "field": [
+      "combined_odds_ratio_per_sd"
+     ],
+     "display": "0.806",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "S100A8",
+   "role": "biomarker",
+   "key": false,
+   "statement": "S100A8 RNA rose significantly in every biopsy cohort [gene=S100A8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.7933]. Reactome links it to neutrophil degranulation, and Open Targets predicts antibody and small-molecule tractability without a listed clinical drug.",
+   "evidence_ids": [
+    "EV:expression_meta:6ff831ae12f7",
+    "EV:reactome:040e3caaa1b1",
+    "EV:open_targets_tract:6ff831ae12f7"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:6ff831ae12f7",
+     "field": [
+      "log2fc"
+     ],
+     "display": "4.7933",
+     "unit": "native"
+    }
+   ]
+  },
+  {
+   "gene": "AQP8",
+   "role": "biomarker",
+   "key": false,
+   "statement": "AQP8 RNA fell significantly in every biopsy cohort [gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633]. Open Targets predicts antibody tractability without a listed clinical drug.",
+   "evidence_ids": [
+    "EV:expression_meta:752c95b3a829",
+    "EV:open_targets_tract:752c95b3a829"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:752c95b3a829",
+     "field": [
+      "log2fc"
+     ],
+     "display": "-5.7633",
+     "unit": "native"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "The convergence ranking reports zero Open Targets genetic association scores for S100A8, AQP8 and CXCL5 despite their biopsy changes. CXCL5 has separate plasma MR evidence.",
+  "CXCR2 lacked instruments in all MR layers. GSDMB lacked a plasma cis-pQTL, and IL12B, CD274 and CXCL5 lacked gut instruments. Missing instruments leave the effect untested. Plasma protein and mucosal expression measure different exposures.",
+  "The mouse lookups for CXCR2, CD274, CXCL5 and IL12B returned no directional single-gene colitis phenotype. The CXCR2 antagonism result comes from a paper title.",
+  "The safety records for CXCR2, IL12B, CD274 and CXCL5 flagged no strong constraint or known safety events. The trial evidence on neutrophil counts warrants separate attention."
+ ]
+}

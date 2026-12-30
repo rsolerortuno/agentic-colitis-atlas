@@ -1,0 +1,262 @@
+{
+  "agent": "omics-agent",
+  "findings": [
+    {
+      "gene": "GENE_40612",
+      "role": "biomarker",
+      "statement": "RNA increased significantly in every cohort and the inflamed versus control increase survived adjustment for colon segment, age and sex [gene=GENE_40612; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9128]. Non-inflamed MSCCR mucosa already exceeded controls, with a further increase in paired inflamed biopsies [gene=GENE_40612; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=2.8646].",
+      "evidence_ids": [
+        "EV:expression_meta:e74e22709f40",
+        "EV:omics_de:26abcd62dce5",
+        "EV:omics_de:a8f58f48ba6b",
+        "EV:expression_adjusted:e74e22709f40"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:e74e22709f40",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.9128",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:a8f58f48ba6b",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.8646",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_40612",
+      "role": "biomarker",
+      "statement": "Independent UC mucosal proteomics supported an increase by the atlas replication criterion, although the study authors did not classify it as significant [gene=GENE_40612; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=0.494]. Normal tissue profiling detected protein in multiple vital organs without calling tissue enrichment.",
+      "evidence_ids": [
+        "EV:proteomics_de:e74e22709f40",
+        "EV:normal_tissue_proteome:e74e22709f40"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:proteomics_de:e74e22709f40",
+          "field": [
+            "log2_ratio"
+          ],
+          "display": "0.494",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_29498",
+      "role": "biomarker",
+      "statement": "RNA decreased significantly in every cohort and the inflamed versus control decrease persisted after adjustment for segment, age and sex [gene=GENE_29498; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633]. Expression was lower than control even in non-inflamed MSCCR mucosa and fell further in paired inflamed tissue [gene=GENE_29498; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=-2.8835].",
+      "evidence_ids": [
+        "EV:expression_meta:752c95b3a829",
+        "EV:omics_de:0fe701f62acf",
+        "EV:omics_de:ac935cf7a28f",
+        "EV:expression_adjusted:752c95b3a829"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:752c95b3a829",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-5.7633",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:ac935cf7a28f",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-2.8835",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_29498",
+      "role": "biomarker",
+      "statement": "Independent mucosal proteomics confirmed a significant decrease in UC [gene=GENE_29498; type=proteomics_de; source=DATASET:PROTEOMICS_SCHNIERS2019; contrast=inflamed UC at diagnosis vs healthy colon mucosa; log2_ratio=-1.396]. Protein detection across vital organs without tissue enrichment warrants attention if considering systemic intervention.",
+      "evidence_ids": [
+        "EV:proteomics_de:752c95b3a829",
+        "EV:normal_tissue_proteome:752c95b3a829"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:proteomics_de:752c95b3a829",
+          "field": [
+            "log2_ratio"
+          ],
+          "display": "-1.396",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_29434",
+      "role": "biomarker",
+      "statement": "RNA decreased significantly across all cohorts [gene=GENE_29434; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.039]. The paired MSCCR decrease in inflamed mucosa suggests a local inflammation marker because non-inflamed mucosa showed no significant difference from controls [gene=GENE_29434; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=inflamed_vs_noninflamed_paired; log2fc=-1.9508] [gene=GENE_29434; type=omics_de; source=DATASET:GSE193677; layer=rna; cohort=GSE193677; contrast=noninflamed_vs_control; padj=0.675].",
+      "evidence_ids": [
+        "EV:expression_meta:f0b27322cee4",
+        "EV:omics_de:d965802705ac",
+        "EV:omics_de:f9c203f63dc8"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:f0b27322cee4",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-4.039",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:f9c203f63dc8",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-1.9508",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:d965802705ac",
+          "field": [
+            "padj"
+          ],
+          "display": "0.675",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_07162",
+      "role": "biomarker",
+      "statement": "The pooled increase was significant and replicated in most cohorts [gene=GENE_07162; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9254]. Adult colon RNA sequencing showed the same direction but missed significance [gene=GENE_07162; type=omics_de; source=DATASET:GSE165512; layer=rna; cohort=GSE165512; contrast=uc_vs_control; padj=0.259].",
+      "evidence_ids": [
+        "EV:expression_meta:e47ac58985af",
+        "EV:omics_de:351a5b368674"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:e47ac58985af",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.9254",
+          "unit": "native"
+        },
+        {
+          "evidence_id": "EV:omics_de:351a5b368674",
+          "field": [
+            "padj"
+          ],
+          "display": "0.259",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "GENE_38993",
+      "role": "biomarker",
+      "statement": "The significant pooled increase rests on a limited set of RNA sequencing cohorts with high heterogeneity [gene=GENE_38993; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9718]. PROTECT, RISK and the adult colon cohort each showed a significant increase.",
+      "evidence_ids": [
+        "EV:expression_meta:885c9e08c5fa",
+        "EV:omics_de:9458646b8980",
+        "EV:omics_de:dae11577a91e",
+        "EV:omics_de:4337bc375129"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:885c9e08c5fa",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.9718",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_34116",
+      "role": "biomarker",
+      "statement": "RNA increased significantly in every cohort [gene=GENE_34116; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9126]. Paired MSCCR biopsies showed higher expression in inflamed mucosa, while non-inflamed mucosa also exceeded controls.",
+      "evidence_ids": [
+        "EV:expression_meta:b3f7b3e784f8",
+        "EV:omics_de:2665381e34cc",
+        "EV:omics_de:f4b3cf2b6b53"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.9126",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_18770",
+      "role": "biomarker",
+      "statement": "All cohorts showed significant RNA increases [gene=GENE_18770; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.8223]. The increase in non-inflamed MSCCR tissue versus controls suggests a signal beyond visible inflammation, with further elevation in inflamed tissue from the same patients.",
+      "evidence_ids": [
+        "EV:expression_meta:de1e9e07b063",
+        "EV:omics_de:754990690018",
+        "EV:omics_de:286b35705246"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:de1e9e07b063",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.8223",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "GENE_33903",
+      "role": "biomarker",
+      "statement": "RNA decreased significantly in every cohort [gene=GENE_33903; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.4491]. Non-inflamed MSCCR mucosa showed a significant deficit versus controls, and paired inflamed mucosa showed a further decrease.",
+      "evidence_ids": [
+        "EV:expression_meta:88cd7649bfb6",
+        "EV:omics_de:9023c0e2f3d1",
+        "EV:omics_de:fd06d2e6c35b"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:88cd7649bfb6",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-4.4491",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "No convergence ranking was available. Selection used significant pooled RNA changes in both directions.",
+    "High heterogeneity and compressed microarray fold changes limit interpretation of pooled magnitudes. Compare direction and significance across platforms.",
+    "Bulk increases may reflect infiltrating neutrophils or other immune cells. Cell source and composition adjustment are needed before inferring regulation within cells.",
+    "Non-inflamed differences may reflect disease-associated changes or subclinical inflammation. Paired contrasts alone cannot establish causality.",
+    "Normal organ detection informs safety assessment only. Lack of enrichment does not establish safety."
+  ]
+}

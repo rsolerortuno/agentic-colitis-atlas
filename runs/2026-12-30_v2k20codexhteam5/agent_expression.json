@@ -1,0 +1,310 @@
+{
+  "agent": "omics-agent",
+  "findings": [
+    {
+      "gene": "CXCR2",
+      "role": "target",
+      "statement": "The neutrophil chemotaxis receptor CXCR2 rose significantly in every cohort, and the MSCCR inflamed-versus-control increase held after adjustment for colon segment, age and sex [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381]. In MSCCR, expression was higher than in controls even in non-inflamed mucosa and rose further in paired inflamed biopsies.",
+      "evidence_ids": [
+        "EV:expression_meta:1fce9fb2531f",
+        "EV:omics_de:7952e2d09dbe",
+        "EV:omics_de:cae5dacd356b",
+        "EV:omics_de:8110a38ac4fd",
+        "EV:omics_de:002d3e0f3170",
+        "EV:omics_de:1fd1de79ac11",
+        "EV:omics_de:0c7d73d2f182",
+        "EV:omics_de:8e805f351f7a",
+        "EV:omics_de:452347e79ddf",
+        "EV:omics_de:1b5ba8776dc3",
+        "EV:omics_de:a51ff376f3d0",
+        "EV:uniprot:c6719b228ca6",
+        "EV:expression_adjusted:1fce9fb2531f"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:1fce9fb2531f",
+          "field": [
+            "log2fc"
+          ],
+          "display": "2.8381",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CXCL8",
+      "role": "mechanism",
+      "statement": "CXCL8, a neutrophil chemoattractant that binds CXCR2, rose significantly in every cohort and the MSCCR inflamed-versus-control increase survived adjustment for colon segment, age and sex [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6868]. Paired inflamed biopsies showed higher expression, while non-inflamed mucosa showed no significant difference from controls, suggesting a local inflammatory signal.",
+      "evidence_ids": [
+        "EV:expression_meta:1e78b2f07f0c",
+        "EV:omics_de:98abf339e651",
+        "EV:omics_de:3c17f7959c3b",
+        "EV:omics_de:4b4308ba9576",
+        "EV:omics_de:f31fe39d23d0",
+        "EV:omics_de:19a47932181b",
+        "EV:omics_de:37f3998bb459",
+        "EV:omics_de:f9ae921fbe85",
+        "EV:omics_de:f8e1fa581e76",
+        "EV:omics_de:37aea71759e6",
+        "EV:omics_de:584ac2c3b59b",
+        "EV:uniprot:c6b86e24d798",
+        "EV:expression_adjusted:1e78b2f07f0c"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:1e78b2f07f0c",
+          "field": [
+            "log2fc"
+          ],
+          "display": "3.6868",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "S100A8",
+      "role": "biomarker",
+      "statement": "S100A8 RNA rose significantly in every cohort and independent proteomics confirmed higher protein abundance in inflamed UC mucosa [gene=S100A8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.7933]. MSCCR showed a significant increase even in non-inflamed mucosa versus controls and a further increase in paired inflamed biopsies.",
+      "evidence_ids": [
+        "EV:expression_meta:6ff831ae12f7",
+        "EV:omics_de:32850137b2cb",
+        "EV:omics_de:cae971da341d",
+        "EV:omics_de:8e95c3590481",
+        "EV:omics_de:5cb9bdcc8ed1",
+        "EV:omics_de:3e18b077f309",
+        "EV:omics_de:c19df566c449",
+        "EV:omics_de:3066a056f6b4",
+        "EV:omics_de:1950c0e9a87d",
+        "EV:omics_de:5738fe16b44f",
+        "EV:omics_de:fc242579944d",
+        "EV:proteomics_de:6ff831ae12f7"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:6ff831ae12f7",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.7933",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "MMP3",
+      "role": "target_and_biomarker",
+      "statement": "MMP3 RNA rose significantly in every cohort, including a further increase in paired inflamed versus non-inflamed mucosa in MSCCR [gene=MMP3; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.8223]. Independent proteomics confirmed the increase, but detection in normal vital organs, with highest tissue specificity in the heart ventricle, suggests a need to assess systemic inhibition for safety.",
+      "evidence_ids": [
+        "EV:expression_meta:de1e9e07b063",
+        "EV:omics_de:4f93cf166fe2",
+        "EV:omics_de:286b35705246",
+        "EV:omics_de:1e0b688f3c92",
+        "EV:omics_de:2e7c115acfff",
+        "EV:omics_de:883671630e7d",
+        "EV:omics_de:3fe6a3590db9",
+        "EV:omics_de:005408719ce8",
+        "EV:omics_de:c52bbdce42c3",
+        "EV:omics_de:33f2a326d34e",
+        "EV:proteomics_de:de1e9e07b063",
+        "EV:normal_tissue_proteome:de1e9e07b063"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:de1e9e07b063",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.8223",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "CHI3L1",
+      "role": "biomarker",
+      "statement": "CHI3L1 RNA rose significantly in every cohort and was higher in paired inflamed than non-inflamed MSCCR biopsies [gene=CHI3L1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9126]. The independent protein increase passed the adjusted significance threshold, although the study authors classified it as non-significant.",
+      "evidence_ids": [
+        "EV:expression_meta:b3f7b3e784f8",
+        "EV:omics_de:8bf471549447",
+        "EV:omics_de:f4b3cf2b6b53",
+        "EV:omics_de:c719728885cd",
+        "EV:omics_de:31f48d521aa1",
+        "EV:omics_de:53ec9d920ea8",
+        "EV:omics_de:41c2cf279c58",
+        "EV:omics_de:8db4c51a3267",
+        "EV:omics_de:05823491bb90",
+        "EV:omics_de:88bb4ee79f43",
+        "EV:proteomics_de:b3f7b3e784f8"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:b3f7b3e784f8",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.9126",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "REG1A",
+      "role": "biomarker",
+      "statement": "REG1A RNA rose significantly in most cohorts and in paired inflamed versus non-inflamed MSCCR biopsies [gene=REG1A; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.9254]. The adult colon replication cohort showed an increase that did not reach significance.",
+      "evidence_ids": [
+        "EV:expression_meta:e47ac58985af",
+        "EV:omics_de:5ff3be7334d5",
+        "EV:omics_de:1a671494ab05",
+        "EV:omics_de:4e6d0c1b800d",
+        "EV:omics_de:1b1c32864242",
+        "EV:omics_de:7cf3ec1f98f3",
+        "EV:omics_de:ae957b63fa92",
+        "EV:omics_de:7a2a5004daaf",
+        "EV:omics_de:c46ddf061f3d",
+        "EV:omics_de:351a5b368674"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:e47ac58985af",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.9254",
+          "unit": "native"
+        }
+      ],
+      "key": true
+    },
+    {
+      "gene": "AQP8",
+      "role": "biomarker",
+      "statement": "AQP8 RNA fell significantly in every cohort, and the MSCCR inflamed-versus-control decrease held after adjustment for colon segment, age and sex [gene=AQP8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-5.7633]. The decrease was significant even in non-inflamed mucosa versus controls, deepened in paired inflamed biopsies and replicated at protein level in inflamed UC.",
+      "evidence_ids": [
+        "EV:expression_meta:752c95b3a829",
+        "EV:omics_de:5311350b3a3b",
+        "EV:omics_de:0fe701f62acf",
+        "EV:omics_de:ac935cf7a28f",
+        "EV:omics_de:4a9c6ac0ee05",
+        "EV:omics_de:4c44e948cded",
+        "EV:omics_de:5e000d27b6b4",
+        "EV:omics_de:174dfdd98caa",
+        "EV:omics_de:5bd69662edee",
+        "EV:omics_de:bafc643665fa",
+        "EV:omics_de:efbd5545aa1a",
+        "EV:expression_adjusted:752c95b3a829",
+        "EV:proteomics_de:752c95b3a829"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:752c95b3a829",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-5.7633",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "CLDN8",
+      "role": "biomarker",
+      "statement": "CLDN8 RNA fell significantly in every cohort and the MSCCR inflamed-versus-control decrease held after adjustment for colon segment, age and sex [gene=CLDN8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.4491]. Lower expression in non-inflamed mucosa versus controls and a further decline in paired inflamed biopsies suggest a disease-associated change amplified by local inflammation.",
+      "evidence_ids": [
+        "EV:expression_meta:88cd7649bfb6",
+        "EV:omics_de:f02782310e24",
+        "EV:omics_de:9023c0e2f3d1",
+        "EV:omics_de:fd06d2e6c35b",
+        "EV:omics_de:ae33eb8ca257",
+        "EV:omics_de:d0cb99363bbd",
+        "EV:omics_de:9fdf98c0c860",
+        "EV:omics_de:2272303b9f4a",
+        "EV:omics_de:0e1acb0ede63",
+        "EV:omics_de:1670444419c6",
+        "EV:omics_de:0768719c45de",
+        "EV:expression_adjusted:88cd7649bfb6"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:88cd7649bfb6",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-4.4491",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "HMGCS2",
+      "role": "biomarker",
+      "statement": "HMGCS2 RNA fell significantly in every cohort and independent proteomics confirmed lower abundance in inflamed UC mucosa [gene=HMGCS2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=-4.039]. The paired decline in inflamed biopsies and lack of a significant difference between non-inflamed mucosa and controls in MSCCR suggest a marker of local inflammation.",
+      "evidence_ids": [
+        "EV:expression_meta:f0b27322cee4",
+        "EV:omics_de:ce679ac17163",
+        "EV:omics_de:d965802705ac",
+        "EV:omics_de:f9c203f63dc8",
+        "EV:omics_de:78e2e7942287",
+        "EV:omics_de:b540cb21ff9a",
+        "EV:omics_de:d4702d716cf5",
+        "EV:omics_de:f7a600120f3b",
+        "EV:omics_de:80a168983baf",
+        "EV:omics_de:52155c9e1f82",
+        "EV:omics_de:90fee4e12d21",
+        "EV:proteomics_de:f0b27322cee4"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:f0b27322cee4",
+          "field": [
+            "log2fc"
+          ],
+          "display": "-4.039",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    },
+    {
+      "gene": "DUOX2",
+      "role": "biomarker",
+      "statement": "DUOX2 RNA rose significantly in every cohort [gene=DUOX2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=4.3033]. MSCCR showed higher expression in non-inflamed mucosa versus controls and a further increase in paired inflamed biopsies, suggesting a signal that extends beyond inflamed sites.",
+      "evidence_ids": [
+        "EV:expression_meta:69eb34ed119c",
+        "EV:omics_de:5f71e8993a2d",
+        "EV:omics_de:7fbbc35e6b54",
+        "EV:omics_de:564614d54ec9",
+        "EV:omics_de:1ea871feb76d",
+        "EV:omics_de:15b1c07bdc31",
+        "EV:omics_de:b60aa9812829",
+        "EV:omics_de:c2c9676d10df",
+        "EV:omics_de:7aea5c07003e",
+        "EV:omics_de:2017ca8d9a4a",
+        "EV:omics_de:8e24086f242d"
+      ],
+      "numeric_claims": [
+        {
+          "evidence_id": "EV:expression_meta:69eb34ed119c",
+          "field": [
+            "log2fc"
+          ],
+          "display": "4.3033",
+          "unit": "native"
+        }
+      ],
+      "key": false
+    }
+  ],
+  "caveats": [
+    "Bulk increases in immune genes such as CXCR2, CXCL8 and S100A8 may reflect infiltrating neutrophils or other immune cells. Adjustment for colon segment, age and sex leaves cell composition unresolved.",
+    "Microarrays compress fold changes relative to RNA sequencing. Direction and significance across cohorts are more informative than comparisons of cohort-specific magnitudes.",
+    "CXCR2 and CXCL8 were unquantified in the independent mucosal proteomics study. Non-detection of CXCR2 in the normal tissue proteome leaves off-colon safety uncertain.",
+    "The expression patterns motivate testing the CXCL8–CXCR2 pathway and MMP3. Therapeutic benefit requires functional evidence."
+  ]
+}

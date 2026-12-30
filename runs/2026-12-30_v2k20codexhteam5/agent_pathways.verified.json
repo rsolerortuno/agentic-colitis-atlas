@@ -1,0 +1,242 @@
+{
+ "agent": "pathway-agent",
+ "findings": [
+  {
+   "role": "pathway",
+   "statement": "PROGENy inferred higher TNFa pathway activity in inflamed or UC mucosa versus controls in all eight cohorts.",
+   "evidence_ids": [
+    "EV:pathway_activity:354d06d55f30"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "PROGENy inferred higher JAK-STAT pathway activity in inflamed or UC mucosa versus controls in all eight cohorts.",
+   "evidence_ids": [
+    "EV:pathway_activity:857e4a238866"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "PROGENy inferred higher NFkB pathway activity in inflamed or UC mucosa versus controls in all eight cohorts.",
+   "evidence_ids": [
+    "EV:pathway_activity:83609ee9d45c"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "PROGENy inferred higher MAPK pathway activity in inflamed or UC mucosa versus controls in all eight cohorts.",
+   "evidence_ids": [
+    "EV:pathway_activity:760b4b053494"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "role": "pathway",
+   "statement": "CollecTRI inferred higher AP1 transcription-factor activity in inflamed or UC mucosa versus controls in all eight cohorts.",
+   "evidence_ids": [
+    "EV:tf_activity:a75555334464"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "TNF",
+   "role": "target",
+   "statement": "The clinical indications record lists approved UC therapy targeting TNF.",
+   "evidence_ids": [
+    "EV:clinical_indications:da329296dfdf"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "ITGB7",
+   "role": "target",
+   "statement": "The clinical indications record lists approved UC therapy targeting ITGB7.",
+   "evidence_ids": [
+    "EV:clinical_indications:b746ae5f0669"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "IL23A",
+   "role": "target",
+   "statement": "Mirikizumab targets the IL23A subunit of interleukin-23 and is approved for UC. It outperformed placebo for induction and maintenance of clinical remission in moderately to severely active UC.",
+   "evidence_ids": [
+    "EV:clinical_indications:97ffcb2862ee",
+    "EV:drug_literature:bcdd60e7d3a2"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "JAK1",
+   "role": "target",
+   "statement": "Upadacitinib is a selective JAK1 inhibitor approved for UC and studied for induction and maintenance in moderately to severely active UC.",
+   "evidence_ids": [
+    "EV:clinical_indications:b9846e425250",
+    "EV:drug_literature:9978dd51fa3a"
+   ],
+   "numeric_claims": [],
+   "key": false
+  },
+  {
+   "gene": "CXCR2",
+   "role": "target",
+   "statement": "CXCR2 RNA increased significantly in all eight cohorts, and the clinical record lists phase two UC development [gene=CXCR2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.8381]. In Gubatan, neutrophils accounted for nearly all CXCR2 transcripts in inflamed mucosa, suggesting that neutrophil abundance could drive the bulk signal [gene=CXCR2; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.965].",
+   "evidence_ids": [
+    "EV:expression_meta:1fce9fb2531f",
+    "EV:sc_summary:1fce9fb2531f",
+    "EV:clinical_indications:1fce9fb2531f"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1fce9fb2531f",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.8381",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_summary:1fce9fb2531f",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.965",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL8",
+   "role": "mechanism",
+   "statement": "CXCL8 RNA increased significantly in all eight cohorts, supporting its candidacy as a mucosal inflammation marker [gene=CXCL8; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6868]. The clinical record lists no UC drug targeting CXCL8, and in Gubatan, neutrophils contributed most CXCL8 transcripts, and CXCL8 from CXCR4 neutrophils showed higher co-expression in inflamed versus uninflamed mucosa with CXCR2 on PADI4 neutrophils and ACKR1 on endothelial cells [gene=CXCL8; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.873].",
+   "evidence_ids": [
+    "EV:expression_meta:1e78b2f07f0c",
+    "EV:sc_summary:1e78b2f07f0c",
+    "EV:communication:5e24424d19bf",
+    "EV:communication:c62b6bd3666d",
+    "EV:clinical_indications:1e78b2f07f0c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:1e78b2f07f0c",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.6868",
+     "unit": "native"
+    },
+    {
+     "evidence_id": "EV:sc_summary:1e78b2f07f0c",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.873",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CXCL1",
+   "role": "mechanism",
+   "statement": "CXCL1 RNA increased significantly in all eight cohorts [gene=CXCL1; type=expression_meta; source=DATASET:META; layer=rna; log2fc=3.6892]. Inflammatory fibroblast CXCL1 showed higher co-expression with CXCR2 on PADI4 neutrophils in inflamed versus uninflamed mucosa, although neutrophils contributed about half of the inflamed CXCL1 transcripts in Gubatan.",
+   "evidence_ids": [
+    "EV:expression_meta:b36f0e2e423a",
+    "EV:sc_summary:b36f0e2e423a",
+    "EV:communication:32cb55a48806"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:b36f0e2e423a",
+     "field": [
+      "log2fc"
+     ],
+     "display": "3.6892",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "OSM",
+   "role": "mechanism",
+   "statement": "In Gubatan, neutrophils contributed most OSM transcripts in inflamed mucosa [gene=OSM; type=sc_summary; source=DATASET:SCP259; neutrophil_share_inflamed=0.92]. Compared with uninflamed mucosa, OSM\u2013IL6ST co-expression with LP fibroblasts fell for the OSM neutrophil state and rose for the PADI4 neutrophil state.",
+   "evidence_ids": [
+    "EV:sc_summary:59a56a600884",
+    "EV:communication:df2dc588b586",
+    "EV:communication:4d0d45341a1c"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:sc_summary:59a56a600884",
+     "field": [
+      "neutrophil_share_inflamed"
+     ],
+     "display": "0.92",
+     "unit": "native"
+    }
+   ],
+   "key": true
+  },
+  {
+   "gene": "CCL2",
+   "role": "mechanism",
+   "statement": "CCL2 RNA increased significantly in all seven cohorts with data, and the clinical record lists no UC drug [gene=CCL2; type=expression_meta; source=DATASET:META; layer=rna; log2fc=1.947]. LP fibroblasts contributed about a third of CCL2 transcripts in Gubatan and showed higher CCL2 co-expression with CCR1 on CXCR4 neutrophils in inflamed versus uninflamed mucosa.",
+   "evidence_ids": [
+    "EV:expression_meta:292d1ebb6cb9",
+    "EV:sc_summary:292d1ebb6cb9",
+    "EV:communication:8acc1f99d9c7",
+    "EV:clinical_indications:292d1ebb6cb9"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:292d1ebb6cb9",
+     "field": [
+      "log2fc"
+     ],
+     "display": "1.947",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  },
+  {
+   "gene": "IL1B",
+   "role": "mechanism",
+   "statement": "IL1B RNA increased significantly in all eight cohorts [gene=IL1B; type=expression_meta; source=DATASET:META; layer=rna; log2fc=2.854]. In Gubatan, neutrophils contributed most IL1B transcripts, and monocyte-derived macrophage IL1B showed higher co-expression with IL1R2 on PADI4 neutrophils in inflamed versus uninflamed mucosa.",
+   "evidence_ids": [
+    "EV:expression_meta:8fc39aea69af",
+    "EV:sc_summary:8fc39aea69af",
+    "EV:communication:6e1b2d237823"
+   ],
+   "numeric_claims": [
+    {
+     "evidence_id": "EV:expression_meta:8fc39aea69af",
+     "field": [
+      "log2fc"
+     ],
+     "display": "2.854",
+     "unit": "native"
+    }
+   ],
+   "key": false
+  }
+ ],
+ "caveats": [
+  "Ligand\u2013receptor co-expression in one atlas suggests candidate circuits. It cannot establish signalling, physical contact or a therapeutic effect.",
+  "Cell capture differs across atlases. Gubatan includes neutrophils, while Smillie lacks a neutrophil cluster. Transcript shares describe captured cells and cannot estimate tissue abundance.",
+  "Bulk activity estimates can reflect shifts in cell composition. The expression results alone cannot establish predictive value for treatment response."
+ ]
+}
