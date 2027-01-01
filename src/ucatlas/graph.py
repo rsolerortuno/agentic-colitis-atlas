@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from .strict_graph import encode
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
@@ -147,7 +148,7 @@ class GraphStore:
         self.conn.execute(
             "INSERT INTO nodes(id, type, name, props) VALUES (?,?,?,?) "
             "ON CONFLICT(id) DO UPDATE SET props = json_patch(nodes.props, excluded.props)",
-            (node_id, node_type, name, json.dumps(props, default=str)))
+            (node_id, node_type, name, encode(props)))
         return node_id
 
     def add_evidence(
@@ -175,14 +176,14 @@ class GraphStore:
                 "source_date = COALESCE(excluded.source_date, evidence.source_date), "
                 "source_date_kind = COALESCE(excluded.source_date_kind, evidence.source_date_kind), "
                 "props = excluded.props",
-                (ev_id, ev_type, source, b_at, b_at, source_date, source_date_kind, json.dumps(props, default=str)),
+                (ev_id, ev_type, source, b_at, b_at, source_date, source_date_kind, encode(props, ev_type)),
             )
         else:
             self.conn.execute(
                 "INSERT INTO evidence(id, type, source, date, props) VALUES (?,?,?,?,?) "
                 "ON CONFLICT(id) DO UPDATE SET type = excluded.type, source = excluded.source, "
                 "date = excluded.date, props = excluded.props",
-                (ev_id, ev_type, source, b_at, json.dumps(props, default=str)),
+                (ev_id, ev_type, source, b_at, encode(props, ev_type)),
             )
         return ev_id
 
@@ -260,11 +261,19 @@ class GraphStore:
                     rows.append(dict(decls[i]))
         return rows
 
+    def context_for(self, node_id: str) -> list[dict]:
+        """Indexed source context without asserting a biological edge."""
+        if not self.conn.execute("SELECT 1 FROM sqlite_master WHERE name='context_only'").fetchone():
+            return []
+        rows = self.conn.execute(
+            "SELECT evidence_id FROM context_only WHERE gene_id=? ORDER BY evidence_id", (node_id,))
+        return self.get_evidence([r[0] for r in rows])
+
     def evidence_for(self, node_id: str, limit: int = 100) -> list[dict]:
         claims = self.claims_for(node_id, limit=limit)
         ev = {e["evidence_id"]: e for e in self.get_evidence([c["evidence_id"] for c in claims])}
         return [{"subject": c["sname"], "predicate": c["predicate"], "object": c["oname"],
-                 **ev.get(c["evidence_id"], {"evidence_id": c["evidence_id"]})} for c in claims]
+                **ev.get(c["evidence_id"], {"evidence_id": c["evidence_id"]})} for c in claims]
 
     def check_evidence_ids(self, ids: list[str]) -> dict:
         found = {e["evidence_id"] for e in self.get_evidence(list(set(ids)))}
