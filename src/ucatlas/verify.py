@@ -29,7 +29,8 @@ OPTIONAL_AGENT_FILES = {"agent_cells.json", "agent_pathways.json", "agent_applie
 
 class Verifier:
     def __init__(self, store: GraphStore | None = None, conv_path: Path | None = None, semantic_check: bool = True,
-                 basis: dict | None = None):
+                 basis: dict | None = None, *, contextual: bool = True):
+        self.contextual = contextual
         self.store = store or GraphStore()
         self._gene_ev: dict[str, set[str]] = {}
         self.semantic_check = semantic_check
@@ -75,7 +76,7 @@ class Verifier:
                 stmt = {**stmt, tkey: text}
                 log["duplicates_removed"] = removed
             sem = semantic.check(text, resolve_gene(gene) or gene if gene else None, ev,
-                                 numeric_claims=stmt.get("numeric_claims"))
+                                 numeric_claims=stmt.get("numeric_claims"), contextual=self.contextual)
             log.update(sem)
             if sem["unmatched_numbers"] or sem["direction_contradiction"] or sem["numeric_binding_errors"] \
                     or sem.get("uncited_drugs") or sem.get("scope_mismatch"):
@@ -157,10 +158,13 @@ def verify_final(path: Path, *, write: bool = True) -> dict:
     v = Verifier(store=provenance.run_store(path.parent), conv_path=path.parent / "convergence.json", basis=basis)
     findings = json.loads(path.read_text(encoding="utf-8"))
     unsupported, total, dup_removed = [], 0, 0
+    review = []
     for loc, stmt in _statements(findings):
         total += 1
         ok, log = v.check_statement(stmt)
         dup_removed += len(log.get("duplicates_removed", []))
+        if ok and log.get("direction_review") and len(ok["evidence_ids"]) == len(stmt.get("evidence_ids", [])):
+            review.append({"location": loc, "reason": log["direction_review"]})
         if not ok or len(ok["evidence_ids"]) != len(stmt.get("evidence_ids", [])):
             unsupported.append({"location": loc, **log})
     # Earlier rejected statements remain failures: filtering must not manufacture a clean report.
@@ -197,6 +201,10 @@ def verify_final(path: Path, *, write: bool = True) -> dict:
               },
               "basis": None if basis is None else {"started_utc": basis["started_utc"], "evidence": len(basis["evidence"])},
               "detail": unsupported}
+    report["direction_review"] = review
+    report["requires_review"] = bool(review or unsupported)
+    if review and not unsupported:
+        report["interpretation"] = "No automatic rejection. Directional claims require review."
     if write:
         (path.parent / "verification_final.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report
