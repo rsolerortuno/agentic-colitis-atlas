@@ -44,6 +44,21 @@ def pool() -> pd.DataFrame:
     return m[(m["meta_padj"] < 0.05) & (m["meta_log2fc"] >= 1) & (m["n_sig_up"] >= 2)].copy()
 
 
+def status(x):
+    if pd.isna(x["neutrophil_directed"]) and x["composition"] not in ("intrinsic", "partly_composition"):
+        return "insufficient cell attribution"
+    if x["composition"] not in ("intrinsic", "partly_composition") and not x["neutrophil_directed"]:
+        return "cell influx (composition)"
+    if x["clinical_drug"]:
+        return "known druggable target"
+    if x["uc_papers"] > MAX_PAPERS:
+        return "well studied in UC"
+    if not x["tractable"]:
+        return "novel, not tractable"
+    if pd.isna(x["vital_max_ntpm"]) or x["vital_max_ntpm"] > MAX_VITAL_NTPM:
+        return "novel, vital-organ expression"
+    return "first-in-class opportunity"
+
 def run() -> pd.DataFrame:
     from .graph import GraphStore, evidence_id
     p = pool()
@@ -68,20 +83,7 @@ def run() -> pd.DataFrame:
                      "vital_max_ntpm": float(vital.get(g)) if g in vital.index else None})
     d = pd.DataFrame(rows)
 
-    d["neutrophil_directed"] = d["neutrophil_share"].fillna(0) > NEUTROPHIL_MADE
-
-    def status(x):
-        if x["composition"] not in ("intrinsic", "partly_composition") and not x["neutrophil_directed"]:
-            return "cell influx (composition)"
-        if x["clinical_drug"]:
-            return "known druggable target"
-        if x["uc_papers"] > MAX_PAPERS:
-            return "well studied in UC"
-        if not x["tractable"]:
-            return "novel, not tractable"
-        if x["vital_max_ntpm"] is None or x["vital_max_ntpm"] > MAX_VITAL_NTPM:
-            return "novel, vital-organ expression"
-        return "first-in-class opportunity"
+    d["neutrophil_directed"] = d["neutrophil_share"].astype("Float64") > NEUTROPHIL_MADE
 
     d["status"] = d.apply(status, axis=1)
     d.to_parquet(PROCESSED / "discovery.parquet", index=False)

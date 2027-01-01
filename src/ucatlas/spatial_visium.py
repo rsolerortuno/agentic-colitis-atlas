@@ -87,7 +87,7 @@ def run(targets: list[str]) -> dict:
         print("visium", gsm, state, m.shape, flush=True)
 
     sec = pd.DataFrame(sections)
-    cpm = pd.DataFrame(cpm_by_section).fillna(0)
+    cpm = pd.DataFrame(cpm_by_section)
     uc = [g for g, (_, st) in VISIUM.items() if st == "UC_inflamed"]
     hc = [g for g, (_, st) in VISIUM.items() if st == "healthy"]
     cor = pd.DataFrame(cor_rows)
@@ -96,7 +96,9 @@ def run(targets: list[str]) -> dict:
         med = d.groupby("lineage")["rho"].median().sort_values(ascending=False)
         firsts = d.loc[d.groupby("gsm")["rho"].idxmax(), "lineage"].value_counts()
         a, b = np.log2(cpm.loc[g, uc] + 1), np.log2(cpm.loc[g, hc] + 1)
-        t = stats.ttest_ind(a, b, equal_var=False)
+        if not a.notna().any() or not b.notna().any():
+            continue
+        t = stats.ttest_ind(a, b, equal_var=False, nan_policy="omit")
         rows.append({"gene": g, "compartment": med.index[0], "compartment_rho": round(float(med.iloc[0]), 3),
                      "second_compartment": med.index[1], "second_rho": round(float(med.iloc[1]), 3),
                      "sections_compartment_first": int(firsts.get(med.index[0], 0)), "uc_sections": int(d["gsm"].nunique()),
