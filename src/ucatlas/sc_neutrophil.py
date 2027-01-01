@@ -57,10 +57,67 @@ def _arr(robj):
     return np.asarray(robj.value)
 
 
-def load_counts():
+def parse_bounded(path, scratch):
+    """Stream gzip/XDR with the locked rdata decoder, spilling large vectors to disk."""
+    import gzip
+    from rdata.parser._xdr import ParserXDR
+    from rdata.parser._parser import DEFAULT_ALTREP_MAP
+    from tempfile import TemporaryFile
+
+    class FileParser(ParserXDR):
+        def _parse_array_values(self, dtype, length):
+            dtype = np.dtype(dtype)
+            if dtype.itemsize * length < 8 * 1024**2:
+                return super()._parse_array_values(dtype, length)
+            with TemporaryFile(dir=scratch) as out:
+                data = np.memmap(out, dtype=dtype, mode="w+", shape=(length,))
+                for pos in range(0, length, 500000):
+                    size = min(500000, length - pos)
+                    chunk = self.file.read(size * dtype.itemsize)
+                    if len(chunk) != size * dtype.itemsize:
+                        raise EOFError("Incomplete R vector")
+                    data[pos:pos + size] = np.frombuffer(chunk, dtype=dtype.newbyteorder(">"))
+                data.flush()
+                return data
+
+    with gzip.open(path, "rb") as stream:
+        if stream.read(2) != b"X\n":
+            raise ValueError("Expected gzip-compressed XDR RDS")
+        reader = FileParser(memoryview(b""), expand_altrep=True, altrep_constructor_dict=DEFAULT_ALTREP_MAP)
+        reader.file = stream
+        result = reader.parse_all()
+        reader.check_complete()
+        return result
+
+
+def aggregate(i, p, x, codes, genes, groups, batch=2048):
+    """Aggregate complete cells in input order without expanding all sparse indices at once."""
+    if len(p) != len(codes) + 1 or p[0] != 0 or p[-1] != len(i) or len(i) != len(x):
+        raise ValueError("invalid sparse dimensions")
+    if np.any(np.diff(p) < 0) or np.any(codes < 0) or np.any(codes >= groups):
+        raise ValueError("invalid cell partition")
+    sums = np.zeros(genes * groups, dtype=np.float64)
+    nexp = np.zeros(genes * groups, dtype=np.int64)
+    for start in range(0, len(codes), batch):
+        stop = min(start + batch, len(codes))
+        sl = slice(p[start], p[stop])
+        col = np.repeat(np.arange(stop-start), np.diff(p[start:stop+1]))
+        totals = np.bincount(col, weights=x[sl], minlength=stop-start)
+        if np.any(totals[col] <= 0):
+            raise ValueError("nonpositive cell total")
+        scaled = x[sl] * (1e4 / totals[col])
+        idx = i[sl].astype(np.int64) * groups + codes[start:stop][col]
+        np.add.at(sums, idx, scaled)
+        np.add.at(nexp, idx, 1)
+    return sums, nexp
+
+
+def load_counts(scratch=None):
     import rdata
     print("parsing RDS (this takes a while)...", flush=True)
-    parsed = rdata.parser.parse_file(D / f"{STEM}.RDS", extension="rds")
+    path = D / f"{STEM}.RDS"
+    parsed = (rdata.parser.parse_file(path, extension="rds") if scratch is None
+              else parse_bounded(path, scratch))
     mats = _walk(parsed.object)
     print("dgCMatrix objects:", [(p, _arr(a["Dim"]).tolist(), len(_arr(a["x"]))) for p, a in mats], flush=True)
     meta = pd.read_csv(D / f"{STEM}.csv", index_col=0)
@@ -78,21 +135,15 @@ def load_counts():
     return genes, cells, _arr(a["i"]), _arr(a["p"]), _arr(a["x"]), meta
 
 
-def build() -> dict:
+def build(scratch=None) -> dict:
     from .expression import resolve_symbol
-    genes, cells, i, p, x, meta = load_counts()
+    genes, cells, i, p, x, meta = load_counts(scratch)
     meta = meta.reindex(cells)
     key = (meta["PatientID"].astype(str) + "|" + meta["Biopsy_INFLAMMATION"].map(HEALTH).astype(str) + "|"
            + meta["Annotations_Level_3"].astype(str))
     codes, groups = pd.factorize(key)
     G = len(groups)
-    n_per_cell = np.diff(p)
-    col = np.repeat(np.arange(len(cells)), n_per_cell)
-    totals = np.bincount(col, weights=x, minlength=len(cells))
-    scaled = x * (1e4 / totals[col])
-    idx = i.astype(np.int64) * G + codes[col]
-    sums = np.bincount(idx, weights=scaled, minlength=len(genes) * G)
-    nexp = np.bincount(idx, minlength=len(genes) * G)
+    sums, nexp = aggregate(i, p, x, codes, len(genes), G)
     ncell = np.bincount(codes, minlength=G)
     gi, gr = np.nonzero(sums.reshape(len(genes), G))
     flat = gi * G + gr

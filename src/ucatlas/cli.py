@@ -74,6 +74,11 @@ def run_all(clean: bool = True, run_name: str | None = None, dry_run: bool = Fal
 
     from . import cohorts, download, enrich, expression, kg_build, literature
     from .runs import current_run
+    from . import reproducibility
+    if reproducibility.MANIFEST.exists():   # frozen inputs: fail before rebuilding if any input changed
+        _step("frozen inputs", lambda: f"{reproducibility.require_verified()['checked']} files verified")
+        from .restore_snapshot import verify_corpus
+        verify_corpus()
     if clean:
         # The graph is cleared first: on Windows an open handle (e.g. an MCP server of a running session) blocks
         # deleting the file, and failing after the processed data were deleted left a half-cleaned tree (2026-11-11).
@@ -82,9 +87,6 @@ def run_all(clean: bool = True, run_name: str | None = None, dry_run: bool = Fal
             f.unlink() if f.is_file() else shutil.rmtree(f)
     from .runs import RUNS
     run = RUNS / run_name if run_name else current_run()
-    from . import reproducibility
-    if reproducibility.MANIFEST.exists():   # frozen inputs: fail before rebuilding if any input changed
-        _step("frozen inputs", lambda: f"{reproducibility.require_verified()['checked']} files verified")
     _step("download", lambda: f"{len(download.run())} files checked")
     _step("samples", lambda: f"{len(cohorts.build())} samples")
     _step("expression", lambda: f"{len(expression.run()['meta'])} genes in the meta-analysis")
