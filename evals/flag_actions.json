@@ -1,0 +1,176 @@
+[
+  {
+    "id": 1,
+    "location": "agent_findings.cells[0]",
+    "claim": "CosMx is at background for this gene",
+    "review_task": "Citar medición CosMx, tejido y umbral de fondo. Sin ellos retirar la afirmación."
+  },
+  {
+    "id": 2,
+    "location": "agent_findings.cells[4]",
+    "claim": "Smillie 2019, which has no neutrophils",
+    "review_task": "Verificar anotaciones y muestreo de Smillie. No inferir ausencia biológica de una categoría ausente."
+  },
+  {
+    "id": 3,
+    "location": "agent_findings.cells[4]",
+    "claim": "The neutrophil share comes from Gubatan 2026 alone",
+    "review_task": "Desglosar contribución de cada conjunto antes de atribuir el total a una sola fuente."
+  },
+  {
+    "id": 4,
+    "location": "agent_findings.expression[4]",
+    "claim": "the independent proteomics ratio is positive and significant",
+    "review_task": "CFB muestra log2 +0,238 y p ajustada 0,0237 bajo BH del atlas. Los autores no lo marcaron significativo. Explicitar ambos criterios."
+  },
+  {
+    "id": 5,
+    "location": "agent_findings.expression[6]",
+    "claim": "the genetic-target record lists the myeloid cell as the predicted site",
+    "review_task": "Para CEBPB utilizar la etiqueta de célula dendrítica de colon. Documentar la ontología si se agrupa como mieloide."
+  },
+  {
+    "id": 6,
+    "location": "agent_findings.external[5]",
+    "claim": "CHI3L1 is a very strong protein biomarker candidate",
+    "review_task": "Exigir medición de proteína y prueba de rendimiento antes de calificar CHI3L1 como biomarcador fuerte."
+  },
+  {
+    "id": 7,
+    "location": "agent_findings.external[5]",
+    "claim": "including a knockout reported to worsen colitis",
+    "review_task": "Citar modelo, intervención y dirección del fenotipo. No deducirlos del título."
+  },
+  {
+    "id": 8,
+    "location": "agent_findings.external[7]",
+    "claim": "no MGI colitis phenotype is recorded",
+    "review_task": "Consultar MGI para LY96 con versión y términos. Limitar la ausencia a esa consulta."
+  },
+  {
+    "id": 9,
+    "location": "agent_findings.literature[4]",
+    "claim": "LY96 (MD-2) has the best mouse-colitis support in the repurposing list",
+    "review_task": "Comparar todos los genes del conjunto bajo una misma rúbrica antes de destacar LY96."
+  },
+  {
+    "id": 10,
+    "location": "agent_findings.pathways[6]",
+    "claim": "A paper reports that MMP10 was upregulated in patients with active UC versus remission UC",
+    "review_task": "Rectificar MMP10. PMID 34298022 compara colitis preclínica con controles. Retirar activa frente a remisión."
+  },
+  {
+    "id": 11,
+    "location": "narrative.sections.decision[0]",
+    "claim": "LAIR2 has no gut model",
+    "review_task": "Precisar búsqueda de LAIR2 y alcance. No excluir modelos intestinales no consultados."
+  },
+  {
+    "id": 12,
+    "location": "narrative.sections.decision[0]",
+    "claim": "LYPD5, SGIP1, FIBIN, FJX1 and OLFML2B have only list-level literature",
+    "review_task": "Codificar diseño de cada trabajo de los cinco genes. Los recuentos no clasifican diseños."
+  },
+  {
+    "id": 13,
+    "location": "narrative.sections.discovery[0]",
+    "claim": "the leading genes have almost no UC literature",
+    "review_task": "Sustituir casi ninguno por el intervalo observado de 5 a 15 artículos de UC y la fecha de consulta."
+  },
+  {
+    "id": 14,
+    "location": "narrative.sections.expression[1]",
+    "claim": "Heterogeneity is high for most genes",
+    "review_task": "Calcular cuántos genes superan el umbral de heterogeneidad y citar el total. CEACAM4 solo no basta."
+  },
+  {
+    "id": 15,
+    "location": "narrative.sections.expression[1]",
+    "claim": "microarray fold changes are compressed",
+    "review_task": "Aportar comparación emparejada de plataformas o presentar la compresión como hipótesis."
+  },
+  {
+    "id": 16,
+    "location": "narrative.sections.external[0]",
+    "claim": "IL12B is an already treated target",
+    "review_task": "Citar fármaco, diana o complejo, indicación y fase de IL12B."
+  },
+  {
+    "id": 17,
+    "location": "narrative.sections.integration[0]",
+    "claim": "SERPINB5 is reproducible and epithelial",
+    "review_task": "Separar reproducibilidad por cohortes de localización epitelial de SERPINB5 y citar ambas."
+  },
+  {
+    "id": 18,
+    "location": "narrative.sections.integration[0]",
+    "claim": "CHI3L1 has a very strong protein signal",
+    "review_task": "Adjuntar efecto proteico, incertidumbre y cohorte de CHI3L1."
+  },
+  {
+    "id": 19,
+    "location": "narrative.sections.integration[0]",
+    "claim": "CHI3L1 has mixed mouse data",
+    "review_task": "Ocho trabajos sin dirección codificada no demuestran efectos mixtos. Leer los resultados."
+  },
+  {
+    "id": 20,
+    "location": "narrative.summary[4]",
+    "claim": "The treatment-response findings of the applied specialist did not pass verification in this run",
+    "review_task": "Vincular cada hallazgo del especialista con la salida del verificador y su estado."
+  },
+  {
+    "id": 21,
+    "location": "targets.CHRDL2",
+    "claim": "CHRDL2 has low expression in vital organs per the dossier",
+    "review_task": "Informar el máximo de CHRDL2 de 42,6 nTPM, tejido y comparador. Retirar bajo sin umbral."
+  },
+  {
+    "id": 22,
+    "location": "targets.CYP4X1",
+    "claim": "CYP4X1 is a cytochrome P450 enzyme with no extracellular part",
+    "review_task": "Separar clase enzimática de accesibilidad extracelular de CYP4X1. Citar anotación y topología."
+  },
+  {
+    "id": 23,
+    "location": "targets.KLK10",
+    "claim": "Cell: epithelial enterocytes per the dossier",
+    "review_task": "Conservar epitelial hasta disponer de anotación específica de enterocitos."
+  },
+  {
+    "id": 24,
+    "location": "targets.LY96",
+    "claim": "and macrophages",
+    "review_task": "Comprobar expresión de LY96 en macrófagos con datos por grupo y donante."
+  },
+  {
+    "id": 25,
+    "location": "targets.REG1B",
+    "claim": "it rises in regenerating crypt cells, a possible repair programme",
+    "review_task": "Separar expresión en criptas regenerativas de una hipótesis funcional de reparación."
+  },
+  {
+    "id": 26,
+    "location": "targets.REG1B",
+    "claim": "Cell: epithelial transit-amplifying cells",
+    "review_task": "Conservar epitelial sin atribuir subtipo amplificador transitorio."
+  },
+  {
+    "id": 27,
+    "location": "targets.SDR16C5",
+    "claim": "SDR16C5 has low expression in vital organs per the dossier",
+    "review_task": "Dar 26,9 nTPM de SDR16C5 con tejido y umbral antes de decir bajo."
+  },
+  {
+    "id": 28,
+    "location": "targets.SELP",
+    "claim": "Cell: vascular endothelium per the dossier",
+    "review_task": "Usar estromal. Requerir marcadores endoteliales antes de concretar el subtipo."
+  },
+  {
+    "id": 29,
+    "location": "targets.SERPINB5",
+    "claim": "a mouse colitis paper describes a pathogenic role for SERPINB5",
+    "review_task": "Citar resultado experimental murino y sentido antes de atribuir patogenicidad."
+  }
+]
