@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+
+from .network_refs import network
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
@@ -61,15 +63,13 @@ def _activity(net: pd.DataFrame, kind: str) -> pd.DataFrame:
 
 
 def pathway_activity() -> pd.DataFrame:
-    import decoupler as dc
-    d = _activity(dc.op.progeny(organism="human", top=500), "pathway")
+    d = _activity(network("progeny"), "pathway")
     d.to_parquet(PROCESSED / "pathway_activity.parquet", index=False)
     return d
 
 
 def tf_activity() -> pd.DataFrame:
-    import decoupler as dc
-    d = _activity(dc.op.collectri(organism="human"), "tf")
+    d = _activity(network("collectri"), "tf")
     d.to_parquet(PROCESSED / "tf_activity.parquet", index=False)
     return d
 
@@ -77,8 +77,7 @@ def tf_activity() -> pd.DataFrame:
 def communication(min_pct: float = 10.0, min_cells: int = 50) -> pd.DataFrame:
     lr = pd.read_csv(RAW / "extra" / "omnipath_ligrec.tsv", sep="\t")
     # curated pairs only: >= 2 resources, the receptor side annotated as a receptor and the ligand side not
-    import decoupler as dc
-    ann = dc.op.resource("CellPhoneDB").drop_duplicates("genesymbol").set_index("genesymbol")
+    ann = network("cellphonedb").drop_duplicates("genesymbol").set_index("genesymbol")
     is_rec = lambda g: all(bool(ann["receptor"].get(x, False)) for x in g.split("_"))
     lr["n_sources"] = lr["sources"].fillna("").str.split(";").map(len)
     lr = lr[lr["is_directed"] & (lr["n_sources"] >= 2)]

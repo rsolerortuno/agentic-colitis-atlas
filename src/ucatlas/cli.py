@@ -79,6 +79,8 @@ def run_all(clean: bool = True, run_name: str | None = None, dry_run: bool = Fal
         _step("frozen inputs", lambda: f"{reproducibility.require_verified()['checked']} files verified")
         from .restore_snapshot import verify_corpus
         verify_corpus()
+        from .network_refs import verify_networks
+        verify_networks()
     if clean:
         # The graph is cleared first: on Windows an open handle (e.g. an MCP server of a running session) blocks
         # deleting the file, and failing after the processed data were deleted left a half-cleaned tree (2026-11-11).

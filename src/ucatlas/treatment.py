@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+
+from .network_refs import network
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 
@@ -115,7 +117,7 @@ def calprotectin() -> pd.DataFrame:
 
 def response_pathways() -> pd.DataFrame:
     import decoupler as dc
-    nets = {"pathway": dc.op.progeny(organism="human", top=500), "tf": dc.op.collectri(organism="human")}
+    nets = {"pathway": network("progeny"), "tf": network("collectri")}
     rows = []
     for arm, (cohort, tr) in ARMS.items():
         x, r = _arm(cohort, tr)
