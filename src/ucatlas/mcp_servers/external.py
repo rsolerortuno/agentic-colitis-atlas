@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import pandas as pd
+from ..coloc_status import recorded
 
 from .. import external as ext
 from ..config import load
@@ -122,7 +123,7 @@ def mr_hits(n: int = 25) -> list[dict]:
     return clean([{"gene": x.gene, "odds_ratio_per_sd": round(x.or_per_sd, 3), "p": float(f"{x.p:.3g}"),
                    "q": float(f"{x.q:.3g}"), "n_instruments": int(x.n_instruments),
                    "direction": "higher protein raises UC risk" if x.beta > 0 else "higher protein lowers UC risk",
-                   "colocalises_with_ibd_gwas": None if x.colocalises is None or pd.isna(x.colocalises) else bool(x.colocalises),
+                   "colocalises_with_ibd_gwas": recorded(x),
                    "evidence_id": existing(_eid("mendelian_randomization", x.gene))} for x in r.itertuples()])
 
 
@@ -179,7 +180,7 @@ def mr_gut_hits(layer: str = "colon_tissue", n: int = 25) -> list[dict]:
     return clean([{"gene": x.gene, "tissue_or_cell": x.label, "odds_ratio_per_sd": round(x.or_per_sd, 3),
                    "p": float(f"{x.p:.3g}"), "q": float(f"{x.q:.3g}"), "n_instruments": int(x.n_instruments),
                    "direction": "higher expression raises UC risk" if x.beta > 0 else "higher expression lowers UC risk",
-                   "colocalises_with_ibd_gwas": None if x.colocalises is None or pd.isna(x.colocalises) else bool(x.colocalises),
+                   "colocalises_with_ibd_gwas": recorded(x),
                    "evidence_id": existing(_eid("mendelian_randomization_gut", f"{x.gene}|{layer}"))} for x in r.itertuples()])
 
 

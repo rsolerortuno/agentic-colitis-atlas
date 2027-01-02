@@ -24,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from .coloc_status import decisions
 from scipy import stats
 
 from . import config as _config
@@ -359,8 +360,7 @@ def run_layer(name: str, c: dict | None = None, outcome_cache: dict | None = Non
                     b["coloc_trait"] = x.get("trait")
         for k in ("coloc_h4", "coloc_clpp", "coloc_trait"):
             res[k] = [best.get((a, b_), {}).get(k) for a, b_ in zip(res["gene"], res["studyId"])]
-        yes = (res["coloc_h4"].astype(float).fillna(0) >= 0.8) | (res["coloc_clpp"].astype(float).fillna(0) >= 0.01)
-        res["colocalises"] = pd.Series(np.where(res["q"] < c["q_coloc"], yes, None), index=res.index, dtype=object)
+        res["colocalises"] = decisions(res, c["q_coloc"])
     res["layer"] = name
     res["exposure_kind"] = spec.get("exposure_kind", "")
     return {"status": "ok", "genes": res, "instruments": h.assign(layer=name), "studies_selected": int(len(st)),

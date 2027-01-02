@@ -27,6 +27,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
+from .coloc_status import decisions, recorded
 import requests
 
 from . import mr
@@ -190,8 +191,7 @@ def run(q_coloc: float = 0.05) -> dict:
                 b["coloc_trait"] = c.get("trait")
     for k in ("coloc_h4", "coloc_clpp", "coloc_trait"):
         r[k] = [best.get((g_, s_), {}).get(k) for g_, s_ in zip(r["gene"], r["studyId"])]
-    yes = (r["coloc_h4"].astype(float).fillna(0) >= 0.8) | (r["coloc_clpp"].astype(float).fillna(0) >= 0.01)
-    r["colocalises"] = pd.Series(np.where(r["q"] < q_coloc, yes, None), index=r.index, dtype=object)
+    r["colocalises"] = decisions(r, q_coloc)
     # agreement with the plasma pQTL estimate where both exist
     pq_ = pd.read_parquet(PROCESSED / "mr_pqtl.parquet").set_index("gene") if (PROCESSED / "mr_pqtl.parquet").exists() else None
     if pq_ is not None:
@@ -231,7 +231,7 @@ def load(store=None) -> int:
                    "q": float(f"{x.q:.3g}"), "significant": bool(x.q < 0.05),
                    "direction": "higher expression raises UC risk" if x.beta > 0 else "higher expression lowers UC risk",
                    "lead_instrument": x.lead_instrument,
-                   "colocalises_with_ibd_gwas": None if x.colocalises is None or pd.isna(x.colocalises) else bool(x.colocalises),
+                   "colocalises_with_ibd_gwas": recorded(x),
                    "colocalisation_h4": None if pd.isna(x.coloc_h4) else float(x.coloc_h4),
                    "colocalisation_clpp": None if pd.isna(x.coloc_clpp) else float(x.coloc_clpp),
                    "study": x.studyId}

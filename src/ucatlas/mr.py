@@ -29,6 +29,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
+from .coloc_status import decisions, recorded
 import requests
 from scipy import stats
 
@@ -382,8 +383,7 @@ def run(q_coloc: float = 0.05) -> dict:
     r["coloc_h4"] = r["gene"].map(lambda x: best.get(x, {}).get("coloc_h4"))
     r["coloc_clpp"] = r["gene"].map(lambda x: best.get(x, {}).get("coloc_clpp"))
     r["coloc_trait"] = r["gene"].map(lambda x: best.get(x, {}).get("coloc_trait"))
-    coloc_yes = (r["coloc_h4"].astype(float).fillna(0) >= 0.8) | (r["coloc_clpp"].astype(float).fillna(0) >= 0.01)
-    r["colocalises"] = pd.Series(np.where(r["q"] < q_coloc, coloc_yes, None), index=r.index, dtype=object)
+    r["colocalises"] = decisions(r, q_coloc)
     r = attach_finngen(r, cs)
     r = attach_liu2023(r, cs)
     r.to_parquet(PROCESSED / "mr_pqtl.parquet", index=False)
@@ -414,7 +414,7 @@ def load(store=None) -> int:
                    "lead_instrument": x.lead_instrument, "uses_tag_variant": bool(x.uses_tag_variant),
                    "colocalisation_h4": None if pd.isna(x.coloc_h4) else float(x.coloc_h4),
                    "colocalisation_clpp": None if pd.isna(x.coloc_clpp) else float(x.coloc_clpp),
-                   "colocalises_with_ibd_gwas": None if x.colocalises is None or pd.isna(x.colocalises) else bool(x.colocalises),
+                   "colocalises_with_ibd_gwas": recorded(x),
                    "study": x.studyId}
             if hasattr(x, "beta_finngen") and pd.notna(x.beta_finngen):
                 rec.update({"finngen_odds_ratio_per_sd": round(float(np.exp(x.beta_finngen)), 3),
