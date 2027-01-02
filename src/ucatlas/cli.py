@@ -50,6 +50,26 @@ def plan_clean() -> dict[str, list[Path]]:
 
 
 def run_all(clean: bool = True, run_name: str | None = None, dry_run: bool = False, force: bool = False) -> dict | None:
+    """Bind every nested reader and subprocess to the same explicit archive."""
+    import os
+    from .runs import RUNS
+    if not run_name or dry_run:
+        return _run_all(clean, run_name, dry_run, force)
+    target = (RUNS / run_name).resolve()
+    if target.parent != RUNS.resolve() or not target.is_dir():
+        raise ValueError("Expected an existing run directory under runs/")
+    previous = os.environ.get("ATLAS_RUN_DIR")
+    os.environ["ATLAS_RUN_DIR"] = str(target)
+    try:
+        return _run_all(clean, run_name, dry_run, force)
+    finally:
+        if previous is None:
+            os.environ.pop("ATLAS_RUN_DIR", None)
+        else:
+            os.environ["ATLAS_RUN_DIR"] = previous
+
+
+def _run_all(clean, run_name, dry_run, force):
     plan = plan_clean()
     if dry_run:
         mode = "clean rebuild (destructive)" if clean else "incremental rebuild (--keep)"

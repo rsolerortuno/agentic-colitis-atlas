@@ -118,8 +118,10 @@ def genes() -> list[str]:
     return list(dict.fromkeys(out))
 
 
-def phewas(gene: str) -> list[dict]:
+def phewas(gene: str, *, cache=None) -> list[dict]:
     from . import mr
+    if cache is None:
+        cache = json.loads(mr.COLOC_CACHE.read_bytes()) if mr.COLOC_CACHE.exists() else {}
     traits = {}
     for f, layer in (("mr_instruments.parquet", "plasma"), ("mr_colon_instruments.parquet", "gut")):
         p = PROCESSED / f
@@ -127,9 +129,9 @@ def phewas(gene: str) -> list[dict]:
             continue
         h = pd.read_parquet(p, columns=["gene", "studyLocusId"])
         for sl in h[h.gene == gene].studyLocusId.unique():
-            if not mr.COLOC_CACHE.exists() or sl not in json.loads(mr.COLOC_CACHE.read_text(encoding="utf-8")):
+            if sl not in cache:
                 continue
-            data = mr._coloc_query(sl)
+            data = cache[sl]
             rows = (((data.get("data") or {}).get("credibleSet") or {}).get("colocalisation") or {}).get("rows") or []
             for x in rows:
                 st = (x.get("otherStudyLocus") or {}).get("study") or {}
@@ -147,6 +149,8 @@ def run() -> dict:
     ens = dict(zip(hg.symbol, hg.ensembl_gene_id))
     from .evaluate import clinical_targets
     clin = set(clinical_targets()["gene"])
+    from . import mr
+    cache = json.loads(mr.COLOC_CACHE.read_bytes()) if mr.COLOC_CACHE.exists() else {}
     mr_sig = set()
     for f in ("mr_pqtl.parquet", "mr_colon.parquet"):
         r = pd.read_parquet(PROCESSED / f)
@@ -156,7 +160,7 @@ def run() -> dict:
         loeuf = float(con.at[g, "lof.oe_ci.upper"]) if g in con.index else np.nan
         liab = _ot(ens[g]) if g in ens else []
         events = sorted({x.get("event") for x in liab if x.get("event")})
-        pw = phewas(g) if g in mr_sig else []
+        pw = phewas(g, cache=cache) if g in mr_sig else []
         md = mendelian(g)
         rows.append({"gene": g, "loeuf": loeuf, "pli": float(con.at[g, "lof.pLI"]) if g in con.index else np.nan,
                      "constrained": bool(loeuf < LOEUF_STRONG) if not np.isnan(loeuf) else None,
